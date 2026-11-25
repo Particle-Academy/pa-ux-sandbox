@@ -331,6 +331,18 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
             'registries' => ['npm' => '@particle-academy/fancy-sign-pades'],
             'why' => 'Node twin of fancy-sign-pades (CC-fancy-0036 phases 2 and 3). Its CMS/TSP library (pkijs proposed) is an APPROVAL REQUEST in the plan, not a decision. Design: .ai/plans/fancy-sign.md. NOT YET STARTED; registered first. npm name 404 on 2026-11-13.',
         ],
+        'fancy-graph' => [
+            'name' => '@particle-academy/fancy-graph',
+            'repo' => 'Particle-Academy/fancy-graph',
+            'registries' => ['npm' => '@particle-academy/fancy-graph'],
+            'why' => 'Knowledge graph map viewer (CC-fancy-0062, approved 5 of 5 on 2026-11-23): a GraphView with pluggable layout, physics and rendering, in 2D and 3D. Voter conditions: registerGraphBridge is opt-in and view-only (graph writes go through prism-graph\'s HITL tools), and no agent-integrations entry point may pull in fancy-graph or three. NOT YET STARTED; registered first. npm name 404 on 2026-11-24 (control @particle-academy/react-fancy resolved).',
+        ],
+        'fancy-schema-php' => [
+            'name' => 'particle-academy/fancy-schema',
+            'repo' => 'Particle-Academy/fancy-schema-php',
+            'registries' => ['packagist' => 'particle-academy/fancy-schema'],
+            'why' => 'PHP JSON Schema validator matching fancy-schema (CC-fancy-0068): the same validation results as the TypeScript package, held to it by shared conformance tables, and fail-closed, so a schema it cannot evaluate rejects rather than passes. NOT YET STARTED; registered first. Packagist name 404 on 2026-11-24 (control particle-academy/fancy-git resolved).',
+        ],
     ];
 
     /**

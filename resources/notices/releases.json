@@ -1,14 +1,14 @@
 {
     "window_days": 60,
     "latest": {
-        "agent-integrations": "0.67.0",
-        "change-council": "0.9.1",
+        "agent-integrations": "0.68.0",
+        "change-council": "0.9.3",
         "charlotte": "0.4.0",
         "classroom": "0.7.0",
         "dark-slide": "0.23.0",
         "dark-slide-js": "0.20.3",
         "dark-slide-py": "0.15.3",
-        "docs-mcp": "0.2.0",
+        "docs-mcp": "0.3.0",
         "fancy-3d": "0.5.0",
         "fancy-3d-babylon": "0.2.1",
         "fancy-3d-three": "0.2.1",
@@ -22,16 +22,16 @@
         "fancy-catalog-py": "0.2.0",
         "fancy-cf-relay": "0.2.0",
         "fancy-chat-js": "0.2.0",
-        "fancy-chat-php": "0.3.0",
-        "fancy-chat-ui": "0.3.0",
+        "fancy-chat-php": "0.4.0",
+        "fancy-chat-ui": "0.4.0",
         "fancy-cli": "0.9.1",
         "fancy-cms": "0.9.1",
         "fancy-cms-ui": "0.14.1",
         "fancy-code": "0.17.2",
         "fancy-compliance": "0.1.2",
         "fancy-compliance-ui": "0.4.0",
-        "fancy-conformance": "0.58.0",
-        "fancy-connector-core": "0.16.0",
+        "fancy-conformance": "0.63.0",
+        "fancy-connector-core": "0.16.1",
         "fancy-devtools": "0.1.1",
         "fancy-diff": "0.6.0",
         "fancy-doc-commons": "0.4.0",
@@ -105,8 +105,8 @@
         "fine-print": "0.8.0",
         "fine-print-py": "0.1.0",
         "holy-sheet": "2.15.1",
-        "holy-sheet-js": "2.14.2",
-        "holy-sheet-py": "0.14.0",
+        "holy-sheet-js": "2.15.0",
+        "holy-sheet-py": "0.14.1",
         "job-board": "0.5.1",
         "laravel-catalog": "0.13.0",
         "laravel-courses": "0.5.0",
@@ -116,19 +116,19 @@
         "last-word": "0.21.0",
         "last-word-js": "0.17.0",
         "last-word-py": "0.12.2",
-        "last-word-ui": "0.6.0",
-        "mcp-relay-client": "0.3.0",
-        "prism": "0.149.0",
+        "last-word-ui": "0.7.0",
+        "mcp-relay-client": "0.4.0",
+        "prism": "0.154.0",
         "prism-acp": "0.1.2",
-        "prism-acp-ts": "0.44.0",
+        "prism-acp-ts": "0.47.0",
         "prism-browser": "0.4.2",
         "prism-browser-py": "0.2.0",
         "prism-browser-ts": "0.3.0",
         "prism-graph": "0.4.0",
         "prism-graph-ts": "0.3.0",
-        "prism-harness": "0.26.2",
-        "prism-harness-py": "0.5.1",
-        "prism-harness-ts": "0.11.0",
+        "prism-harness": "0.26.7",
+        "prism-harness-py": "0.5.3",
+        "prism-harness-ts": "0.11.2",
         "prism-human-plus": "0.6.0",
         "prism-human-plus-py": "0.3.0",
         "prism-human-plus-ts": "0.5.0",
@@ -142,11 +142,11 @@
         "prism-opentelemetry": "0.6.0",
         "prism-opentelemetry-py": "0.3.1",
         "prism-opentelemetry-ts": "0.6.0",
-        "prism-perplexity": "0.4.2",
+        "prism-perplexity": "0.4.3",
         "prism-perplexity-py": "0.2.0",
         "prism-perplexity-ts": "0.3.0",
-        "prism-py": "0.9.1",
-        "prism-ts": "0.9.1",
+        "prism-py": "0.11.0",
+        "prism-ts": "0.11.0",
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
@@ -155,6 +155,318 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "agent-integrations",
+            "registry": "npm",
+            "version": "0.68.0",
+            "published_at": "2026-11-24T23:48:44Z",
+            "first": false,
+            "summary": "Co-work: a peer no longer keeps a stale cursor after a socket reconnect"
+        },
+        {
+            "slug": "mcp-relay-client",
+            "registry": "npm",
+            "version": "0.4.0",
+            "published_at": "2026-11-24T20:54:26Z",
+            "first": false,
+            "summary": "All five clients request MCP 2025-11-25"
+        },
+        {
+            "slug": "docs-mcp",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-11-24T20:49:29Z",
+            "first": false,
+            "summary": "Speaks MCP 2025-11-25, and actually negotiates"
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.63.0",
+            "published_at": "2026-11-24T08:03:37Z",
+            "first": false,
+            "summary": null
+        },
+        {
+            "slug": "prism-harness",
+            "registry": "composer",
+            "version": "0.26.7",
+            "published_at": "2026-11-24T05:47:33Z",
+            "first": false,
+            "summary": "0.26 line"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.154.0",
+            "published_at": "2026-11-24T05:27:33Z",
+            "first": false,
+            "summary": "Non-streaming runs now hand back the tool approvals they are waiting for, so the documented resume works on every…"
+        },
+        {
+            "slug": "prism-harness-ts",
+            "registry": "npm",
+            "version": "0.11.2",
+            "published_at": "2026-11-24T04:14:12Z",
+            "first": false,
+            "summary": "Approval requests are now written with arguments_format: 1, which records that the call's arguments were stored as the…"
+        },
+        {
+            "slug": "prism-harness-py",
+            "registry": "pypi",
+            "version": "0.5.3",
+            "published_at": "2026-11-24T04:12:59Z",
+            "first": false,
+            "summary": "Approval requests are now written with arguments_format: 1, which records that the call's arguments were stored as the…"
+        },
+        {
+            "slug": "prism-harness",
+            "registry": "composer",
+            "version": "0.26.6",
+            "published_at": "2026-11-24T03:19:54Z",
+            "first": false,
+            "summary": "Security-only release on the 0.26 line"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.153.0",
+            "published_at": "2026-11-24T02:31:40Z",
+            "first": false,
+            "summary": "Approvals that cannot be told apart from a call earlier versions failed to parse now expire instead of running"
+        },
+        {
+            "slug": "prism-harness-ts",
+            "registry": "npm",
+            "version": "0.11.1",
+            "published_at": "2026-11-23T22:01:25Z",
+            "first": false,
+            "summary": "A run's step limit (max_steps, and max_steps_ceiling for a named agent) now covers the whole run, including every pause…"
+        },
+        {
+            "slug": "prism-harness-py",
+            "registry": "pypi",
+            "version": "0.5.2",
+            "published_at": "2026-11-23T21:58:40Z",
+            "first": false,
+            "summary": "A run's step limit (max_steps, and max_steps_ceiling for a named agent) now covers the whole run, including every pause…"
+        },
+        {
+            "slug": "prism-py",
+            "registry": "pypi",
+            "version": "0.11.0",
+            "published_at": "2026-11-23T19:56:57Z",
+            "first": false,
+            "summary": "ToolCall.has_malformed_arguments() says whether a call's arguments are unusable"
+        },
+        {
+            "slug": "prism-ts",
+            "registry": "npm",
+            "version": "0.11.0",
+            "published_at": "2026-11-23T19:36:40Z",
+            "first": false,
+            "summary": "ToolCall.hasMalformedArguments() says whether a call's arguments are unusable"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.152.0",
+            "published_at": "2026-11-23T19:30:48Z",
+            "first": false,
+            "summary": "Tool calls with unusable arguments are reported as a tool error, and client-executed tools never run on the server"
+        },
+        {
+            "slug": "prism-harness",
+            "registry": "composer",
+            "version": "0.26.5",
+            "published_at": "2026-11-23T19:18:47Z",
+            "first": false,
+            "summary": "Workflow tools run through the session's tool boundary, and a run's step limit holds across approval pauses and resumes"
+        },
+        {
+            "slug": "fancy-chat-ui",
+            "registry": "npm",
+            "version": "0.4.0",
+            "published_at": "2026-11-23T08:21:25Z",
+            "first": false,
+            "summary": "AgentThread takes renderApproval"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.151.1",
+            "published_at": "2026-11-23T06:15:33Z",
+            "first": false,
+            "summary": "An approval check that fails now stops the tool call: the error propagates and nothing from that step runs"
+        },
+        {
+            "slug": "change-council",
+            "registry": "composer",
+            "version": "0.9.3",
+            "published_at": "2026-11-23T05:52:38Z",
+            "first": false,
+            "summary": "The Audit tab on Council/Show is readable"
+        },
+        {
+            "slug": "prism-harness",
+            "registry": "composer",
+            "version": "0.26.4",
+            "published_at": "2026-11-23T05:11:33Z",
+            "first": false,
+            "summary": "Allows prism core 0.151"
+        },
+        {
+            "slug": "prism-ts",
+            "registry": "npm",
+            "version": "0.10.0",
+            "published_at": "2026-11-23T04:54:20Z",
+            "first": false,
+            "summary": "BREAKING CHANGE: Credentials are now scoped to their configured endpoint; a per-call URL override must supply its own…"
+        },
+        {
+            "slug": "prism-py",
+            "registry": "pypi",
+            "version": "0.10.0",
+            "published_at": "2026-11-23T04:52:28Z",
+            "first": false,
+            "summary": "BREAKING CHANGE: Credentials are now scoped to their configured endpoint; a per-call URL override must supply its own…"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.151.0",
+            "published_at": "2026-11-23T04:28:44Z",
+            "first": false,
+            "summary": "Credentials are now scoped to their configured endpoint; a per-call URL override must supply its own key"
+        },
+        {
+            "slug": "prism-perplexity",
+            "registry": "composer",
+            "version": "0.4.3",
+            "published_at": "2026-11-23T04:19:34Z",
+            "first": false,
+            "summary": "Registers its Perplexity provider as an explicit replacement of the built-in"
+        },
+        {
+            "slug": "fancy-chat-php",
+            "registry": "composer",
+            "version": "0.4.0",
+            "published_at": "2026-11-23T02:21:50Z",
+            "first": false,
+            "summary": "php artisan route:cache no longer fails with \"Serialization of 'Closure' is not allowed\""
+        },
+        {
+            "slug": "change-council",
+            "registry": "composer",
+            "version": "0.9.2",
+            "published_at": "2026-11-23T01:42:07Z",
+            "first": false,
+            "summary": "CI: re-pin org third-party allowlist to 2614224"
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.62.0",
+            "published_at": "2026-11-22T04:01:22Z",
+            "first": false,
+            "summary": null
+        },
+        {
+            "slug": "prism-acp-ts",
+            "registry": "npm",
+            "version": "0.47.0",
+            "published_at": "2026-11-22T03:23:32Z",
+            "first": false,
+            "summary": "Browser-only Claude sign-in and sign-out (G-320), proven with a real second subscription account"
+        },
+        {
+            "slug": "last-word-ui",
+            "registry": "npm",
+            "version": "0.7.0",
+            "published_at": "2026-11-22T02:55:26Z",
+            "first": false,
+            "summary": "Fail-safe: a document with tracked changes no longer draws deleted text as live text"
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.61.0",
+            "published_at": "2026-11-22T02:22:56Z",
+            "first": false,
+            "summary": null
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.60.0",
+            "published_at": "2026-11-22T01:18:22Z",
+            "first": false,
+            "summary": null
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.59.0",
+            "published_at": "2026-11-22T00:51:38Z",
+            "first": false,
+            "summary": null
+        },
+        {
+            "slug": "holy-sheet-py",
+            "registry": "pypi",
+            "version": "0.14.1",
+            "published_at": "2026-11-21T23:17:16Z",
+            "first": false,
+            "summary": "Workbooks with absolute relationship targets (openpyxl, LibreOffice and others) now read; a missing part now raises…"
+        },
+        {
+            "slug": "fancy-connector-core",
+            "registry": "npm",
+            "version": "0.16.1",
+            "published_at": "2026-11-21T22:57:53Z",
+            "first": false,
+            "summary": "PHP fake mode now seeds a non-ASCII config exactly as TypeScript and Python do"
+        },
+        {
+            "slug": "prism-acp-ts",
+            "registry": "npm",
+            "version": "0.46.0",
+            "published_at": "2026-11-21T18:32:26Z",
+            "first": false,
+            "summary": "Shared Claude sessions across account directories (G-318): claudeAccounts.prepare(configDir, { sharedSessions: true…"
+        },
+        {
+            "slug": "prism-acp-ts",
+            "registry": "npm",
+            "version": "0.45.0",
+            "published_at": "2026-11-21T17:30:46Z",
+            "first": false,
+            "summary": "Claude account selection (G-317), proven in the lab against the real Claude CLI (7 of 7 checks)"
+        },
+        {
+            "slug": "prism-harness",
+            "registry": "composer",
+            "version": "0.26.3",
+            "published_at": "2026-11-20T16:51:15Z",
+            "first": false,
+            "summary": "Admits particle-academy/prism ^0.150 (Prism Server provider anonymity)"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.150.0",
+            "published_at": "2026-11-20T16:31:15Z",
+            "first": false,
+            "summary": "Prism Server no longer reveals the provider or model behind a registered prism (#161)"
+        },
+        {
+            "slug": "holy-sheet-js",
+            "registry": "npm",
+            "version": "2.15.0",
+            "published_at": "2026-11-20T15:08:24Z",
+            "first": false,
+            "summary": "Agent.read() names the sheet the workbook opens on"
+        },
         {
             "slug": "holy-sheet",
             "registry": "composer",
@@ -209,7 +521,7 @@
             "version": "0.16.0",
             "published_at": "2026-11-20T08:31:36Z",
             "first": false,
-            "summary": null
+            "summary": "parseForward / Forward::parse: the ORIGINAL message inside a hand-forwarded email"
         },
         {
             "slug": "holy-sheet-py",
@@ -6866,334 +7178,6 @@
             "published_at": "2026-09-28T18:44:59Z",
             "first": false,
             "summary": "An edge whose targetHandle is not a declared input port now renders"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.130.0",
-            "published_at": "2026-09-24T21:44:15Z",
-            "first": false,
-            "summary": "An unsuccessful Perplexity run says what happened, instead of throwing it away"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.129.0",
-            "published_at": "2026-09-22T20:18:47Z",
-            "first": false,
-            "summary": "Every Gemini and Vertex entry point caches the declared-stable prefix"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.128.0",
-            "published_at": "2026-09-22T20:06:16Z",
-            "first": false,
-            "summary": "Declare what is stable; each provider caches it in its own idiom"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.127.0",
-            "published_at": "2026-09-22T19:25:41Z",
-            "first": false,
-            "summary": "An opt-in guarded fetch, for a URL you did not choose"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.126.2",
-            "published_at": "2026-09-22T19:06:32Z",
-            "first": false,
-            "summary": "Ollama and Vertex streamed steps report what the step cost"
-        },
-        {
-            "slug": "fancy-flow",
-            "registry": "npm",
-            "version": "0.79.0",
-            "published_at": "2026-09-22T18:37:54Z",
-            "first": false,
-            "summary": "BREAKING: Bare or unclosed routing strings in branch.condition and switch_case.value now abort with an actionable error"
-        },
-        {
-            "slug": "fancy-flow-py",
-            "registry": "pypi",
-            "version": "0.28.0",
-            "published_at": "2026-09-22T18:31:53Z",
-            "first": false,
-            "summary": "BREAKING: Bare or unclosed routing strings in branch.condition and switch_case.value now abort with an actionable error"
-        },
-        {
-            "slug": "fancy-flow-php",
-            "registry": "composer",
-            "version": "0.61.0",
-            "published_at": "2026-09-22T18:31:29Z",
-            "first": false,
-            "summary": "BREAKING: Bare or unclosed routing strings in branch.condition and switch_case.value now abort with an actionable error"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.126.1",
-            "published_at": "2026-09-22T18:25:04Z",
-            "first": false,
-            "summary": "A cache mark on a message is one breakpoint, on its final block"
-        },
-        {
-            "slug": "fancy-conformance",
-            "registry": "npm",
-            "version": "0.32.0",
-            "published_at": "2026-09-22T18:19:08Z",
-            "first": false,
-            "summary": "flow/graph-runs rows 0024–0029: bare branch paths, $props, the literal false, padded paths, bare switch paths and…"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.126.0",
-            "published_at": "2026-09-22T17:17:15Z",
-            "first": false,
-            "summary": "Mark a message for one request without marking it forever; Z.ai usage on tool-call steps"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.125.1",
-            "published_at": "2026-09-22T16:49:24Z",
-            "first": false,
-            "summary": "A null content or results list no longer fails the whole generation"
-        },
-        {
-            "slug": "fancy-flow-py",
-            "registry": "pypi",
-            "version": "0.27.1",
-            "published_at": "2026-09-22T16:21:06Z",
-            "first": false,
-            "summary": "A durable run of an item-wired for_each reported ok with every lane result a fence marker"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.125.0",
-            "published_at": "2026-09-22T16:21:02Z",
-            "first": false,
-            "summary": "Streamed turns report every step's output, and each step its own usage"
-        },
-        {
-            "slug": "fancy-flow",
-            "registry": "npm",
-            "version": "0.78.0",
-            "published_at": "2026-09-22T16:19:13Z",
-            "first": false,
-            "summary": "for_each's item port now runs a lane once per item"
-        },
-        {
-            "slug": "fancy-flow-py",
-            "registry": "pypi",
-            "version": "0.27.0",
-            "published_at": "2026-09-22T16:15:58Z",
-            "first": false,
-            "summary": "for_each's item port now runs a lane once per item"
-        },
-        {
-            "slug": "prism-opentelemetry-py",
-            "registry": "pypi",
-            "version": "0.3.1",
-            "published_at": "2026-09-22T05:38:12Z",
-            "first": false,
-            "summary": "A long tool list no longer costs a span its usage and finish reason"
-        },
-        {
-            "slug": "prism-opentelemetry-ts",
-            "registry": "npm",
-            "version": "0.5.1",
-            "published_at": "2026-09-22T05:38:10Z",
-            "first": false,
-            "summary": "A long tool list no longer costs a span its usage and finish reason"
-        },
-        {
-            "slug": "prism-opentelemetry",
-            "registry": "composer",
-            "version": "0.5.2",
-            "published_at": "2026-09-22T05:35:07Z",
-            "first": false,
-            "summary": "A long tool list no longer costs a span its usage and finish reason"
-        },
-        {
-            "slug": "prism-opentelemetry-ts",
-            "registry": "npm",
-            "version": "0.5.0",
-            "published_at": "2026-09-22T05:10:33Z",
-            "first": false,
-            "summary": "The digest is computed here now, not just accepted"
-        },
-        {
-            "slug": "prism-opentelemetry-py",
-            "registry": "pypi",
-            "version": "0.3.0",
-            "published_at": "2026-09-22T05:10:02Z",
-            "first": false,
-            "summary": "The digest is computed here now, not just accepted"
-        },
-        {
-            "slug": "prism-opentelemetry",
-            "registry": "composer",
-            "version": "0.5.1",
-            "published_at": "2026-09-22T05:07:01Z",
-            "first": false,
-            "summary": "Require the prism whose tool digest a port can reproduce"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.124.1",
-            "published_at": "2026-09-22T05:01:59Z",
-            "first": false,
-            "summary": "The tool digest is reproducible outside PHP now"
-        },
-        {
-            "slug": "prism-opentelemetry-ts",
-            "registry": "npm",
-            "version": "0.4.0",
-            "published_at": "2026-09-22T04:41:13Z",
-            "first": false,
-            "summary": "Spans now say which tools the model was offered"
-        },
-        {
-            "slug": "prism-opentelemetry-py",
-            "registry": "pypi",
-            "version": "0.2.0",
-            "published_at": "2026-09-22T04:40:34Z",
-            "first": false,
-            "summary": "Spans now say which tools the model was offered"
-        },
-        {
-            "slug": "prism-opentelemetry",
-            "registry": "composer",
-            "version": "0.5.0",
-            "published_at": "2026-09-22T04:12:32Z",
-            "first": false,
-            "summary": "Spans now say which tools the model was offered"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.124.0",
-            "published_at": "2026-09-22T04:06:26Z",
-            "first": false,
-            "summary": "Telemetry listeners can see which tools a model was offered"
-        },
-        {
-            "slug": "prism-perplexity-py",
-            "registry": "pypi",
-            "version": "0.1.0",
-            "published_at": "2026-09-22T03:50:46Z",
-            "first": true,
-            "summary": "prism-ai-perplexity is the Python port of"
-        },
-        {
-            "slug": "prism-opentelemetry-py",
-            "registry": "pypi",
-            "version": "0.1.0",
-            "published_at": "2026-09-22T03:46:43Z",
-            "first": true,
-            "summary": "prism-ai-opentelemetry is the Python port of"
-        },
-        {
-            "slug": "prism-opentelemetry-ts",
-            "registry": "npm",
-            "version": "0.3.0",
-            "published_at": "2026-09-22T03:45:07Z",
-            "first": false,
-            "summary": "Cached prompt tokens are counted now, and the input count changed"
-        },
-        {
-            "slug": "prism-mcp-py",
-            "registry": "pypi",
-            "version": "0.1.0",
-            "published_at": "2026-09-22T03:24:04Z",
-            "first": true,
-            "summary": "prism-ai-mcp is the Python port of particle-academy/prism-mcp — consuming"
-        },
-        {
-            "slug": "prism-human-plus-py",
-            "registry": "pypi",
-            "version": "0.1.0",
-            "published_at": "2026-09-22T03:23:39Z",
-            "first": true,
-            "summary": "prism-ai-human-plus is the Python port of"
-        },
-        {
-            "slug": "prism-workspace-py",
-            "registry": "pypi",
-            "version": "0.1.0",
-            "published_at": "2026-09-22T03:21:44Z",
-            "first": true,
-            "summary": "prism-ai-workspace is the Python port of"
-        },
-        {
-            "slug": "prism-opentelemetry",
-            "registry": "composer",
-            "version": "0.4.0",
-            "published_at": "2026-09-22T03:14:07Z",
-            "first": false,
-            "summary": "Cached prompt tokens are counted now, and the input count changed"
-        },
-        {
-            "slug": "prism-perplexity",
-            "registry": "composer",
-            "version": "0.3.0",
-            "published_at": "2026-09-22T03:00:07Z",
-            "first": false,
-            "summary": "The deep-research endpoint can outlive a 30-second timeout now"
-        },
-        {
-            "slug": "prism-memory",
-            "registry": "composer",
-            "version": "0.3.0",
-            "published_at": "2026-09-22T03:00:00Z",
-            "first": false,
-            "summary": "pgvector, the harness pair, and a setting that was never applied"
-        },
-        {
-            "slug": "prism-ts",
-            "registry": "npm",
-            "version": "0.2.1",
-            "published_at": "2026-09-22T02:40:22Z",
-            "first": false,
-            "summary": "Keep credentials out of a failed fetch's message"
-        },
-        {
-            "slug": "prism-mcp-ts",
-            "registry": "npm",
-            "version": "0.2.0",
-            "published_at": "2026-09-22T02:38:39Z",
-            "first": false,
-            "summary": "The stateless 2026-07-28 revision, and per-result framing"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.12.0",
-            "published_at": "2026-09-21T17:06:06Z",
-            "first": false,
-            "summary": "Structured turns"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.123.1",
-            "published_at": "2026-09-21T17:06:05Z",
-            "first": false,
-            "summary": "Keep credentials out of a failed fetch's message"
-        },
-        {
-            "slug": "prism-human-plus",
-            "registry": "composer",
-            "version": "0.4.0",
-            "published_at": "2026-09-21T16:51:40Z",
-            "first": false,
-            "summary": "What changed since my last turn"
         }
     ]
 }

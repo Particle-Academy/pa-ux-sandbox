@@ -2,6 +2,17 @@ import { useEffect, useRef, useState } from "react";
 import type { ComponentDoc } from "./types";
 import { Button, ContentRenderer, Switch, Text } from "@particle-academy/react-fancy";
 import type { ContentClipboardPayload, ContentCopyEvent } from "@particle-academy/react-fancy";
+import { MermaidFence } from "@particle-academy/fancy-flow";
+
+const MERMAID = `The release path:
+
+\`\`\`mermaid
+flowchart LR
+    tag[Tag] --> ci{CI green?}
+    ci -->|yes| publish[Publish]
+    ci -->|no| fix[Fix]
+\`\`\`
+`;
 
 const COPYABLE = `Install it, then check the version:
 
@@ -324,6 +335,19 @@ This is **markdown** with a [link](/) and \\\`inline code\\\`.\`;
     transform={(text, { streaming }) => resolvePills(text)}
 />`,
         },
+        {
+            name: "fences: render a code fence with your own component",
+            description:
+                "fences maps a fence language to a component, which receives { code, language, info } in place of the code block. Here fancy-flow's MermaidFence draws each mermaid fence as a diagram. While streaming, a fence reaches its renderer only once it has closed.",
+            render: () => (
+                <div className="prose prose-sm w-full dark:prose-invert">
+                    <ContentRenderer value={MERMAID} format="markdown" fences={{ mermaid: MermaidFence }} />
+                </div>
+            ),
+            code: `import { MermaidFence } from "@particle-academy/fancy-flow";
+
+<ContentRenderer value={markdown} format="markdown" fences={{ mermaid: MermaidFence }} />`,
+        },
     ],
     props: [
         { name: "value", type: `string`, default: "—", description: "Raw markdown / HTML to render. Required." },
@@ -337,6 +361,7 @@ This is **markdown** with a [link](/) and \\\`inline code\\\`.\`;
         { name: "streaming", type: `boolean | "progressive"`, default: `false`, description: "`true` holds back an unfinished trailing fence or registered tag; `\"progressive\"` shows it as it fills. The root carries `data-streaming`." },
         { name: "holdBack", type: `(text: string) => number | null`, default: "—", description: "While `streaming`, where to cut for a grammar the renderer does not know (pills). Cut first, then the renderer's own hold-back; a cut outside `0..length-1` is ignored." },
         { name: "transform", type: `(text: string, ctx: { streaming: boolean }) => string`, default: "—", description: "Rewrites the text before it renders, after `holdBack`. Output is still sanitised unless `unsafe`." },
+        { name: "fences", type: `Record<string, ContentFenceRenderer>`, default: "—", description: "Fence language to component, which gets `{ code, language, info }` instead of the code block. Keys match any case; markdown only." },
         { name: "className", type: `string`, default: "—", description: "Extra classes on the root wrapper." },
     ],
     notes: (

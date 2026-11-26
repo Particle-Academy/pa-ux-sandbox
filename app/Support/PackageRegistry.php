@@ -337,12 +337,6 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
             'registries' => ['npm' => '@particle-academy/fancy-graph'],
             'why' => 'Knowledge graph map viewer (CC-fancy-0062, approved 5 of 5 on 2026-11-23): a GraphView with pluggable layout, physics and rendering, in 2D and 3D. Voter conditions: registerGraphBridge is opt-in and view-only (graph writes go through prism-graph\'s HITL tools), and no agent-integrations entry point may pull in fancy-graph or three. NOT YET STARTED; registered first. npm name 404 on 2026-11-24 (control @particle-academy/react-fancy resolved).',
         ],
-        'fancy-schema-php' => [
-            'name' => 'particle-academy/fancy-schema',
-            'repo' => 'Particle-Academy/fancy-schema-php',
-            'registries' => ['packagist' => 'particle-academy/fancy-schema'],
-            'why' => 'PHP JSON Schema validator matching fancy-schema (CC-fancy-0068): the same validation results as the TypeScript package, held to it by shared conformance tables, and fail-closed, so a schema it cannot evaluate rejects rather than passes. NOT YET STARTED; registered first. Packagist name 404 on 2026-11-24 (control particle-academy/fancy-git resolved).',
-        ],
     ];
 
     /**
@@ -545,6 +539,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'fancy-cf-relay' => ['group' => 'tooling', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#f6821f'],
         'fancy-doc-commons' => ['group' => 'documents', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#2563eb'],
         'fancy-schema' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#7c3aed'],
+        'fancy-schema-php' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#7c3aed'],
         // Laravel MCP server for building fancy-flow workflows headlessly.
         // FOUND BY SubmodulesAreRegisteredTest on its first run -- the third
         // package in three days to be published and listed nowhere.
@@ -1117,6 +1112,18 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'npm' => '@particle-academy/fancy-schema',
                 'repo' => 'Particle-Academy/fancy-schema',
                 'language' => 'TypeScript',
+            ],
+            // Moved from PLANNED on its 0.1.0 release (2026-11-25). The slug
+            // keeps the -php suffix because `fancy-schema` is the TypeScript
+            // package; the Packagist name has none.
+            [
+                'slug' => 'fancy-schema-php',
+                'name' => 'particle-academy/fancy-schema',
+                'tagline' => 'Zero-dependency, fail-closed JSON Schema 2020-12 validator for PHP, matching @particle-academy/fancy-schema and held to it by shared conformance tables. A keyword it does not implement, or a $ref it cannot resolve, throws instead of passing. Errors carry a JSON pointer and a stable code, and every limit is configurable.',
+                'composer' => 'particle-academy/fancy-schema',
+                'repo' => 'Particle-Academy/fancy-schema-php',
+                'packagist' => 'particle-academy/fancy-schema',
+                'language' => 'PHP',
             ],
             [
                 'slug' => 'fancy-doc-commons',

@@ -400,6 +400,38 @@ const CmsBox = ({ children }: { children: ReactNode }) => (
     </div>
 );
 
+/** fancy-graph listing tile: a fixed little graph, drawn flat (2d) or on black with depth-sized nodes (3d). */
+const GRAPH_STILL_NODES: Array<[x: number, y: number, color: string, r: number]> = [
+    [50, 50, "#8b5cf6", 7], [22, 26, "#0d9488", 5], [80, 24, "#0d9488", 5], [18, 74, "#f59e0b", 4.5],
+    [84, 72, "#f59e0b", 4.5], [50, 14, "#0ea5e9", 4], [50, 88, "#0ea5e9", 4], [66, 46, "#f43f5e", 3.5],
+];
+const GRAPH_STILL_LINKS: Array<[number, number]> = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [2, 5], [3, 6], [4, 6], [0, 7], [2, 7]];
+
+function GraphStill({ mode }: { mode: "2d" | "3d" }) {
+    const dark = mode === "3d";
+    return (
+        <div className={`relative h-32 w-full max-w-[20rem] overflow-hidden rounded-md border ${dark ? "border-zinc-800 bg-[#02030a]" : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950"}`}>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" className="h-full w-full" aria-hidden>
+                {GRAPH_STILL_LINKS.map(([a, b]) => (
+                    <line
+                        key={`${a}-${b}`}
+                        x1={GRAPH_STILL_NODES[a][0]}
+                        y1={GRAPH_STILL_NODES[a][1]}
+                        x2={GRAPH_STILL_NODES[b][0]}
+                        y2={GRAPH_STILL_NODES[b][1]}
+                        stroke={dark ? "#64748b" : "#cbd5e1"}
+                        strokeWidth={0.8}
+                    />
+                ))}
+                {GRAPH_STILL_NODES.map(([x, y, color, r], i) => (
+                    <circle key={i} cx={x} cy={y} r={dark ? r * (0.7 + (i % 3) * 0.2) : r} fill={color} opacity={dark ? 0.9 : 1} />
+                ))}
+            </svg>
+            <span className="absolute bottom-1.5 right-2 rounded bg-zinc-900/70 px-1.5 py-0.5 text-[8px] font-medium text-teal-300">{dark ? "3D · three.js" : "2D canvas"}</span>
+        </div>
+    );
+}
+
 const PREVIEWS: Record<string, PreviewFn> = {
     // ─── fancy-x-files-ui ────────────────────────────────────────────────────
     "fancy-x-files-ui/robots-editor": () => (
@@ -2863,6 +2895,13 @@ const PREVIEWS: Record<string, PreviewFn> = {
             </div>
         </div>
     ),
+
+    // ─── fancy-graph ──────────────────────────────────────────────────────
+    // A still of what the views draw: nodes coloured by type, links between
+    // them. Mounting a canvas (or three.js) per listing card would cost every
+    // visitor the graph engine; the component pages run the real thing.
+    "fancy-graph/graph-view": () => <GraphStill mode="2d" />,
+    "fancy-graph/graph-view-3d": () => <GraphStill mode="3d" />,
 
     // ─── fancy-whiteboard (items) ─────────────────────────────────────────
 

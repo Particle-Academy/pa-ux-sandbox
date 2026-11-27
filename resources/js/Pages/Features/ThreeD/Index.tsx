@@ -20,6 +20,13 @@ import type { FeaturePageProps } from "../shared/types";
  */
 const SceneDemo = clientOnly(() => import("./SceneDemo"), SceneDemoFallback);
 
+/** fancy-graph's demo, client-only for the same reason: it draws on a canvas. */
+const GraphDemo = clientOnly(() => import("./GraphDemo"), GraphDemoFallback);
+
+function GraphDemoFallback() {
+    return <Skeleton className="h-[480px] w-full rounded-lg" />;
+}
+
 function SceneDemoFallback() {
     return (
         <div className="threed-demo" aria-busy="true">
@@ -32,6 +39,7 @@ const LAYERS = [
     { name: "three.js", note: "fancy-3d-three" },
     { name: "Babylon.js", note: "fancy-3d-babylon" },
     { name: "DOM / CSS-3D", note: "fancy-3d" },
+    { name: "Knowledge graphs", note: "fancy-graph" },
 ];
 
 export default function ThreeDFeature({ feature, versions }: FeaturePageProps) {
@@ -66,6 +74,14 @@ export default function ThreeDFeature({ feature, versions }: FeaturePageProps) {
                 <SceneDemo />
             </DemoFrame>
 
+            <DemoFrame
+                label="A knowledge graph in 2D and 3D"
+                id="graph"
+                caption="fancy-graph draws plain JSON nodes and links. Pick a preset (clustered, network, radial, hierarchy) on the 2D canvas, then open the 3D tab for the same graph on a fancy-3d-three Stage as a cosmos, a network or layered planes. Click a node to select it and again to clear it, drag to orbit in 3D, and use the overlay in the corner to switch orbits and links."
+            >
+                <GraphDemo />
+            </DemoFrame>
+
             <FeatureTour
                 title="What it does"
                 items={[
@@ -90,6 +106,11 @@ export default function ThreeDFeature({ feature, versions }: FeaturePageProps) {
                         body: "Each adapter's /react entry ships <Stage> and <Monitor>, which mounts live, interactive React onto a mesh. createCard3D paints a widget onto an extruded card. The three.js adapter mirrors the Babylon.js one, call for call.",
                     },
                     {
+                        icon: "waypoints",
+                        title: "Knowledge graphs, flat or deep",
+                        body: "fancy-graph's <GraphView> draws a graph of JSON nodes and links on a 2D canvas with network, radial, hierarchy and clustered presets. Its /three entry, <GraphView3D>, puts the same graph on a fancy-3d-three Stage as a network, a cosmos or layered planes. Selection, focus, search and camera are controlled props.",
+                    },
+                    {
                         icon: "bot",
                         title: "A scene bridge for agents",
                         body: "registerSceneBridge gives an agent scene_describe, scene_get_state, scene_add_object, scene_update_object, scene_delete_object, scene_set_camera and scene_set_background, over a scene of primitive objects your app owns. Every write broadcasts an agent-activity event, so presence layers see what changed.",
@@ -100,7 +121,7 @@ export default function ThreeDFeature({ feature, versions }: FeaturePageProps) {
             <HowItFits
                 members={feature.members}
                 bridges={feature.bridges}
-                intro="The core is engine-agnostic; each adapter is an optional sibling that brings one WebGL engine."
+                intro="The core is engine-agnostic; each adapter is an optional sibling that brings one WebGL engine. fancy-graph's 3D view runs on the three.js adapter."
             />
             <InstallSteps members={feature.members} versions={versions} intro="The core alone renders in the DOM. Add an adapter (and its engine) only for WebGL." />
             <PackagesGrid members={feature.members} versions={versions} />

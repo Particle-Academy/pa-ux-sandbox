@@ -21,8 +21,8 @@ const pascal = (name: string) =>
 describe("Feature icons", () => {
     it("finds one icon per Feature", () => {
         const features = [...php.matchAll(/'component' => 'Features\/[A-Za-z]+\/Index'/g)].length;
-        // 15 since Analytics & Heuristics joined (2026-11-16); 14 after Media (2026-11-15).
-        expect(features).toBe(15);
+        // 16 since AI joined (2026-11-27); 15 after Analytics & Heuristics (2026-11-16).
+        expect(features).toBe(16);
         expect(names).toHaveLength(features);
     });
 

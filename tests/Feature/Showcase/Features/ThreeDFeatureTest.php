@@ -37,7 +37,7 @@ it('renders the 3D micro-site with its registry members and the scene bridge', f
     expect($page['component'] ?? null)->toBe('Features/ThreeD/Index')
         ->and($page['props']['feature']['slug'])->toBe('3d')
         ->and(array_column($page['props']['feature']['members'], 'slug'))
-        ->toBe(['fancy-3d', 'fancy-3d-babylon', 'fancy-3d-three'])
+        ->toBe(['fancy-3d', 'fancy-3d-babylon', 'fancy-3d-three', 'fancy-graph'])
         ->and(array_column($page['props']['feature']['bridges'], 'name'))->toBe(['registerSceneBridge']);
 });
 

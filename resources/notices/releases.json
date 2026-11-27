@@ -11,7 +11,7 @@
         "docs-mcp": "0.3.0",
         "fancy-3d": "0.5.0",
         "fancy-3d-babylon": "0.2.1",
-        "fancy-3d-three": "0.2.1",
+        "fancy-3d-three": "0.3.0",
         "fancy-app-update": "0.8.0",
         "fancy-artboard": "0.5.1",
         "fancy-auto-common": "0.2.0",
@@ -31,7 +31,7 @@
         "fancy-compliance": "0.1.2",
         "fancy-compliance-ui": "0.4.0",
         "fancy-conformance": "0.64.0",
-        "fancy-connector-core": "0.16.1",
+        "fancy-connector-core": "0.17.0",
         "fancy-devtools": "0.1.1",
         "fancy-diff": "0.6.0",
         "fancy-doc-commons": "0.4.0",
@@ -41,11 +41,11 @@
         "fancy-features-js": "0.5.0",
         "fancy-features-py": "0.2.0",
         "fancy-file-commons": "0.5.0",
-        "fancy-flow": "0.85.0",
+        "fancy-flow": "0.85.1",
         "fancy-flow-mcp": "0.6.0",
         "fancy-flow-mcp-js": "0.2.0",
-        "fancy-flow-php": "0.66.0",
-        "fancy-flow-py": "0.30.2",
+        "fancy-flow-php": "0.67.0",
+        "fancy-flow-py": "0.30.3",
         "fancy-formula": "0.1.0",
         "fancy-fun-lab-js": "0.1.1",
         "fancy-fun-lab-py": "0.1.1",
@@ -59,6 +59,7 @@
         "fancy-git-gitlab-php": "0.3.1",
         "fancy-git-js": "0.3.3",
         "fancy-git-ui": "0.5.0",
+        "fancy-graph": "0.2.1",
         "fancy-grid": "0.4.1",
         "fancy-heuristics": "0.8.0",
         "fancy-heuristics-js": "0.4.0",
@@ -119,15 +120,15 @@
         "last-word-py": "0.12.2",
         "last-word-ui": "0.7.0",
         "mcp-relay-client": "0.4.0",
-        "prism": "0.154.0",
-        "prism-acp": "0.1.2",
-        "prism-acp-ts": "0.48.0",
+        "prism": "0.155.1",
+        "prism-acp": "0.2.0",
+        "prism-acp-ts": "0.49.0",
         "prism-browser": "0.4.2",
         "prism-browser-py": "0.2.0",
         "prism-browser-ts": "0.3.0",
         "prism-graph": "0.4.0",
         "prism-graph-ts": "0.3.0",
-        "prism-harness": "0.26.8",
+        "prism-harness": "0.26.9",
         "prism-harness-py": "0.5.3",
         "prism-harness-ts": "0.11.2",
         "prism-human-plus": "0.6.0",
@@ -140,14 +141,14 @@
         "prism-memory": "0.4.0",
         "prism-memory-py": "0.1.0",
         "prism-memory-ts": "0.2.0",
-        "prism-opentelemetry": "0.6.0",
-        "prism-opentelemetry-py": "0.3.1",
-        "prism-opentelemetry-ts": "0.6.0",
+        "prism-opentelemetry": "0.7.0",
+        "prism-opentelemetry-py": "0.4.0",
+        "prism-opentelemetry-ts": "0.7.0",
         "prism-perplexity": "0.4.3",
         "prism-perplexity-py": "0.2.0",
         "prism-perplexity-ts": "0.3.0",
-        "prism-py": "0.11.0",
-        "prism-ts": "0.11.0",
+        "prism-py": "0.12.0",
+        "prism-ts": "0.12.0",
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
@@ -156,6 +157,150 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.2.1",
+            "published_at": "2026-11-27T19:21:33Z",
+            "first": false,
+            "summary": "color on GraphViewControls"
+        },
+        {
+            "slug": "fancy-connector-core",
+            "registry": "npm",
+            "version": "0.17.0",
+            "published_at": "2026-11-27T19:12:36Z",
+            "first": false,
+            "summary": "Outgoing webhooks, signed the Standard Webhooks way: signWebhook / WebhookSigner::sign, and deliverWebhook /…"
+        },
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.2.0",
+            "published_at": "2026-11-27T19:05:49Z",
+            "first": false,
+            "summary": "Layer visibility as controlled JSON"
+        },
+        {
+            "slug": "prism-acp-ts",
+            "registry": "npm",
+            "version": "0.49.0",
+            "published_at": "2026-11-27T18:15:42Z",
+            "first": false,
+            "summary": "You can now read a Claude account's usage limits without a session and without a turn (G-394)"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.155.1",
+            "published_at": "2026-11-27T13:34:26Z",
+            "first": false,
+            "summary": "Each tool call is now decided only by its own approval, and gets exactly one outcome"
+        },
+        {
+            "slug": "fancy-flow-php",
+            "registry": "composer",
+            "version": "0.67.0",
+            "published_at": "2026-11-27T01:39:17Z",
+            "first": false,
+            "summary": "BREAKING: Laravel 13 is the minimum; an app on Laravel 12 or older can no longer install this; upgrade Laravel"
+        },
+        {
+            "slug": "prism-harness",
+            "registry": "composer",
+            "version": "0.26.9",
+            "published_at": "2026-11-26T18:22:05Z",
+            "first": false,
+            "summary": "0.26 line"
+        },
+        {
+            "slug": "fancy-flow",
+            "registry": "npm",
+            "version": "0.85.1",
+            "published_at": "2026-11-26T18:11:42Z",
+            "first": false,
+            "summary": "llm_call no longer defaults temperature to 0.7"
+        },
+        {
+            "slug": "fancy-flow-py",
+            "registry": "pypi",
+            "version": "0.30.3",
+            "published_at": "2026-11-26T18:08:35Z",
+            "first": false,
+            "summary": "llm_call and agent no longer default temperature to 0.7"
+        },
+        {
+            "slug": "prism-opentelemetry-py",
+            "registry": "pypi",
+            "version": "0.4.0",
+            "published_at": "2026-11-26T09:38:35Z",
+            "first": false,
+            "summary": "Exception messages are recorded only when content capture is on"
+        },
+        {
+            "slug": "prism-opentelemetry-ts",
+            "registry": "npm",
+            "version": "0.7.0",
+            "published_at": "2026-11-26T09:37:04Z",
+            "first": false,
+            "summary": "Exception messages are recorded only when content capture is on"
+        },
+        {
+            "slug": "prism-py",
+            "registry": "pypi",
+            "version": "0.12.0",
+            "published_at": "2026-11-26T09:26:06Z",
+            "first": false,
+            "summary": "An ISATAP address behind a 6to4 prefix is judged by the IPv4 address it carries, in the guarded media fetch and the…"
+        },
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.1.0",
+            "published_at": "2026-11-26T09:25:30Z",
+            "first": true,
+            "summary": "First version (CC-fancy-0062): a knowledge-graph map viewer"
+        },
+        {
+            "slug": "prism-ts",
+            "registry": "npm",
+            "version": "0.12.0",
+            "published_at": "2026-11-26T09:24:05Z",
+            "first": false,
+            "summary": "The per-call opt-out allows private addresses only"
+        },
+        {
+            "slug": "fancy-3d-three",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-11-26T06:50:15Z",
+            "first": false,
+            "summary": "@particle-academy/fancy-3d-three/three re-exports three.js"
+        },
+        {
+            "slug": "prism-opentelemetry",
+            "registry": "composer",
+            "version": "0.7.0",
+            "published_at": "2026-11-26T01:24:40Z",
+            "first": false,
+            "summary": "Exception messages are recorded only when content capture is on"
+        },
+        {
+            "slug": "prism-acp",
+            "registry": "composer",
+            "version": "0.2.0",
+            "published_at": "2026-11-26T01:18:06Z",
+            "first": false,
+            "summary": "AcpAgent caps every plan update a driver sends, as the TypeScript reference does: 256 entries (counted on the list…"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.155.0",
+            "published_at": "2026-11-26T01:04:08Z",
+            "first": false,
+            "summary": "BREAKING: provider calls refuse cross-origin redirects and per-call private urls; named openai-compatible providers"
+        },
         {
             "slug": "prism-harness",
             "registry": "composer",
@@ -7291,14 +7436,6 @@
             "published_at": "2026-09-29T00:11:52Z",
             "first": false,
             "summary": "A fenced block whose string value carries a RAW control character is now repaired and read, and the failure message no…"
-        },
-        {
-            "slug": "fancy-flow",
-            "registry": "npm",
-            "version": "0.79.1",
-            "published_at": "2026-09-28T18:44:59Z",
-            "first": false,
-            "summary": "An edge whose targetHandle is not a declared input port now renders"
         }
     ]
 }

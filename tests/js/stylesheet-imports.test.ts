@@ -44,6 +44,9 @@ const GLOBAL = new Set([
     "@particle-academy/fancy-git-ui",
     // resources/css/showcase.css, for /features/security's PasskeyManager.
     "@particle-academy/fancy-passkeys-ui",
+    // resources/css/showcase.css, for /features/ai's AgentPanel and FancyDiff.
+    "@particle-academy/agent-integrations",
+    "@particle-academy/fancy-diff",
 ]);
 
 function sourceFiles(dir: string): string[] {

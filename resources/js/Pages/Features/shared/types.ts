@@ -70,6 +70,13 @@ export type ResolvedFeature = FeatureNav & {
     members: FeatureMember[];
     /** Distinct member languages, in first-seen order. */
     languages: string[];
+    /** Published headless subagent packages, with what each pairs with. Empty for most Features. */
+    subagents: FeatureSubagent[];
+};
+
+/** A headless subagent package, and the packages its registry entry pairs it with. */
+export type FeatureSubagent = FeatureMember & {
+    pairs: Array<{ slug: string; name: string; href: string }>;
 };
 
 /**

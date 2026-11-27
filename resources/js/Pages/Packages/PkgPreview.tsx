@@ -129,6 +129,12 @@ export function PkgPreview({ slug }: { slug: string }): ReactNode {
                 <span style={{ fontSize: 9, fontWeight: 600, color: "var(--fg-3)" }}>three.js</span>
             </div>
         ),
+        "fancy-graph": (
+            <div className="mp" style={{ flexDirection: "column", gap: 4 }}>
+                <Icon name="waypoints" size="lg" style={{ color: "#0d9488" }} />
+                <span style={{ fontSize: 9, fontWeight: 600, color: "var(--fg-3)" }}>2D + 3D</span>
+            </div>
+        ),
         "fancy-mlm-ui": (
             // A tiny downline tree: root → two legs, tier-colored.
             <div className="mp" style={{ flexDirection: "column", gap: 3 }}>

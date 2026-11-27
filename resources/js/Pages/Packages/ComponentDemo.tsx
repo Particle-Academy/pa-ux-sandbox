@@ -449,6 +449,8 @@ const REGISTRY: Record<string, DemoFn> = {
 
     // ── fancy-map
     "fancy-map/map": FancyMapDemo,
+    "fancy-graph/graph-view": FancyGraphViewDemo,
+    "fancy-graph/graph-view-3d": FancyGraphView3DDemo,
 
     // ── fancy-screens
     "fancy-screens/screen-system": ScreenSystemDemo,
@@ -4618,6 +4620,46 @@ function Fancy3DCard3DDemo() { return <WebGLFrame engine="babylon" example="card
 function Fancy3DThreeStageDemo() { return <WebGLFrame engine="three" example="stage" />; }
 function Fancy3DThreeMonitorDemo() { return <WebGLFrame engine="three" example="monitor" />; }
 function Fancy3DThreeCard3DDemo() { return <WebGLFrame engine="three" example="card3d" />; }
+
+// ─── fancy-graph ───────────────────────────────────────────────────────────
+// Lazy, so the graph engine (and, for the 3D view, three.js) loads only when a
+// visitor opens a fancy-graph page. Both demos draw the same fixture graph.
+const Graph2DDemo = lazy(() => import("./fancyGraphDemo"));
+const Graph3DDemo = lazy(() => import("./fancyGraph3dDemo"));
+
+function GraphLoading({ what }: { what: string }) {
+    return (
+        <div className="grid h-[420px] w-full place-items-center rounded-lg border border-dashed border-zinc-300 text-xs text-zinc-500 dark:border-zinc-700">
+            Loading {what}…
+        </div>
+    );
+}
+
+function FancyGraphViewDemo() {
+    return (
+        <DemoNote
+            outOfBox="GraphView draws plain JSON nodes and links on a 2D canvas. Pick a preset (network, radial, hierarchy or clustered) and the layout, clusters and labels change with it; theme is light, dark or follows the page. Selection, hover, focus, search, camera and layer visibility are all controlled props, and every element carries a stable data-fancy-graph handle. The opt-in GraphViewControls overlay clears the selection and switches layers."
+            demo="The graph is a small map of this kit, a fixture on this page. Click a node to select it; search highlights matches."
+        >
+            <Suspense fallback={<GraphLoading what="the graph view" />}>
+                <Graph2DDemo />
+            </Suspense>
+        </DemoNote>
+    );
+}
+
+function FancyGraphView3DDemo() {
+    return (
+        <DemoNote
+            outOfBox="GraphView3D, from @particle-academy/fancy-graph/three, mounts the same graph on a fancy-3d-three Stage. Presets: network (spheres and lines), cosmos (a galaxy per type) and layered (a plane per type). Drag to orbit, scroll to zoom, click a node to select it and fly to it, click it again to clear it. The GraphViewControls overlay switches the cosmos's orbits, links and motion."
+            demo="Same fixture graph as the 2D page. Without WebGL the Stage cannot draw."
+        >
+            <Suspense fallback={<GraphLoading what="three.js" />}>
+                <Graph3DDemo />
+            </Suspense>
+        </DemoNote>
+    );
+}
 
 // ─── agent-integrations ────────────────────────────────────────────────────
 

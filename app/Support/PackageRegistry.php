@@ -331,12 +331,6 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
             'registries' => ['npm' => '@particle-academy/fancy-sign-pades'],
             'why' => 'Node twin of fancy-sign-pades (CC-fancy-0036 phases 2 and 3). Its CMS/TSP library (pkijs proposed) is an APPROVAL REQUEST in the plan, not a decision. Design: .ai/plans/fancy-sign.md. NOT YET STARTED; registered first. npm name 404 on 2026-11-13.',
         ],
-        'fancy-graph' => [
-            'name' => '@particle-academy/fancy-graph',
-            'repo' => 'Particle-Academy/fancy-graph',
-            'registries' => ['npm' => '@particle-academy/fancy-graph'],
-            'why' => 'Knowledge graph map viewer (CC-fancy-0062, approved 5 of 5 on 2026-11-23): a GraphView with pluggable layout, physics and rendering, in 2D and 3D. Voter conditions: registerGraphBridge is opt-in and view-only (graph writes go through prism-graph\'s HITL tools), and no agent-integrations entry point may pull in fancy-graph or three. NOT YET STARTED; registered first. npm name 404 on 2026-11-24 (control @particle-academy/react-fancy resolved).',
-        ],
     ];
 
     /**
@@ -430,6 +424,8 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         // 3d adapters — not in the design mockup; sensible fallbacks per the brief.
         'fancy-3d-babylon' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#6366f1'],
         'fancy-3d-three' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#6366f1'],
+        // A graph viewer: 2D canvas in the core, 3D through fancy-3d-three.
+        'fancy-graph' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#0d9488'],
         'fancy-motion' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#f43f5e'],
         'fancy-cms-ui' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#0ea5e9'],
         // Vendorable block (npx fancy-cli@latest add) — not a published package.
@@ -678,6 +674,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
             self::fancy3d(),
             self::fancy3dBabylon(),
             self::fancy3dThree(),
+            self::fancyGraph(),
             self::fancyMap(),
             self::agentIntegrations(),
             self::fancyInertia(),
@@ -1159,6 +1156,9 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'repo' => 'Particle-Academy/charlotte',
                 'packagist' => 'particle-academy/charlotte',
                 'language' => 'PHP',
+                // Charlotte edits fancy-cms drafts; fancy-cms-ui is the editor a
+                // person uses on the same documents.
+                'pairs' => ['fancy-cms', 'fancy-cms-ui'],
             ],
             [
                 'slug' => 'fancy-live',
@@ -2089,6 +2089,30 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         return $components;
     }
 
+    /**
+     * fancy-graph (CC-fancy-0062): a knowledge-graph viewer. The core entry is
+     * the 2D canvas and never imports three; `/three` is the 3D view on
+     * fancy-3d-three's Stage, which is an OPTIONAL peer.
+     *
+     * @return array<string, mixed>
+     */
+    private static function fancyGraph(): array
+    {
+        return [
+            'slug' => 'fancy-graph',
+            'name' => 'fancy-graph',
+            'tagline' => 'Knowledge-graph map viewer: a controlled <GraphView> over plain JSON nodes and links, with pluggable layout, physics and rendering, ready-made view presets, light, dark or custom themes, controlled layer visibility and an opt-in controls overlay on react-fancy (/controls). 2D canvas in the core; 3D on the /three subpath through fancy-3d-three.',
+            'npm' => '@particle-academy/fancy-graph',
+            'repo' => 'Particle-Academy/fancy-graph',
+            'language' => 'TypeScript',
+            'pairs' => ['fancy-3d-three'],
+            'components' => [
+                ['slug' => 'graph-view', 'name' => 'GraphView', 'blurb' => '2D canvas graph view: network, radial, hierarchy and clustered presets, controlled selection, hover, focus, search and camera, keyboard and gamepad stepping along links, stable data-fancy-graph handles.'],
+                ['slug' => 'graph-view-3d', 'name' => 'GraphView3D', 'blurb' => '3D graph view on a fancy-3d-three Stage (the /three subpath): network, cosmos and layered presets, orbit, fly-to and follow, the same controlled props as GraphView.'],
+            ],
+        ];
+    }
+
     /** @return array<string, mixed> */
     private static function fancyMap(): array
     {
@@ -2867,7 +2891,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
             'npm' => '@particle-academy/fancy-cms-ui',
             'repo' => 'Particle-Academy/fancy-cms-ui',
             'language' => 'TypeScript',
-            'pairs' => ['fancy-cms'],
+            'pairs' => ['fancy-cms', 'charlotte'],
             'components' => [
                 ['slug' => 'cms-editor', 'name' => 'Editor', 'blurb' => 'The WYSIWYG editor surface — canvas + layers + inspector over a Stages node tree.'],
                 ['slug' => 'cms-page', 'name' => 'CmsPage', 'blurb' => 'Renders a published Stages document as a page.'],

@@ -72,6 +72,8 @@ import { fancy3dStageDoc } from "./Fancy3DStage";
 import { fancy3dThreeStageDoc } from "./Fancy3DThreeStage";
 import { fancy3dThreeMonitorDoc } from "./Fancy3DThreeMonitor";
 import { fancy3dThreeCard3DDoc } from "./Fancy3DThreeCard3D";
+import { fancyGraphViewDoc } from "./FancyGraphView";
+import { fancyGraphView3DDoc } from "./FancyGraphView3D";
 import { deckEditorDoc } from "./DeckEditor";
 import { fancySlidesSlideDoc } from "./FancySlidesSlide";
 import { fancySlidesTextElementDoc } from "./FancySlidesTextElement";
@@ -357,6 +359,9 @@ export const DOCS: Record<string, ComponentDoc> = {
     "fancy-3d-three/stage": fancy3dThreeStageDoc,
     "fancy-3d-three/monitor": fancy3dThreeMonitorDoc,
     "fancy-3d-three/card-3d": fancy3dThreeCard3DDoc,
+    // fancy-graph
+    "fancy-graph/graph-view": fancyGraphViewDoc,
+    "fancy-graph/graph-view-3d": fancyGraphView3DDoc,
 
     // agent-integrations
     "agent-integrations/micro-mcp-server": microMcpServerDoc,

@@ -50,6 +50,10 @@ const FULL_BLEED = new Set<string>([
     "fancy-3d-three/monitor",
     "fancy-3d-three/card-3d",
 
+    // Graph views size to their container (a 2D canvas, a WebGL stage).
+    "fancy-graph/graph-view",
+    "fancy-graph/graph-view-3d",
+
     // Charts and maps size to the box they are given.
     "fancy-echarts/echart",
     "fancy-map/map",

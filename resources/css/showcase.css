@@ -51,6 +51,8 @@
 /* /features/documents renders DocViewer and the signing ceremony. */
 @import "@particle-academy/last-word-ui/styles.css";
 @import "@particle-academy/fancy-sign-ui/styles.css";
+/* /features/ai renders FancyDiff and AgentPanel (agent-integrations, above). */
+@import "@particle-academy/fancy-diff/styles.css";
 
 /* Each Feature micro-site's own identity (/features/{slug}). Loaded here, with
    the page stylesheet, never by `import "./x.css"` from the page component:
@@ -58,6 +60,7 @@
    none of it (an unstyled flash on every visit). Each file scopes itself to
    its Feature's wrapper, and sits after the package styles it overrides. */
 @import "../js/Pages/Features/HumanPlus/human-plus.css";
+@import "../js/Pages/Features/Ai/ai.css";
 @import "../js/Pages/Features/Flow/flow.css";
 @import "../js/Pages/Features/Tui/tui.css";
 @import "../js/Pages/Features/Cms/cms.css";

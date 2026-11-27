@@ -51,7 +51,7 @@ final class FeatureSites
      * package is never advertised. `FeatureSitesTest` fails on a slug that is
      * neither planned nor resolvable, so a typo cannot hide here for good.
      *
-     * @var array<string, array{course: ?string, name: string, tagline: string, icon: string, component: string, theme: array{accent: string, accentDark: string, surface: string, surfaceDark: string, font: string}, members: list<string>, whenPublished?: list<string>, bridges: list<array{name: string, import: string, tools: string}>}>
+     * @var array<string, array{course: ?string, name: string, tagline: string, icon: string, component: string, theme: array{accent: string, accentDark: string, surface: string, surfaceDark: string, font: string}, members: list<string>, whenPublished?: list<string>, subagents?: list<string>, bridges: list<array{name: string, import: string, tools: string}>}>
      */
     private const SITES = [
         // FIRST, because it is the suite's headline capability: humans and
@@ -97,6 +97,30 @@ final class FeatureSites
                 ['name' => 'registerSignBridge', 'import' => '@particle-academy/agent-integrations/bridges/sign', 'tools' => 'sign_*'],
                 ['name' => 'registerTemplateBridge', 'import' => '@particle-academy/agent-integrations/bridges/template', 'tools' => 'tpl_*'],
                 ['name' => 'registerAgentChatBridge', 'import' => '@particle-academy/agent-integrations/bridges/agent-chat', 'tools' => 'chat_* / hitl_list / knowledge_search'],
+            ],
+        ],
+        // The agent-facing UI of the kit, gathered (owner, 2026-11-27): chat,
+        // the knowledge-graph viewer, presence and the agent panel, Human+
+        // diff, cross-screen presence and the TAC authoring surface. Members
+        // are PUBLISHED UI packages only; the headless backends behind them
+        // (fancy-chat-php / -js, fancy-cowork / -js, fancy-auto-common) are
+        // named on the page, not listed. `subagents` are the headless agent
+        // packages, each shown with the UI it pairs with; a planned one joins
+        // the day the registry resolves it (the same rule as `whenPublished`).
+        // registerGraphBridge is left out until agent-integrations 0.69.0,
+        // which carries it, is on npm.
+        'ai' => [
+            'course' => null,
+            'name' => 'AI',
+            'tagline' => 'The UI where people work with agents: streamed agent chat with approvals and questions, knowledge-graph maps, agent presence, and proposals a person accepts.',
+            'icon' => 'sparkles',
+            'component' => 'Features/Ai/Index',
+            'theme' => ['accent' => '#7e22ce', 'accentDark' => '#d8b4fe', 'surface' => '#fdf4ff', 'surfaceDark' => '#170b1f', 'font' => 'sans'],
+            'members' => ['fancy-chat-ui', 'fancy-graph', 'agent-integrations', 'fancy-diff', 'fancy-screens', 'teachers-aid-ui'],
+            'subagents' => ['charlotte', 'teachers-aid', 'agent-flo', 'agent-guard', 'charlotte-js', 'charlotte-py'],
+            'bridges' => [
+                ['name' => 'registerAgentChatBridge', 'import' => '@particle-academy/agent-integrations/bridges/agent-chat', 'tools' => 'chat_* / hitl_list / knowledge_search'],
+                ['name' => 'registerScreensBridge', 'import' => '@particle-academy/agent-integrations/bridges/screens', 'tools' => 'screens_*'],
             ],
         ],
         'flow' => [
@@ -176,11 +200,13 @@ final class FeatureSites
         '3d' => [
             'course' => 'fancy-3d',
             'name' => '3D',
-            'tagline' => 'Engine-agnostic 3D scenes, rendered in the DOM or through Babylon.js or three.js.',
+            'tagline' => 'Engine-agnostic 3D scenes, rendered in the DOM or through Babylon.js or three.js, and knowledge-graph maps in 2D and 3D.',
             'icon' => 'box',
             'component' => 'Features/ThreeD/Index',
             'theme' => ['accent' => '#7c3aed', 'accentDark' => '#a78bfa', 'surface' => '#f5f3ff', 'surfaceDark' => '#120c22', 'font' => 'display'],
-            'members' => ['family:fancy-3d'],
+            // fancy-graph joined 2026-11-27 with 0.1.0: its 3D view runs on
+            // fancy-3d-three's Stage, and its 2D canvas is the same graph.
+            'members' => ['family:fancy-3d', 'fancy-graph'],
             'bridges' => [['name' => 'registerSceneBridge', 'import' => '@particle-academy/agent-integrations/bridges/scene', 'tools' => 'scene_*']],
         ],
         'ecommerce' => [
@@ -383,7 +409,56 @@ final class FeatureSites
 
         unset($feature['memberSlugs']);
 
-        return [...$feature, 'members' => $members, 'languages' => $languages];
+        return [...$feature, 'members' => $members, 'languages' => $languages, 'subagents' => self::subagents($slug)];
+    }
+
+    /**
+     * A Feature's headless subagent packages, resolved through the registry,
+     * each with the packages it pairs with (the registry's own `pairs`).
+     *
+     * A slug the registry does not resolve (a PLANNED one) is left out, so a
+     * subagent appears the day it is published and never before.
+     *
+     * @return list<array{slug: string, name: string, tagline: string, language: string, registry: ?string, distribution: ?string, install: ?string, href: string, repoUrl: ?string, pairs: list<array{slug: string, name: string, href: string}>}>
+     */
+    public static function subagents(string $slug): array
+    {
+        $resolved = [];
+        foreach (self::SITES[$slug]['subagents'] ?? [] as $subagent) {
+            $member = self::member($subagent);
+            if ($member === null) {
+                continue;
+            }
+
+            $pairs = [];
+            foreach (PackageRegistry::findAny($subagent)['pairs'] ?? [] as $pair) {
+                $record = PackageRegistry::findAny((string) $pair);
+                if ($record !== null) {
+                    $pairs[] = ['slug' => (string) $pair, 'name' => (string) ($record['name'] ?? $pair), 'href' => "/packages/{$pair}"];
+                }
+            }
+
+            $resolved[] = [...$member, 'pairs' => $pairs];
+        }
+
+        return $resolved;
+    }
+
+    /**
+     * Every `subagents` slug a Feature names, whether or not it resolves yet.
+     *
+     * @return array<string, list<string>>
+     */
+    public static function subagentSlugs(): array
+    {
+        $named = [];
+        foreach (self::SITES as $slug => $site) {
+            if (($site['subagents'] ?? []) !== []) {
+                $named[$slug] = $site['subagents'];
+            }
+        }
+
+        return $named;
     }
 
     /**

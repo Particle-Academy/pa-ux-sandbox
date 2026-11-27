@@ -20,7 +20,10 @@
 import type { ResolvedConnection } from "./connection";
 import type { ConnectorFaker } from "./faker";
 import { fakeRequest } from "./faker";
+import type { DeliveryDecode } from "./form-field-json";
 import type { LeaseDeclaration } from "./lease";
+import type { OidcExpectation, OidcJwtScheme } from "./oidc-delivery";
+import { isOidcJwtScheme, verifyOidcDelivery } from "./oidc-delivery";
 import type { ChallengeHandshake, HmacScheme, SharedTokenScheme, WebhookVerification } from "./webhook";
 import { header, isSharedTokenScheme, verifyHmac, verifySharedToken } from "./webhook";
 
@@ -38,6 +41,16 @@ import { header, isSharedTokenScheme, verifyHmac, verifySharedToken } from "./we
  *   SSE, CometD).
  */
 export type DeliveryMechanism = "webhook" | "subscription" | "poll" | "pubsub" | "stream";
+
+/**
+ * See `TriggerDescriptor.route`. `path` is dotted; `[]` means every element.
+ *
+ * A LIST of paths (0.15.2) is a union: the route keys are every value found
+ * at any of them. Inbound email needs it — the address a message was received
+ * FOR is in To, or Cc, or only in the `Received` header's `for` clause (a Bcc
+ * or a forward), and routing by To alone silently drops the other two.
+ */
+export type DeliveryRoute = { by: string; path: string | readonly string[] };
 
 export type TriggerDescriptor = {
   service: string;
@@ -60,6 +73,22 @@ export type TriggerDescriptor = {
   lease?: LeaseDeclaration;
   /** For `webhook` / `subscription`: how a delivery is authenticated. */
   verification?: WebhookVerificationSpec;
+  /**
+   * For `webhook`: how the VERIFIED body is read when it is not plain JSON —
+   * Slack's interactivity is `payload=<json>`. Absent means the host reads the
+   * body as it always has. Present means the host calls `decodeDelivery` with
+   * it, over the same raw bytes the signature was checked against.
+   */
+  decode?: DeliveryDecode;
+  /**
+   * For a delivery that reaches ONE endpoint on behalf of many tenants
+   * (HubSpot app webhooks, Gmail's Pub/Sub topic): the ONLY key a host may
+   * route by, and where it sits in the verified payload. The rule that goes
+   * with it is fixed, not configurable: route only AFTER verification, only
+   * to a connection or watch the host minted, and drop an unmapped key with a
+   * 2xx and a log line, creating nothing. The package declares; the HOST routes.
+   */
+  route?: DeliveryRoute;
   /** For `poll`: the provider's smallest sane interval, in seconds. */
   minPollSeconds?: number;
   /** A faked sample event, so the node is runnable before any of the above. */
@@ -101,16 +130,36 @@ export type SharedTokenVerificationSpec = {
   handshake?: ChallengeHandshake;
 };
 
-export type WebhookVerificationSpec = HmacVerificationSpec | SharedTokenVerificationSpec;
+/**
+ * The provider sends a BEARER TOKEN it signed (Google Cloud Pub/Sub push). The
+ * keys, audience and principal it is checked against are the HOST's, passed
+ * to `verifyDelivery` as an `OidcExpectation`. See `verifyOidcDelivery`.
+ */
+export type OidcJwtVerificationSpec = {
+  scheme: OidcJwtScheme;
+};
+
+export type WebhookVerificationSpec = HmacVerificationSpec | SharedTokenVerificationSpec | OidcJwtVerificationSpec;
+
+export function isOidcJwtSpec(spec: WebhookVerificationSpec): spec is OidcJwtVerificationSpec {
+  return isOidcJwtScheme(spec.scheme);
+}
 
 export function isSharedTokenSpec(spec: WebhookVerificationSpec): spec is SharedTokenVerificationSpec {
-  return isSharedTokenScheme(spec.scheme);
+  return isSharedTokenScheme(spec.scheme as HmacScheme | SharedTokenScheme);
 }
 
 export type InboundDelivery = {
   /** The body EXACTLY as received. Not re-serialised. See `webhook.ts`. */
   raw: string;
   headers: Record<string, string | string[] | undefined>;
+  /**
+   * The request line as RECEIVED, for a provider that signs it (HubSpot v3).
+   * Pass the full URL the provider called, scheme, host, path and query,
+   * exactly as it arrived.
+   */
+  method?: string;
+  url?: string;
 };
 
 /**
@@ -126,6 +175,8 @@ export async function verifyDelivery(
   delivery: InboundDelivery,
   secret: string | undefined,
   now?: number,
+  /** For an `oidc-jwt` scheme: the keys, audience and principal the host configured. `secret` is not read. */
+  oidc?: OidcExpectation,
 ): Promise<WebhookVerification> {
   const spec = trigger.verification;
 
@@ -138,6 +189,15 @@ export async function verifyDelivery(
 
   if (isSharedTokenSpec(spec)) {
     return verifySharedToken({ raw: delivery.raw, headers: delivery.headers, secret, scheme: spec.scheme });
+  }
+
+  if (isOidcJwtSpec(spec)) {
+    return verifyOidcDelivery({
+      headers: delivery.headers,
+      scheme: spec.scheme,
+      expected: oidc,
+      ...(now === undefined ? {} : { now }),
+    });
   }
 
   // Dispatch on a NAMED kind, and refuse a name nobody serves. "Has no kind"
@@ -166,6 +226,9 @@ export async function verifyDelivery(
     scheme: spec.scheme,
     timestamp,
     id,
+    ...(delivery.method === undefined && delivery.url === undefined
+      ? {}
+      : { request: { method: delivery.method ?? "", url: delivery.url ?? "" } }),
     ...(now === undefined ? {} : { now }),
   });
 }

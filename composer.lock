@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2ccdf6c070712d13ef7ab1cfd843586e",
+    "content-hash": "3b01b1dad86b0e65ce7e835afb1102b8",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -3911,6 +3911,98 @@
             "time": "2026-11-05T19:25:04+00:00"
         },
         {
+            "name": "particle-academy/fancy-chat-php",
+            "version": "v0.5.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Particle-Academy/fancy-chat-php.git",
+                "reference": "31dc181abc10b99e85190e08c33a9ab9160996a9"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-chat-php/zipball/31dc181abc10b99e85190e08c33a9ab9160996a9",
+                "reference": "31dc181abc10b99e85190e08c33a9ab9160996a9",
+                "shasum": ""
+            },
+            "require": {
+                "ext-intl": "*",
+                "ext-json": "*",
+                "ext-mbstring": "*",
+                "illuminate/broadcasting": "^13.0",
+                "illuminate/bus": "^13.0",
+                "illuminate/console": "^13.0",
+                "illuminate/contracts": "^13.0",
+                "illuminate/database": "^13.0",
+                "illuminate/http": "^13.0",
+                "illuminate/queue": "^13.0",
+                "illuminate/routing": "^13.0",
+                "illuminate/support": "^13.0",
+                "laravel/framework": "^13.0",
+                "particle-academy/prism": ">=0.143 <2.0",
+                "particle-academy/prism-harness": ">=0.26 <2.0",
+                "php": "^8.4"
+            },
+            "replace": {
+                "particle-academy/fancy-chat-prism-php": "*"
+            },
+            "require-dev": {
+                "particle-academy/prism-graph": "^0.4",
+                "pestphp/pest": "^5.0"
+            },
+            "suggest": {
+                "particle-academy/prism-graph": ">=0.4, for FancyChat\\Prism\\KnowledgeBridge (the knowledge explorer's routes)"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "FancyChat": "FancyChat\\Facades\\FancyChat"
+                    },
+                    "providers": [
+                        "FancyChat\\FancyChatServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "FancyChat\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Particle Academy",
+                    "homepage": "https://github.com/Particle-Academy"
+                }
+            ],
+            "description": "Laravel agent chat on Prism Harness: runs each turn on a Harness session (RunStep contract g282.1, streamed approvals, attachments) and serves it as an append-only thread log with an atomic, gapless seq, SSE plus long-poll with resumable replay, the turn machine, staged writes and decision endpoints that accept human actors only. Optional knowledge explorer on prism-graph. Twin of @particle-academy/fancy-chat-js.",
+            "homepage": "https://github.com/Particle-Academy/fancy-chat-php",
+            "keywords": [
+                "Agent",
+                "chat",
+                "event-sourcing",
+                "fancy",
+                "hitl",
+                "human-in-the-loop",
+                "human-plus",
+                "laravel",
+                "long-poll",
+                "particle-academy",
+                "prism",
+                "prism-harness",
+                "sse"
+            ],
+            "support": {
+                "issues": "https://github.com/Particle-Academy/fancy-chat-php/issues",
+                "source": "https://github.com/Particle-Academy/fancy-chat-php"
+            },
+            "time": "2026-11-25T03:58:38+00:00",
+            "published-time": "2026-11-25T04:20:33+00:00"
+        },
+        {
             "name": "particle-academy/fancy-cms",
             "version": "v0.9.1",
             "source": {
@@ -5104,6 +5196,162 @@
             },
             "time": "2026-11-14T19:29:28+00:00",
             "published-time": "2026-11-14T22:21:55+00:00"
+        },
+        {
+            "name": "particle-academy/prism",
+            "version": "v0.155.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Particle-Academy/prism.git",
+                "reference": "d25dc6707ec60e125893c54f20afa857cce017e4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Particle-Academy/prism/zipball/d25dc6707ec60e125893c54f20afa857cce017e4",
+                "reference": "d25dc6707ec60e125893c54f20afa857cce017e4",
+                "shasum": ""
+            },
+            "require": {
+                "ext-fileinfo": "*",
+                "ext-filter": "*",
+                "ext-mbstring": "*",
+                "ext-openssl": "*",
+                "laravel/framework": "^12.69.0|^13.30.0",
+                "laravel/serializable-closure": "^1.3.4|^2.0",
+                "php": "^8.2",
+                "psr/http-message": "^1.1|^2.0",
+                "symfony/console": "^7.2|^8.0",
+                "symfony/http-foundation": "^7.2|^8.0",
+                "symfony/polyfill-php83": "^1.32"
+            },
+            "replace": {
+                "prism-php/prism": "self.version"
+            },
+            "require-dev": {
+                "brianium/paratest": "^7.8.4",
+                "laravel/mcp": "^0.6.0|^1.0",
+                "laravel/pint": "1.30.4",
+                "mockery/mockery": "^1.6",
+                "orchestra/testbench": "^10|^11",
+                "pestphp/pest": "^3.0|^4.0",
+                "phpstan/extension-installer": "^1.3",
+                "phpstan/phpstan": "2.1.34",
+                "phpstan/phpstan-deprecation-rules": "^2.0",
+                "rector/rector": "2.3.3"
+            },
+            "suggest": {
+                "laravel/mcp": "Required to expose Prism tools through a Laravel MCP server (LaravelMcpTool)."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "PrismServer": "Prism\\Prism\\Facades\\PrismServer"
+                    },
+                    "providers": [
+                        "Prism\\Prism\\PrismServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "files": [
+                    "src/helpers.php"
+                ],
+                "psr-4": {
+                    "Prism\\Prism\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "TJ Miller",
+                    "email": "hello@echolabs.dev"
+                }
+            ],
+            "description": "A powerful Laravel package for integrating Large Language Models (LLMs) into your applications. Actively maintained fork of prism-php/prism.",
+            "support": {
+                "issues": "https://github.com/Particle-Academy/prism/issues",
+                "source": "https://github.com/Particle-Academy/prism/tree/v0.155.1"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/sixlive",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-11-27T13:34:26+00:00",
+            "published-time": "2026-11-27T17:28:14+00:00"
+        },
+        {
+            "name": "particle-academy/prism-harness",
+            "version": "v0.26.9",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Particle-Academy/prism-harness.git",
+                "reference": "ee10f9e827d35b64c16426c384a3414ce0d67e25"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Particle-Academy/prism-harness/zipball/ee10f9e827d35b64c16426c384a3414ce0d67e25",
+                "reference": "ee10f9e827d35b64c16426c384a3414ce0d67e25",
+                "shasum": ""
+            },
+            "require": {
+                "laravel/framework": "^12.69.0|^13.30.0",
+                "particle-academy/prism": "^0.155",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "laravel/pint": "^1.30",
+                "orchestra/testbench": "^10.0|^11.0",
+                "pestphp/pest": "^3.0|^4.0",
+                "phpstan/phpstan": "^2.0"
+            },
+            "suggest": {
+                "particle-academy/fancy-flow-php": "Drives fancy-flow's llm_call, tool_use and agent nodes through Prism, with the agent's conversation carried on a durable harness thread. Optional: fancy-flow needs PHP 8.4 and this package supports 8.2, so it is never required. See src/Flow/.",
+                "particle-academy/fancy-formula": "Optional doMath engine (PHP 8.4+). Real results with 0.1.0; 0.0.1 remains a labelled stub. No engine is installed by default; see docs/do-math.md."
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Prism\\Harness\\PrismHarnessServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Prism\\Harness\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Wish Born",
+                    "email": "wish@impact.do"
+                }
+            ],
+            "description": "Durable agent sessions for Laravel — threads, modes, tool permissions and subagents on top of Prism.",
+            "keywords": [
+                "agents",
+                "ai",
+                "laravel",
+                "llm",
+                "prism",
+                "sessions"
+            ],
+            "support": {
+                "issues": "https://github.com/Particle-Academy/prism-harness/issues",
+                "source": "https://github.com/Particle-Academy/prism-harness/tree/v0.26.9"
+            },
+            "time": "2026-11-26T18:22:05+00:00",
+            "published-time": "2026-11-26T18:30:22+00:00"
         },
         {
             "name": "phpoption/phpoption",
@@ -8470,6 +8718,87 @@
                 }
             ],
             "time": "2026-04-10T16:19:22+00:00"
+        },
+        {
+            "name": "symfony/polyfill-php83",
+            "version": "v1.43.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/symfony/polyfill-php83.git",
+                "reference": "80ccff923a8d61f73ebe9da0aa94e25232f004ce"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/symfony/polyfill-php83/zipball/80ccff923a8d61f73ebe9da0aa94e25232f004ce",
+                "reference": "80ccff923a8d61f73ebe9da0aa94e25232f004ce",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2"
+            },
+            "type": "library",
+            "extra": {
+                "thanks": {
+                    "url": "https://github.com/symfony/polyfill",
+                    "name": "symfony/polyfill"
+                }
+            },
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ],
+                "psr-4": {
+                    "Symfony\\Polyfill\\Php83\\": ""
+                },
+                "classmap": [
+                    "Resources/stubs"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nicolas Grekas",
+                    "email": "p@tchwork.com"
+                },
+                {
+                    "name": "Symfony Community",
+                    "homepage": "https://symfony.com/contributors"
+                }
+            ],
+            "description": "Symfony polyfill backporting some PHP 8.3+ features to lower PHP versions",
+            "homepage": "https://symfony.com",
+            "keywords": [
+                "compatibility",
+                "polyfill",
+                "portable",
+                "shim"
+            ],
+            "support": {
+                "source": "https://github.com/symfony/polyfill-php83/tree/v1.43.0"
+            },
+            "funding": [
+                {
+                    "url": "https://symfony.com/sponsor",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/fabpot",
+                    "type": "github"
+                },
+                {
+                    "url": "https://github.com/nicolas-grekas",
+                    "type": "github"
+                },
+                {
+                    "url": "https://tidelift.com/funding/github/packagist/symfony/symfony",
+                    "type": "tidelift"
+                }
+            ],
+            "time": "2026-09-25T15:50:05+00:00",
+            "published-time": "2026-09-30T10:23:43+00:00"
         },
         {
             "name": "symfony/polyfill-php84",

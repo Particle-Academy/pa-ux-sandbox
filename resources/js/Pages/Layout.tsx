@@ -95,7 +95,10 @@ type AuthUser = {
 type Auth = { user: AuthUser | null; admin?: { url: string } | null };
 // `features` is App\Support\FeatureSites::nav(), shared on every response so
 // the dropdown, the mobile flyout and the footer read one server-side list.
-type SharedProps = { flash: Flash; auth: Auth; csrfToken: string; features?: FeatureNav[]; fancyCompliance: ConsentSnapshot };
+// `advisor` is the package advisor's nav entry, null while config('advisor.enabled')
+// is off, so the nav never links to a route that answers 404.
+type AdvisorNav = { name: string; href: string };
+type SharedProps = { flash: Flash; auth: Auth; csrfToken: string; features?: FeatureNav[]; advisor?: AdvisorNav | null; fancyCompliance: ConsentSnapshot };
 
 // Flow and TUI are no longer top-level: they live in the Features dropdown
 // (rendered right after Packages) with the other platforms.
@@ -132,6 +135,8 @@ export function Layout({
     const path = url.replace(/^\/+/, "").split("?")[0];
     const features = props.features ?? [];
     const featuresActive = path === "features" || path.startsWith("features/");
+    const advisor = props.advisor ?? null;
+    const advisorActive = path === "advisor" || path.startsWith("advisor/");
 
     // Pro Analytics lives behind the `analytics-suite` Pro feature. The link
     // lives in the user menu (below) for Pro users to keep the main nav lean;
@@ -215,6 +220,17 @@ export function Layout({
                                 </Fragment>
                             );
                         })}
+                        {advisor && (
+                            <Link
+                                href={advisor.href}
+                                className="nav-link"
+                                style={advisorActive ? { background: "var(--bg-1)", color: "var(--fg-1)" } : undefined}
+                                aria-current={advisorActive ? "page" : undefined}
+                                data-nav-advisor=""
+                            >
+                                {advisor.name}
+                            </Link>
+                        )}
                     </div>
 
                     <div className="nav-spacer" />
@@ -380,6 +396,11 @@ export function Layout({
                             {item.label}
                         </MobileMenu.Item>
                     ))}
+                    {advisor && (
+                        <MobileMenu.Item as={Link} href={advisor.href} active={advisorActive}>
+                            {advisor.name}
+                        </MobileMenu.Item>
+                    )}
 
                     {/* The Features dropdown's items, as their own section: the
                         same shared list, so the two cannot disagree. */}

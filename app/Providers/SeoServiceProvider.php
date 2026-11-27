@@ -114,7 +114,7 @@ class SeoServiceProvider extends ServiceProvider
         // draws its share card. A page with no resolver unfurls as the whole
         // site: the family pages, the starter kits, the courses and the flow
         // editor all did, with the site's default card, until this listed them.
-        foreach (['packages.index', 'agent-playground', 'dreaming.index', 'dreaming.archived', 'leaderboard', 'showcase.showcase.index', 'shop.index', 'pw', 'subscriptions.index', 'products.index'] as $route) {
+        foreach (['packages.index', 'agent-playground', 'dreaming.index', 'dreaming.archived', 'leaderboard', 'showcase.showcase.index', 'shop.index', 'pw', 'subscriptions.index', 'products.index', 'advisor.index'] as $route) {
             FancySeo::route($route, fn (): array => PageSeo::meta('pages', $route));
         }
         FancySeo::route('docs.index', fn (): array => PageSeo::meta('pages', 'docs.index', ['type' => 'article']));

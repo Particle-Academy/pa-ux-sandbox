@@ -104,6 +104,11 @@ final class PageSeo
             'title' => 'The home page, authored as a CMS document — '.Brand::NAME,
             'description' => 'The '.Brand::NAME.' home page rendered from a seeded fancy-cms Stages document instead of JSX, from the same data as the live page, so the two can be compared.',
         ],
+        'advisor.index' => [
+            'eyebrow' => 'Package advisor',
+            'title' => 'Package advisor — '.Brand::NAME,
+            'description' => 'Describe what you are building and a Fancy agent suggests the '.Brand::NAME.' packages that fit, with their install commands. Sign in with GitHub to chat.',
+        ],
     ];
 
     /**

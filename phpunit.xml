@@ -39,5 +39,35 @@
         <env name="CATALOG_ENABLE_UI" value="true"/>
         <env name="INERTIA_SSR_ENABLED" value="false"/>
         <env name="SCREENSHOTS_ENABLED" value="false"/>
+        <!-- No test may reach a paid model provider. Every provider key is forced empty in
+             both $_ENV and $_SERVER (Laravel reads $_SERVER first), so a test that forgets to
+             fake the model fails on a missing key instead of spending money.
+             tests/Feature/Advisor/NoPaidProviderKeyTest.php guards this list. -->
+        <env name="ANTHROPIC_API_KEY" value="" force="true"/>
+        <server name="ANTHROPIC_API_KEY" value="" force="true"/>
+        <env name="OPENAI_API_KEY" value="" force="true"/>
+        <server name="OPENAI_API_KEY" value="" force="true"/>
+        <env name="AZURE_OPENAI_API_KEY" value="" force="true"/>
+        <server name="AZURE_OPENAI_API_KEY" value="" force="true"/>
+        <env name="AZURE_AI_API_KEY" value="" force="true"/>
+        <server name="AZURE_AI_API_KEY" value="" force="true"/>
+        <env name="GEMINI_API_KEY" value="" force="true"/>
+        <server name="GEMINI_API_KEY" value="" force="true"/>
+        <env name="MISTRAL_API_KEY" value="" force="true"/>
+        <server name="MISTRAL_API_KEY" value="" force="true"/>
+        <env name="GROQ_API_KEY" value="" force="true"/>
+        <server name="GROQ_API_KEY" value="" force="true"/>
+        <env name="XAI_API_KEY" value="" force="true"/>
+        <server name="XAI_API_KEY" value="" force="true"/>
+        <env name="DEEPSEEK_API_KEY" value="" force="true"/>
+        <server name="DEEPSEEK_API_KEY" value="" force="true"/>
+        <env name="OPENROUTER_API_KEY" value="" force="true"/>
+        <server name="OPENROUTER_API_KEY" value="" force="true"/>
+        <env name="COHERE_API_KEY" value="" force="true"/>
+        <server name="COHERE_API_KEY" value="" force="true"/>
+        <env name="PERPLEXITY_API_KEY" value="" force="true"/>
+        <server name="PERPLEXITY_API_KEY" value="" force="true"/>
+        <env name="ADVISOR_ENABLED" value="false" force="true"/>
+        <server name="ADVISOR_ENABLED" value="false" force="true"/>
     </php>
 </phpunit>

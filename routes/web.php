@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\AdminShopController;
 use App\Http\Controllers\Admin\AdminSitesController;
 use App\Http\Controllers\Admin\AdminUsersController;
 use App\Http\Controllers\Admin\AdminWellKnownFilesController;
+use App\Http\Controllers\AdvisorController;
 use App\Http\Controllers\AgentRelayController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\Api\XpController;
@@ -59,6 +60,7 @@ use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UseCaseController;
 use App\Http\Controllers\Webhooks\GitHubWebhookController;
 use App\Http\Controllers\WhiteboardAgentController;
+use App\Http\Middleware\GuardAdvisorChat;
 use App\Http\Middleware\RecordMcpUsage;
 use App\Http\Middleware\StreamSafeHeaders;
 use App\Http\Middleware\TrackPackageBrowsing;
@@ -462,6 +464,19 @@ Route::middleware('auth')->post('/api/votes', [VoteController::class, 'cast'])->
 Route::get('/auth/github', [GitHubLoginController::class, 'redirect'])->name('auth.github');
 Route::get('/auth/github/callback', [GitHubLoginController::class, 'callback'])->name('auth.github.callback');
 Route::post('/auth/logout', [GitHubLoginController::class, 'logout'])->name('auth.logout');
+
+// The package advisor chat. Behind config('advisor.enabled'), off by default:
+// GuardAdvisorChat answers 404 for all of it while the flag is off, and for a
+// chat that is not the signed-in user's. Its chat API is fancy-chat-php's own
+// routes under /fancy-chat, behind the same guard (AdvisorServiceProvider).
+Route::middleware(GuardAdvisorChat::class)->group(function () {
+    Route::get('/advisor', [AdvisorController::class, 'index'])->name('advisor.index');
+    Route::get('/advisor/sign-in', [AdvisorController::class, 'signIn'])->name('advisor.sign-in');
+    Route::middleware('auth')->group(function () {
+        Route::post('/advisor/chats', [AdvisorController::class, 'store'])->name('advisor.chats.store');
+        Route::get('/advisor/{thread}', [AdvisorController::class, 'show'])->where('thread', 'adv_[a-z0-9]{26}')->name('advisor.show');
+    });
+});
 
 // ─── laravel-catalog package demo storefront (preserved at /catalog-demo) ──
 Route::get('/catalog-demo', [ProductController::class, 'index'])->name('catalog-demo.home');

@@ -108,6 +108,11 @@ class HandleInertiaRequests extends Middleware
             // footer column all read this — App\Support\FeatureSites is the one
             // list, so the nav cannot drift from the pages it links to.
             'features' => fn (): array => FeatureSites::nav(),
+            // The package advisor's nav entry, or null while config('advisor.enabled')
+            // is off, so no page links to a route that answers 404.
+            'advisor' => fn (): ?array => config('advisor.enabled') === true
+                ? ['name' => 'Package advisor', 'href' => route('advisor.index', absolute: false)]
+                : null,
         ];
     }
 

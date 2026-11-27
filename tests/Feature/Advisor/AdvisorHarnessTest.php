@@ -13,11 +13,14 @@ use App\Support\Advisor\AdvisorOutputGuard;
 use App\Support\Advisor\AdvisorSpendLedger;
 use App\Support\Advisor\AdvisorTools;
 use Illuminate\Support\Facades\Http;
+use Prism\Harness\PrismHarness;
 use Prism\Harness\Tools\ToolRegistry;
 use Prism\Prism\Enums\FinishReason;
 use Prism\Prism\Facades\Prism;
 use Prism\Prism\Testing\TextResponseFake;
 use Prism\Prism\Testing\TextStepFake;
+use Prism\Prism\ValueObjects\Messages\AssistantMessage;
+use Prism\Prism\ValueObjects\Messages\UserMessage;
 use Prism\Prism\ValueObjects\Meta;
 use Prism\Prism\ValueObjects\Usage;
 use Tests\Support\AdvisorFixtures;
@@ -141,4 +144,42 @@ it('refuses, through the real Harness, a reply the model wrote with code in it',
 
     expect(AdvisorFixtures::assistantText($chat->thread_id))->toBe(AdvisorOutputGuard::REFUSAL_TEXT)
         ->and(json_encode(app(FancyChat\FancyChat::class)->poll($chat->thread_id, 0, 0)))->not->toContain('new FancyChat');
+});
+
+it('keeps the refusal, not the refused code, in the history the model is given on the next turn', function () {
+    $code = "```php\n\$chat = new FancyChat();\n```";
+    $step = fn (string $text, int $in) => TextStepFake::make()->withText($text)->withFinishReason(FinishReason::Stop)->withUsage(new Usage($in, 40))->withMeta(new Meta('fake', 'claude-sonnet-5-5'));
+    $fake = Prism::fake([
+        TextResponseFake::make()->withSteps(collect([$step($code, 900)]))
+            ->withText($code)->withFinishReason(FinishReason::Stop)->withUsage(new Usage(900, 40))->withMeta(new Meta('fake', 'claude-sonnet-5-5')),
+        TextResponseFake::make()->withSteps(collect([$step('Try fancy-chat-ui.', 950)]))
+            ->withText('Try fancy-chat-ui.')->withFinishReason(FinishReason::Stop)->withUsage(new Usage(950, 40))->withMeta(new Meta('fake', 'claude-sonnet-5-5')),
+    ]);
+
+    $user = User::factory()->create();
+    $chat = AdvisorChat::factory()->for($user)->create();
+    $send = fn (string $text) => $this->actingAs($user)
+        ->postJson('/fancy-chat/threads/'.$chat->thread_id.'/messages', AdvisorFixtures::text($text))
+        ->assertCreated();
+
+    $send('Show me the PHP');
+
+    // The stored conversation the session replays holds the refusal.
+    $session = app(PrismHarness::class)->forAgent('advisor')->session($user, 'advisor-'.$chat->thread_id);
+    $stored = collect(iterator_to_array($session->thread()->messages(), false));
+    $assistant = $stored->filter(fn ($m) => $m instanceof AssistantMessage)->values();
+    expect($assistant)->toHaveCount(1)
+        ->and($assistant[0]->content)->toBe(AdvisorOutputGuard::REFUSAL_TEXT)
+        ->and($stored->filter(fn ($m) => $m instanceof UserMessage)->first()?->text())->toBe('Show me the PHP');
+
+    // And the next turn's request to the model carries the refusal, never the code.
+    $send('Which package then?');
+    $fake->assertRequest(function (array $requests) {
+        expect($requests)->toHaveCount(2);
+        $replayed = json_encode(array_map(fn ($m) => $m->toArray(), $requests[1]->messages()));
+        expect($replayed)->not->toContain('new FancyChat')
+            ->toContain("I can't write code here")
+            ->toContain('Show me the PHP')
+            ->toContain('Which package then?');
+    });
 });

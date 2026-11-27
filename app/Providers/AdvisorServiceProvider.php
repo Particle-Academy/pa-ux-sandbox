@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Http\Middleware\GuardAdvisorChat;
 use App\Models\AdvisorChat;
 use App\Support\Advisor\AdvisorBackend;
+use App\Support\Advisor\AdvisorHistory;
 use App\Support\Advisor\AdvisorInstructions;
 use App\Support\Advisor\AdvisorOutputGuard;
 use App\Support\Advisor\AdvisorSpendLedger;
@@ -94,6 +95,7 @@ class AdvisorServiceProvider extends ServiceProvider
                 ),
                 AdvisorOutputGuard::fromConfig(),
                 $this->app->make(AdvisorSpendLedger::class),
+                new AdvisorHistory(fn (string $threadId): Session => $this->session($threadId), AdvisorOutputGuard::fromConfig()),
             ));
     }
 

@@ -81,15 +81,15 @@ export type FeatureSubagent = FeatureMember & {
     showcase: SubagentShot[];
 };
 
-/** One lab capture of a subagent's work, with the reviewer's actual verdict. */
+/** One lab capture of a subagent's work. */
 export type SubagentShot = {
     run: number;
     lane: number;
     model: string;
     date: string;
     brief: string;
-    score: number;
-    verdict: string;
+    /** Factual caption: the brief, the model and the date. */
+    caption: string;
     /** Top of the page at 1280px, 960x600 webp. */
     src: string;
     /** The whole page at 1280px, webp. */

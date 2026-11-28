@@ -98,10 +98,20 @@ it('demos chat, the graph and a proposal from Fancy components', function () {
 
 /*
  * Subagent output (owner, 2026-11-27): show the QUALITY Charlotte produces, from
- * real lab captures, with an honest verdict. "Only passing runs" was the wrong
- * bar: no site run has passed the reviewer yet, so the page showed nothing.
+ * real lab captures. Owner, 2026-11-28: a public page never carries internal QA
+ * verdicts, reviewer scores or disclaimers; each caption is brief, model, date.
  */
-it('shows 3 to 6 real Charlotte lab captures, each with its run, model, date and an honest verdict', function () {
+it('carries no internal grading on the page', function () {
+    $html = strtolower($this->get('/features/ai')->assertOk()->getContent());
+    $source = strtolower(aiFeatureSource());
+
+    foreach (['reviewer', 'did not pass', 'professional-grade', 'verdict'] as $phrase) {
+        expect($html)->not->toContain($phrase)
+            ->and($source)->not->toContain($phrase);
+    }
+});
+
+it('shows 3 to 6 real Charlotte lab captures, each captioned with its brief, model and date', function () {
     $charlotte = collect(aiFeaturePage($this)['props']['feature']['subagents'])->firstWhere('slug', 'charlotte');
     $shots = $charlotte['showcase'];
 
@@ -114,12 +124,11 @@ it('shows 3 to 6 real Charlotte lab captures, each with its run, model, date and
             ->and($shot['date'])->toMatch('/^\d{4}-\d{2}-\d{2}$/')
             ->and($shot['brief'])->not->toBeEmpty()
             ->and($shot['alt'])->toContain('Charlotte')
-            ->and($shot['score'])->toBeFloat()->toBeGreaterThan(0)->toBeLessThanOrEqual(100)
-            // Every one of these failed the reviewer's professional-grade bar;
-            // the caption must say so and must never claim a pass.
-            ->and($shot['verdict'])->toStartWith('Structural checks passed.')
-            ->toContain('did not pass it as professional-grade')
-            ->not->toContain('reviewer passed');
+            // A neutral, factual caption: the brief, the model and the date.
+            ->and($shot['caption'])->toContain($shot['brief'])
+            ->toContain($shot['model'])
+            ->toContain($shot['date'])
+            ->and($shot)->not->toHaveKeys(['score', 'verdict']);
 
         foreach (['src', 'full'] as $key) {
             expect($shot[$key])->toStartWith('/subagent-shots/charlotte/')->toEndWith('.webp')

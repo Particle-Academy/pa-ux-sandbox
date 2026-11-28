@@ -18,8 +18,9 @@ import type { FeaturePageProps, FeatureSubagent, SubagentShot } from "../shared/
  * published, agent-facing UI only. The subagents section lists the headless
  * agent packages the registry resolves, with what each pairs with. They have no
  * UI, so there is no live demo: a subagent with lab captures shows its best real
- * builds instead (SubagentShowcase on the server), each with the reviewer's own
- * verdict, and one without says so.
+ * builds instead (SubagentShowcase on the server), each captioned with its brief,
+ * model and date, and one without says so. No internal grading on this page
+ * (owner, 2026-11-28).
  *
  * Every demo is client-only: chat and the proposal diff mount browser-only
  * surfaces, and the graph draws on a canvas.
@@ -32,7 +33,7 @@ const ChatDemo = clientOnly(() => import("./ChatDemo"), DemoFallback);
 const GraphDemo = clientOnly(() => import("../ThreeD/GraphDemo"), DemoFallback);
 const ProposalDemo = clientOnly(() => import("./ProposalDemo"), DemoFallback);
 
-/** One real lab capture, captioned with its run, model, date and the reviewer's verdict. */
+/** One real lab capture, captioned with its brief, model and date. */
 function SubagentShotCard({ shot }: { shot: SubagentShot }) {
     return (
         <Card variant="outlined" padding="none" className="ai-shot" data-ai-subagent-shot={shot.run}>
@@ -48,19 +49,8 @@ function SubagentShotCard({ shot }: { shot: SubagentShot }) {
                 className="ai-shot__image"
             />
             <div className="ai-shot__body">
-                <div className="flex flex-wrap items-center gap-2">
-                    <Text as="span" size="sm" weight="semibold">
-                        {shot.brief}
-                    </Text>
-                    <Badge color="zinc" variant="soft" size="sm">
-                        Run {shot.run}
-                    </Badge>
-                </div>
-                <Text as="p" size="sm" color="muted">
-                    {shot.model} · {shot.date}
-                </Text>
-                <Text as="p" size="sm" className="ai-shot__verdict">
-                    {shot.verdict}
+                <Text as="p" size="sm" className="ai-shot__caption">
+                    {shot.caption}
                 </Text>
                 <Button href={shot.full} target="_blank" rel="noopener noreferrer" size="sm" variant="ghost" iconTrailing="external-link">
                     Whole page
@@ -106,8 +96,7 @@ function SubagentCard({ subagent }: { subagent: FeatureSubagent }) {
             {shots.length > 0 ? (
                 <div className="ai-subagent__output" data-ai-subagent-output="lab">
                     <Text as="p" size="sm" color="muted">
-                        Real pages {subagent.name} built in our lab: the highest-scoring builds by the newest models. None has passed
-                        the reviewer&apos;s professional-grade bar yet, and each caption gives the reviewer&apos;s own verdict.
+                        Real sites {subagent.name} built in our lab from a one-paragraph brief.
                     </Text>
                     <div className="ai-shots">
                         {shots.map((shot) => (

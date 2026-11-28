@@ -42,11 +42,10 @@ const COSMOS_LAYERS = { orbits: true, constellations: false };
 /**
  * Where the selection readout renders. fancy-graph 0.5.0 adds GraphView3D's
  * `overlay` prop, and only what renders inside it comes along into full
- * screen. On 0.4.x there is no such prop, so this is false and the readout
- * sits under the view; once 0.5.0 is installed, setting it to true is the one
- * change that moves it in.
+ * screen. With it true the readout renders in the view; false puts it back
+ * under the view (the layout fancy-graph 0.4.x needed).
  */
-const SELECTION_IN_OVERLAY = false;
+const SELECTION_IN_OVERLAY = true;
 
 function overlayProps(content: ReactNode): Record<string, unknown> {
     return SELECTION_IN_OVERLAY ? { overlay: <div className="kit-graph-overlay">{content}</div> } : {};

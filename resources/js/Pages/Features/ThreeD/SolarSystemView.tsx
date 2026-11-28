@@ -64,11 +64,10 @@ function solarPreset(lenses: SolarSystemLenses, transition: number, paths: Orbit
 /**
  * Where the breadcrumbs, Fly to and the fact card render. fancy-graph 0.5.0
  * adds GraphView3D's `overlay` prop, and only what renders inside it comes
- * along into full screen. On 0.4.x the view has no such prop, so this is
- * false and they sit beside the view. Once 0.5.0 is installed, set it to true:
- * that one change moves all three into the view, and nothing else needs to.
+ * along into full screen. With it true, all three render in the view; false
+ * puts them back beside it (the layout fancy-graph 0.4.x needed).
  */
-const CHROME_IN_OVERLAY = false;
+const CHROME_IN_OVERLAY = true;
 
 /** The `overlay` prop when the chrome rides in the view, else nothing. */
 function overlayProps(content: ReactNode): Record<string, unknown> {

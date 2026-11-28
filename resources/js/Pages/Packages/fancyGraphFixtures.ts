@@ -1,94 +1,70 @@
 import type { GraphData } from "@particle-academy/fancy-graph";
+import kitGraph from "../../../registry/kit-graph.json";
 
 /**
- * The fancy-graph demos' fixture: a small knowledge graph of this kit itself.
+ * The fancy-graph demos' data: the kit's own dependency map (owner, 2026-11-27).
  *
- * Plain JSON, the shape a consumer passes: `group` is the node's type (it picks
- * the colour, the clusters and the 3D layers), `kind` is the link's predicate.
- * The links point from the kit down to its families, packages and engines, so
- * the hierarchy preset has one root to hang the tree from.
+ * Every catalogue package is a node; every dependency from one of OUR packages
+ * to another is a link, typed `runtime`, `peer` or `dev`. Nothing third-party
+ * appears. The edges come from each package's latest PUBLISHED manifest (npm,
+ * Packagist, PyPI), compiled by `php artisan kit-graph:build` into the committed
+ * resources/registry/kit-graph.json, so this file never asks a registry.
  *
- * Module-level and never rebuilt: a new `data` object restarts the layout.
+ * A link points from the dependent to its dependency. A node's `group` is its
+ * type (it picks the colour, the clusters and the 3D layers), so the demos can
+ * type by catalogue group or by language.
+ *
+ * Each combination is built once and kept: a new `data` object restarts the
+ * layout, so switching back to a filter must hand the view the same object.
  */
-const NODES: Array<[id: string, label: string, group: string]> = [
-    ["kit", "Fancy Dev Kit", "kit"],
-    ["core", "Fancy Core", "family"],
-    ["surfaces", "Human+ surfaces", "family"],
-    ["documents", "Documents", "family"],
-    ["threed", "3D", "family"],
-    ["react-fancy", "react-fancy", "package"],
-    ["fancy-inertia", "fancy-inertia", "package"],
-    ["fancy-query", "fancy-query", "package"],
-    ["agent-integrations", "agent-integrations", "package"],
-    ["fancy-flow", "fancy-flow", "package"],
-    ["fancy-sheets", "fancy-sheets", "package"],
-    ["fancy-whiteboard", "fancy-whiteboard", "package"],
-    ["fancy-code", "fancy-code", "package"],
-    ["holy-sheet", "holy-sheet", "package"],
-    ["dark-slide", "dark-slide", "package"],
-    ["last-word", "last-word", "package"],
-    ["fancy-3d", "fancy-3d", "package"],
-    ["fancy-3d-three", "fancy-3d-three", "package"],
-    ["fancy-3d-babylon", "fancy-3d-babylon", "package"],
-    ["fancy-graph", "fancy-graph", "package"],
-    ["three", "three.js", "engine"],
-    ["babylon", "Babylon.js", "engine"],
-    ["mcp", "MCP bridges", "concept"],
-    ["presence", "Agent presence", "concept"],
-    ["xlsx", "xlsx", "format"],
-    ["pptx", "pptx", "format"],
-    ["docx", "docx", "format"],
+export type KitGraphNode = (typeof kitGraph.nodes)[number];
+export type KitGraphType = "group" | "ecosystem";
+export type KitLinkKind = "all" | "runtime" | "peer" | "dev";
+
+export const TYPE_OPTIONS: Array<{ value: KitGraphType; label: string }> = [
+    { value: "group", label: "Catalogue group" },
+    { value: "ecosystem", label: "Language" },
 ];
 
-const LINKS: Array<[source: string, target: string, kind: string]> = [
-    ["kit", "core", "has family"],
-    ["kit", "surfaces", "has family"],
-    ["kit", "documents", "has family"],
-    ["kit", "threed", "has family"],
-    ["core", "react-fancy", "includes"],
-    ["core", "fancy-inertia", "includes"],
-    ["core", "fancy-query", "includes"],
-    ["core", "agent-integrations", "includes"],
-    ["surfaces", "fancy-flow", "includes"],
-    ["surfaces", "fancy-sheets", "includes"],
-    ["surfaces", "fancy-whiteboard", "includes"],
-    ["surfaces", "fancy-code", "includes"],
-    ["documents", "holy-sheet", "includes"],
-    ["documents", "dark-slide", "includes"],
-    ["documents", "last-word", "includes"],
-    ["threed", "fancy-3d", "includes"],
-    ["threed", "fancy-3d-three", "includes"],
-    ["threed", "fancy-3d-babylon", "includes"],
-    ["threed", "fancy-graph", "includes"],
-    ["fancy-3d-three", "three", "renders with"],
-    ["fancy-3d-babylon", "babylon", "renders with"],
-    ["agent-integrations", "mcp", "provides"],
-    ["agent-integrations", "presence", "provides"],
-    ["holy-sheet", "xlsx", "writes"],
-    ["dark-slide", "pptx", "writes"],
-    ["last-word", "docx", "writes"],
-    // Cross-links: what makes it a graph rather than a tree.
-    ["fancy-graph", "fancy-3d-three", "3D view on"],
-    ["fancy-sheets", "react-fancy", "built on"],
-    ["fancy-flow", "react-fancy", "built on"],
-    ["fancy-whiteboard", "mcp", "bridged by"],
-    ["fancy-flow", "mcp", "bridged by"],
-    ["fancy-sheets", "mcp", "bridged by"],
-    ["fancy-code", "mcp", "bridged by"],
-    ["fancy-3d", "mcp", "bridged by"],
-    ["fancy-sheets", "xlsx", "exports"],
+export const LINK_OPTIONS: Array<{ value: KitLinkKind; label: string }> = [
+    { value: "all", label: "Every dependency" },
+    { value: "runtime", label: "Runtime only" },
+    { value: "peer", label: "Peer only" },
+    { value: "dev", label: "Dev only" },
 ];
 
-export const KIT_GRAPH: GraphData = {
-    nodes: NODES.map(([id, label, group]) => ({ id, label, group })),
-    links: LINKS.map(([source, target, kind]) => ({ source, target, kind })),
-};
+const ECOSYSTEM_LABEL: Record<string, string> = { ts: "TypeScript", php: "PHP", py: "Python", polyglot: "Polyglot" };
 
-/** A node's label, for the "selected" readout. */
-export function kitGraphLabel(id: string | null): string | null {
-    if (id === null) {
-        return null;
+const NODES = new Map<string, KitGraphNode>(kitGraph.nodes.map((node) => [node.id, node]));
+
+const BUILT = new Map<string, GraphData>();
+
+/** The dependency map, typed by `type`, with only the links of `kind`. Stable per combination. */
+export function kitGraphData(type: KitGraphType = "group", kind: KitLinkKind = "all"): GraphData {
+    const key = `${type}|${kind}`;
+    let data = BUILT.get(key);
+    if (data === undefined) {
+        data = {
+            nodes: kitGraph.nodes.map((node) => ({
+                id: node.id,
+                label: node.label,
+                group: type === "ecosystem" ? (ECOSYSTEM_LABEL[node.ecosystem] ?? node.ecosystem) : node.group,
+                data: { href: node.href, version: node.version, ecosystem: node.ecosystem },
+            })),
+            links: kitGraph.links
+                .filter((link) => kind === "all" || link.kind === kind)
+                .map((link) => ({ id: `${link.source}|${link.target}|${link.kind}`, source: link.source, target: link.target, kind: link.kind })),
+        };
+        BUILT.set(key, data);
     }
 
-    return NODES.find(([nodeId]) => nodeId === id)?.[1] ?? id;
+    return data;
 }
+
+/** One package of the map, for the "selected" readout. */
+export function kitGraphNode(id: string | null): KitGraphNode | null {
+    return id === null ? null : (NODES.get(id) ?? null);
+}
+
+/** How many packages and links the map holds, for captions. */
+export const KIT_GRAPH_COUNTS = { packages: kitGraph.nodes.length, links: kitGraph.links.length };

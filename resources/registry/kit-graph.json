@@ -1,0 +1,2570 @@
+{
+    "nodes": [
+        {
+            "id": "agent-integrations",
+            "label": "agent-integrations",
+            "group": "core",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.68.0",
+            "href": "/packages/agent-integrations"
+        },
+        {
+            "id": "catalog-fms",
+            "label": "Catalog + FMS",
+            "group": "commerce",
+            "ecosystem": "ts",
+            "registry": null,
+            "version": null,
+            "href": "/packages/catalog-fms"
+        },
+        {
+            "id": "change-council",
+            "label": "particle-academy/change-council",
+            "group": "tooling",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.9.3",
+            "href": "/packages/change-council"
+        },
+        {
+            "id": "charlotte",
+            "label": "particle-academy/charlotte",
+            "group": "surfaces",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.4.0",
+            "href": "/packages/charlotte"
+        },
+        {
+            "id": "classroom",
+            "label": "classroom",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.7.0",
+            "href": "/packages/classroom"
+        },
+        {
+            "id": "dark-slide",
+            "label": "particle-academy/dark-slide",
+            "group": "documents",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.23.0",
+            "href": "/packages/dark-slide"
+        },
+        {
+            "id": "dark-slide-js",
+            "label": "@particle-academy/dark-slide",
+            "group": "documents",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.20.3",
+            "href": "/packages/dark-slide-js"
+        },
+        {
+            "id": "dark-slide-py",
+            "label": "fancy-dark-slide",
+            "group": "documents",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.15.3",
+            "href": "/packages/dark-slide-py"
+        },
+        {
+            "id": "docs-mcp",
+            "label": "@particle-academy/docs-mcp",
+            "group": "tooling",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.0",
+            "href": "/packages/docs-mcp"
+        },
+        {
+            "id": "fancy-3d",
+            "label": "fancy-3d",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.0",
+            "href": "/packages/fancy-3d"
+        },
+        {
+            "id": "fancy-3d-babylon",
+            "label": "fancy-3d-babylon",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.1",
+            "href": "/packages/fancy-3d-babylon"
+        },
+        {
+            "id": "fancy-3d-three",
+            "label": "fancy-3d-three",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.0",
+            "href": "/packages/fancy-3d-three"
+        },
+        {
+            "id": "fancy-app-update",
+            "label": "@particle-academy/fancy-app-update",
+            "group": "core",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.8.0",
+            "href": "/packages/fancy-app-update"
+        },
+        {
+            "id": "fancy-artboard",
+            "label": "fancy-artboard",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.1",
+            "href": "/packages/fancy-artboard"
+        },
+        {
+            "id": "fancy-auto-common",
+            "label": "@particle-academy/fancy-auto-common",
+            "group": "tooling",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.0",
+            "href": "/packages/fancy-auto-common"
+        },
+        {
+            "id": "fancy-brand-icons",
+            "label": "@particle-academy/fancy-brand-icons",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.4.0",
+            "href": "/packages/fancy-brand-icons"
+        },
+        {
+            "id": "fancy-captcha",
+            "label": "particle-academy/fancy-captcha",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.1.0",
+            "href": "/packages/fancy-captcha"
+        },
+        {
+            "id": "fancy-captcha-ui",
+            "label": "@particle-academy/fancy-captcha-ui",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.1",
+            "href": "/packages/fancy-captcha-ui"
+        },
+        {
+            "id": "fancy-catalog-js",
+            "label": "@particle-academy/fancy-catalog",
+            "group": "commerce",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.6.1",
+            "href": "/packages/fancy-catalog-js"
+        },
+        {
+            "id": "fancy-catalog-py",
+            "label": "fancy-catalog",
+            "group": "commerce",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.2.0",
+            "href": "/packages/fancy-catalog-py"
+        },
+        {
+            "id": "fancy-cf-relay",
+            "label": "@particle-academy/fancy-cf-relay",
+            "group": "tooling",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.0",
+            "href": "/packages/fancy-cf-relay"
+        },
+        {
+            "id": "fancy-chat-js",
+            "label": "@particle-academy/fancy-chat-js",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.1",
+            "href": "/packages/fancy-chat-js"
+        },
+        {
+            "id": "fancy-chat-php",
+            "label": "particle-academy/fancy-chat-php",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.5.0",
+            "href": "/packages/fancy-chat-php"
+        },
+        {
+            "id": "fancy-chat-ui",
+            "label": "@particle-academy/fancy-chat-ui",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.2",
+            "href": "/packages/fancy-chat-ui"
+        },
+        {
+            "id": "fancy-cli",
+            "label": "fancy-cli",
+            "group": "tooling",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.9.1",
+            "href": "/packages/fancy-cli"
+        },
+        {
+            "id": "fancy-cms",
+            "label": "particle-academy/fancy-cms",
+            "group": "surfaces",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.9.1",
+            "href": "/packages/fancy-cms"
+        },
+        {
+            "id": "fancy-cms-ui",
+            "label": "fancy-cms-ui",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.14.1",
+            "href": "/packages/fancy-cms-ui"
+        },
+        {
+            "id": "fancy-code",
+            "label": "fancy-code",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.17.2",
+            "href": "/packages/fancy-code"
+        },
+        {
+            "id": "fancy-compliance",
+            "label": "particle-academy/fancy-compliance",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.1.2",
+            "href": "/packages/fancy-compliance"
+        },
+        {
+            "id": "fancy-compliance-ui",
+            "label": "fancy-compliance-ui",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.4.0",
+            "href": "/packages/fancy-compliance-ui"
+        },
+        {
+            "id": "fancy-conformance",
+            "label": "@particle-academy/fancy-conformance",
+            "group": "tooling",
+            "ecosystem": "polyglot",
+            "registry": "npm",
+            "version": "0.64.0",
+            "href": "/packages/fancy-conformance"
+        },
+        {
+            "id": "fancy-connector-core",
+            "label": "@particle-academy/fancy-connector-core",
+            "group": "platform",
+            "ecosystem": "polyglot",
+            "registry": "npm",
+            "version": "0.17.0",
+            "href": "/packages/fancy-connector-core"
+        },
+        {
+            "id": "fancy-devtools",
+            "label": "fancy-devtools",
+            "group": "tooling",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.1.1",
+            "href": "/packages/fancy-devtools"
+        },
+        {
+            "id": "fancy-diff",
+            "label": "fancy-diff",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.6.0",
+            "href": "/packages/fancy-diff"
+        },
+        {
+            "id": "fancy-doc-commons",
+            "label": "@particle-academy/fancy-doc-commons",
+            "group": "documents",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.4.0",
+            "href": "/packages/fancy-doc-commons"
+        },
+        {
+            "id": "fancy-docs",
+            "label": "@particle-academy/fancy-docs",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.4.0",
+            "href": "/packages/fancy-docs"
+        },
+        {
+            "id": "fancy-echarts",
+            "label": "fancy-echarts",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "6.3.0",
+            "href": "/packages/fancy-echarts"
+        },
+        {
+            "id": "fancy-expr",
+            "label": "@particle-academy/fancy-expr",
+            "group": "tooling",
+            "ecosystem": "polyglot",
+            "registry": "npm",
+            "version": "0.2.0",
+            "href": "/packages/fancy-expr"
+        },
+        {
+            "id": "fancy-features-js",
+            "label": "@particle-academy/fancy-features",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.0",
+            "href": "/packages/fancy-features-js"
+        },
+        {
+            "id": "fancy-features-py",
+            "label": "fancy-features",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.2.0",
+            "href": "/packages/fancy-features-py"
+        },
+        {
+            "id": "fancy-file-commons",
+            "label": "@particle-academy/fancy-file-commons",
+            "group": "documents",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.0",
+            "href": "/packages/fancy-file-commons"
+        },
+        {
+            "id": "fancy-flow",
+            "label": "fancy-flow",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.85.1",
+            "href": "/packages/fancy-flow"
+        },
+        {
+            "id": "fancy-flow-mcp",
+            "label": "particle-academy/fancy-flow-mcp",
+            "group": "tooling",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.6.0",
+            "href": "/packages/fancy-flow-mcp"
+        },
+        {
+            "id": "fancy-flow-mcp-js",
+            "label": "@particle-academy/fancy-flow-mcp-js",
+            "group": "tooling",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.0",
+            "href": "/packages/fancy-flow-mcp-js"
+        },
+        {
+            "id": "fancy-flow-php",
+            "label": "particle-academy/fancy-flow-php",
+            "group": "surfaces",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.67.0",
+            "href": "/packages/fancy-flow-php"
+        },
+        {
+            "id": "fancy-flow-py",
+            "label": "fancy-flow",
+            "group": "surfaces",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.30.3",
+            "href": "/packages/fancy-flow-py"
+        },
+        {
+            "id": "fancy-formula",
+            "label": "particle-academy/fancy-formula",
+            "group": "documents",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.1.0",
+            "href": "/packages/fancy-formula"
+        },
+        {
+            "id": "fancy-fun-lab-js",
+            "label": "@particle-academy/fancy-fun-lab",
+            "group": "commerce",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.1.1",
+            "href": "/packages/fancy-fun-lab-js"
+        },
+        {
+            "id": "fancy-fun-lab-py",
+            "label": "fancy-fun-lab",
+            "group": "commerce",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.1",
+            "href": "/packages/fancy-fun-lab-py"
+        },
+        {
+            "id": "fancy-fun-lab-ui",
+            "label": "fancy-fun-lab-ui",
+            "group": "commerce",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.0",
+            "href": "/packages/fancy-fun-lab-ui"
+        },
+        {
+            "id": "fancy-git",
+            "label": "particle-academy/fancy-git",
+            "group": "tooling",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.4.1",
+            "href": "/packages/fancy-git"
+        },
+        {
+            "id": "fancy-git-bitbucket-js",
+            "label": "@particle-academy/fancy-git-bitbucket",
+            "group": "tooling",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.0",
+            "href": "/packages/fancy-git-bitbucket-js"
+        },
+        {
+            "id": "fancy-git-bitbucket-php",
+            "label": "particle-academy/fancy-git-bitbucket",
+            "group": "tooling",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.3.0",
+            "href": "/packages/fancy-git-bitbucket-php"
+        },
+        {
+            "id": "fancy-git-github-js",
+            "label": "@particle-academy/fancy-git-github",
+            "group": "tooling",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.4.0",
+            "href": "/packages/fancy-git-github-js"
+        },
+        {
+            "id": "fancy-git-github-php",
+            "label": "particle-academy/fancy-git-github",
+            "group": "tooling",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.4.0",
+            "href": "/packages/fancy-git-github-php"
+        },
+        {
+            "id": "fancy-git-gitlab-js",
+            "label": "@particle-academy/fancy-git-gitlab",
+            "group": "tooling",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.2",
+            "href": "/packages/fancy-git-gitlab-js"
+        },
+        {
+            "id": "fancy-git-gitlab-php",
+            "label": "particle-academy/fancy-git-gitlab",
+            "group": "tooling",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.3.1",
+            "href": "/packages/fancy-git-gitlab-php"
+        },
+        {
+            "id": "fancy-git-js",
+            "label": "@particle-academy/fancy-git",
+            "group": "tooling",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.3",
+            "href": "/packages/fancy-git-js"
+        },
+        {
+            "id": "fancy-git-ui",
+            "label": "fancy-git-ui",
+            "group": "tooling",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.0",
+            "href": "/packages/fancy-git-ui"
+        },
+        {
+            "id": "fancy-graph",
+            "label": "fancy-graph",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.0",
+            "href": "/packages/fancy-graph"
+        },
+        {
+            "id": "fancy-grid",
+            "label": "@particle-academy/fancy-grid",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.4.1",
+            "href": "/packages/fancy-grid"
+        },
+        {
+            "id": "fancy-heuristics",
+            "label": "particle-academy/fancy-heuristics",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.8.0",
+            "href": "/packages/fancy-heuristics"
+        },
+        {
+            "id": "fancy-heuristics-js",
+            "label": "@particle-academy/fancy-heuristics-js",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.4.0",
+            "href": "/packages/fancy-heuristics-js"
+        },
+        {
+            "id": "fancy-http-errors",
+            "label": "@particle-academy/fancy-http-errors",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.0",
+            "href": "/packages/fancy-http-errors"
+        },
+        {
+            "id": "fancy-http-guard-py",
+            "label": "fancy-http-guard",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.2.0",
+            "href": "/packages/fancy-http-guard-py"
+        },
+        {
+            "id": "fancy-inertia",
+            "label": "fancy-inertia",
+            "group": "core",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.16.0",
+            "href": "/packages/fancy-inertia"
+        },
+        {
+            "id": "fancy-live",
+            "label": "particle-academy/fancy-live",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.2.0",
+            "href": "/packages/fancy-live"
+        },
+        {
+            "id": "fancy-map",
+            "label": "fancy-map",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.1",
+            "href": "/packages/fancy-map"
+        },
+        {
+            "id": "fancy-mlm",
+            "label": "particle-academy/fancy-mlm",
+            "group": "commerce",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.6.0",
+            "href": "/packages/fancy-mlm"
+        },
+        {
+            "id": "fancy-mlm-js",
+            "label": "@particle-academy/fancy-mlm",
+            "group": "commerce",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.0",
+            "href": "/packages/fancy-mlm-js"
+        },
+        {
+            "id": "fancy-mlm-ui",
+            "label": "fancy-mlm-ui",
+            "group": "commerce",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.0",
+            "href": "/packages/fancy-mlm-ui"
+        },
+        {
+            "id": "fancy-motion",
+            "label": "fancy-motion",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.0",
+            "href": "/packages/fancy-motion"
+        },
+        {
+            "id": "fancy-passkeys",
+            "label": "particle-academy/fancy-passkeys",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.4.0",
+            "href": "/packages/fancy-passkeys"
+        },
+        {
+            "id": "fancy-passkeys-js",
+            "label": "@particle-academy/fancy-passkeys",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.0",
+            "href": "/packages/fancy-passkeys-js"
+        },
+        {
+            "id": "fancy-passkeys-ui",
+            "label": "fancy-passkeys-ui",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.2",
+            "href": "/packages/fancy-passkeys-ui"
+        },
+        {
+            "id": "fancy-pixel",
+            "label": "fancy-pixel",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.0",
+            "href": "/packages/fancy-pixel"
+        },
+        {
+            "id": "fancy-pty",
+            "label": "@particle-academy/fancy-pty",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.0",
+            "href": "/packages/fancy-pty"
+        },
+        {
+            "id": "fancy-pwa",
+            "label": "fancy-pwa",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.0",
+            "href": "/packages/fancy-pwa"
+        },
+        {
+            "id": "fancy-qr",
+            "label": "particle-academy/fancy-qr",
+            "group": "documents",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.1.0",
+            "href": "/packages/fancy-qr"
+        },
+        {
+            "id": "fancy-query",
+            "label": "@particle-academy/fancy-query",
+            "group": "core",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.10.0",
+            "href": "/packages/fancy-query"
+        },
+        {
+            "id": "fancy-schema-php",
+            "label": "particle-academy/fancy-schema",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.1.0",
+            "href": "/packages/fancy-schema-php"
+        },
+        {
+            "id": "fancy-screens",
+            "label": "fancy-screens",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.7.1",
+            "href": "/packages/fancy-screens"
+        },
+        {
+            "id": "fancy-seo",
+            "label": "particle-academy/fancy-seo",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.7.0",
+            "href": "/packages/fancy-seo"
+        },
+        {
+            "id": "fancy-service-token",
+            "label": "particle-academy/fancy-service-token",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.1.0",
+            "href": "/packages/fancy-service-token"
+        },
+        {
+            "id": "fancy-service-token-js",
+            "label": "@particle-academy/fancy-service-token",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.0",
+            "href": "/packages/fancy-service-token-js"
+        },
+        {
+            "id": "fancy-service-token-py",
+            "label": "fancy-service-token",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.2.0",
+            "href": "/packages/fancy-service-token-py"
+        },
+        {
+            "id": "fancy-sheets",
+            "label": "fancy-sheets",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.14.0",
+            "href": "/packages/fancy-sheets"
+        },
+        {
+            "id": "fancy-sign",
+            "label": "particle-academy/fancy-sign",
+            "group": "documents",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.7.1",
+            "href": "/packages/fancy-sign"
+        },
+        {
+            "id": "fancy-sign-ui",
+            "label": "@particle-academy/fancy-sign-ui",
+            "group": "documents",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.6.0",
+            "href": "/packages/fancy-sign-ui"
+        },
+        {
+            "id": "fancy-slides",
+            "label": "fancy-slides",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.25.2",
+            "href": "/packages/fancy-slides"
+        },
+        {
+            "id": "fancy-starter-kit",
+            "label": "particle-academy/fancy-starter-kit",
+            "group": "core",
+            "ecosystem": "php",
+            "registry": null,
+            "version": null,
+            "href": "/packages/fancy-starter-kit"
+        },
+        {
+            "id": "fancy-template",
+            "label": "@particle-academy/fancy-template",
+            "group": "documents",
+            "ecosystem": "polyglot",
+            "registry": "npm",
+            "version": "0.5.0",
+            "href": "/packages/fancy-template"
+        },
+        {
+            "id": "fancy-template-ui",
+            "label": "fancy-template-ui",
+            "group": "documents",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.1.0",
+            "href": "/packages/fancy-template-ui"
+        },
+        {
+            "id": "fancy-term",
+            "label": "fancy-term",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.8.1",
+            "href": "/packages/fancy-term"
+        },
+        {
+            "id": "fancy-term-host",
+            "label": "@particle-academy/fancy-term-host",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.13.0",
+            "href": "/packages/fancy-term-host"
+        },
+        {
+            "id": "fancy-trading-js",
+            "label": "@particle-academy/fancy-trading",
+            "group": "commerce",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.1",
+            "href": "/packages/fancy-trading-js"
+        },
+        {
+            "id": "fancy-trading-ui",
+            "label": "@particle-academy/fancy-trading-ui",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.1.1",
+            "href": "/packages/fancy-trading-ui"
+        },
+        {
+            "id": "fancy-tui",
+            "label": "fancy-tui",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.11.0",
+            "href": "/packages/fancy-tui"
+        },
+        {
+            "id": "fancy-walkthrough",
+            "label": "@particle-academy/fancy-walkthrough",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.4.1",
+            "href": "/packages/fancy-walkthrough"
+        },
+        {
+            "id": "fancy-whats-new",
+            "label": "fancy-whats-new",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.1.1",
+            "href": "/packages/fancy-whats-new"
+        },
+        {
+            "id": "fancy-whiteboard",
+            "label": "fancy-whiteboard",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.2",
+            "href": "/packages/fancy-whiteboard"
+        },
+        {
+            "id": "fancy-ws",
+            "label": "@particle-academy/fancy-ws",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.0",
+            "href": "/packages/fancy-ws"
+        },
+        {
+            "id": "fancy-x-files",
+            "label": "particle-academy/fancy-x-files",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.3.0",
+            "href": "/packages/fancy-x-files"
+        },
+        {
+            "id": "fancy-x-files-js",
+            "label": "@particle-academy/fancy-x-files",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.0",
+            "href": "/packages/fancy-x-files-js"
+        },
+        {
+            "id": "fancy-x-files-ui",
+            "label": "fancy-x-files-ui",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.1",
+            "href": "/packages/fancy-x-files-ui"
+        },
+        {
+            "id": "fine-print",
+            "label": "particle-academy/fine-print",
+            "group": "documents",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.8.0",
+            "href": "/packages/fine-print"
+        },
+        {
+            "id": "fine-print-py",
+            "label": "fancy-fine-print",
+            "group": "documents",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "href": "/packages/fine-print-py"
+        },
+        {
+            "id": "holy-sheet",
+            "label": "particle-academy/holy-sheet",
+            "group": "documents",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "2.15.1",
+            "href": "/packages/holy-sheet"
+        },
+        {
+            "id": "holy-sheet-js",
+            "label": "@particle-academy/holy-sheet",
+            "group": "documents",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "2.15.0",
+            "href": "/packages/holy-sheet-js"
+        },
+        {
+            "id": "holy-sheet-py",
+            "label": "fancy-holy-sheet",
+            "group": "documents",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.14.1",
+            "href": "/packages/holy-sheet-py"
+        },
+        {
+            "id": "job-board",
+            "label": "job-board",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.1",
+            "href": "/packages/job-board"
+        },
+        {
+            "id": "laravel-catalog",
+            "label": "particle-academy/laravel-catalog",
+            "group": "commerce",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.13.0",
+            "href": "/packages/laravel-catalog"
+        },
+        {
+            "id": "laravel-courses",
+            "label": "laravel-courses",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.5.0",
+            "href": "/packages/laravel-courses"
+        },
+        {
+            "id": "laravel-fms",
+            "label": "particle-academy/laravel-fms",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.12.0",
+            "href": "/packages/laravel-fms"
+        },
+        {
+            "id": "laravel-fun-lab",
+            "label": "particle-academy/laravel-fun-lab",
+            "group": "commerce",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.9.0",
+            "href": "/packages/laravel-fun-lab"
+        },
+        {
+            "id": "laravel-jobs",
+            "label": "laravel-jobs",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.6.0",
+            "href": "/packages/laravel-jobs"
+        },
+        {
+            "id": "last-word",
+            "label": "particle-academy/last-word",
+            "group": "documents",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.21.0",
+            "href": "/packages/last-word"
+        },
+        {
+            "id": "last-word-js",
+            "label": "@particle-academy/last-word",
+            "group": "documents",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.17.0",
+            "href": "/packages/last-word-js"
+        },
+        {
+            "id": "last-word-py",
+            "label": "fancy-last-word",
+            "group": "documents",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.12.2",
+            "href": "/packages/last-word-py"
+        },
+        {
+            "id": "last-word-ui",
+            "label": "last-word-ui",
+            "group": "documents",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.7.0",
+            "href": "/packages/last-word-ui"
+        },
+        {
+            "id": "mcp-relay-client",
+            "label": "mcp-relay-client",
+            "group": "tooling",
+            "ecosystem": "polyglot",
+            "registry": "npm",
+            "version": "0.4.0",
+            "href": "/packages/mcp-relay-client"
+        },
+        {
+            "id": "prism",
+            "label": "particle-academy/prism",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.155.1",
+            "href": "/packages/prism"
+        },
+        {
+            "id": "prism-acp",
+            "label": "particle-academy/prism-acp",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.2.0",
+            "href": "/packages/prism-acp"
+        },
+        {
+            "id": "prism-acp-ts",
+            "label": "@particle-academy/prism-acp",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.49.0",
+            "href": "/packages/prism-acp-ts"
+        },
+        {
+            "id": "prism-browser",
+            "label": "particle-academy/prism-browser",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.4.2",
+            "href": "/packages/prism-browser"
+        },
+        {
+            "id": "prism-browser-py",
+            "label": "prism-ai-browser",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.2.0",
+            "href": "/packages/prism-browser-py"
+        },
+        {
+            "id": "prism-browser-ts",
+            "label": "@particle-academy/prism-browser",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.0",
+            "href": "/packages/prism-browser-ts"
+        },
+        {
+            "id": "prism-graph",
+            "label": "particle-academy/prism-graph",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.4.0",
+            "href": "/packages/prism-graph"
+        },
+        {
+            "id": "prism-graph-ts",
+            "label": "@particle-academy/prism-graph",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.0",
+            "href": "/packages/prism-graph-ts"
+        },
+        {
+            "id": "prism-harness",
+            "label": "particle-academy/prism-harness",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.26.10",
+            "href": "/packages/prism-harness"
+        },
+        {
+            "id": "prism-harness-py",
+            "label": "prism-ai-harness",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.5.4",
+            "href": "/packages/prism-harness-py"
+        },
+        {
+            "id": "prism-harness-ts",
+            "label": "@particle-academy/prism-harness",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.11.3",
+            "href": "/packages/prism-harness-ts"
+        },
+        {
+            "id": "prism-human-plus",
+            "label": "particle-academy/prism-human-plus",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.6.0",
+            "href": "/packages/prism-human-plus"
+        },
+        {
+            "id": "prism-human-plus-py",
+            "label": "prism-ai-human-plus",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.3.0",
+            "href": "/packages/prism-human-plus-py"
+        },
+        {
+            "id": "prism-human-plus-ts",
+            "label": "@particle-academy/prism-human-plus",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.5.0",
+            "href": "/packages/prism-human-plus-ts"
+        },
+        {
+            "id": "prism-mcp",
+            "label": "particle-academy/prism-mcp",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.3.0",
+            "href": "/packages/prism-mcp"
+        },
+        {
+            "id": "prism-mcp-py",
+            "label": "prism-ai-mcp",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.3.0",
+            "href": "/packages/prism-mcp-py"
+        },
+        {
+            "id": "prism-mcp-server-ts",
+            "label": "@particle-academy/prism-mcp-server",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.7.0",
+            "href": "/packages/prism-mcp-server-ts"
+        },
+        {
+            "id": "prism-mcp-ts",
+            "label": "@particle-academy/prism-mcp",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.4.0",
+            "href": "/packages/prism-mcp-ts"
+        },
+        {
+            "id": "prism-memory",
+            "label": "particle-academy/prism-memory",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.4.0",
+            "href": "/packages/prism-memory"
+        },
+        {
+            "id": "prism-memory-py",
+            "label": "prism-ai-memory",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "href": "/packages/prism-memory-py"
+        },
+        {
+            "id": "prism-memory-ts",
+            "label": "@particle-academy/prism-memory",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.0",
+            "href": "/packages/prism-memory-ts"
+        },
+        {
+            "id": "prism-opentelemetry",
+            "label": "particle-academy/prism-opentelemetry",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.7.0",
+            "href": "/packages/prism-opentelemetry"
+        },
+        {
+            "id": "prism-opentelemetry-py",
+            "label": "prism-ai-opentelemetry",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.4.0",
+            "href": "/packages/prism-opentelemetry-py"
+        },
+        {
+            "id": "prism-opentelemetry-ts",
+            "label": "@particle-academy/prism-opentelemetry",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.7.0",
+            "href": "/packages/prism-opentelemetry-ts"
+        },
+        {
+            "id": "prism-perplexity",
+            "label": "particle-academy/prism-perplexity",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.4.3",
+            "href": "/packages/prism-perplexity"
+        },
+        {
+            "id": "prism-perplexity-py",
+            "label": "prism-ai-perplexity",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.2.0",
+            "href": "/packages/prism-perplexity-py"
+        },
+        {
+            "id": "prism-perplexity-ts",
+            "label": "@particle-academy/prism-perplexity",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.0",
+            "href": "/packages/prism-perplexity-ts"
+        },
+        {
+            "id": "prism-py",
+            "label": "prism-ai-core",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.12.0",
+            "href": "/packages/prism-py"
+        },
+        {
+            "id": "prism-ts",
+            "label": "@particle-academy/prism",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.12.0",
+            "href": "/packages/prism-ts"
+        },
+        {
+            "id": "prism-workspace",
+            "label": "particle-academy/prism-workspace",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.3.0",
+            "href": "/packages/prism-workspace"
+        },
+        {
+            "id": "prism-workspace-py",
+            "label": "prism-ai-workspace",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "href": "/packages/prism-workspace-py"
+        },
+        {
+            "id": "prism-workspace-ts",
+            "label": "@particle-academy/prism-workspace",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.2.0",
+            "href": "/packages/prism-workspace-ts"
+        },
+        {
+            "id": "react-fancy",
+            "label": "react-fancy",
+            "group": "core",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "6.30.0",
+            "href": "/packages/react-fancy"
+        },
+        {
+            "id": "teachers-aid",
+            "label": "teachers-aid",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.3.0",
+            "href": "/packages/teachers-aid"
+        },
+        {
+            "id": "teachers-aid-ui",
+            "label": "teachers-aid-ui",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.1",
+            "href": "/packages/teachers-aid-ui"
+        }
+    ],
+    "links": [
+        {
+            "source": "agent-integrations",
+            "target": "fancy-artboard",
+            "kind": "peer"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-auto-common",
+            "kind": "runtime"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-catalog-js",
+            "kind": "dev"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-catalog-js",
+            "kind": "peer"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-cf-relay",
+            "kind": "dev"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-cf-relay",
+            "kind": "peer"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-cms-ui",
+            "kind": "dev"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-doc-commons",
+            "kind": "runtime"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-echarts",
+            "kind": "dev"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-echarts",
+            "kind": "peer"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-features-js",
+            "kind": "dev"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-features-js",
+            "kind": "peer"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-flow",
+            "kind": "dev"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-flow",
+            "kind": "peer"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-screens",
+            "kind": "dev"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-sheets",
+            "kind": "dev"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-sheets",
+            "kind": "peer"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-slides",
+            "kind": "dev"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-slides",
+            "kind": "peer"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-template",
+            "kind": "dev"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-template-ui",
+            "kind": "dev"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-template-ui",
+            "kind": "peer"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-whiteboard",
+            "kind": "dev"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "fancy-whiteboard",
+            "kind": "peer"
+        },
+        {
+            "source": "agent-integrations",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "charlotte",
+            "target": "fancy-cms",
+            "kind": "runtime"
+        },
+        {
+            "source": "charlotte",
+            "target": "prism",
+            "kind": "runtime"
+        },
+        {
+            "source": "charlotte",
+            "target": "prism-harness",
+            "kind": "runtime"
+        },
+        {
+            "source": "classroom",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "classroom",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "dark-slide",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "dark-slide-js",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-3d",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-3d",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-3d-babylon",
+            "target": "fancy-3d",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-3d-babylon",
+            "target": "fancy-3d",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-3d-babylon",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-3d-babylon",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-3d-three",
+            "target": "fancy-3d",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-3d-three",
+            "target": "fancy-3d",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-3d-three",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-3d-three",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-app-update",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-app-update",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-artboard",
+            "target": "fancy-screens",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-artboard",
+            "target": "fancy-screens",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-artboard",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-artboard",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-brand-icons",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-brand-icons",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-captcha-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-captcha-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-catalog-js",
+            "target": "fancy-features-js",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-catalog-js",
+            "target": "fancy-query",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-catalog-py",
+            "target": "fancy-features-py",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-chat-php",
+            "target": "prism",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-chat-php",
+            "target": "prism-graph",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-chat-php",
+            "target": "prism-harness",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-chat-ui",
+            "target": "fancy-chat-js",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-chat-ui",
+            "target": "fancy-chat-js",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-chat-ui",
+            "target": "fancy-echarts",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-chat-ui",
+            "target": "fancy-echarts",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-chat-ui",
+            "target": "prism-graph-ts",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-chat-ui",
+            "target": "prism-graph-ts",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-chat-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-chat-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-doc-commons",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-echarts",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-code",
+            "target": "fancy-file-commons",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-code",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-code",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-compliance-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-compliance-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-connector-core",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-devtools",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-devtools",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-diff",
+            "target": "fancy-auto-common",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-diff",
+            "target": "fancy-file-commons",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-diff",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-diff",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-docs",
+            "target": "fancy-echarts",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-docs",
+            "target": "fancy-echarts",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-docs",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-docs",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-expr",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-features-js",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-flow",
+            "target": "fancy-auto-common",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-flow",
+            "target": "fancy-cms-ui",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-flow",
+            "target": "fancy-cms-ui",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-flow",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-flow",
+            "target": "fancy-query",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-flow",
+            "target": "fancy-screens",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-flow",
+            "target": "fancy-screens",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-flow",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-flow",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-flow-mcp",
+            "target": "fancy-flow-php",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-flow-mcp-js",
+            "target": "agent-integrations",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-flow-mcp-js",
+            "target": "fancy-flow",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-flow-mcp-js",
+            "target": "fancy-flow",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-flow-php",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-flow-php",
+            "target": "prism",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-formula",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-formula",
+            "target": "holy-sheet",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-fun-lab-js",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-fun-lab-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-fun-lab-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-git-bitbucket-js",
+            "target": "fancy-git-js",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-git-bitbucket-js",
+            "target": "fancy-git-js",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-git-bitbucket-php",
+            "target": "fancy-git",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-git-github-js",
+            "target": "fancy-git-js",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-git-github-js",
+            "target": "fancy-git-js",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-git-github-php",
+            "target": "fancy-git",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-git-gitlab-js",
+            "target": "fancy-git-js",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-git-gitlab-js",
+            "target": "fancy-git-js",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-git-gitlab-php",
+            "target": "fancy-git",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-git-ui",
+            "target": "fancy-file-commons",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-git-ui",
+            "target": "fancy-file-commons",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-git-ui",
+            "target": "fancy-git-js",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-git-ui",
+            "target": "fancy-git-js",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-git-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-git-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-graph",
+            "target": "fancy-3d",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-graph",
+            "target": "fancy-3d-three",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-graph",
+            "target": "fancy-3d-three",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-graph",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-graph",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-grid",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-grid",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-heuristics-js",
+            "target": "fancy-auto-common",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-inertia",
+            "target": "fancy-app-update",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-inertia",
+            "target": "fancy-echarts",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-inertia",
+            "target": "fancy-echarts",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-inertia",
+            "target": "fancy-pwa",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-inertia",
+            "target": "fancy-pwa",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-inertia",
+            "target": "fancy-screens",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-inertia",
+            "target": "fancy-screens",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-inertia",
+            "target": "fancy-whats-new",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-inertia",
+            "target": "fancy-whats-new",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-inertia",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-inertia",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-mlm-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-mlm-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-passkeys-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-passkeys-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-pixel",
+            "target": "fancy-heuristics-js",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-pwa",
+            "target": "fancy-app-update",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-pwa",
+            "target": "fancy-app-update",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-pwa",
+            "target": "fancy-auto-common",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-pwa",
+            "target": "fancy-auto-common",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-pwa",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-pwa",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-qr",
+            "target": "fine-print",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-screens",
+            "target": "fancy-doc-commons",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-screens",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-screens",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-sheets",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-sheets",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-sign",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-sign",
+            "target": "fine-print",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-sign-ui",
+            "target": "fancy-doc-commons",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-sign-ui",
+            "target": "fancy-template",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-sign-ui",
+            "target": "fancy-template-ui",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-sign-ui",
+            "target": "fancy-template-ui",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-sign-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-sign-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-slides",
+            "target": "fancy-code",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-slides",
+            "target": "fancy-code",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-slides",
+            "target": "fancy-echarts",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-slides",
+            "target": "fancy-echarts",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-slides",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-slides",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-template",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-template",
+            "target": "fancy-expr",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-template",
+            "target": "fine-print",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-template-ui",
+            "target": "fancy-doc-commons",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-template-ui",
+            "target": "fancy-doc-commons",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-template-ui",
+            "target": "fancy-template",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-template-ui",
+            "target": "fancy-template",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-template-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-template-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-term-host",
+            "target": "fancy-pty",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-term-host",
+            "target": "fancy-pty",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-trading-js",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-trading-ui",
+            "target": "fancy-auto-common",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-trading-ui",
+            "target": "fancy-trading-js",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-trading-ui",
+            "target": "fancy-trading-js",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-trading-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-trading-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-walkthrough",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-walkthrough",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-whats-new",
+            "target": "fancy-app-update",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-whats-new",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-whats-new",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-whiteboard",
+            "target": "fancy-query",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-whiteboard",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-whiteboard",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fancy-x-files-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-x-files-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "fine-print",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "holy-sheet",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "job-board",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "job-board",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "laravel-catalog",
+            "target": "laravel-fms",
+            "kind": "runtime"
+        },
+        {
+            "source": "laravel-courses",
+            "target": "fancy-template",
+            "kind": "runtime"
+        },
+        {
+            "source": "laravel-courses",
+            "target": "fine-print",
+            "kind": "runtime"
+        },
+        {
+            "source": "laravel-fms",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "laravel-fun-lab",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "last-word",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "last-word-js",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "last-word-ui",
+            "target": "fancy-echarts",
+            "kind": "peer"
+        },
+        {
+            "source": "last-word-ui",
+            "target": "last-word-js",
+            "kind": "dev"
+        },
+        {
+            "source": "last-word-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "last-word-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        },
+        {
+            "source": "prism-browser",
+            "target": "prism",
+            "kind": "runtime"
+        },
+        {
+            "source": "prism-graph",
+            "target": "prism",
+            "kind": "dev"
+        },
+        {
+            "source": "prism-graph",
+            "target": "prism-harness",
+            "kind": "dev"
+        },
+        {
+            "source": "prism-graph-ts",
+            "target": "prism-mcp-server-ts",
+            "kind": "dev"
+        },
+        {
+            "source": "prism-harness",
+            "target": "prism",
+            "kind": "runtime"
+        },
+        {
+            "source": "prism-harness-py",
+            "target": "prism-py",
+            "kind": "dev"
+        },
+        {
+            "source": "prism-human-plus",
+            "target": "prism",
+            "kind": "runtime"
+        },
+        {
+            "source": "prism-mcp",
+            "target": "prism",
+            "kind": "runtime"
+        },
+        {
+            "source": "prism-mcp-server-ts",
+            "target": "prism-mcp-ts",
+            "kind": "runtime"
+        },
+        {
+            "source": "prism-memory",
+            "target": "prism",
+            "kind": "runtime"
+        },
+        {
+            "source": "prism-memory",
+            "target": "prism-harness",
+            "kind": "dev"
+        },
+        {
+            "source": "prism-opentelemetry",
+            "target": "prism",
+            "kind": "runtime"
+        },
+        {
+            "source": "prism-perplexity",
+            "target": "prism",
+            "kind": "runtime"
+        },
+        {
+            "source": "react-fancy",
+            "target": "fancy-file-commons",
+            "kind": "runtime"
+        },
+        {
+            "source": "teachers-aid",
+            "target": "prism",
+            "kind": "dev"
+        },
+        {
+            "source": "teachers-aid-ui",
+            "target": "react-fancy",
+            "kind": "dev"
+        },
+        {
+            "source": "teachers-aid-ui",
+            "target": "react-fancy",
+            "kind": "peer"
+        }
+    ]
+}

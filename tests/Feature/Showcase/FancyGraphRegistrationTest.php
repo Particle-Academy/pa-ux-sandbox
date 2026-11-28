@@ -7,8 +7,10 @@ use Tests\TestCase;
 uses(TestCase::class);
 
 /*
- * CC-fancy-0062: @particle-academy/fancy-graph is published on npm (0.2.1
- * since 2026-11-27, with the opt-in GraphViewControls overlay and its color).
+ * CC-fancy-0062: @particle-academy/fancy-graph is published on npm (0.3.0
+ * since 2026-11-27: the opt-in GraphViewControls overlay and its color, a 3D
+ * preset that changes in place, a fit that frames whole nodes, and the
+ * redesigned cosmos).
  * Registered in PLANNED on 2026-11-24 before it was built; it moves to META +
  * all() now that consumers can install it, joins the 3D feature (its 3D view
  * runs on fancy-3d-three), and gets a page per component with a live demo.
@@ -34,9 +36,11 @@ it('installs fancy-graph from npm, with the fancy-3d-three its 3D view needs', f
     $lock = json_decode((string) file_get_contents(base_path('package-lock.json')), true);
 
     // A sibling range, never a caret on a 0.x (RULES.md, inter-package ranges).
-    expect($manifest['dependencies']['@particle-academy/fancy-graph'] ?? null)->toBe('>=0.2.1 <2.0')
+    // 0.3.0 is the floor: 0.2.2 lets a 3D preset change in place, 0.2.3 fits a
+    // small graph whole, and 0.3.0 is the redesigned cosmos the 3D map uses.
+    expect($manifest['dependencies']['@particle-academy/fancy-graph'] ?? null)->toBe('>=0.3.0 <2.0')
         ->and($manifest['dependencies']['@particle-academy/fancy-3d-three'] ?? null)->toBe('>=0.3.0 <2.0')
-        ->and($lock['packages']['node_modules/@particle-academy/fancy-graph']['version'] ?? null)->toBe('0.2.1');
+        ->and($lock['packages']['node_modules/@particle-academy/fancy-graph']['version'] ?? null)->toBe('0.3.0');
 });
 
 it('serves the package page and both component pages', function (string $path) {
@@ -63,8 +67,8 @@ it('demos a 2D and a 3D view with more than one preset, from Fancy components', 
         ->toContain('<GraphView3D')
         ->toContain('"cosmos"')
         ->toContain('"layered"')
-        // fancy-graph 0.1.0 to 0.2.1 throw when a 3D preset is swapped in place.
-        ->toContain('key={preset}');
+        // 0.2.2 changes a 3D preset in place, so the remount workaround is gone.
+        ->not->toContain('key={preset}');
 
     expect($feature)->toContain('fancyGraphDemo')->toContain('fancyGraph3dDemo');
 

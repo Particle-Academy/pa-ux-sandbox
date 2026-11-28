@@ -3,7 +3,7 @@ import { clientOnly } from "@/lib/clientOnly";
 import FancyGraph2DDemo from "../../Packages/fancyGraphDemo";
 
 /**
- * /features/3d — fancy-graph: one knowledge graph, drawn flat on a 2D canvas or
+ * /features/3d — fancy-graph: the kit's dependency map, drawn flat on a 2D canvas or
  * in 3D on a fancy-3d-three Stage. The same demos the component pages run, so
  * the feature page and the docs can never show two different things.
  *

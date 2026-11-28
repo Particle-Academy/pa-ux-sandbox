@@ -77,7 +77,7 @@ export default function ThreeDFeature({ feature, versions }: FeaturePageProps) {
             <DemoFrame
                 label="A knowledge graph in 2D and 3D"
                 id="graph"
-                caption="fancy-graph draws plain JSON nodes and links. Pick a preset (clustered, network, radial, hierarchy) on the 2D canvas, then open the 3D tab for the same graph on a fancy-3d-three Stage as a cosmos, a network or layered planes. Click a node to select it and again to clear it, drag to orbit in 3D, and use the overlay in the corner to switch orbits and links."
+                caption="fancy-graph draws plain JSON nodes and links; here, this kit's own dependency map, one node per package and one link per published dependency between two of them. Pick a preset (clustered, network, radial, hierarchy) on the 2D canvas, then open the 3D tab for the same graph on a fancy-3d-three Stage as a cosmos, a network or layered planes. Type nodes by group or language, filter links to runtime, peer or dev, click a node to open its package, drag to orbit in 3D, and use the overlay in the corner to switch orbits and links."
             >
                 <GraphDemo />
             </DemoFrame>

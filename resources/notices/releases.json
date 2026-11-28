@@ -59,7 +59,7 @@
         "fancy-git-gitlab-php": "0.3.1",
         "fancy-git-js": "0.3.3",
         "fancy-git-ui": "0.5.0",
-        "fancy-graph": "0.2.1",
+        "fancy-graph": "0.3.0",
         "fancy-grid": "0.4.1",
         "fancy-heuristics": "0.8.0",
         "fancy-heuristics-js": "0.4.0",
@@ -128,9 +128,9 @@
         "prism-browser-ts": "0.3.0",
         "prism-graph": "0.4.0",
         "prism-graph-ts": "0.3.0",
-        "prism-harness": "0.26.9",
-        "prism-harness-py": "0.5.3",
-        "prism-harness-ts": "0.11.2",
+        "prism-harness": "0.26.10",
+        "prism-harness-py": "0.5.4",
+        "prism-harness-ts": "0.11.3",
         "prism-human-plus": "0.6.0",
         "prism-human-plus-py": "0.3.0",
         "prism-human-plus-ts": "0.5.0",
@@ -157,6 +157,54 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-11-28T00:05:43Z",
+            "first": false,
+            "summary": "A galactic core in every cosmos galaxy"
+        },
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.2.3",
+            "published_at": "2026-11-27T23:12:11Z",
+            "first": false,
+            "summary": "GraphLimits.fitMaxZoom: (default 2): the highest zoom an automatic 2D fit (first view, layout settling, fit(), Home)…"
+        },
+        {
+            "slug": "prism-harness",
+            "registry": "composer",
+            "version": "0.26.10",
+            "published_at": "2026-11-27T21:09:52Z",
+            "first": false,
+            "summary": "0.26 line"
+        },
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.2.2",
+            "published_at": "2026-11-27T20:58:21Z",
+            "first": false,
+            "summary": "A 3D view's preset can change in place"
+        },
+        {
+            "slug": "prism-harness-ts",
+            "registry": "npm",
+            "version": "0.11.3",
+            "published_at": "2026-11-27T20:13:32Z",
+            "first": false,
+            "summary": "0.11 line"
+        },
+        {
+            "slug": "prism-harness-py",
+            "registry": "pypi",
+            "version": "0.5.4",
+            "published_at": "2026-11-27T20:11:26Z",
+            "first": false,
+            "summary": "If a resumed run's pending step holds two tool calls with the same call id (an empty id counts), none of the step's…"
+        },
         {
             "slug": "fancy-graph",
             "registry": "npm",
@@ -7420,22 +7468,6 @@
             "published_at": "2026-09-29T02:44:29Z",
             "first": false,
             "summary": "WorkflowRun::cancel() and a first-class CANCELLED status"
-        },
-        {
-            "slug": "fancy-flow-py",
-            "registry": "pypi",
-            "version": "0.29.0",
-            "published_at": "2026-09-29T00:13:14Z",
-            "first": false,
-            "summary": "A fenced block whose string value carries a RAW control character is now repaired and read, and the failure message no…"
-        },
-        {
-            "slug": "fancy-flow-php",
-            "registry": "composer",
-            "version": "0.62.0",
-            "published_at": "2026-09-29T00:11:52Z",
-            "first": false,
-            "summary": "A fenced block whose string value carries a RAW control character is now repaired and read, and the failure message no…"
         }
     ]
 }

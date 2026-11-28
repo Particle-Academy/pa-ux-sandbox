@@ -58,7 +58,15 @@ php artisan tui:build        # compile fancy-tui ANSI frames -> resources/regist
 php artisan flow:build       # compile marketplace nodes    -> resources/registry/flow-nodes.json
 php artisan docs:snapshot    # freeze the docs for a kit cut -> resources/docs/{version}/
 php artisan notices:build    # release dates (registries) + one-line summaries (each repo's CHANGELOG.md) -> resources/notices/releases.json
+php artisan kit-graph:build  # first-party dependency map (published npm / Packagist / PyPI manifests) -> resources/registry/kit-graph.json
 ```
+
+`kit-graph:build` feeds the fancy-graph demos: one node per catalogue package,
+one link per runtime, peer or dev dependency between two of OUR packages, read
+from each package's latest published manifest (never a checkout). Nothing
+third-party appears. `KitGraphArtifactTest` fails when a catalogue package has
+no node or the app installs a newer version than the graph read, so rerun it
+after dogfooding a release.
 
 `notices:build` refuses to run with no sibling repos on disk, because a rebuild
 there would blank every summary. A repo that is not on disk (the prism-* family

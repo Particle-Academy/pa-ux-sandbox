@@ -9,8 +9,8 @@
         "dark-slide-js": "0.20.3",
         "dark-slide-py": "0.15.3",
         "docs-mcp": "0.3.0",
-        "fancy-3d": "0.5.0",
-        "fancy-3d-babylon": "0.2.1",
+        "fancy-3d": "0.6.0",
+        "fancy-3d-babylon": "0.3.0",
         "fancy-3d-three": "0.3.0",
         "fancy-app-update": "0.8.0",
         "fancy-artboard": "0.5.1",
@@ -59,7 +59,7 @@
         "fancy-git-gitlab-php": "0.3.1",
         "fancy-git-js": "0.3.3",
         "fancy-git-ui": "0.5.0",
-        "fancy-graph": "0.3.0",
+        "fancy-graph": "0.4.0",
         "fancy-grid": "0.4.1",
         "fancy-heuristics": "0.8.0",
         "fancy-heuristics-js": "0.4.0",
@@ -152,11 +152,43 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.30.0",
+        "react-fancy": "6.31.0",
         "teachers-aid": "0.3.0",
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.4.0",
+            "published_at": "2026-11-28T07:48:33Z",
+            "first": false,
+            "summary": "To keep 0.3.0's galaxy per node type, ask for it"
+        },
+        {
+            "slug": "fancy-3d-babylon",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-11-28T06:24:36Z",
+            "first": false,
+            "summary": "<SceneView scene={scene} /> renders a fancy-3d Scene on Babylon.js the way the DOM renderer shows it"
+        },
+        {
+            "slug": "fancy-3d",
+            "registry": "npm",
+            "version": "0.6.0",
+            "published_at": "2026-11-28T05:28:13Z",
+            "first": false,
+            "summary": "Theme, unit scale and camera framing are now defined once, in the core, for every renderer"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.31.0",
+            "published_at": "2026-11-28T03:15:46Z",
+            "first": false,
+            "summary": "MultiSwitch options take attributes, and every option has a stable handle"
+        },
         {
             "slug": "fancy-graph",
             "registry": "npm",
@@ -7444,30 +7476,6 @@
             "published_at": "2026-09-29T15:59:40Z",
             "first": true,
             "summary": "<Walkthrough>: JSON steps, a controlled step index (step + onStepChange, or uncontrolled with defaultStep), and…"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.28.1",
-            "published_at": "2026-09-29T03:48:06Z",
-            "first": false,
-            "summary": "contentEditableAdapter.replaceRange flattened the element, so InputTag could only ever insert ONE tag into a…"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.28.0",
-            "published_at": "2026-09-29T03:16:32Z",
-            "first": false,
-            "summary": "FileUpload's accept and multiple props were wired to nothing"
-        },
-        {
-            "slug": "fancy-flow-php",
-            "registry": "composer",
-            "version": "0.63.0",
-            "published_at": "2026-09-29T02:44:29Z",
-            "first": false,
-            "summary": "WorkflowRun::cancel() and a first-class CANCELLED status"
         }
     ]
 }

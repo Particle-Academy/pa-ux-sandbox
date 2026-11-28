@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use App\Support\FeatureSites;
 use App\Support\PackageRegistry;
 use Illuminate\Console\Command;
 use Illuminate\Http\Client\Pool;
@@ -26,6 +27,13 @@ use Illuminate\Support\Facades\Http;
  *   - PyPI `/pypi/<name>/json` `requires_dist`: no marker is `runtime`; an
  *     extra named dev/test/tests/testing/lint/docs is `dev`; any other extra is
  *     an optional install and is `peer`.
+ * Each node also carries `features` (the slugs of the Features that list it,
+ * from {@see FeatureSites}) and `releasedAt` (when the version read was
+ * published, from resources/notices/releases.json, or null when that file has
+ * no entry for it), and the artifact lists the Features by slug and name, so
+ * the 3D map can draw a constellation per Feature and a comet per recent
+ * release without a second hand-kept list.
+ *
  * A link points from the dependent (`source`) to its dependency (`target`).
  * Anything that is not ours (react, laravel, three, ...) is dropped: only Fancy
  * packages appear, as nodes or as links. A package published to two registries
@@ -43,7 +51,8 @@ final class BuildKitGraph extends Command
 {
     protected $signature = 'kit-graph:build
         {--output= : Write here instead of resources/registry/kit-graph.json}
-        {--only= : Comma-separated slugs to include (tests)}';
+        {--only= : Comma-separated slugs to include (tests)}
+        {--releases= : Read release dates from here instead of resources/notices/releases.json}';
 
     protected $description = 'Compile the first-party dependency map (from published npm / Packagist / PyPI manifests) into resources/registry/kit-graph.json for the fancy-graph demos.';
 
@@ -144,15 +153,28 @@ final class BuildKitGraph extends Command
             return self::FAILURE;
         }
 
+        $featuresOf = [];
+        $features = [];
+        foreach (FeatureSites::all() as $feature) {
+            $features[] = ['slug' => $feature['slug'], 'name' => $feature['name']];
+            foreach ($feature['memberSlugs'] as $member) {
+                $featuresOf[$member][] = $feature['slug'];
+            }
+        }
+        $released = $this->releaseDates();
+
         $nodes = [];
         foreach ($packages as $slug => $pkg) {
+            $version = $versions[$slug] ?? null;
             $nodes[] = [
                 'id' => $slug,
                 'label' => (string) ($pkg['name'] ?? $slug),
                 'group' => (string) ($pkg['group'] ?? 'other'),
                 'ecosystem' => (string) ($pkg['ecosystem'] ?? 'ts'),
                 'registry' => $registries[$slug] ?? null,
-                'version' => $versions[$slug] ?? null,
+                'version' => $version,
+                'releasedAt' => $version === null ? null : ($released["{$slug}@{$version}"] ?? null),
+                'features' => $featuresOf[$slug] ?? [],
                 'href' => "/packages/{$slug}",
             ];
         }
@@ -163,7 +185,7 @@ final class BuildKitGraph extends Command
 
         $path = $this->option('output') ?: resource_path('registry/kit-graph.json');
         File::ensureDirectoryExists(dirname($path));
-        File::put($path, json_encode(['nodes' => $nodes, 'links' => $links], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)."\n");
+        File::put($path, json_encode(['features' => $features, 'nodes' => $nodes, 'links' => $links], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)."\n");
 
         $kinds = array_count_values(array_column($links, 'kind'));
         ksort($kinds);
@@ -172,6 +194,27 @@ final class BuildKitGraph extends Command
         $this->line('Commit the artifact so the fancy-graph demos draw it.');
 
         return self::SUCCESS;
+    }
+
+    /**
+     * When each release was published, keyed `slug@version`, from the notices
+     * artifact. A missing or unreadable file gives none: a release date is
+     * decoration on the map, never a reason to fail the build.
+     *
+     * @return array<string, string>
+     */
+    private function releaseDates(): array
+    {
+        $path = $this->option('releases') ?: resource_path('notices/releases.json');
+        $json = File::exists($path) ? json_decode((string) File::get($path), true) : null;
+        $dates = [];
+        foreach ((array) ($json['releases'] ?? []) as $release) {
+            if (is_array($release) && is_string($release['slug'] ?? null) && is_string($release['version'] ?? null) && is_string($release['published_at'] ?? null)) {
+                $dates["{$release['slug']}@{$release['version']}"] ??= $release['published_at'];
+            }
+        }
+
+        return $dates;
     }
 
     /**

@@ -1,4 +1,70 @@
 {
+    "features": [
+        {
+            "slug": "human-plus",
+            "name": "Human+"
+        },
+        {
+            "slug": "ai",
+            "name": "AI"
+        },
+        {
+            "slug": "flow",
+            "name": "Flow"
+        },
+        {
+            "slug": "tui",
+            "name": "TUI"
+        },
+        {
+            "slug": "cms",
+            "name": "CMS"
+        },
+        {
+            "slug": "documents",
+            "name": "Documents"
+        },
+        {
+            "slug": "media",
+            "name": "Media"
+        },
+        {
+            "slug": "git",
+            "name": "Git"
+        },
+        {
+            "slug": "3d",
+            "name": "3D"
+        },
+        {
+            "slug": "ecommerce",
+            "name": "Ecommerce"
+        },
+        {
+            "slug": "gamification",
+            "name": "Gamification"
+        },
+        {
+            "slug": "compliance",
+            "name": "Compliance"
+        },
+        {
+            "slug": "heuristics",
+            "name": "Analytics & Heuristics"
+        },
+        {
+            "slug": "security",
+            "name": "Security"
+        },
+        {
+            "slug": "accessibility",
+            "name": "Accessibility"
+        },
+        {
+            "slug": "connectors",
+            "name": "Connectors"
+        }
+    ],
     "nodes": [
         {
             "id": "agent-integrations",
@@ -7,6 +73,11 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.68.0",
+            "releasedAt": "2026-11-24T23:48:44Z",
+            "features": [
+                "human-plus",
+                "ai"
+            ],
             "href": "/packages/agent-integrations"
         },
         {
@@ -16,6 +87,8 @@
             "ecosystem": "ts",
             "registry": null,
             "version": null,
+            "releasedAt": null,
+            "features": [],
             "href": "/packages/catalog-fms"
         },
         {
@@ -25,6 +98,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.9.3",
+            "releasedAt": "2026-11-23T05:52:38Z",
+            "features": [],
             "href": "/packages/change-council"
         },
         {
@@ -34,6 +109,11 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.4.0",
+            "releasedAt": "2026-11-15T09:58:33Z",
+            "features": [
+                "human-plus",
+                "cms"
+            ],
             "href": "/packages/charlotte"
         },
         {
@@ -43,6 +123,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.7.0",
+            "releasedAt": null,
+            "features": [],
             "href": "/packages/classroom"
         },
         {
@@ -52,6 +134,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.23.0",
+            "releasedAt": "2026-11-20T03:34:05Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/dark-slide"
         },
         {
@@ -61,6 +147,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.20.3",
+            "releasedAt": "2026-11-11T00:31:21Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/dark-slide-js"
         },
         {
@@ -70,6 +160,10 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.15.3",
+            "releasedAt": "2026-11-11T00:47:13Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/dark-slide-py"
         },
         {
@@ -79,6 +173,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.0",
+            "releasedAt": "2026-11-24T20:49:29Z",
+            "features": [],
             "href": "/packages/docs-mcp"
         },
         {
@@ -87,7 +183,11 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.5.0",
+            "version": "0.6.0",
+            "releasedAt": "2026-11-28T05:28:13Z",
+            "features": [
+                "3d"
+            ],
             "href": "/packages/fancy-3d"
         },
         {
@@ -96,7 +196,11 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.2.1",
+            "version": "0.3.0",
+            "releasedAt": "2026-11-28T06:24:36Z",
+            "features": [
+                "3d"
+            ],
             "href": "/packages/fancy-3d-babylon"
         },
         {
@@ -106,6 +210,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.0",
+            "releasedAt": "2026-11-26T06:50:15Z",
+            "features": [
+                "3d"
+            ],
             "href": "/packages/fancy-3d-three"
         },
         {
@@ -115,6 +223,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.8.0",
+            "releasedAt": "2026-11-12T06:23:22Z",
+            "features": [],
             "href": "/packages/fancy-app-update"
         },
         {
@@ -124,6 +234,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.1",
+            "releasedAt": "2026-11-14T01:27:36Z",
+            "features": [],
             "href": "/packages/fancy-artboard"
         },
         {
@@ -133,6 +245,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
+            "releasedAt": null,
+            "features": [
+                "human-plus"
+            ],
             "href": "/packages/fancy-auto-common"
         },
         {
@@ -142,6 +258,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.4.0",
+            "releasedAt": "2026-10-21T18:08:14Z",
+            "features": [],
             "href": "/packages/fancy-brand-icons"
         },
         {
@@ -151,6 +269,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.1.0",
+            "releasedAt": "2026-11-05T19:25:04Z",
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-captcha"
         },
         {
@@ -160,6 +282,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.1",
+            "releasedAt": "2026-11-06T03:30:23Z",
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-captcha-ui"
         },
         {
@@ -169,6 +295,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.6.1",
+            "releasedAt": null,
+            "features": [
+                "ecommerce"
+            ],
             "href": "/packages/fancy-catalog-js"
         },
         {
@@ -178,6 +308,8 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.2.0",
+            "releasedAt": null,
+            "features": [],
             "href": "/packages/fancy-catalog-py"
         },
         {
@@ -187,6 +319,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
+            "releasedAt": null,
+            "features": [
+                "human-plus"
+            ],
             "href": "/packages/fancy-cf-relay"
         },
         {
@@ -196,6 +332,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.1",
+            "releasedAt": "2026-11-25T04:27:26Z",
+            "features": [],
             "href": "/packages/fancy-chat-js"
         },
         {
@@ -205,6 +343,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.5.0",
+            "releasedAt": "2026-11-25T03:58:38Z",
+            "features": [],
             "href": "/packages/fancy-chat-php"
         },
         {
@@ -214,6 +354,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.2",
+            "releasedAt": "2026-11-25T23:58:53Z",
+            "features": [
+                "ai"
+            ],
             "href": "/packages/fancy-chat-ui"
         },
         {
@@ -223,6 +367,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.9.1",
+            "releasedAt": "2026-11-16T05:34:20Z",
+            "features": [],
             "href": "/packages/fancy-cli"
         },
         {
@@ -232,6 +378,11 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.9.1",
+            "releasedAt": "2026-11-13T18:14:09Z",
+            "features": [
+                "human-plus",
+                "cms"
+            ],
             "href": "/packages/fancy-cms"
         },
         {
@@ -241,6 +392,11 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.14.1",
+            "releasedAt": "2026-11-13T19:56:17Z",
+            "features": [
+                "human-plus",
+                "cms"
+            ],
             "href": "/packages/fancy-cms-ui"
         },
         {
@@ -250,6 +406,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.17.2",
+            "releasedAt": "2026-11-17T04:46:39Z",
+            "features": [
+                "media"
+            ],
             "href": "/packages/fancy-code"
         },
         {
@@ -259,6 +419,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.1.2",
+            "releasedAt": "2026-11-07T20:10:32Z",
+            "features": [
+                "compliance"
+            ],
             "href": "/packages/fancy-compliance"
         },
         {
@@ -268,6 +432,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.4.0",
+            "releasedAt": "2026-11-12T16:01:52Z",
+            "features": [
+                "compliance"
+            ],
             "href": "/packages/fancy-compliance-ui"
         },
         {
@@ -277,6 +445,8 @@
             "ecosystem": "polyglot",
             "registry": "npm",
             "version": "0.64.0",
+            "releasedAt": "2026-11-25T01:55:02Z",
+            "features": [],
             "href": "/packages/fancy-conformance"
         },
         {
@@ -286,6 +456,10 @@
             "ecosystem": "polyglot",
             "registry": "npm",
             "version": "0.17.0",
+            "releasedAt": "2026-11-27T19:12:36Z",
+            "features": [
+                "connectors"
+            ],
             "href": "/packages/fancy-connector-core"
         },
         {
@@ -295,6 +469,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.1.1",
+            "releasedAt": "2026-11-01T19:01:04Z",
+            "features": [
+                "human-plus"
+            ],
             "href": "/packages/fancy-devtools"
         },
         {
@@ -304,6 +482,11 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.6.0",
+            "releasedAt": "2026-11-14T01:09:40Z",
+            "features": [
+                "human-plus",
+                "ai"
+            ],
             "href": "/packages/fancy-diff"
         },
         {
@@ -313,6 +496,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.4.0",
+            "releasedAt": null,
+            "features": [
+                "documents"
+            ],
             "href": "/packages/fancy-doc-commons"
         },
         {
@@ -322,6 +509,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.4.0",
+            "releasedAt": "2026-11-04T19:56:42Z",
+            "features": [],
             "href": "/packages/fancy-docs"
         },
         {
@@ -331,6 +520,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "6.3.0",
+            "releasedAt": "2026-11-12T02:25:42Z",
+            "features": [],
             "href": "/packages/fancy-echarts"
         },
         {
@@ -340,6 +531,8 @@
             "ecosystem": "polyglot",
             "registry": "npm",
             "version": "0.2.0",
+            "releasedAt": "2026-10-27T07:33:29Z",
+            "features": [],
             "href": "/packages/fancy-expr"
         },
         {
@@ -349,6 +542,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
+            "releasedAt": null,
+            "features": [
+                "ecommerce"
+            ],
             "href": "/packages/fancy-features-js"
         },
         {
@@ -358,6 +555,8 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.2.0",
+            "releasedAt": null,
+            "features": [],
             "href": "/packages/fancy-features-py"
         },
         {
@@ -367,6 +566,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
+            "releasedAt": "2026-11-02T06:28:36Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/fancy-file-commons"
         },
         {
@@ -376,6 +579,11 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.85.1",
+            "releasedAt": "2026-11-26T18:11:42Z",
+            "features": [
+                "flow",
+                "connectors"
+            ],
             "href": "/packages/fancy-flow"
         },
         {
@@ -385,6 +593,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.6.0",
+            "releasedAt": "2026-11-04T22:06:13Z",
+            "features": [
+                "flow"
+            ],
             "href": "/packages/fancy-flow-mcp"
         },
         {
@@ -394,6 +606,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
+            "releasedAt": null,
+            "features": [],
             "href": "/packages/fancy-flow-mcp-js"
         },
         {
@@ -403,6 +617,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.67.0",
+            "releasedAt": "2026-11-27T01:39:17Z",
+            "features": [
+                "flow"
+            ],
             "href": "/packages/fancy-flow-php"
         },
         {
@@ -412,6 +630,10 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.30.3",
+            "releasedAt": "2026-11-26T18:08:35Z",
+            "features": [
+                "flow"
+            ],
             "href": "/packages/fancy-flow-py"
         },
         {
@@ -421,6 +643,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.1.0",
+            "releasedAt": "2026-10-29T07:42:47Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/fancy-formula"
         },
         {
@@ -430,6 +656,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.1.1",
+            "releasedAt": "2026-11-17T09:33:48Z",
+            "features": [],
             "href": "/packages/fancy-fun-lab-js"
         },
         {
@@ -439,6 +667,8 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.1.1",
+            "releasedAt": "2026-11-17T09:32:04Z",
+            "features": [],
             "href": "/packages/fancy-fun-lab-py"
         },
         {
@@ -448,6 +678,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
+            "releasedAt": "2026-11-14T02:32:57Z",
+            "features": [
+                "gamification"
+            ],
             "href": "/packages/fancy-fun-lab-ui"
         },
         {
@@ -457,6 +691,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.4.1",
+            "releasedAt": "2026-11-03T19:02:12Z",
+            "features": [
+                "git"
+            ],
             "href": "/packages/fancy-git"
         },
         {
@@ -466,6 +704,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.0",
+            "releasedAt": "2026-11-19T08:19:30Z",
+            "features": [
+                "git"
+            ],
             "href": "/packages/fancy-git-bitbucket-js"
         },
         {
@@ -475,6 +717,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.3.0",
+            "releasedAt": "2026-11-19T07:59:25Z",
+            "features": [
+                "git"
+            ],
             "href": "/packages/fancy-git-bitbucket-php"
         },
         {
@@ -484,6 +730,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.4.0",
+            "releasedAt": "2026-11-19T08:13:08Z",
+            "features": [
+                "git"
+            ],
             "href": "/packages/fancy-git-github-js"
         },
         {
@@ -493,6 +743,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.4.0",
+            "releasedAt": "2026-11-19T07:59:24Z",
+            "features": [
+                "git"
+            ],
             "href": "/packages/fancy-git-github-php"
         },
         {
@@ -502,6 +756,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.2",
+            "releasedAt": "2026-11-19T08:15:47Z",
+            "features": [
+                "git"
+            ],
             "href": "/packages/fancy-git-gitlab-js"
         },
         {
@@ -511,6 +769,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.3.1",
+            "releasedAt": "2026-11-19T07:59:24Z",
+            "features": [
+                "git"
+            ],
             "href": "/packages/fancy-git-gitlab-php"
         },
         {
@@ -520,6 +782,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.3",
+            "releasedAt": "2026-11-03T19:28:39Z",
+            "features": [
+                "git"
+            ],
             "href": "/packages/fancy-git-js"
         },
         {
@@ -529,6 +795,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
+            "releasedAt": null,
+            "features": [
+                "git"
+            ],
             "href": "/packages/fancy-git-ui"
         },
         {
@@ -537,7 +807,12 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.0",
+            "version": "0.4.0",
+            "releasedAt": "2026-11-28T07:48:33Z",
+            "features": [
+                "ai",
+                "3d"
+            ],
             "href": "/packages/fancy-graph"
         },
         {
@@ -547,6 +822,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.4.1",
+            "releasedAt": "2026-11-04T21:22:11Z",
+            "features": [],
             "href": "/packages/fancy-grid"
         },
         {
@@ -556,6 +833,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.8.0",
+            "releasedAt": "2026-11-19T18:30:11Z",
+            "features": [
+                "heuristics"
+            ],
             "href": "/packages/fancy-heuristics"
         },
         {
@@ -565,6 +846,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.4.0",
+            "releasedAt": "2026-11-08T21:43:13Z",
+            "features": [
+                "heuristics"
+            ],
             "href": "/packages/fancy-heuristics-js"
         },
         {
@@ -574,6 +859,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
+            "releasedAt": "2026-11-25T02:16:38Z",
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-http-errors"
         },
         {
@@ -583,6 +872,10 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.2.0",
+            "releasedAt": "2026-11-25T02:14:00Z",
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-http-guard-py"
         },
         {
@@ -592,6 +885,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.16.0",
+            "releasedAt": "2026-11-12T15:58:20Z",
+            "features": [],
             "href": "/packages/fancy-inertia"
         },
         {
@@ -601,6 +896,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.2.0",
+            "releasedAt": "2026-11-20T08:32:21Z",
+            "features": [],
             "href": "/packages/fancy-live"
         },
         {
@@ -610,6 +907,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.1",
+            "releasedAt": null,
+            "features": [],
             "href": "/packages/fancy-map"
         },
         {
@@ -619,6 +918,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.6.0",
+            "releasedAt": "2026-11-20T08:32:20Z",
+            "features": [
+                "ecommerce"
+            ],
             "href": "/packages/fancy-mlm"
         },
         {
@@ -628,6 +931,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
+            "releasedAt": "2026-11-05T02:37:11Z",
+            "features": [
+                "ecommerce"
+            ],
             "href": "/packages/fancy-mlm-js"
         },
         {
@@ -637,6 +944,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
+            "releasedAt": "2026-11-14T01:34:36Z",
+            "features": [
+                "ecommerce"
+            ],
             "href": "/packages/fancy-mlm-ui"
         },
         {
@@ -646,6 +957,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.0",
+            "releasedAt": "2026-11-14T01:31:03Z",
+            "features": [],
             "href": "/packages/fancy-motion"
         },
         {
@@ -655,6 +968,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.4.0",
+            "releasedAt": "2026-11-19T18:30:11Z",
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-passkeys"
         },
         {
@@ -664,6 +981,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.0",
+            "releasedAt": "2026-11-13T21:13:34Z",
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-passkeys-js"
         },
         {
@@ -673,6 +994,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.2",
+            "releasedAt": "2026-11-19T23:12:10Z",
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-passkeys-ui"
         },
         {
@@ -682,6 +1007,11 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
+            "releasedAt": "2026-11-18T06:43:40Z",
+            "features": [
+                "human-plus",
+                "heuristics"
+            ],
             "href": "/packages/fancy-pixel"
         },
         {
@@ -691,6 +1021,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
+            "releasedAt": "2026-11-03T20:04:01Z",
+            "features": [],
             "href": "/packages/fancy-pty"
         },
         {
@@ -700,6 +1032,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
+            "releasedAt": null,
+            "features": [],
             "href": "/packages/fancy-pwa"
         },
         {
@@ -709,6 +1043,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.1.0",
+            "releasedAt": "2026-11-05T02:56:39Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/fancy-qr"
         },
         {
@@ -718,6 +1056,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.10.0",
+            "releasedAt": "2026-11-14T21:00:26Z",
+            "features": [],
             "href": "/packages/fancy-query"
         },
         {
@@ -727,6 +1067,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.1.0",
+            "releasedAt": "2026-11-25T03:26:13Z",
+            "features": [],
             "href": "/packages/fancy-schema-php"
         },
         {
@@ -736,6 +1078,11 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.7.1",
+            "releasedAt": null,
+            "features": [
+                "human-plus",
+                "ai"
+            ],
             "href": "/packages/fancy-screens"
         },
         {
@@ -745,6 +1092,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.7.0",
+            "releasedAt": "2026-11-20T08:32:20Z",
+            "features": [],
             "href": "/packages/fancy-seo"
         },
         {
@@ -754,6 +1103,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.1.0",
+            "releasedAt": "2026-11-18T16:49:54Z",
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-service-token"
         },
         {
@@ -763,6 +1116,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
+            "releasedAt": "2026-11-18T21:38:36Z",
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-service-token-js"
         },
         {
@@ -772,6 +1129,10 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.2.0",
+            "releasedAt": "2026-11-18T21:40:27Z",
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-service-token-py"
         },
         {
@@ -781,6 +1142,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.14.0",
+            "releasedAt": "2026-11-14T01:06:02Z",
+            "features": [],
             "href": "/packages/fancy-sheets"
         },
         {
@@ -790,6 +1153,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.7.1",
+            "releasedAt": "2026-11-19T23:21:25Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/fancy-sign"
         },
         {
@@ -799,6 +1166,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.6.0",
+            "releasedAt": "2026-11-19T21:31:49Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/fancy-sign-ui"
         },
         {
@@ -808,6 +1179,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.25.2",
+            "releasedAt": "2026-11-14T01:16:03Z",
+            "features": [],
             "href": "/packages/fancy-slides"
         },
         {
@@ -817,6 +1190,8 @@
             "ecosystem": "php",
             "registry": null,
             "version": null,
+            "releasedAt": null,
+            "features": [],
             "href": "/packages/fancy-starter-kit"
         },
         {
@@ -826,6 +1201,10 @@
             "ecosystem": "polyglot",
             "registry": "npm",
             "version": "0.5.0",
+            "releasedAt": "2026-11-18T04:12:29Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/fancy-template"
         },
         {
@@ -835,6 +1214,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.1.0",
+            "releasedAt": "2026-11-18T16:35:48Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/fancy-template-ui"
         },
         {
@@ -844,6 +1227,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.8.1",
+            "releasedAt": "2026-10-30T14:43:12Z",
+            "features": [],
             "href": "/packages/fancy-term"
         },
         {
@@ -853,6 +1238,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.13.0",
+            "releasedAt": "2026-11-03T21:26:41Z",
+            "features": [],
             "href": "/packages/fancy-term-host"
         },
         {
@@ -862,6 +1249,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.1",
+            "releasedAt": null,
+            "features": [],
             "href": "/packages/fancy-trading-js"
         },
         {
@@ -871,6 +1260,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.1.1",
+            "releasedAt": "2026-11-14T03:55:17Z",
+            "features": [],
             "href": "/packages/fancy-trading-ui"
         },
         {
@@ -880,6 +1271,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.11.0",
+            "releasedAt": null,
+            "features": [
+                "tui"
+            ],
             "href": "/packages/fancy-tui"
         },
         {
@@ -889,6 +1284,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.4.1",
+            "releasedAt": "2026-11-01T19:12:47Z",
+            "features": [],
             "href": "/packages/fancy-walkthrough"
         },
         {
@@ -898,6 +1295,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.1.1",
+            "releasedAt": "2026-11-01T18:46:53Z",
+            "features": [],
             "href": "/packages/fancy-whats-new"
         },
         {
@@ -907,6 +1306,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.2",
+            "releasedAt": "2026-11-14T01:23:24Z",
+            "features": [],
             "href": "/packages/fancy-whiteboard"
         },
         {
@@ -916,6 +1317,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
+            "releasedAt": "2026-11-15T10:03:48Z",
+            "features": [],
             "href": "/packages/fancy-ws"
         },
         {
@@ -925,6 +1328,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.3.0",
+            "releasedAt": "2026-11-19T18:30:12Z",
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-x-files"
         },
         {
@@ -934,6 +1341,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
+            "releasedAt": null,
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-x-files-js"
         },
         {
@@ -943,6 +1354,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.1",
+            "releasedAt": "2026-11-14T01:20:14Z",
+            "features": [
+                "security"
+            ],
             "href": "/packages/fancy-x-files-ui"
         },
         {
@@ -952,6 +1367,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.8.0",
+            "releasedAt": "2026-11-17T22:59:14Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/fine-print"
         },
         {
@@ -961,6 +1380,10 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.1.0",
+            "releasedAt": "2026-11-07T18:32:00Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/fine-print-py"
         },
         {
@@ -970,6 +1393,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "2.15.1",
+            "releasedAt": "2026-11-20T13:36:18Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/holy-sheet"
         },
         {
@@ -979,6 +1406,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "2.15.0",
+            "releasedAt": "2026-11-20T15:08:24Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/holy-sheet-js"
         },
         {
@@ -988,6 +1419,10 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.14.1",
+            "releasedAt": "2026-11-21T23:17:16Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/holy-sheet-py"
         },
         {
@@ -997,6 +1432,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.1",
+            "releasedAt": "2026-11-19T19:52:53Z",
+            "features": [],
             "href": "/packages/job-board"
         },
         {
@@ -1006,6 +1443,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.13.0",
+            "releasedAt": null,
+            "features": [
+                "ecommerce"
+            ],
             "href": "/packages/laravel-catalog"
         },
         {
@@ -1015,6 +1456,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.5.0",
+            "releasedAt": "2026-11-20T08:32:18Z",
+            "features": [],
             "href": "/packages/laravel-courses"
         },
         {
@@ -1024,6 +1467,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.12.0",
+            "releasedAt": null,
+            "features": [
+                "ecommerce"
+            ],
             "href": "/packages/laravel-fms"
         },
         {
@@ -1033,6 +1480,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.9.0",
+            "releasedAt": "2026-11-19T18:30:11Z",
+            "features": [
+                "gamification"
+            ],
             "href": "/packages/laravel-fun-lab"
         },
         {
@@ -1042,6 +1493,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.6.0",
+            "releasedAt": "2026-11-20T03:34:09Z",
+            "features": [],
             "href": "/packages/laravel-jobs"
         },
         {
@@ -1051,6 +1504,10 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.21.0",
+            "releasedAt": "2026-11-14T19:29:28Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/last-word"
         },
         {
@@ -1060,6 +1517,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.17.0",
+            "releasedAt": "2026-11-14T21:26:57Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/last-word-js"
         },
         {
@@ -1069,6 +1530,10 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.12.2",
+            "releasedAt": "2026-11-11T00:51:25Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/last-word-py"
         },
         {
@@ -1078,6 +1543,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.7.0",
+            "releasedAt": "2026-11-22T02:55:26Z",
+            "features": [
+                "documents"
+            ],
             "href": "/packages/last-word-ui"
         },
         {
@@ -1087,6 +1556,10 @@
             "ecosystem": "polyglot",
             "registry": "npm",
             "version": "0.4.0",
+            "releasedAt": "2026-11-24T20:54:26Z",
+            "features": [
+                "human-plus"
+            ],
             "href": "/packages/mcp-relay-client"
         },
         {
@@ -1096,6 +1569,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.155.1",
+            "releasedAt": "2026-11-27T13:34:26Z",
+            "features": [],
             "href": "/packages/prism"
         },
         {
@@ -1105,6 +1580,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.2.0",
+            "releasedAt": "2026-11-26T01:18:06Z",
+            "features": [],
             "href": "/packages/prism-acp"
         },
         {
@@ -1114,6 +1591,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.49.0",
+            "releasedAt": "2026-11-27T18:15:42Z",
+            "features": [],
             "href": "/packages/prism-acp-ts"
         },
         {
@@ -1123,6 +1602,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.4.2",
+            "releasedAt": "2026-11-18T03:23:32Z",
+            "features": [],
             "href": "/packages/prism-browser"
         },
         {
@@ -1132,6 +1613,8 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.2.0",
+            "releasedAt": "2026-11-06T20:16:45Z",
+            "features": [],
             "href": "/packages/prism-browser-py"
         },
         {
@@ -1141,6 +1624,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.0",
+            "releasedAt": "2026-11-06T20:11:01Z",
+            "features": [],
             "href": "/packages/prism-browser-ts"
         },
         {
@@ -1150,6 +1635,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.4.0",
+            "releasedAt": "2026-11-16T16:13:54Z",
+            "features": [],
             "href": "/packages/prism-graph"
         },
         {
@@ -1159,6 +1646,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.0",
+            "releasedAt": "2026-11-16T16:22:48Z",
+            "features": [],
             "href": "/packages/prism-graph-ts"
         },
         {
@@ -1168,6 +1657,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.26.10",
+            "releasedAt": "2026-11-27T21:09:52Z",
+            "features": [],
             "href": "/packages/prism-harness"
         },
         {
@@ -1177,6 +1668,8 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.5.4",
+            "releasedAt": "2026-11-27T20:11:26Z",
+            "features": [],
             "href": "/packages/prism-harness-py"
         },
         {
@@ -1186,6 +1679,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.11.3",
+            "releasedAt": "2026-11-27T20:13:32Z",
+            "features": [],
             "href": "/packages/prism-harness-ts"
         },
         {
@@ -1195,6 +1690,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.6.0",
+            "releasedAt": "2026-11-06T19:55:47Z",
+            "features": [],
             "href": "/packages/prism-human-plus"
         },
         {
@@ -1204,6 +1701,8 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.3.0",
+            "releasedAt": "2026-11-06T20:06:25Z",
+            "features": [],
             "href": "/packages/prism-human-plus-py"
         },
         {
@@ -1213,6 +1712,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
+            "releasedAt": "2026-11-06T20:03:14Z",
+            "features": [],
             "href": "/packages/prism-human-plus-ts"
         },
         {
@@ -1222,6 +1723,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.3.0",
+            "releasedAt": "2026-11-05T22:32:13Z",
+            "features": [],
             "href": "/packages/prism-mcp"
         },
         {
@@ -1231,6 +1734,8 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.3.0",
+            "releasedAt": "2026-11-05T22:42:40Z",
+            "features": [],
             "href": "/packages/prism-mcp-py"
         },
         {
@@ -1240,6 +1745,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.7.0",
+            "releasedAt": "2026-11-15T00:26:40Z",
+            "features": [],
             "href": "/packages/prism-mcp-server-ts"
         },
         {
@@ -1249,6 +1756,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.4.0",
+            "releasedAt": "2026-11-05T22:38:44Z",
+            "features": [],
             "href": "/packages/prism-mcp-ts"
         },
         {
@@ -1258,6 +1767,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.4.0",
+            "releasedAt": "2026-11-01T20:32:31Z",
+            "features": [],
             "href": "/packages/prism-memory"
         },
         {
@@ -1267,6 +1778,8 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.1.0",
+            "releasedAt": null,
+            "features": [],
             "href": "/packages/prism-memory-py"
         },
         {
@@ -1276,6 +1789,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
+            "releasedAt": "2026-10-07T19:16:45Z",
+            "features": [],
             "href": "/packages/prism-memory-ts"
         },
         {
@@ -1285,6 +1800,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.7.0",
+            "releasedAt": "2026-11-26T01:24:40Z",
+            "features": [],
             "href": "/packages/prism-opentelemetry"
         },
         {
@@ -1294,6 +1811,8 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.4.0",
+            "releasedAt": "2026-11-26T09:38:35Z",
+            "features": [],
             "href": "/packages/prism-opentelemetry-py"
         },
         {
@@ -1303,6 +1822,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.7.0",
+            "releasedAt": "2026-11-26T09:37:04Z",
+            "features": [],
             "href": "/packages/prism-opentelemetry-ts"
         },
         {
@@ -1312,6 +1833,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.4.3",
+            "releasedAt": "2026-11-23T04:19:34Z",
+            "features": [],
             "href": "/packages/prism-perplexity"
         },
         {
@@ -1321,6 +1844,8 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.2.0",
+            "releasedAt": "2026-11-05T02:03:46Z",
+            "features": [],
             "href": "/packages/prism-perplexity-py"
         },
         {
@@ -1330,6 +1855,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.0",
+            "releasedAt": "2026-11-05T02:00:33Z",
+            "features": [],
             "href": "/packages/prism-perplexity-ts"
         },
         {
@@ -1339,6 +1866,8 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.12.0",
+            "releasedAt": "2026-11-26T09:26:06Z",
+            "features": [],
             "href": "/packages/prism-py"
         },
         {
@@ -1348,6 +1877,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.12.0",
+            "releasedAt": "2026-11-26T09:24:05Z",
+            "features": [],
             "href": "/packages/prism-ts"
         },
         {
@@ -1357,6 +1888,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.3.0",
+            "releasedAt": "2026-10-25T22:05:58Z",
+            "features": [],
             "href": "/packages/prism-workspace"
         },
         {
@@ -1366,6 +1899,8 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.1.0",
+            "releasedAt": null,
+            "features": [],
             "href": "/packages/prism-workspace-py"
         },
         {
@@ -1375,6 +1910,8 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
+            "releasedAt": "2026-10-07T19:20:12Z",
+            "features": [],
             "href": "/packages/prism-workspace-ts"
         },
         {
@@ -1383,7 +1920,12 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "6.30.0",
+            "version": "6.31.0",
+            "releasedAt": "2026-11-28T03:15:46Z",
+            "features": [
+                "media",
+                "accessibility"
+            ],
             "href": "/packages/react-fancy"
         },
         {
@@ -1393,6 +1935,8 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.3.0",
+            "releasedAt": "2026-10-25T03:48:39Z",
+            "features": [],
             "href": "/packages/teachers-aid"
         },
         {
@@ -1402,6 +1946,10 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.1",
+            "releasedAt": "2026-11-14T02:36:58Z",
+            "features": [
+                "ai"
+            ],
             "href": "/packages/teachers-aid-ui"
         }
     ],

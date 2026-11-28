@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\FeatureSites;
 use App\Support\PackageRegistry;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
@@ -99,6 +100,46 @@ it('links our packages from their published manifests, typed runtime, peer or de
         ->and($node['fancy-graph']['group'])->toBe(PackageRegistry::findAny('fancy-graph')['group'])
         ->and($node['fancy-graph']['href'])->toBe('/packages/fancy-graph')
         ->and($node['fancy-graph']['label'])->toBe(PackageRegistry::findAny('fancy-graph')['name']);
+});
+
+it('names the Features each package belongs to, and when the version it read was released', function () {
+    $releases = storage_path('framework/testing/kit-graph-releases-'.uniqid().'.json');
+    File::ensureDirectoryExists(dirname($releases));
+    File::put($releases, json_encode(['releases' => [
+        ['slug' => 'fancy-graph', 'registry' => 'npm', 'version' => '0.4.0', 'published_at' => '2026-11-28T09:00:00Z'],
+        ['slug' => 'fancy-graph', 'registry' => 'npm', 'version' => '0.3.0', 'published_at' => '2026-11-28T00:05:43Z'],
+    ]]));
+
+    Http::preventStrayRequests();
+    Http::fake([
+        'registry.npmjs.org/@particle-academy%2Ffancy-graph/latest' => Http::response(['version' => '0.4.0']),
+        'registry.npmjs.org/@particle-academy%2Freact-fancy/latest' => Http::response(['version' => '6.30.0']),
+    ]);
+    $out = storage_path('framework/testing/kit-graph-'.uniqid().'.json');
+    $this->artisan('kit-graph:build', ['--output' => $out, '--only' => 'fancy-graph,react-fancy', '--releases' => $releases])->assertSuccessful();
+    $graph = json_decode((string) File::get($out), true);
+    $node = collect($graph['nodes'])->keyBy('id');
+
+    expect($node['fancy-graph']['releasedAt'])->toBe('2026-11-28T09:00:00Z')
+        // No entry for the version read: no date, never a guessed one.
+        ->and($node['react-fancy']['releasedAt'])->toBeNull()
+        ->and($node['fancy-graph']['features'])->toContain('ai')->toContain('3d')
+        ->and(array_column($graph['features'], 'slug'))->toBe(FeatureSites::slugs());
+});
+
+it('commits the Features of every package as FeatureSites lists them', function () {
+    $graph = kitGraphArtifact();
+    $expected = [];
+    foreach (FeatureSites::all() as $feature) {
+        foreach ($feature['memberSlugs'] as $member) {
+            $expected[$member][] = $feature['slug'];
+        }
+    }
+
+    expect(array_column($graph['features'], 'slug'))->toBe(FeatureSites::slugs(), 'Run `php artisan kit-graph:build` and commit it.');
+    foreach ($graph['nodes'] as $node) {
+        expect($node['features'])->toBe($expected[$node['id']] ?? [], "{$node['id']}: run `php artisan kit-graph:build` and commit it.");
+    }
 });
 
 it('reads PyPI requirements, and an extra as an optional (peer) or dev dependency', function () {

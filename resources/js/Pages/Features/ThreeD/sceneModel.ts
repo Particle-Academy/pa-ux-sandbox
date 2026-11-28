@@ -64,6 +64,19 @@ export function moveNode(scene: Scene, id: string, x: number, y: number): Scene 
     };
 }
 
+/** A node with no `size` takes the same box fancy-3d's core gives it. */
+const DEFAULT_BOX = { w: 240, h: 150 };
+
+/**
+ * The box a node occupies, from its Scene `size`. The DOM view sizes each node
+ * with this, so it lays out exactly the boxes the WebGL renderers place, instead
+ * of a CSS width plus whatever height its content happens to take.
+ */
+export function nodeBox(node: Pick<SceneNode, "size">): { width: number; height: number } {
+    const { w, h } = node.size ?? DEFAULT_BOX;
+    return { width: w, height: h };
+}
+
 /** Pixels in the 2D scene per world unit in the 3D one. */
 export const PX_PER_UNIT = 110;
 
@@ -76,7 +89,7 @@ export type WorldPlacement = { id: string; x: number; y: number; z: number; widt
  */
 export function toWorld(scene: Scene, eyeHeight = 1.5): WorldPlacement[] {
     if (scene.nodes.length === 0) return [];
-    const size = (n: SceneNode) => n.size ?? { w: 240, h: 150 };
+    const size = (n: SceneNode) => n.size ?? DEFAULT_BOX;
     const left = Math.min(...scene.nodes.map((n) => n.position.x));
     const right = Math.max(...scene.nodes.map((n) => n.position.x + size(n).w));
     const top = Math.min(...scene.nodes.map((n) => n.position.y));

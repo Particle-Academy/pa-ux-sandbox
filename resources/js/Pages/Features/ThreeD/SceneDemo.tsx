@@ -7,6 +7,7 @@ import type { EngineSceneProps } from "./engineProps";
 import {
     hasWebGL,
     moveNode,
+    nodeBox,
     resolveEngine,
     SEED_SCENE,
     setChartVariant,
@@ -107,6 +108,7 @@ export default function SceneDemo() {
                                 draggable
                                 onPositionChange={(x, y) => setScene((s) => moveNode(s, node.id, x, y))}
                                 className={`threed-node threed-node--${node.widget.kind}`}
+                                style={nodeBox(node)}
                             >
                                 {domAdapter.render(node.widget, { nodeId: node.id, selected: false })}
                             </Canvas.Node>

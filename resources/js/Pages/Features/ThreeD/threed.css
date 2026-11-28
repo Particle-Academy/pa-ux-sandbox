@@ -67,8 +67,7 @@
 .threed-demo__stage[data-threed-stage="babylon"],
 .threed-demo__stage[data-threed-stage="three"] { background: #0d0a1a; }
 .threed-canvas, .threed-stage { width: 100%; height: 100%; }
-.threed-node { width: 240px; }
-.threed-node--chart { width: 300px; }
+/* Node boxes come from each node's Scene `size` (nodeBox), not from CSS. */
 .threed-demo__skeleton { width: 100%; height: 440px; border-radius: 14px; }
 
 .threed-demo__edit {

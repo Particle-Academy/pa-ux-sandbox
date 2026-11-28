@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { MicroMcpServer, attachInProcess, registerGitBridge } from "@particle-academy/agent-integrations";
 import { GIT_BRANCHES, GIT_COMMITS, GIT_REVIEWS, GIT_STATUS } from "../../resources/js/Pages/Packages/gitFixtures";
 import { applyGitProposal, stagedPaths, summarize, type RepoState } from "../../resources/js/Pages/Features/Git/gitModel";
-import { SEED_SCENE, hasWebGL, moveNode, resolveEngine, setChartVariant, setKpiValue, toWorld } from "../../resources/js/Pages/Features/ThreeD/sceneModel";
+import { SEED_SCENE, hasWebGL, moveNode, nodeBox, resolveEngine, setChartVariant, setKpiValue, toWorld } from "../../resources/js/Pages/Features/ThreeD/sceneModel";
 
 /**
  * The pure halves of the /features/git and /features/3d demos. The pages only
@@ -111,6 +111,21 @@ describe("3D demo model", () => {
         // Taller in 2D means lower in 3D: y is flipped.
         expect(moveNode(SEED_SCENE, "revenue", 0, 400).nodes[0].position.y).toBe(400);
         expect(toWorld(moveNode(SEED_SCENE, "revenue", 0, 400)).find((p) => p.id === "revenue")!.y).toBeLessThan(revenue.y);
+    });
+
+    it("gives every DOM node the box its Scene declares, as the WebGL renderers do", () => {
+        // The DOM view used to size nodes from CSS widths (240 / 300) and their
+        // content's height, while the WebGL views used node.size (240 x 150,
+        // 300 x 220): one scene, two layouts.
+        for (const node of SEED_SCENE.nodes) {
+            expect(nodeBox(node)).toEqual({ width: node.size!.w, height: node.size!.h });
+        }
+        const { size: _omit, ...unsized } = SEED_SCENE.nodes[0];
+        void _omit;
+        expect(nodeBox(unsized)).toEqual({ width: 240, height: 150 });
+        // Placement in 3D uses the same box.
+        const signups = toWorld(SEED_SCENE).find((p) => p.id === "signups")!;
+        expect(signups.height).toBeCloseTo(nodeBox(SEED_SCENE.nodes[1]).height / 110, 3);
     });
 
     it("edits widgets as data, leaving the seed alone", () => {

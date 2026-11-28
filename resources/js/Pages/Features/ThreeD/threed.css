@@ -133,6 +133,11 @@
 /* The solar system's chrome inside the view (fancy-graph's `overlay`, full
    screen included), used when SolarSystemView's CHROME_IN_OVERLAY is on. */
 .solar__main--overlay { grid-template-columns: minmax(0, 1fr); }
+/* The stage makes each direct overlay child interactive
+   (`[data-fancy-3d-stage-overlay] > * { pointer-events: auto }`). This wrapper
+   covers the whole view, so it must stay click-through or it swallows the
+   canvas and the view's controls; the selector outranks the stage's rule. */
+[data-fancy-3d-stage-overlay] > .solar-overlay,
 .solar-overlay { position: absolute; inset: 12px; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
 .solar-overlay__top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-right: 200px; }
 .solar-overlay__top > *, .solar-overlay__side { pointer-events: auto; }

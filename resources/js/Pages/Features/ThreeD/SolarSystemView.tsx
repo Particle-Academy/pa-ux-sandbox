@@ -325,7 +325,8 @@ export default function SolarSystemView() {
                         limits={LIMITS}
                         {...overlayProps(
                             <div className="solar-overlay">
-                                <div className="solar-overlay__top">
+                                {/* `dark`: the breadcrumbs and Fly to sit on the night sky, so they take the kit's dark styling. */}
+                                <div className="solar-overlay__top dark">
                                     {crumbsBar}
                                     {goTo}
                                 </div>

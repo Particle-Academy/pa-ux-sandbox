@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { MicroMcpServer, attachInProcess, registerGitBridge } from "@particle-academy/agent-integrations";
 import { GIT_BRANCHES, GIT_COMMITS, GIT_REVIEWS, GIT_STATUS } from "../../resources/js/Pages/Packages/gitFixtures";
 import { applyGitProposal, stagedPaths, summarize, type RepoState } from "../../resources/js/Pages/Features/Git/gitModel";
-import { SEED_SCENE, hasWebGL, moveNode, nodeBox, resolveEngine, setChartVariant, setKpiValue, toWorld } from "../../resources/js/Pages/Features/ThreeD/sceneModel";
+import { SEED_SCENE, hasWebGL, moveNode, nodeBox, resolveEngine, setChartVariant, setKpiValue } from "../../resources/js/Pages/Features/ThreeD/sceneModel";
 
 /**
  * The pure halves of the /features/git and /features/3d demos. The pages only
@@ -99,18 +99,9 @@ describe("the git bridge the demo mounts", () => {
 });
 
 describe("3D demo model", () => {
-    it("centres the scene on the origin at eye height, one unit per 110px", () => {
-        const placed = toWorld(SEED_SCENE);
-        const signups = placed.find((p) => p.id === "signups")!;
-        expect(signups.x).toBeCloseTo(0, 3);
-        expect(signups.width).toBeCloseTo(300 / 110, 3);
-        const revenue = placed.find((p) => p.id === "revenue")!;
-        const owner = placed.find((p) => p.id === "owner")!;
-        expect(revenue.x).toBeCloseTo(-owner.x, 3);
-        expect(revenue.y).toBeCloseTo(owner.y, 3);
-        // Taller in 2D means lower in 3D: y is flipped.
+    it("moves a node as data, leaving the seed alone", () => {
         expect(moveNode(SEED_SCENE, "revenue", 0, 400).nodes[0].position.y).toBe(400);
-        expect(toWorld(moveNode(SEED_SCENE, "revenue", 0, 400)).find((p) => p.id === "revenue")!.y).toBeLessThan(revenue.y);
+        expect(SEED_SCENE.nodes[0].position.y).not.toBe(400);
     });
 
     it("gives every DOM node the box its Scene declares, as the WebGL renderers do", () => {
@@ -123,9 +114,6 @@ describe("3D demo model", () => {
         const { size: _omit, ...unsized } = SEED_SCENE.nodes[0];
         void _omit;
         expect(nodeBox(unsized)).toEqual({ width: 240, height: 150 });
-        // Placement in 3D uses the same box.
-        const signups = toWorld(SEED_SCENE).find((p) => p.id === "signups")!;
-        expect(signups.height).toBeCloseTo(nodeBox(SEED_SCENE.nodes[1]).height / 110, 3);
     });
 
     it("edits widgets as data, leaving the seed alone", () => {

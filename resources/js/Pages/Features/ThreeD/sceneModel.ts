@@ -77,45 +77,6 @@ export function nodeBox(node: Pick<SceneNode, "size">): { width: number; height:
     return { width: w, height: h };
 }
 
-/** Pixels in the 2D scene per world unit in the 3D one. */
-export const PX_PER_UNIT = 110;
-
-export type WorldPlacement = { id: string; x: number; y: number; z: number; width: number; height: number };
-
-/**
- * Map a 2D scene node onto a wall facing the camera: the scene's centre lands
- * at the origin, 2D y grows downward so 3D y is flipped, and the wall's centre
- * sits at `eyeHeight` so the default camera looks straight at it.
- */
-export function toWorld(scene: Scene, eyeHeight = 1.5): WorldPlacement[] {
-    if (scene.nodes.length === 0) return [];
-    const size = (n: SceneNode) => n.size ?? DEFAULT_BOX;
-    const left = Math.min(...scene.nodes.map((n) => n.position.x));
-    const right = Math.max(...scene.nodes.map((n) => n.position.x + size(n).w));
-    const top = Math.min(...scene.nodes.map((n) => n.position.y));
-    const bottom = Math.max(...scene.nodes.map((n) => n.position.y + size(n).h));
-    const midX = (left + right) / 2;
-    const midY = (top + bottom) / 2;
-
-    return scene.nodes.map((n) => {
-        const { w, h } = size(n);
-        const cx = n.position.x + w / 2;
-        const cy = n.position.y + h / 2;
-        return {
-            id: n.id,
-            x: round((cx - midX) / PX_PER_UNIT),
-            y: round(eyeHeight - (cy - midY) / PX_PER_UNIT),
-            z: round((n.position.z ?? 0) / PX_PER_UNIT),
-            width: round(w / PX_PER_UNIT),
-            height: round(h / PX_PER_UNIT),
-        };
-    });
-}
-
-function round(n: number): number {
-    return Math.round(n * 1000) / 1000;
-}
-
 /**
  * Can this browser give us a WebGL context? Asked once, by creating a
  * throwaway canvas: a GPU-less machine, a blocklisted driver or a privacy

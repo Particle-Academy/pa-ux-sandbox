@@ -36,16 +36,6 @@ const VIEWS = [
     { value: "right", label: "From the right", swing: 0.45 },
 ] as const;
 
-/**
- * Each engine's front-on camera angle, and which way a growing angle swings it.
- * Both adapters default to pi/2, but Babylon.js is left-handed and three.js
- * right-handed, so the same swing moves the camera opposite ways on screen.
- */
-const CAMERA: Record<Exclude<Engine, "dom">, { front: number; rightward: 1 | -1 }> = {
-    babylon: { front: Math.PI / 2, rightward: 1 },
-    three: { front: Math.PI / 2, rightward: -1 },
-};
-
 type View = (typeof VIEWS)[number]["value"];
 
 export default function SceneDemo() {
@@ -63,7 +53,6 @@ export default function SceneDemo() {
     const profile = scene.nodes.find((n) => n.widget.kind === "profile")?.widget as ProfileSpec | undefined;
     const json = useMemo(() => JSON.stringify(scene, null, 2), [scene]);
     const swing = VIEWS.find((v) => v.value === view)?.swing ?? 0;
-    const alpha = engine === "dom" ? undefined : CAMERA[engine].front + CAMERA[engine].rightward * swing;
 
     const engineList = [
         { value: "dom" as Engine, label: "DOM / CSS-3D" },
@@ -124,7 +113,7 @@ export default function SceneDemo() {
                         }}
                     >
                         <Suspense fallback={<Skeleton className="threed-demo__skeleton" />}>
-                            <EngineView engine={engine} scene={scene} cameraAlpha={alpha} />
+                            <EngineView engine={engine} scene={scene} yaw={swing} />
                         </Suspense>
                     </EngineBoundary>
                 )}
@@ -176,9 +165,9 @@ export default function SceneDemo() {
     );
 }
 
-function EngineView({ engine, scene, cameraAlpha }: { engine: Exclude<Engine, "dom"> } & EngineSceneProps) {
+function EngineView({ engine, scene, yaw }: { engine: Exclude<Engine, "dom"> } & EngineSceneProps) {
     const Renderer = ENGINES[engine];
-    return <Renderer scene={scene} cameraAlpha={cameraAlpha} />;
+    return <Renderer scene={scene} yaw={yaw} />;
 }
 
 /** A WebGL engine that throws while starting hands the scene back to the DOM. */

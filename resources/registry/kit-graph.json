@@ -183,8 +183,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.6.0",
-            "releasedAt": "2026-11-28T05:28:13Z",
+            "version": "0.7.0",
+            "releasedAt": "2026-11-28T11:26:05Z",
             "features": [
                 "3d"
             ],
@@ -196,8 +196,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.0",
-            "releasedAt": "2026-11-28T06:24:36Z",
+            "version": "0.4.0",
+            "releasedAt": "2026-11-28T12:21:15Z",
             "features": [
                 "3d"
             ],
@@ -209,8 +209,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.0",
-            "releasedAt": "2026-11-26T06:50:15Z",
+            "version": "0.5.0",
+            "releasedAt": "2026-11-28T12:21:07Z",
             "features": [
                 "3d"
             ],
@@ -807,8 +807,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.0",
-            "releasedAt": "2026-11-28T07:48:33Z",
+            "version": "0.5.0",
+            "releasedAt": "2026-11-28T13:43:18Z",
             "features": [
                 "ai",
                 "3d"
@@ -1165,8 +1165,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.6.0",
-            "releasedAt": "2026-11-19T21:31:49Z",
+            "version": "0.7.0",
+            "releasedAt": "2026-11-28T09:05:42Z",
             "features": [
                 "documents"
             ],
@@ -1542,8 +1542,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.7.0",
-            "releasedAt": "2026-11-22T02:55:26Z",
+            "version": "0.8.0",
+            "releasedAt": "2026-11-28T09:07:07Z",
             "features": [
                 "documents"
             ],
@@ -2573,6 +2573,11 @@
             "source": "fancy-graph",
             "target": "fancy-3d",
             "kind": "dev"
+        },
+        {
+            "source": "fancy-graph",
+            "target": "fancy-3d",
+            "kind": "peer"
         },
         {
             "source": "fancy-graph",

@@ -9,9 +9,9 @@
         "dark-slide-js": "0.20.3",
         "dark-slide-py": "0.15.3",
         "docs-mcp": "0.3.0",
-        "fancy-3d": "0.6.0",
-        "fancy-3d-babylon": "0.3.0",
-        "fancy-3d-three": "0.3.0",
+        "fancy-3d": "0.7.0",
+        "fancy-3d-babylon": "0.4.0",
+        "fancy-3d-three": "0.5.0",
         "fancy-app-update": "0.8.0",
         "fancy-artboard": "0.5.1",
         "fancy-auto-common": "0.2.0",
@@ -59,7 +59,7 @@
         "fancy-git-gitlab-php": "0.3.1",
         "fancy-git-js": "0.3.3",
         "fancy-git-ui": "0.5.0",
-        "fancy-graph": "0.4.0",
+        "fancy-graph": "0.5.0",
         "fancy-grid": "0.4.1",
         "fancy-heuristics": "0.8.0",
         "fancy-heuristics-js": "0.4.0",
@@ -88,7 +88,7 @@
         "fancy-service-token-py": "0.2.0",
         "fancy-sheets": "0.14.0",
         "fancy-sign": "0.7.1",
-        "fancy-sign-ui": "0.6.0",
+        "fancy-sign-ui": "0.7.0",
         "fancy-slides": "0.25.2",
         "fancy-template": "0.5.0",
         "fancy-template-ui": "0.1.0",
@@ -118,7 +118,7 @@
         "last-word": "0.21.0",
         "last-word-js": "0.17.0",
         "last-word-py": "0.12.2",
-        "last-word-ui": "0.7.0",
+        "last-word-ui": "0.8.0",
         "mcp-relay-client": "0.4.0",
         "prism": "0.155.1",
         "prism-acp": "0.2.0",
@@ -157,6 +157,54 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.5.0",
+            "published_at": "2026-11-28T13:43:18Z",
+            "first": false,
+            "summary": "Full screen on <GraphView>, <GraphView3D> and <GraphScene3D>"
+        },
+        {
+            "slug": "fancy-3d-babylon",
+            "registry": "npm",
+            "version": "0.4.0",
+            "published_at": "2026-11-28T12:21:15Z",
+            "first": false,
+            "summary": "Full screen for <Stage> and <SceneView>, with the whole control UX inside"
+        },
+        {
+            "slug": "fancy-3d-three",
+            "registry": "npm",
+            "version": "0.5.0",
+            "published_at": "2026-11-28T12:21:07Z",
+            "first": false,
+            "summary": "Full screen for <Stage> and <SceneView>, with the whole control UX inside"
+        },
+        {
+            "slug": "fancy-3d",
+            "registry": "npm",
+            "version": "0.7.0",
+            "published_at": "2026-11-28T11:26:05Z",
+            "first": false,
+            "summary": "Full screen for every viewer, in one place: @particle-academy/fancy-3d/fullscreen"
+        },
+        {
+            "slug": "last-word-ui",
+            "registry": "npm",
+            "version": "0.8.0",
+            "published_at": "2026-11-28T09:07:07Z",
+            "first": false,
+            "summary": "Signing fields on the page"
+        },
+        {
+            "slug": "fancy-sign-ui",
+            "registry": "npm",
+            "version": "0.7.0",
+            "published_at": "2026-11-28T09:05:42Z",
+            "first": false,
+            "summary": "Data mode: fields are completed where they sit on the document"
+        },
         {
             "slug": "fancy-graph",
             "registry": "npm",

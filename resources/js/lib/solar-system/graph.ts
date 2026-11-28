@@ -2,12 +2,13 @@
  * The solar system as `@particle-academy/fancy-graph` data for the 3D
  * `cosmos` preset (0.4.0).
  *
- * fancy-graph 0.4.0 is not published yet, so this module does NOT import it.
- * The node and link shapes below are the subset of its `GraphNode` /
- * `GraphLink` / `CosmosLenses` types that this data uses, copied from
- * fancy-graph `src/types.ts` and `src/three/presets/cosmos-layout.ts` at
- * de74f7d. Swap them for imports once the package is installed.
+ * The node, link and lens shapes extend fancy-graph's own `GraphNode`,
+ * `GraphLink` and `CosmosLenses` (type-only imports, so this module still
+ * loads no three.js), narrowed to the fields this data always sets.
  *
+ * - **Placement**: `cosmos.offset` pins each body where the ephemeris puts
+ *   it. fancy-graph adds an offset to the PARENT's live position, so a
+ *   planet's is relative to the Sun and a moon's to its planet.
  * - **Gravity** is one relation, `orbits`: SOURCE orbits TARGET. Moons orbit
  *   their planet; planets, dwarf planets and comets orbit the Sun.
  * - **Light** is only for facts that are true and sourced: a shared family
@@ -20,15 +21,17 @@
  *   time that the cosmos comet lens reads (see `solarSystemLenses`).
  */
 
+import type { GraphCosmosSkinName, GraphLink, GraphNode } from "@particle-academy/fancy-graph";
+import type { CosmosLenses } from "@particle-academy/fancy-graph/three";
 import { BODIES, type Body } from "./bodies";
 import { MOONS, PLANETS_TABLE_1, SMALL_BODIES } from "./elements";
 import { AU_KM, length, type Vec3 } from "./kepler";
 import { BODY_IDS, perihelionsAround, positionsAt, type BodyId, type BodyState, type Positions } from "./positions";
 import { toEpochMs, toIso, type Instant } from "./time";
 
-type SkinName = "rocky" | "gas" | "ice" | "cratered" | "lava" | "ocean";
+type SkinName = GraphCosmosSkinName;
 
-export interface SolarGraphNode {
+export interface SolarGraphNode extends GraphNode {
     id: string;
     label: string;
     group: string;
@@ -43,7 +46,7 @@ export interface SolarGraphNode {
     data: Record<string, unknown>;
 }
 
-export interface SolarGraphLink {
+export interface SolarGraphLink extends GraphLink {
     id: string;
     source: string;
     target: string;
@@ -57,7 +60,7 @@ export interface SolarGraph {
     links: SolarGraphLink[];
 }
 
-export interface SolarSystemLenses {
+export interface SolarSystemLenses extends CosmosLenses {
     systems: { by: { relation: string } };
     sort: { by: { field: string }; dir: "asc" | "desc" };
     constellations: { by: { field: string } };
@@ -135,9 +138,8 @@ function offsets(positions: Positions, scale: number): Map<BodyId, Vec3> {
         const parent = BODIES[s.parent];
         const parentSize = cosmosSize(radiusOf(parent));
         const d = parentSize * (1.5 + 0.35 * Math.sqrt(s.distanceFromParentKm / radiusOf(parent)));
-        const p = out.get(s.parent)!;
-        const rel = compressed(s.relative, d);
-        out.set(id, { x: p.x + rel.x, y: p.y + rel.y, z: p.z + rel.z });
+        // fancy-graph adds a body's offset to its PARENT's live position, so a moon's is relative to its planet.
+        out.set(id, compressed(s.relative, d));
     }
     return out;
 }

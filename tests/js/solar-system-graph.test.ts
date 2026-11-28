@@ -186,8 +186,10 @@ describe("buildSolarSystemGraph", () => {
         const earth = byId.get("earth")!;
         expect(earth.cosmos!.offset).toHaveLength(3);
         const moon = byId.get("moon")!;
-        const d = Math.hypot(...(moon.cosmos!.offset as [number, number, number]).map((v, i) => v - (earth.cosmos!.offset as number[])[i]));
+        // A moon's offset is relative to its planet (fancy-graph adds it to the parent's position).
+        const d = Math.hypot(...(moon.cosmos!.offset as [number, number, number]));
         expect(d).toBeGreaterThan(earth.size!);
+        expect(d).toBeLessThan(Math.hypot(...(earth.cosmos!.offset as [number, number, number])) / 4);
         expect(byId.get("sun")!.cosmos!.offset).toBeUndefined();
         const free = buildSolarSystemGraph({ now: NOW, placement: "layout" });
         for (const n of free.nodes) expect(n.cosmos!.offset).toBeUndefined();

@@ -26,3 +26,10 @@
   margin-top: 12px; padding-top: 10px;
   border-top: 1px dashed color-mix(in oklch, var(--feature-accent) 25%, var(--border-1));
 }
+
+/* A subagent with lab captures spans the row; its captures sit in their own grid. */
+.ai-subagent--with-output { grid-column: 1 / -1; }
+.ai-shots { display: grid; gap: 16px; margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.ai-shot { overflow: hidden; display: flex; flex-direction: column; }
+.ai-shot__image { border-bottom: 1px solid var(--border-1); }
+.ai-shot__body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px 14px; }

@@ -77,7 +77,7 @@ it('links each UI package back to its subagent', function () {
         ->and(PackageRegistry::findAny('teachers-aid-ui')['pairs'])->toContain('teachers-aid');
 });
 
-it('demos chat, the graph and a proposal from Fancy components, with no fake subagent output', function () {
+it('demos chat, the graph and a proposal from Fancy components', function () {
     $source = aiFeatureSource();
 
     expect($source)
@@ -89,8 +89,69 @@ it('demos chat, the graph and a proposal from Fancy components, with no fake sub
         ->toContain('<AgentPanel')
         ->toContain('<DemoFrame')
         ->toContain('<PackagesGrid')
-        ->toContain('No showcase output yet')
         // The chat says it has no model behind it.
         ->toContain('This demo has no model behind it')
+        // Captures render through react-fancy, never a hand-rolled <img>.
+        ->toContain('<ImageViewer')
         ->not->toContain('<img');
+});
+
+/*
+ * Subagent output (owner, 2026-11-27): show the QUALITY Charlotte produces, from
+ * real lab captures, with an honest verdict. "Only passing runs" was the wrong
+ * bar: no site run has passed the reviewer yet, so the page showed nothing.
+ */
+it('shows 3 to 6 real Charlotte lab captures, each with its run, model, date and an honest verdict', function () {
+    $charlotte = collect(aiFeaturePage($this)['props']['feature']['subagents'])->firstWhere('slug', 'charlotte');
+    $shots = $charlotte['showcase'];
+
+    expect(count($shots))->toBeGreaterThanOrEqual(3)->toBeLessThanOrEqual(6);
+
+    foreach ($shots as $shot) {
+        expect($shot['run'])->toBeInt()->toBeGreaterThan(0)
+            ->and($shot['lane'])->toBeInt()->toBeGreaterThan(0)
+            ->and($shot['model'])->toStartWith('Claude ')
+            ->and($shot['date'])->toMatch('/^\d{4}-\d{2}-\d{2}$/')
+            ->and($shot['brief'])->not->toBeEmpty()
+            ->and($shot['alt'])->toContain('Charlotte')
+            ->and($shot['score'])->toBeFloat()->toBeGreaterThan(0)->toBeLessThanOrEqual(100)
+            // Every one of these failed the reviewer's professional-grade bar;
+            // the caption must say so and must never claim a pass.
+            ->and($shot['verdict'])->toStartWith('Structural checks passed.')
+            ->toContain('did not pass it as professional-grade')
+            ->not->toContain('reviewer passed');
+
+        foreach (['src', 'full'] as $key) {
+            expect($shot[$key])->toStartWith('/subagent-shots/charlotte/')->toEndWith('.webp')
+                ->and(public_path(ltrim($shot[$key], '/')))->toBeFile();
+            expect(substr((string) file_get_contents(public_path(ltrim($shot[$key], '/'))), 8, 4))->toBe('WEBP');
+        }
+    }
+
+    // Distinct runs, never the same build twice.
+    expect(array_unique(array_column($shots, 'run')))->toHaveCount(count($shots));
+});
+
+it('keeps the honest note for a subagent with no lab captures', function () {
+    $page = aiFeaturePage($this);
+    $teachersAid = collect($page['props']['feature']['subagents'])->firstWhere('slug', 'teachers-aid');
+
+    expect($teachersAid['showcase'])->toBe([])
+        ->and(aiFeatureSource())->toContain('No showcase output yet')
+        // The old bar is gone from the copy.
+        ->not->toContain('no passing lab run');
+});
+
+it('ships no subagent capture the page does not use', function () {
+    $used = collect(FeatureSites::subagents('ai'))
+        ->flatMap(fn (array $subagent): array => $subagent['showcase'])
+        ->flatMap(fn (array $shot): array => [$shot['src'], $shot['full']])
+        ->map(fn (string $src): string => public_path(ltrim($src, '/')))
+        ->sort()->values()->all();
+
+    $onDisk = collect(glob(public_path('subagent-shots/*/*')) ?: [])
+        ->map(fn (string $path): string => str_replace('/', DIRECTORY_SEPARATOR, $path))
+        ->sort()->values()->all();
+
+    expect(array_map(fn ($p) => str_replace('/', DIRECTORY_SEPARATOR, $p), $used))->toBe($onDisk);
 });

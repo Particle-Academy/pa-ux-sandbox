@@ -1,5 +1,5 @@
 import { Link } from "@inertiajs/react";
-import { Badge, Button, Card, Heading, Skeleton, Text } from "@particle-academy/react-fancy";
+import { Badge, Button, Card, Heading, ImageViewer, Skeleton, Text } from "@particle-academy/react-fancy";
 import { clientOnly } from "@/lib/clientOnly";
 import { DemoFrame } from "../shared/DemoFrame";
 import { FeatureCta } from "../shared/FeatureCta";
@@ -9,15 +9,17 @@ import { FeatureTour } from "../shared/FeatureTour";
 import { HowItFits } from "../shared/HowItFits";
 import { InstallSteps } from "../shared/InstallSteps";
 import { PackagesGrid } from "../shared/PackagesGrid";
-import type { FeaturePageProps, FeatureSubagent } from "../shared/types";
+import type { FeaturePageProps, FeatureSubagent, SubagentShot } from "../shared/types";
 
 /**
  * /features/ai: the UI where people work with agents (owner, 2026-11-27).
  *
  * Members are FeatureSites' `ai` list, resolved through PackageRegistry:
  * published, agent-facing UI only. The subagents section lists the headless
- * agent packages the registry resolves, with what each pairs with; there are
- * no demos of them, because they have no UI.
+ * agent packages the registry resolves, with what each pairs with. They have no
+ * UI, so there is no live demo: a subagent with lab captures shows its best real
+ * builds instead (SubagentShowcase on the server), each with the reviewer's own
+ * verdict, and one without says so.
  *
  * Every demo is client-only: chat and the proposal diff mount browser-only
  * surfaces, and the graph draws on a canvas.
@@ -30,9 +32,54 @@ const ChatDemo = clientOnly(() => import("./ChatDemo"), DemoFallback);
 const GraphDemo = clientOnly(() => import("../ThreeD/GraphDemo"), DemoFallback);
 const ProposalDemo = clientOnly(() => import("./ProposalDemo"), DemoFallback);
 
-function SubagentCard({ subagent }: { subagent: FeatureSubagent }) {
+/** One real lab capture, captioned with its run, model, date and the reviewer's verdict. */
+function SubagentShotCard({ shot }: { shot: SubagentShot }) {
     return (
-        <Card variant="outlined" padding="md" className="ai-subagent" data-ai-subagent={subagent.slug}>
+        <Card variant="outlined" padding="none" className="ai-shot" data-ai-subagent-shot={shot.run}>
+            <ImageViewer
+                src={shot.src}
+                alt={shot.alt}
+                fit="cover"
+                aspectRatio="16 / 10"
+                zoomable={false}
+                pannable={false}
+                controls={false}
+                checkerboard={false}
+                className="ai-shot__image"
+            />
+            <div className="ai-shot__body">
+                <div className="flex flex-wrap items-center gap-2">
+                    <Text as="span" size="sm" weight="semibold">
+                        {shot.brief}
+                    </Text>
+                    <Badge color="zinc" variant="soft" size="sm">
+                        Run {shot.run}
+                    </Badge>
+                </div>
+                <Text as="p" size="sm" color="muted">
+                    {shot.model} · {shot.date}
+                </Text>
+                <Text as="p" size="sm" className="ai-shot__verdict">
+                    {shot.verdict}
+                </Text>
+                <Button href={shot.full} target="_blank" rel="noopener noreferrer" size="sm" variant="ghost" iconTrailing="external-link">
+                    Whole page
+                </Button>
+            </div>
+        </Card>
+    );
+}
+
+function SubagentCard({ subagent }: { subagent: FeatureSubagent }) {
+    const shots = subagent.showcase;
+
+    return (
+        <Card
+            variant="outlined"
+            padding="md"
+            className={shots.length > 0 ? "ai-subagent ai-subagent--with-output" : "ai-subagent"}
+            data-ai-subagent={subagent.slug}
+        >
             <div className="flex flex-wrap items-center gap-2">
                 <Heading as="h3" size="sm" weight="semibold">
                     <Link href={subagent.href}>{subagent.name}</Link>
@@ -56,9 +103,23 @@ function SubagentCard({ subagent }: { subagent: FeatureSubagent }) {
                     ))}
                 </div>
             )}
-            <Text as="p" size="sm" color="muted" className="ai-subagent__output" data-ai-subagent-output="none">
-                No showcase output yet: no passing lab run of this agent has a capture to show.
-            </Text>
+            {shots.length > 0 ? (
+                <div className="ai-subagent__output" data-ai-subagent-output="lab">
+                    <Text as="p" size="sm" color="muted">
+                        Real pages {subagent.name} built in our lab: the highest-scoring builds by the newest models. None has passed
+                        the reviewer&apos;s professional-grade bar yet, and each caption gives the reviewer&apos;s own verdict.
+                    </Text>
+                    <div className="ai-shots">
+                        {shots.map((shot) => (
+                            <SubagentShotCard key={shot.run} shot={shot} />
+                        ))}
+                    </div>
+                </div>
+            ) : (
+                <Text as="p" size="sm" color="muted" className="ai-subagent__output" data-ai-subagent-output="none">
+                    No showcase output yet: the lab has no capture of this agent&apos;s work.
+                </Text>
+            )}
         </Card>
     );
 }
@@ -96,7 +157,7 @@ export default function AiFeature({ feature, versions }: FeaturePageProps) {
             <DemoFrame
                 label="Knowledge graphs with fancy-graph"
                 id="graph"
-                caption="One graph of plain JSON nodes and links: clustered on a 2D canvas, then as a cosmos in 3D on fancy-3d-three. Click a node to select it and again to clear it; the overlay in the corner switches layers, and in 3D the cosmos's orbits. The same component is on the 3D feature page."
+                caption="This kit's own dependency map: every package is a node, and every runtime, peer or dev dependency between two of them, read from what each one last published, is a link. Clustered on a 2D canvas, then as a cosmos in 3D on fancy-3d-three. Type the nodes by group or language and filter the links by kind; click a node to see the package and open its page. The overlay in the corner switches layers, and in 3D the cosmos's orbits."
             >
                 <GraphDemo />
             </DemoFrame>
@@ -114,8 +175,8 @@ export default function AiFeature({ feature, versions }: FeaturePageProps) {
                     Subagents
                 </Heading>
                 <Text as="p" color="muted" className="feature-section__intro">
-                    Headless agent packages: they run on the server and have no UI of their own, so there is nothing to demo here.
-                    Each one names the UI it works with.
+                    Headless agent packages: they run on the server and have no UI of their own, so there is no live demo. Each one
+                    names the UI it works with, and shows what it has built in our lab where there is a capture.
                 </Text>
                 {feature.subagents.length === 0 ? (
                     <Text as="p" color="muted">

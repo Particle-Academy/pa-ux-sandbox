@@ -77,6 +77,24 @@ export type ResolvedFeature = FeatureNav & {
 /** A headless subagent package, and the packages its registry entry pairs it with. */
 export type FeatureSubagent = FeatureMember & {
     pairs: Array<{ slug: string; name: string; href: string }>;
+    /** Real lab captures of this subagent's output (App\Support\SubagentShowcase); empty when the lab has none. */
+    showcase: SubagentShot[];
+};
+
+/** One lab capture of a subagent's work, with the reviewer's actual verdict. */
+export type SubagentShot = {
+    run: number;
+    lane: number;
+    model: string;
+    date: string;
+    brief: string;
+    score: number;
+    verdict: string;
+    /** Top of the page at 1280px, 960x600 webp. */
+    src: string;
+    /** The whole page at 1280px, webp. */
+    full: string;
+    alt: string;
 };
 
 /**

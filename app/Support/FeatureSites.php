@@ -419,7 +419,7 @@ final class FeatureSites
      * A slug the registry does not resolve (a PLANNED one) is left out, so a
      * subagent appears the day it is published and never before.
      *
-     * @return list<array{slug: string, name: string, tagline: string, language: string, registry: ?string, distribution: ?string, install: ?string, href: string, repoUrl: ?string, pairs: list<array{slug: string, name: string, href: string}>}>
+     * @return list<array{slug: string, name: string, tagline: string, language: string, registry: ?string, distribution: ?string, install: ?string, href: string, repoUrl: ?string, pairs: list<array{slug: string, name: string, href: string}>, showcase: list<array<string, mixed>>}>
      */
     public static function subagents(string $slug): array
     {
@@ -438,7 +438,7 @@ final class FeatureSites
                 }
             }
 
-            $resolved[] = [...$member, 'pairs' => $pairs];
+            $resolved[] = [...$member, 'pairs' => $pairs, 'showcase' => SubagentShowcase::for($subagent)];
         }
 
         return $resolved;

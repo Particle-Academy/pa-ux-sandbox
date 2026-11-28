@@ -41,13 +41,19 @@ export const fancyGraphView3DDoc: ComponentDoc = {
         },
         {
             name: "Cosmos preset",
-            description: "A galaxy per type: stars, planets and asteroids, drawn by instanced custom shader layers. Turn the orbit rings on from the controls overlay; they are off by default.",
+            description: "Gravity places, light draws. Here a spiral galaxy per catalogue group (pick Feature or language to re-form them), each package a star with its ports and adapters in orbit, language as the colour, dependencies as light for the selection, and a comet tail on every package released in the last two weeks. Switch the orbit rings and a constellation per language from the controls overlay.",
             render: () => <Live initialPreset="cosmos" />,
-            code: `<GraphView3D data={data} preset="cosmos" style={{ height: 440 }} />
-
-// configure it
-import { cosmosPreset } from "@particle-academy/fancy-graph/three";
-<GraphView3D data={data} preset={cosmosPreset()} style={{ height: 440 }} />`,
+            code: `<GraphView3D
+    data={data}
+    preset="cosmos"
+    cosmos={{
+        systems: { by: { relation: "mirror-of" } },   // ports and adapters orbit their package
+        galaxies: { by: { field: "catalogue" } },     // a spiral galaxy per catalogue group
+        constellations: { by: { field: "language" } },
+        comets: [{ field: "releasedAt", within: "14d" }],
+    }}
+    style={{ height: 440 }}
+/>`,
         },
         {
             name: "Layered preset",
@@ -66,12 +72,14 @@ import { cosmosPreset } from "@particle-academy/fancy-graph/three";
         { name: "clearColor", type: "string", default: "theme background", description: "Canvas clear colour." },
         { name: "selected / hovered / focused", type: "string | null", default: "—", description: "The same controlled state as GraphView, each with its change callback." },
         { name: "camera", type: "Camera3D", default: "—", description: "Requested camera; when it changes the view flies there. Pair with `onCameraChange`." },
+        { name: "cosmos", type: "CosmosLenses", default: "—", description: "The cosmos preset's lenses, plain JSON: `systems`, `galaxies`, `sort`, `constellations`, `comets` and `labels`. Changing one flies the bodies to their new orbits." },
+        { name: "selectedConstellation", type: "string | null", default: "—", description: "Controlled constellation selection (cosmos); pair with `onSelectedConstellationChange`." },
         { name: "renderers", type: "GraphRenderers3D", default: "preset's", description: "Layers per slot (`{ mount, update, dispose }`); `createInstancedLayer` takes your GLSL 3 shaders." },
         { name: "nodeSize", type: "(node, index, meta) => number", default: "preset's", description: "World radius per node; picking uses it, so pass the size your layer draws." },
         { name: "controls", type: "ComponentType<GraphControlsProps>", default: "—", description: "`GraphViewControls` from `/controls` renders into the Stage's overlay: clear the selection, switch orbits (cosmos), links and motion." },
         { name: "layers", type: "Partial<Record<string, boolean>>", default: "preset's", description: "Controlled layer visibility, including the cosmos's `orbits` (off by default); pair with `onLayersChange`." },
         { name: "homeYaw / homePitch", type: "number", default: "preset's", description: "Direction of the home view, radians." },
-        { name: "ref", type: "Ref<GraphScene3DHandle>", default: "—", description: "The 2D handle plus `orbit`, `flyToCluster`, `flyToPoint` and `follow`." },
+        { name: "ref", type: "Ref<GraphScene3DHandle>", default: "—", description: "The 2D handle plus `orbit`, `flyToCluster`, `flyToPoint`, `follow`, `getBreadcrumbs`, `getConstellations` and `selectConstellation`." },
     ],
     notes: (
         <p className="text-xs text-zinc-600 dark:text-zinc-300">

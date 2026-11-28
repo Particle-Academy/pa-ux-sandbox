@@ -84,6 +84,21 @@ class FeatureSiteController extends Controller
     }
 
     /**
+     * `/features/3d/solar-system`: the real solar system as a fancy-graph
+     * cosmos, under the 3D Feature (and linked from the AI Feature as its
+     * knowledge-graph example). Every number on it comes from the client-side
+     * data module, so the page needs only the Feature's frame.
+     */
+    public function solarSystem(): Response
+    {
+        $feature = FeatureSites::resolved('3d');
+        abort_if($feature === null, 404);
+        $feature['course'] = null;
+
+        return Inertia::render('Features/ThreeD/SolarSystem', ['feature' => $feature]);
+    }
+
+    /**
      * 301 an old top-level page (`/flow`, `/fancy-tui`) to its Feature,
      * keeping the query string so deep links into a demo survive the move.
      */

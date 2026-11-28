@@ -9,6 +9,7 @@ const visit = vi.fn();
 vi.mock("@inertiajs/react", () => ({ router: { visit: (href: string) => visit(href) } }));
 
 import { FeaturesMenu } from "../../resources/js/Pages/Features/shared/FeaturesMenu";
+import { FEATURE_PAGES } from "../../resources/js/Pages/Features/shared/featurePages";
 import type { FeatureNav } from "../../resources/js/Pages/Features/shared/types";
 
 /**
@@ -78,10 +79,20 @@ describe("the Features menu", () => {
         expect(visit).toHaveBeenCalledWith("/features");
     });
 
+    it("lists the pages below a Feature after the grid, before All features, each going to its page", async () => {
+        const { menu } = await openMenu();
+        const pages = [...menu.querySelectorAll<HTMLElement>("[data-feature-page]")];
+        expect(pages.map((p) => p.dataset.featurePage)).toEqual(FEATURE_PAGES.map((p) => p.href));
+        expect(FEATURE_PAGES.map((p) => p.href)).toContain("/features/3d/solar-system");
+        for (const p of pages) expect(p.closest("[data-features-grid]")).toBeNull();
+        await act(async () => pages[0].click());
+        expect(visit).toHaveBeenCalledWith(FEATURE_PAGES[0].href);
+    });
+
     it("walks the items in reading order with the arrow keys, wrapping, then Escape returns focus to the trigger", async () => {
         const { trigger, menu } = await openMenu();
         const all = items(menu);
-        expect(all).toHaveLength(FEATURES.length + 1);
+        expect(all).toHaveLength(FEATURES.length + FEATURE_PAGES.length + 1);
         const key = (k: string) => act(async () => menu.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true })));
         await key("ArrowDown");
         expect(document.activeElement).toBe(all[0]);

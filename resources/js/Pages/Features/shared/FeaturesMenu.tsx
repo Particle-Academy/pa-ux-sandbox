@@ -1,6 +1,7 @@
 import { router } from "@inertiajs/react";
 import { Dropdown, Grid, Icon } from "@particle-academy/react-fancy";
 import { ChevronDown } from "lucide-react";
+import { FEATURE_PAGES } from "./featurePages";
 import type { FeatureNav } from "./types";
 
 /**
@@ -22,8 +23,9 @@ import type { FeatureNav } from "./types";
  * `top`. The items sit in
  * react-fancy's `Grid`: 1 column on small screens, 2 from md, 4 from lg. The
  * grid is layout only, so the items stay plain `menuitem`s in DOM order, read
- * row by row: the arrow keys and Tab walk the same order a reader does. "All
- * features" stays the footer row, after the separator.
+ * row by row: the arrow keys and Tab walk the same order a reader does. After the
+ * separator come the pages below a Feature that the nav lists
+ * (`FEATURE_PAGES`), then "All features", the footer row.
  */
 export function FeaturesMenu({ features, active }: { features: FeatureNav[]; active: boolean }) {
     return (
@@ -57,6 +59,11 @@ export function FeaturesMenu({ features, active }: { features: FeatureNav[]; act
                     ))}
                 </Grid>
                 <Dropdown.Separator />
+                {FEATURE_PAGES.map((page) => (
+                    <Dropdown.Item key={page.href} onClick={() => router.visit(page.href)} className="features-menu__item features-menu__page" data-feature-page={page.href}>
+                        <span className="features-menu__all">{page.name}</span>
+                    </Dropdown.Item>
+                ))}
                 <Dropdown.Item onClick={() => router.visit("/features")} className="features-menu__item features-menu__footer">
                     <span className="features-menu__all">All features</span>
                 </Dropdown.Item>

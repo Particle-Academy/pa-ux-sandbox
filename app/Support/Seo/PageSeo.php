@@ -217,6 +217,16 @@ final class PageSeo
             );
         }
 
+        if ($key === '3d/solar-system') {
+            return self::shape(
+                'The solar system, right now — 3D — '.Brand::NAME,
+                'The Sun, the planets, Pluto, Ceres, the major moons and four periodic comets where they are this moment, computed from published JPL orbital elements and drawn as a fancy-graph cosmos. Click a body for its sourced facts, or scrub a century either way.',
+                'fancy-graph cosmos',
+                'The solar system, right now',
+                'Every body where it is this moment, from published orbital elements. Every fact cites its source.',
+            );
+        }
+
         // A connector's setup wizard: `connectors/<slug>`.
         if (str_starts_with($key, 'connectors/')) {
             $connector = app(ConnectorCatalogue::class)->find(substr($key, strlen('connectors/')));

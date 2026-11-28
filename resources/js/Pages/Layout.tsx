@@ -27,6 +27,7 @@ import {
     LogIn,
 } from "lucide-react";
 import { FeaturesMenu } from "./Features/shared/FeaturesMenu";
+import { FEATURE_PAGES } from "./Features/shared/featurePages";
 import { RadioButton } from "../radio/RadioButton";
 import type { FeatureNav } from "./Features/shared/types";
 import {
@@ -420,6 +421,11 @@ export function Layout({
                                     {feature.name}
                                 </MobileMenu.Item>
                             ))}
+                            {FEATURE_PAGES.map((page) => (
+                                <MobileMenu.Item key={page.href} as={Link} href={page.href} active={`/${path}` === page.href}>
+                                    {page.name}
+                                </MobileMenu.Item>
+                            ))}
                             <MobileMenu.Item as={Link} href="/features" active={path === "features"}>
                                 All features
                             </MobileMenu.Item>
@@ -634,6 +640,11 @@ export function Layout({
                                     {features.map((feature) => (
                                         <li key={feature.slug}>
                                             <Link href={feature.href}>{feature.name}</Link>
+                                        </li>
+                                    ))}
+                                    {FEATURE_PAGES.map((page) => (
+                                        <li key={page.href}>
+                                            <Link href={page.href}>{page.name}</Link>
                                         </li>
                                     ))}
                                 </ul>

@@ -136,6 +136,16 @@ class SeoServiceProvider extends ServiceProvider
         FancySeo::route('features.index', fn (): array => PageSeo::meta('features', 'index', ['canonical' => $base.'/features']));
         FancySeo::route('features.show', fn (array $params): array => $this->featureSeo((string) ($params['slug'] ?? ''), $base));
         FancySeo::route('features.connectors.setup', fn (array $params): array => $this->connectorSetupSeo((string) ($params['service'] ?? ''), $base));
+        FancySeo::route('features.3d.solar-system', fn (): array => PageSeo::meta('features', '3d/solar-system', [
+            'canonical' => $base.'/features/3d/solar-system',
+            'jsonLd' => [
+                JsonLd::breadcrumbList([
+                    ['name' => 'Features', 'url' => $base.'/features'],
+                    ['name' => '3D', 'url' => $base.'/features/3d'],
+                    ['name' => 'The solar system', 'url' => $base.'/features/3d/solar-system'],
+                ]),
+            ],
+        ]));
         FancySeo::route('packages.component', fn (array $params): array => $this->componentSeo((string) ($params['package'] ?? ''), (string) ($params['component'] ?? ''), $base));
         FancySeo::route('docs.show', fn (array $params): array => $this->docSeo((string) ($params['slug'] ?? 'introduction'), $base));
         FancySeo::route('docs.versioned', fn (array $params): array => $this->archivedDocSeo((string) ($params['version'] ?? ''), (string) ($params['slug'] ?? 'introduction'), $base));
@@ -554,6 +564,7 @@ class SeoServiceProvider extends ServiceProvider
             foreach (FeatureSites::slugs() as $slug) {
                 $map->add('features/'.$slug, '0.8', 'weekly');
             }
+            $map->add('features/3d/solar-system', '0.7', 'weekly');
             // Every connector's setup wizard, from the served index.
             foreach (app(ConnectorCatalogue::class)->slugs() as $connector) {
                 $map->add('features/connectors/'.$connector.'/setup', '0.6', 'weekly');

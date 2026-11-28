@@ -170,6 +170,9 @@ describe("buildSolarSystemGraph", () => {
         const lenses = solarSystemLenses(NOW);
         expect(lenses.systems).toEqual({ by: { relation: "orbits" } });
         expect(lenses.comets).toEqual([{ field: "tailFrom", within: "100d", now: Date.parse(NOW) }]);
+        // A constellation per family, each named for people rather than by its key.
+        expect(lenses.constellations.map((c) => c.id).sort()).toEqual([...new Set(graph.nodes.map((n) => n.data!.family).filter(Boolean))].sort());
+        expect(lenses.constellations.find((c) => c.id === "gas-giant")).toEqual({ id: "gas-giant", label: "Gas giants", match: { field: "family", value: "gas-giant" } });
     });
 
     it("lengthens a comet's tail as it nears the Sun", () => {

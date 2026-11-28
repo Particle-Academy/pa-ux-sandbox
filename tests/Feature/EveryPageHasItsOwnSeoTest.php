@@ -44,6 +44,7 @@ function everyPublicPage(): array
     foreach (FeatureSites::slugs() as $slug) {
         $urls[] = '/features/'.$slug;
     }
+    $urls[] = '/features/3d/solar-system';
     foreach (app(ConnectorCatalogue::class)->all() as $connector) {
         $urls[] = $connector['setupHref'];
     }

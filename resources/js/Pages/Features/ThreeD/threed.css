@@ -88,3 +88,57 @@
 @media (max-width: 640px) {
   .threed-demo__stage, .threed-demo__skeleton { height: 360px; }
 }
+
+/* /features/3d/solar-system, and the card that links to it from the 3D and AI
+   Features (so .solar-link is not scoped to one Feature). */
+.solar { display: flex; flex-direction: column; gap: 12px; }
+.solar__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.solar__goto { min-width: 220px; }
+.solar__main { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) {
+  .solar__main { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
+  .solar__side { max-height: 640px; overflow-y: auto; }
+}
+.solar__sky { min-width: 0; }
+.solar-card__title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.solar-card__swatch {
+  width: 14px; height: 14px; border-radius: 999px; flex: none;
+  box-shadow: 0 0 10px currentColor, inset -3px -3px 6px rgb(0 0 0 / 0.35);
+}
+.solar-card__summary { line-height: 1.55; }
+.solar-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 14px 0 0; }
+.solar-fact { display: contents; }
+.solar-fact dt { padding-top: 2px; }
+.solar-fact dd { margin: 0; }
+.solar-fact__note { display: block; }
+.solar-cite { margin-left: 2px; font-size: 0.7em; }
+.solar-cite a, .solar-card a, .solar-provenance a { color: var(--feature-accent, inherit); text-decoration: none; }
+.solar-cite a:hover, .solar-card a:hover, .solar-provenance a:hover { text-decoration: underline; }
+.solar-missions { margin-top: 14px; }
+.solar-missions ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.solar-time__row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.solar-time__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.solar-time__date [data-solar-date] { font-variant-numeric: tabular-nums; }
+.solar-provenance { display: flex; flex-direction: column; gap: 14px; }
+.solar-sources { margin: 0; padding-left: 28px; display: grid; gap: 8px; }
+.solar-sources li:target { outline: 2px solid var(--feature-accent, currentColor); outline-offset: 4px; border-radius: 4px; }
+.solar-provenance__table { overflow-x: auto; }
+
+.solar-link__body { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.solar-link__text { flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px; }
+.solar-link__orb {
+  width: 64px; height: 64px; border-radius: 999px; flex: none;
+  background: radial-gradient(circle at 38% 35%, #fff3c4 0%, #ffcc4d 35%, #ff9d2e 70%, #b8501a 100%);
+  box-shadow: 0 0 28px 6px rgb(255 176 59 / 0.45), 0 0 80px 18px rgb(255 140 40 / 0.18);
+}
+
+/* The solar system's chrome inside the view (fancy-graph's `overlay`, full
+   screen included), used when SolarSystemView's CHROME_IN_OVERLAY is on. */
+.solar__main--overlay { grid-template-columns: minmax(0, 1fr); }
+.solar-overlay { position: absolute; inset: 12px; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+.solar-overlay__top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-right: 200px; }
+.solar-overlay__top > *, .solar-overlay__side { pointer-events: auto; }
+.solar-overlay__top .solar__crumbs { padding: 4px 10px; border-radius: 8px; background: color-mix(in oklch, var(--color-zinc-950, #09090b) 72%, transparent); color: #fff; }
+.solar-overlay__side { width: min(360px, 100%); max-height: calc(100% - 56px); overflow-y: auto; margin-left: auto; }
+/* The kit map's selection readout inside the view, when fancyGraph3dDemo's SELECTION_IN_OVERLAY is on. */
+.kit-graph-overlay { position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; border-radius: 8px; background: color-mix(in oklch, var(--color-zinc-950, #09090b) 72%, transparent); color: #fff; pointer-events: auto; }

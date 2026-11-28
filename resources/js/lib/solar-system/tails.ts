@@ -13,7 +13,7 @@
  * Type-only imports: nothing here loads three.js.
  */
 
-import type { CosmosMeta, GraphLayer3D, LayerFrame3D } from "@particle-academy/fancy-graph/three";
+import type { CosmosMeta, GraphLayer3D, GraphRenderers3D, LayerFrame3D } from "@particle-academy/fancy-graph/three";
 
 /** World units of the longest tail, at perihelion. Under fancy-graph's default `maxCometTail` (400). */
 export const SUNWARD_TAIL_MAX = 360;
@@ -46,9 +46,13 @@ export function sunwardMeta(meta: CosmosMeta, positions: ArrayLike<number>, time
             meta.positionAt(i, t, out);
             return;
         }
-        const hx = positions[i * 3], hy = positions[i * 3 + 1], hz = positions[i * 3 + 2];
+        const hx = positions[i * 3],
+            hy = positions[i * 3 + 1],
+            hz = positions[i * 3 + 2];
         const p = b.parent;
-        let dx = hx - positions[p * 3], dy = hy - positions[p * 3 + 1], dz = hz - positions[p * 3 + 2];
+        let dx = hx - positions[p * 3],
+            dy = hy - positions[p * 3 + 1],
+            dz = hz - positions[p * 3 + 2];
         const d = Math.hypot(dx, dy, dz) || 1;
         dx /= d;
         dy /= d;
@@ -72,4 +76,16 @@ export function sunwardTails(base: GraphLayer3D): GraphLayer3D {
         },
         dispose: () => base.dispose(),
     };
+}
+
+/** The same renderers with every `comets` layer wrapped by {@link sunwardTails}. */
+export function withSunwardTails(renderers: GraphRenderers3D): GraphRenderers3D {
+    const swap = (layer: GraphLayer3D) => (layer.layer === "comets" ? sunwardTails(layer) : layer);
+    const out: GraphRenderers3D = {};
+    for (const slot of ["background", "cluster", "link", "node"] as const) {
+        const layers = renderers[slot];
+        if (layers === undefined) continue;
+        out[slot] = Array.isArray(layers) ? layers.map(swap) : swap(layers);
+    }
+    return out;
 }

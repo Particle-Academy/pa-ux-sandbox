@@ -286,6 +286,9 @@ Route::get('/features', [FeatureSiteController::class, 'index'])->name('features
 Route::get('/features/{slug}', [FeatureSiteController::class, 'show'])
     ->whereIn('slug', FeatureSites::slugs())
     ->name('features.show');
+// The solar system as a fancy-graph cosmos, under the 3D Feature (and the AI
+// Feature's knowledge-graph example). Linked from the nav's Features menu.
+Route::get('/features/3d/solar-system', [FeatureSiteController::class, 'solarSystem'])->name('features.3d.solar-system');
 // One connector's setup wizard, linked from each "Set up" on /features/connectors.
 // The connector must be in the served index (ConnectorCatalogue); others 404.
 Route::get('/features/connectors/{service}/setup', [FeatureSiteController::class, 'connectorSetup'])

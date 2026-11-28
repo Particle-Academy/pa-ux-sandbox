@@ -9,6 +9,7 @@ import { FeatureTour } from "../shared/FeatureTour";
 import { HowItFits } from "../shared/HowItFits";
 import { InstallSteps } from "../shared/InstallSteps";
 import { PackagesGrid } from "../shared/PackagesGrid";
+import { SolarSystemLink } from "../ThreeD/SolarSystemLink";
 import type { FeaturePageProps, FeatureSubagent, SubagentShot } from "../shared/types";
 
 /**
@@ -150,6 +151,8 @@ export default function AiFeature({ feature, versions }: FeaturePageProps) {
             >
                 <GraphDemo />
             </DemoFrame>
+
+            <SolarSystemLink lede="A knowledge graph of the real solar system: the Sun, planets, moons and comets as nodes, orbits as the relation that places them, and shared families, discoverers and missions as light. Click any body for its facts, each citing its source." />
 
             <DemoFrame
                 label="Agents propose, people decide"

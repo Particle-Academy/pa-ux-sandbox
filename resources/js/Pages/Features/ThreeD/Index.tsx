@@ -8,6 +8,7 @@ import { FeatureTour } from "../shared/FeatureTour";
 import { HowItFits } from "../shared/HowItFits";
 import { InstallSteps } from "../shared/InstallSteps";
 import { PackagesGrid } from "../shared/PackagesGrid";
+import { SolarSystemLink } from "./SolarSystemLink";
 import type { FeaturePageProps } from "../shared/types";
 
 /**
@@ -77,10 +78,12 @@ export default function ThreeDFeature({ feature, versions }: FeaturePageProps) {
             <DemoFrame
                 label="A knowledge graph in 2D and 3D"
                 id="graph"
-                caption="fancy-graph draws plain JSON nodes and links; here, this kit's own dependency map, one node per package and one link per published dependency between two of them. Pick a preset (clustered, network, radial, hierarchy) on the 2D canvas, then open the 3D tab for the same graph on a fancy-3d-three Stage as a cosmos, a network or layered planes. Type nodes by group or language, filter links to runtime, peer or dev, click a node to open its package, drag to orbit in 3D, and use the overlay in the corner to switch orbits and links."
+                caption="fancy-graph draws plain JSON nodes and links; here, this kit's own dependency map, one node per package and one link per published dependency between two of them. Pick a preset (clustered, network, radial, hierarchy) on the 2D canvas, then open the 3D tab for the same graph on a fancy-3d-three Stage as a cosmos (a spiral galaxy per catalogue group, Feature or language, each package a star with its ports and adapters in orbit, a comet tail on every release of the last two weeks), a network or layered planes. Group the galaxies or type the nodes by group or language, filter links to runtime, peer or dev, click a node to open its package, drag to orbit in 3D, and use the overlay in the corner to switch orbits and links."
             >
                 <GraphDemo />
             </DemoFrame>
+
+            <SolarSystemLink lede="The Sun, the planets, Pluto, Ceres, the major moons and four periodic comets where they are this moment, from published orbital elements, drawn by the same cosmos preset with skins, atmospheres and rings from each body's data. Play time forward or scrub a century either way." />
 
             <FeatureTour
                 title="What it does"
@@ -108,7 +111,7 @@ export default function ThreeDFeature({ feature, versions }: FeaturePageProps) {
                     {
                         icon: "waypoints",
                         title: "Knowledge graphs, flat or deep",
-                        body: "fancy-graph's <GraphView> draws a graph of JSON nodes and links on a 2D canvas with network, radial, hierarchy and clustered presets. Its /three entry, <GraphView3D>, puts the same graph on a fancy-3d-three Stage as a network, a cosmos or layered planes. Selection, focus, search and camera are controlled props.",
+                        body: "fancy-graph's <GraphView> draws a graph of JSON nodes and links on a 2D canvas with network, radial, hierarchy and clustered presets. Its /three entry, <GraphView3D>, puts the same graph on a fancy-3d-three Stage as a network, a cosmos of stars, planets, moons, comets and constellations, or layered planes. Selection, focus, search and camera are controlled props.",
                     },
                     {
                         icon: "bot",

@@ -30,6 +30,7 @@ export {
 export { BODIES, G, PROVENANCE, type Body, type BodyFacts, type BodyKind, type BodyLook, type Discovery, type Family, type Mission, type ProvenanceRow, type Sourced } from "./bodies";
 export {
     DISTANCE_SCALE,
+    FAMILY_LABELS,
     buildSolarSystemGraph,
     cosmosSize,
     skyAt,
@@ -41,3 +42,5 @@ export {
     type SolarGraphNode,
     type SolarSystemLenses,
 } from "./graph";
+export { moonOffset, sunOffset } from "./graph";
+export { orbitPaths, type OrbitPath } from "./orbits";

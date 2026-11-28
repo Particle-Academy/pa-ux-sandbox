@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { normalizeGraph } from "@particle-academy/fancy-graph/core";
-import { cometTailPoints, cosmosLayout, prepareCosmos, type CosmosMeta } from "@particle-academy/fancy-graph/three";
+import { cometTailPoints, cosmosLayout, cosmosRenderers, prepareCosmos, type CosmosMeta, type GraphLayer3D } from "@particle-academy/fancy-graph/three";
 import { BODIES, cosmosSize, skyAt, type Sky } from "../../resources/js/lib/solar-system";
-import { SUNWARD_TAIL_MAX, sunwardMeta, tailLength } from "../../resources/js/lib/solar-system/tails";
+import { offsetBasis } from "../../resources/js/lib/solar-system/basis";
+import { SUNWARD_TAIL_MAX, sunwardMeta, tailLength, withSunwardTails } from "../../resources/js/lib/solar-system/tails";
 
 /**
  * The solar-system data run through the REAL fancy-graph 0.4.0 cosmos layout,
@@ -120,5 +121,35 @@ describe("comet tails that point away from the Sun", () => {
         meta.positionAt(earth, time - 2, a);
         wrapped.positionAt(earth, time - 2, b);
         expect(b).toEqual(a);
+    });
+});
+
+describe("withSunwardTails", () => {
+    it("wraps the cosmos's comet-tail layer and keeps every other layer as it is", () => {
+        const base = cosmosRenderers(skyAt(NOW).lenses as never);
+        const swapped = withSunwardTails(base);
+        const flat = (r: typeof base) => (["background", "cluster", "link", "node"] as const).flatMap((k) => (r[k] === undefined ? [] : Array.isArray(r[k]) ? (r[k] as GraphLayer3D[]) : [r[k] as GraphLayer3D]));
+        const before = flat(base), after = flat(swapped);
+        expect(after).toHaveLength(before.length);
+        expect(before.filter((l) => l.layer === "comets")).toHaveLength(1);
+        after.forEach((layer, i) => {
+            if (layer.layer === "comets") expect(layer).not.toBe(before[i]);
+            else expect(layer).toBe(before[i]);
+        });
+    });
+});
+
+describe("offsetBasis", () => {
+    it("measures the map the layout applies to offsets, so a moon is found from its planet the same way", () => {
+        const sky = skyAt(NOW);
+        const { meta, at, graph } = laidOut(sky);
+        const B = offsetBasis(meta, graph as never)!;
+        expect(B).not.toBeNull();
+        const apply = (o: number[]) => [0, 1, 2].map((r) => B[r * 3] * o[0] + B[r * 3 + 1] * o[1] + B[r * 3 + 2] * o[2]);
+        for (const [id, parent] of [["mars", "sun"], ["moon", "earth"], ["titan", "saturn"], ["halley", "sun"]]) {
+            const o = sky.graph.nodes.find((n) => n.id === id)!.cosmos.offset!;
+            const expected = apply(o).map((v, i) => v + at(parent)[i]);
+            expect(len(sub(at(id), expected)), id).toBeLessThan(0.05);
+        }
     });
 });

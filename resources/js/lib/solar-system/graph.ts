@@ -23,7 +23,7 @@
 
 import type { GraphCosmosSkinName, GraphLink, GraphNode } from "@particle-academy/fancy-graph";
 import type { CosmosLenses } from "@particle-academy/fancy-graph/three";
-import { BODIES, type Body } from "./bodies";
+import { BODIES, type Body, type Family } from "./bodies";
 import { MOONS, PLANETS_TABLE_1, SMALL_BODIES } from "./elements";
 import { AU_KM, length, type Vec3 } from "./kepler";
 import { BODY_IDS, perihelionsAround, positionsAt, type BodyId, type BodyState, type Positions } from "./positions";
@@ -63,7 +63,7 @@ export interface SolarGraph {
 export interface SolarSystemLenses extends CosmosLenses {
     systems: { by: { relation: string } };
     sort: { by: { field: string }; dir: "asc" | "desc" };
-    constellations: { by: { field: string } };
+    constellations: { id: Family; label: string; match: { field: "family"; value: Family } }[];
     comets: { field: string; within: string; now: number }[];
 }
 
@@ -97,6 +97,13 @@ export interface BuildOptions {
      */
     placement?: "real" | "layout";
     distanceScale?: number;
+    /**
+     * Light links for shared families, discoverers and missions. Default
+     * true. The solar-system page passes false: in a solar system an arc
+     * between two planets reads as a path between them, so families are shown
+     * as constellations instead.
+     */
+    light?: boolean;
 }
 
 const round = (v: number) => Math.round(v * 1000) / 1000;
@@ -125,21 +132,26 @@ function compressed(v: Vec3, worldLength: number): Vec3 {
     return { x: v.x * k, y: v.y * k, z: v.z * k };
 }
 
+/** Where a body the Sun holds is drawn, relative to the Sun: its real direction, `scale * sqrt(au)` long. */
+export function sunOffset(heliocentricAu: Vec3, scale: number = DISTANCE_SCALE): Vec3 {
+    return compressed(heliocentricAu, scale * Math.sqrt(length(heliocentricAu)));
+}
+
+/** Where a moon is drawn, relative to its planet: its real direction, clear of the planet's sphere. */
+export function moonOffset(relativeAu: Vec3, parent: BodyId): Vec3 {
+    const body = BODIES[parent];
+    const parentSize = cosmosSize(radiusOf(body));
+    const d = parentSize * (1.5 + 0.35 * Math.sqrt((length(relativeAu) * AU_KM) / radiusOf(body)));
+    return compressed(relativeAu, d);
+}
+
 function offsets(positions: Positions, scale: number): Map<BodyId, Vec3> {
     const out = new Map<BodyId, Vec3>();
     for (const id of BODY_IDS) {
         const s = positions[id];
-        if (s.parent !== "sun") continue;
-        out.set(id, compressed(s.heliocentric, scale * Math.sqrt(s.distanceFromSunAu)));
-    }
-    for (const id of BODY_IDS) {
-        const s = positions[id];
-        if (s.parent === null || s.parent === "sun") continue;
-        const parent = BODIES[s.parent];
-        const parentSize = cosmosSize(radiusOf(parent));
-        const d = parentSize * (1.5 + 0.35 * Math.sqrt(s.distanceFromParentKm / radiusOf(parent)));
+        if (s.parent === null) continue;
         // fancy-graph adds a body's offset to its PARENT's live position, so a moon's is relative to its planet.
-        out.set(id, compressed(s.relative, d));
+        out.set(id, s.parent === "sun" ? sunOffset(s.heliocentric, scale) : moonOffset(s.relative, s.parent));
     }
     return out;
 }
@@ -245,19 +257,30 @@ export function buildSolarSystemGraph(options: BuildOptions): SolarGraph {
         weight: 1,
         kind: "orbits",
     }));
-    return { nodes, links: [...gravity, ...lightLinks()] };
+    return { nodes, links: options.light === false ? gravity : [...gravity, ...lightLinks()] };
 }
+
+/** A family's name as the sky labels its constellation. */
+export const FAMILY_LABELS: Record<Family, string> = {
+    terrestrial: "Terrestrial planets",
+    "gas-giant": "Gas giants",
+    "ice-giant": "Ice giants",
+    "dwarf-planet": "Dwarf planets",
+    galilean: "Galilean moons",
+    "short-period-comet": "Short-period comets",
+    "long-period-comet": "Long-period comets",
+};
 
 /**
  * The cosmos lenses this data is built for: systems by the `orbits` relation,
- * inner orbits first, a constellation per family, and comets as arrivals
+ * inner orbits first, a constellation per family (named in FAMILY_LABELS), and comets as arrivals
  * whose tails follow their distance from the Sun at `now`.
  */
 export function solarSystemLenses(now: Instant): SolarSystemLenses {
     return {
         systems: { by: { relation: "orbits" } },
         sort: { by: { field: "semiMajorAxisAu" }, dir: "asc" },
-        constellations: { by: { field: "family" } },
+        constellations: (Object.keys(FAMILY_LABELS) as Family[]).map((family) => ({ id: family, label: FAMILY_LABELS[family], match: { field: "family", value: family } })),
         comets: [{ field: "tailFrom", within: `${TAIL_WINDOW_DAYS}d`, now: toEpochMs(now) }],
     };
 }

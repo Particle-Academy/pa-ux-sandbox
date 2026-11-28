@@ -41,8 +41,9 @@ import { DOCX_SEED, MARKDOWN_SEED, PPTX_SEED, pretty } from "./seeds";
  * - JSON to Word and PowerPoint in the browser (./generate.ts): last-word and
  *   dark-slide's npm writers, with validate / describe / lint as you type.
  * - Codes (./QrDemo): fancy-qr on the server beside react-fancy's QrCode.
- * - E-signing (./SignDemo): fancy-sign-ui's ceremony against an in-page
- *   backend (./sign.ts), so nothing is emailed or stored.
+ * - E-signing (./SignDemo): fancy-sign-ui's data-mode ceremony against an
+ *   in-page backend (./sign.ts), so nothing is emailed or stored. The quote is
+ *   drawn by last-word-ui's DocViewer with the signer's fields on the page.
  *
  * Identity: a document "dossier". Serif display type, ink-blue, and the file
  * families shown as tabs with their own extension colour.
@@ -378,7 +379,8 @@ export default function DocumentsFeature({ feature, versions }: FeaturePageProps
                     <Text as="p" color="muted" className="feature-section__intro">
                         fancy-sign runs envelopes on Laravel: one-time codes to view and to sign, consent, a hash-chained audit
                         trail, a sealed final PDF and a certificate of completion anyone can verify. fancy-sign-ui is the React side,
-                        and the signer's ceremony below is its real component, signing the quote from the Templates section.
+                        and the signer's ceremony below is its real component, signing the quote from the Templates section as data:
+                        drawn by last-word-ui's DocViewer, with the signer's fields on the page where they print.
                     </Text>
                 </section>
                 <SignDemo input={quote} />

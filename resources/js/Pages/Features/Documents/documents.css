@@ -139,3 +139,8 @@ section.docs-bridge { padding: 16px 0 0; }
 .docs-sign__code { font-family: var(--font-mono); font-size: 20px; letter-spacing: 0.2em; color: var(--feature-accent); }
 .docs-sign button { min-height: 44px; }
 .docs-sign__trail { max-height: 520px; overflow-y: auto; padding-right: 4px; }
+/* The signed quote, drawn by DocViewer, scrolls inside the ceremony so its panels stay in reach. */
+.docs-sign__document { max-height: 75vh; overflow-y: auto; border-radius: 8px; }
+/* A field on the page fills fine-print's box; the 44px touch rule above would overflow it. */
+.docs-sign [data-fancy-sign-placed] button { min-height: 0; }
+.docs-sign [data-lw-field][data-documents-sign-located] [data-lw-field-area] { outline: 2px solid var(--feature-accent); outline-offset: 2px; transition: outline-color 0.3s; }

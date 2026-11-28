@@ -148,7 +148,22 @@ it('has a live section for every capability', function () {
     foreach (['id="templates"', 'id="viewers"', 'id="formulas"', 'id="codes"', 'id="signing"', 'id="documents-demo"'] as $anchor) {
         expect($source)->toContain($anchor);
     }
-    expect($source)->toContain('<SignerCeremony', '<EnvelopeTimeline', '<CompletionCertificate', '<SignatureVerifier', '<DocViewer', '<QrCode', 'qrCodeSvg(');
+    expect($source)->toContain('<SignerCeremony', '<EnvelopeTimeline', '<CompletionCertificate', '<DocViewer', '<QrCode', 'qrCodeSvg(');
+});
+
+it('signs the way fancy-sign signs: the document drawn by our viewer, the fields on the page', function () {
+    $demo = (string) file_get_contents(resource_path('js/Pages/Features/Documents/SignDemo.tsx'));
+    $backend = (string) file_get_contents(resource_path('js/Pages/Features/Documents/sign.ts'));
+
+    // Data mode: the ceremony renders the signed data with the page's template, drawn by
+    // last-word-ui's DocViewer, and each field's control goes in that field's box.
+    expect($demo)->toContain('renderData=', '<DocViewer', 'renderField=', 'ctx.renderField(', 'signableQuote(')
+        ->and($backend)->toContain('mode: "data"', 'signatureField', 'dateSignedField');
+
+    // No browser PDF plugin anywhere in the signing demo.
+    foreach ([$demo, $backend] as $source) {
+        expect($source)->not->toContain('PdfViewer', 'application/pdf', '<object', '<iframe', '<embed');
+    }
 });
 
 it('renders both quote templates cleanly in the PHP leg', function (string $writer) {

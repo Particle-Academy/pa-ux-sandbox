@@ -36,11 +36,12 @@ it('installs fancy-graph from npm, with the fancy-3d-three its 3D view needs', f
     $lock = json_decode((string) file_get_contents(base_path('package-lock.json')), true);
 
     // A sibling range, never a caret on a 0.x (RULES.md, inter-package ranges).
-    // 0.4.0 is the floor: the cosmos lenses (systems, constellations, comets),
-    // data-driven looks and breadcrumbs that the 3D map and the solar system use.
-    expect($manifest['dependencies']['@particle-academy/fancy-graph'] ?? null)->toBe('>=0.4.0 <2.0')
-        ->and($manifest['dependencies']['@particle-academy/fancy-3d-three'] ?? null)->toBe('>=0.3.0 <2.0')
-        ->and($lock['packages']['node_modules/@particle-academy/fancy-graph']['version'] ?? null)->toBe('0.4.0');
+    // 0.5.0 is the floor: GraphView3D's `overlay`, which carries the solar
+    // system's breadcrumbs, Fly to and fact card and the kit map's selection
+    // into full screen (0.4.0 brought the cosmos lenses both views use).
+    expect($manifest['dependencies']['@particle-academy/fancy-graph'] ?? null)->toBe('>=0.5.0 <2.0')
+        ->and($manifest['dependencies']['@particle-academy/fancy-3d-three'] ?? null)->toBe('>=0.5.0 <2.0')
+        ->and($lock['packages']['node_modules/@particle-academy/fancy-graph']['version'] ?? null)->toBe('0.5.0');
 });
 
 it('serves the package page and both component pages', function (string $path) {

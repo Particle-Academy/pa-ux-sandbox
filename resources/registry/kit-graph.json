@@ -183,8 +183,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.7.0",
-            "releasedAt": "2026-11-28T11:26:05Z",
+            "version": "0.7.1",
+            "releasedAt": "2026-11-28T17:50:03Z",
             "features": [
                 "3d"
             ],
@@ -196,8 +196,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.0",
-            "releasedAt": "2026-11-28T12:21:15Z",
+            "version": "0.4.1",
+            "releasedAt": "2026-11-28T16:25:40Z",
             "features": [
                 "3d"
             ],
@@ -209,8 +209,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.5.0",
-            "releasedAt": "2026-11-28T12:21:07Z",
+            "version": "0.5.1",
+            "releasedAt": "2026-11-28T16:24:24Z",
             "features": [
                 "3d"
             ],
@@ -1920,8 +1920,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "6.31.0",
-            "releasedAt": "2026-11-28T03:15:46Z",
+            "version": "6.32.0",
+            "releasedAt": "2026-11-30T17:14:43Z",
             "features": [
                 "media",
                 "accessibility"

@@ -22,6 +22,9 @@ use Throwable;
  */
 final class AdvisorTools
 {
+    /** Source-bearing registry fields are never part of the advisor's contract. */
+    private const CODE_FIELDS = ['import', 'imports', 'code', 'source', 'sourcecode', 'snippet', 'snippets', 'example', 'examples', 'implementation'];
+
     /** The tool names, in the order the model is offered them. */
     public const NAMES = ['start_project', 'search_components', 'search_backend_packages', 'search_nodes', 'install_instructions'];
 
@@ -58,8 +61,8 @@ final class AdvisorTools
     }
 
     /**
-     * Run one registry tool class exactly as the MCP server would, and hand
-     * back its text, bounded so one result cannot fill the context window.
+     * Run the registry tool, then remove source before Harness can emit or
+     * persist it. The public MCP response keeps its full installation contract.
      *
      * @param  class-string  $class
      * @param  array<string, string>  $arguments
@@ -68,15 +71,44 @@ final class AdvisorTools
     {
         try {
             $response = app()->call([app($class), 'handle'], ['request' => new McpRequest($arguments)]);
+            $value = $response instanceof McpResponse
+                ? json_decode((string) $response->content(), true, flags: JSON_THROW_ON_ERROR)
+                : null;
+            if (! is_array($value)) {
+                return 'The registry returned no advisor metadata. Try another lookup.';
+            }
+            $text = json_encode($this->withoutCode($value, AdvisorOutputGuard::fromConfig()), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
         } catch (Throwable $e) {
             report($e);
 
             return 'The registry lookup failed. Tell the visitor you could not look that up right now.';
         }
 
-        $text = $response instanceof McpResponse ? (string) $response->content() : '';
         $max = (int) config('advisor.limits.tool_result_chars');
 
         return mb_strlen($text) > $max ? mb_substr($text, 0, $max).' [truncated]' : $text;
+    }
+
+    /**
+     * Keep package metadata and install commands, including their list order.
+     * The same code guard also covers source placed under an unexpected key.
+     *
+     * @param  array<array-key, mixed>  $value
+     * @return array<array-key, mixed>
+     */
+    private function withoutCode(array $value, AdvisorOutputGuard $guard): array
+    {
+        $filtered = [];
+        foreach ($value as $key => $child) {
+            if (is_string($key) && in_array(strtolower(str_replace(['_', '-'], '', $key)), self::CODE_FIELDS, true)) {
+                continue;
+            }
+            if (is_string($child) && $guard->violation($child) !== null) {
+                continue;
+            }
+            $filtered[$key] = is_array($child) ? $this->withoutCode($child, $guard) : $child;
+        }
+
+        return array_is_list($value) ? array_values($filtered) : $filtered;
     }
 }

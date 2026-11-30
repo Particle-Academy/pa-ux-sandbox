@@ -2,6 +2,10 @@ Fancy spans **two families of package** — UI packages and Service & Tool packa
 
 <!--PACKAGES-->
 
+## Showcase fixes — 2026-11-30
+
+- The package advisor removes import examples and source code from its registry tool results before saving chat events or replay history. Package metadata, install commands and documentation links remain available; the public MCP tools keep their full responses.
+
 ## Versioning
 
 Every package follows [semver](https://semver.org/). Minor versions add features; patch versions fix bugs; majors are reserved for breaking changes (we ship those rarely and document them with codemod hints where possible).

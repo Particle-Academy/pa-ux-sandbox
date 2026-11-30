@@ -44,6 +44,9 @@ final class FeatureSites
      * no course yet; the page links to it only while that course is published
      * and listed.
      *
+     * `runtime` (optional) lists the agent runtime underneath a Feature's UI,
+     * one row per capability; see {@see runtime()}.
+     *
      * `whenPublished` (optional) names packages that belong to the Feature but
      * are still in {@see PackageRegistry::PLANNED}. Each one joins the members
      * by itself on the day it moves into the registry (when
@@ -51,7 +54,7 @@ final class FeatureSites
      * package is never advertised. `FeatureSitesTest` fails on a slug that is
      * neither planned nor resolvable, so a typo cannot hide here for good.
      *
-     * @var array<string, array{course: ?string, name: string, tagline: string, icon: string, component: string, theme: array{accent: string, accentDark: string, surface: string, surfaceDark: string, font: string}, members: list<string>, whenPublished?: list<string>, subagents?: list<string>, bridges: list<array{name: string, import: string, tools: string}>}>
+     * @var array<string, array{course: ?string, name: string, tagline: string, icon: string, component: string, theme: array{accent: string, accentDark: string, surface: string, surfaceDark: string, font: string}, members: list<string>, whenPublished?: list<string>, subagents?: list<string>, runtime?: list<array{lead: string, core?: bool, with?: list<string>, withLabel?: string}>, bridges: list<array{name: string, import: string, tools: string}>}>
      */
     private const SITES = [
         // FIRST, because it is the suite's headline capability: humans and
@@ -118,6 +121,27 @@ final class FeatureSites
             'theme' => ['accent' => '#7e22ce', 'accentDark' => '#d8b4fe', 'surface' => '#fdf4ff', 'surfaceDark' => '#170b1f', 'font' => 'sans'],
             'members' => ['fancy-chat-ui', 'fancy-graph', 'agent-integrations', 'fancy-diff', 'fancy-screens', 'teachers-aid-ui'],
             'subagents' => ['charlotte', 'teachers-aid', 'agent-flo', 'agent-guard', 'charlotte-js', 'charlotte-py'],
+            // The agent runtime underneath the UI (owner, 2026-11-30): Prism is
+            // a registered first-party estate and the chat is built on it, so
+            // its published packages are listed here. Each row names one Prism
+            // capability by its PHP lead; every language of that capability in
+            // the `prism` PackageFamily is resolved with it. Descriptions are
+            // the registry's own: Prism owns its docs. AiFeatureTest fails when
+            // a published prism* package is in no row.
+            'runtime' => [
+                ['lead' => 'prism-harness', 'core' => true, 'with' => ['fancy-chat-php', 'fancy-chat-ui'], 'withLabel' => 'Chat runs on it'],
+                ['lead' => 'prism', 'core' => true],
+                ['lead' => 'prism-acp'],
+                ['lead' => 'prism-memory'],
+                ['lead' => 'prism-graph', 'with' => ['fancy-graph'], 'withLabel' => 'Explore it with'],
+                ['lead' => 'prism-browser'],
+                ['lead' => 'prism-human-plus'],
+                ['lead' => 'prism-mcp'],
+                ['lead' => 'prism-mcp-server-ts'],
+                ['lead' => 'prism-workspace'],
+                ['lead' => 'prism-opentelemetry'],
+                ['lead' => 'prism-perplexity'],
+            ],
             'bridges' => [
                 ['name' => 'registerAgentChatBridge', 'import' => '@particle-academy/agent-integrations/bridges/agent-chat', 'tools' => 'chat_* / hitl_list / knowledge_search'],
                 ['name' => 'registerScreensBridge', 'import' => '@particle-academy/agent-integrations/bridges/screens', 'tools' => 'screens_*'],
@@ -409,7 +433,77 @@ final class FeatureSites
 
         unset($feature['memberSlugs']);
 
-        return [...$feature, 'members' => $members, 'languages' => $languages, 'subagents' => self::subagents($slug)];
+        return [...$feature, 'members' => $members, 'languages' => $languages, 'subagents' => self::subagents($slug), 'runtime' => self::runtime($slug)];
+    }
+
+    /**
+     * A Feature's agent runtime: one row per Prism capability, led by the
+     * package named in `runtime`, with every visible language of that
+     * capability from its {@see PackageFamily} section.
+     *
+     * A lead the registry does not resolve is left out, and so is any port
+     * that is hidden or unresolved: only published packages are listed.
+     *
+     * @return list<array{slug: string, name: string, label: string, tagline: string, href: string, core: bool, packages: list<array{slug: string, name: string, language: string, href: string}>, with: list<array{slug: string, name: string, href: string}>, withLabel: ?string}>
+     */
+    public static function runtime(string $slug): array
+    {
+        $rows = [];
+        foreach (self::SITES[$slug]['runtime'] ?? [] as $entry) {
+            $lead = self::member($entry['lead']);
+            if ($lead === null) {
+                continue;
+            }
+
+            $section = self::familySectionOf($entry['lead']);
+            $packages = [];
+            foreach ($section['members'] ?? [['slug' => $entry['lead'], 'language' => $lead['language']]] as $port) {
+                $resolved = self::member((string) $port['slug']);
+                if ($resolved !== null) {
+                    $packages[] = ['slug' => $resolved['slug'], 'name' => $resolved['name'], 'language' => (string) $port['language'], 'href' => $resolved['href']];
+                }
+            }
+
+            $with = [];
+            foreach ($entry['with'] ?? [] as $withSlug) {
+                $record = PackageRegistry::findAny($withSlug);
+                if ($record !== null && ! PackageRegistry::isHidden($withSlug)) {
+                    $with[] = ['slug' => $withSlug, 'name' => (string) ($record['name'] ?? $withSlug), 'href' => "/packages/{$withSlug}"];
+                }
+            }
+
+            $rows[] = [
+                'slug' => $lead['slug'],
+                'name' => $lead['name'],
+                'label' => (string) ($section['label'] ?? $lead['name']),
+                'tagline' => $lead['tagline'],
+                'href' => $lead['href'],
+                'core' => (bool) ($entry['core'] ?? false),
+                'packages' => $packages,
+                'with' => $with,
+                'withLabel' => $with === [] ? null : ($entry['withLabel'] ?? null),
+            ];
+        }
+
+        return $rows;
+    }
+
+    /**
+     * The visible family section a package slug sits in, or null.
+     *
+     * @return array{label: string, capability: string, members: list<array{language: string, slug: string}>}|null
+     */
+    private static function familySectionOf(string $slug): ?array
+    {
+        foreach (PackageFamily::find($slug)['sections'] ?? [] as $section) {
+            foreach ($section['members'] as $member) {
+                if ($member['slug'] === $slug) {
+                    return $section;
+                }
+            }
+        }
+
+        return null;
     }
 
     /**

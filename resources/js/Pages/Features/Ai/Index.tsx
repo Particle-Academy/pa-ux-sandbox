@@ -10,7 +10,7 @@ import { HowItFits } from "../shared/HowItFits";
 import { InstallSteps } from "../shared/InstallSteps";
 import { PackagesGrid } from "../shared/PackagesGrid";
 import { SolarSystemLink } from "../ThreeD/SolarSystemLink";
-import type { FeaturePageProps, FeatureSubagent, SubagentShot } from "../shared/types";
+import type { FeaturePageProps, FeatureRuntimeRow, FeatureSubagent, SubagentShot } from "../shared/types";
 
 /**
  * /features/ai: the UI where people work with agents (owner, 2026-11-27).
@@ -21,7 +21,9 @@ import type { FeaturePageProps, FeatureSubagent, SubagentShot } from "../shared/
  * UI, so there is no live demo: a subagent with lab captures shows its best real
  * builds instead (SubagentShowcase on the server), each captioned with its brief,
  * model and date, and one without says so. No internal grading on this page
- * (owner, 2026-11-28).
+ * (owner, 2026-11-28). The runtime section lists the published Prism packages
+ * the chat is built on (FeatureSites::runtime()), with the registry's own
+ * descriptions; Prism owns its docs, so nothing more is said about them here.
  *
  * Every demo is client-only: chat and the proposal diff mount browser-only
  * surfaces, and the graph draws on a canvas.
@@ -114,7 +116,56 @@ function SubagentCard({ subagent }: { subagent: FeatureSubagent }) {
     );
 }
 
+/** One Prism capability: its lead package, its description, and every language it ships in. */
+function RuntimeCard({ row }: { row: FeatureRuntimeRow }) {
+    return (
+        <Card
+            variant="outlined"
+            padding="md"
+            className={row.core ? "ai-runtime__card ai-runtime__card--core" : "ai-runtime__card"}
+            data-ai-runtime={row.slug}
+        >
+            <div className="flex flex-wrap items-center gap-2">
+                <Heading as="h4" size="sm" weight="semibold">
+                    {row.label}
+                </Heading>
+                <Badge color="zinc" variant="soft" size="sm">
+                    headless
+                </Badge>
+            </div>
+            <Link href={row.href} className="text-sm font-medium">
+                {row.name}
+            </Link>
+            <Text as="p" size="sm" color="muted">
+                {row.tagline}
+            </Text>
+            <div className="ai-runtime__links">
+                {row.packages.map((pkg) => (
+                    <Button key={pkg.slug} href={pkg.href} size="sm" variant="ghost" iconTrailing="arrow-right" title={pkg.name}>
+                        {pkg.language}
+                    </Button>
+                ))}
+            </div>
+            {row.with.length > 0 && (
+                <div className="ai-runtime__links ai-runtime__with">
+                    <Text as="span" size="sm" weight="medium">
+                        {row.withLabel}
+                    </Text>
+                    {row.with.map((pkg) => (
+                        <Button key={pkg.slug} href={pkg.href} size="sm" variant="ghost" iconTrailing="arrow-right">
+                            {pkg.name}
+                        </Button>
+                    ))}
+                </div>
+            )}
+        </Card>
+    );
+}
+
 export default function AiFeature({ feature, versions }: FeaturePageProps) {
+    const core = feature.runtime.filter((row) => row.core);
+    const further = feature.runtime.filter((row) => !row.core);
+
     return (
         <FeatureShell feature={feature}>
             <FeatureHero
@@ -182,6 +233,41 @@ export default function AiFeature({ feature, versions }: FeaturePageProps) {
                     </div>
                 )}
             </section>
+
+            {feature.runtime.length > 0 && (
+                <section id="runtime" className="feature-section ai-anchor" aria-label="The agent runtime">
+                    <Heading as="h2" size="lg" weight="semibold" className="feature-display">
+                        The agent runtime underneath
+                    </Heading>
+                    <Text as="p" color="muted" className="feature-section__intro">
+                        The surfaces on this page run on Prism, the kit&apos;s agent runtime.
+                        fancy-chat-ui and fancy-chat-php run on the Prism harness: fancy-chat-php runs every chat turn on a
+                        prism-harness session, and fancy-chat-ui renders the thread it serves. Each package below is headless and links to its own page, in every language it ships in.
+                    </Text>
+                    <div className="ai-runtime__group" data-ai-runtime-group="core">
+                        <Heading as="h3" size="md" weight="semibold">
+                            What the chat runs on
+                        </Heading>
+                        <div className="ai-runtime__cards">
+                            {core.map((row) => (
+                                <RuntimeCard key={row.slug} row={row} />
+                            ))}
+                        </div>
+                    </div>
+                    {further.length > 0 && (
+                        <div className="ai-runtime__group" data-ai-runtime-group="further">
+                            <Heading as="h3" size="md" weight="semibold">
+                                Further pieces
+                            </Heading>
+                            <div className="ai-runtime__cards">
+                                {further.map((row) => (
+                                    <RuntimeCard key={row.slug} row={row} />
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                </section>
+            )}
 
             <FeatureTour
                 title="What it does"

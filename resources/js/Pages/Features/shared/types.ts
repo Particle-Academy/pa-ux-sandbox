@@ -72,6 +72,25 @@ export type ResolvedFeature = FeatureNav & {
     languages: string[];
     /** Published headless subagent packages, with what each pairs with. Empty for most Features. */
     subagents: FeatureSubagent[];
+    /** The agent runtime underneath the UI (FeatureSites::runtime()). Empty for most Features. */
+    runtime: FeatureRuntimeRow[];
+};
+
+/** A package link, as the runtime rows carry them. */
+export type FeaturePackageLink = { slug: string; name: string; href: string };
+
+/** One capability of the agent runtime: its lead package and every language it ships in. */
+export type FeatureRuntimeRow = FeaturePackageLink & {
+    /** The capability, as the package family labels it. */
+    label: string;
+    /** The lead package's registry description. */
+    tagline: string;
+    /** True for what the kit's chat is built on. */
+    core: boolean;
+    packages: Array<FeaturePackageLink & { language: string }>;
+    /** Kit packages that run on or explore this one. */
+    with: FeaturePackageLink[];
+    withLabel: string | null;
 };
 
 /** A headless subagent package, and the packages its registry entry pairs it with. */

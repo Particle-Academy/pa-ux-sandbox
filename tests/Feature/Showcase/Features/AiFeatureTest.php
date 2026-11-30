@@ -72,6 +72,68 @@ it('lists only the published subagents, each with the UI it pairs with', functio
     }
 });
 
+/*
+ * The agent runtime underneath the UI (owner, 2026-11-30): the kit's chat is
+ * built on Prism, a registered first-party estate, so its published packages
+ * belong on this page. Each row is one Prism capability, its description is the
+ * registry's own, and every language it ships in links to its package page.
+ */
+it('lists every published Prism package as the agent runtime underneath the UI', function () {
+    $runtime = aiFeaturePage($this)['props']['feature']['runtime'];
+
+    $listed = collect($runtime)->flatMap(fn (array $row): array => array_column($row['packages'], 'slug'))->sort()->values()->all();
+    $published = collect(PackageRegistry::everything())
+        ->pluck('slug')
+        ->filter(fn (string $slug): bool => str_starts_with($slug, 'prism') && ! PackageRegistry::isHidden($slug))
+        ->sort()->values()->all();
+
+    expect($published)->not->toBeEmpty()
+        ->and($listed)->toBe($published);
+
+    foreach ($runtime as $row) {
+        $lead = PackageRegistry::findAny($row['slug']);
+        expect($lead)->not->toBeNull()
+            ->and($row['tagline'])->toBe($lead['tagline'])
+            ->and($row['href'])->toBe("/packages/{$row['slug']}")
+            ->and($row['label'])->not->toBeEmpty();
+
+        foreach ($row['packages'] as $package) {
+            expect($package['href'])->toBe("/packages/{$package['slug']}")
+                ->and($package['language'])->toBeIn(['PHP', 'Python', 'Node / TypeScript']);
+        }
+    }
+});
+
+it('puts what the chat runs on first: prism-harness and the Prism core', function () {
+    $runtime = aiFeaturePage($this)['props']['feature']['runtime'];
+
+    expect(array_column(array_filter($runtime, fn (array $row): bool => $row['core']), 'slug'))->toBe(['prism-harness', 'prism'])
+        ->and(array_column(array_slice($runtime, 0, 7), 'slug'))
+        ->toBe(['prism-harness', 'prism', 'prism-acp', 'prism-memory', 'prism-graph', 'prism-browser', 'prism-human-plus']);
+});
+
+it('cross-links the chat packages to the harness and prism-graph to fancy-graph', function () {
+    $runtime = collect(aiFeaturePage($this)['props']['feature']['runtime'])->keyBy('slug');
+
+    expect(array_column($runtime['prism-harness']['with'], 'slug'))->toBe(['fancy-chat-php', 'fancy-chat-ui'])
+        ->and(array_column($runtime['prism-harness']['with'], 'href'))->toBe(['/packages/fancy-chat-php', '/packages/fancy-chat-ui'])
+        ->and(array_column($runtime['prism-graph']['with'], 'slug'))->toBe(['fancy-graph'])
+        ->and($runtime['prism-graph']['with'][0]['href'])->toBe('/packages/fancy-graph');
+
+    expect(aiFeatureSource())
+        ->toContain('id="runtime"')
+        ->toContain('feature.runtime')
+        ->toContain('run on the Prism harness');
+});
+
+it('gives every other Feature an empty runtime', function () {
+    foreach (FeatureSites::slugs() as $slug) {
+        if ($slug !== 'ai') {
+            expect(FeatureSites::resolved($slug)['runtime'])->toBe([]);
+        }
+    }
+});
+
 it('links each UI package back to its subagent', function () {
     expect(PackageRegistry::findAny('fancy-cms-ui')['pairs'])->toContain('charlotte')
         ->and(PackageRegistry::findAny('teachers-aid-ui')['pairs'])->toContain('teachers-aid');

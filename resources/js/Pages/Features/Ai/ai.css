@@ -33,3 +33,15 @@
 .ai-shot { overflow: hidden; display: flex; flex-direction: column; }
 .ai-shot__image { border-bottom: 1px solid var(--border-1); }
 .ai-shot__body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px 14px; }
+
+/* The agent runtime: what the chat runs on, then the further pieces, each a
+   card with its languages linked. */
+.ai-runtime__group + .ai-runtime__group { margin-top: 24px; }
+.ai-runtime__cards { display: grid; gap: 16px; margin-top: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.ai-runtime__card { display: flex; flex-direction: column; gap: 8px; }
+.ai-runtime__card--core { border-color: color-mix(in oklch, var(--feature-accent) 45%, var(--border-1)); }
+.ai-runtime__links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ai-runtime__with {
+  margin-top: auto; padding-top: 8px;
+  border-top: 1px dashed color-mix(in oklch, var(--feature-accent) 25%, var(--border-1));
+}

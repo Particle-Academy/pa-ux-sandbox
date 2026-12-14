@@ -59,9 +59,10 @@ it('shares fancy-graph with the 3D feature', function () {
 it('lists only the published subagents, each with the UI it pairs with', function () {
     $subagents = collect(aiFeaturePage($this)['props']['feature']['subagents'])->keyBy('slug');
 
-    expect($subagents->keys()->all())->toBe(['charlotte', 'teachers-aid'])
+    expect($subagents->keys()->all())->toBe(['charlotte', 'teachers-aid', 'prism-agent-docs'])
         ->and(array_column($subagents['charlotte']['pairs'], 'slug'))->toContain('fancy-cms-ui')
         ->and(array_column($subagents['teachers-aid']['pairs'], 'slug'))->toContain('teachers-aid-ui')
+        ->and(array_column($subagents['prism-agent-docs']['pairs'], 'slug'))->toBe(['prism-harness', 'last-word', 'last-word-ui'])
         ->and($subagents['charlotte']['href'])->toBe('/packages/charlotte');
 
     // The planned ones are named in FeatureSites and held back until published.

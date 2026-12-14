@@ -454,6 +454,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'prism-mcp-server-ts' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#a855f7'],
         'prism-human-plus-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#a855f7'],
         'prism-mcp-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#a855f7'],
+        'prism-mcp-server-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#a855f7'],
         'prism-opentelemetry-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#a855f7'],
         'prism-perplexity-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#a855f7'],
         'prism-workspace-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#a855f7'],
@@ -556,6 +557,8 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'prism-graph' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#a855f7'],
         'prism-browser' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#a855f7'],
         'prism-acp' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#a855f7'],
+        // A Word-document subagent for prism-harness, writing through last-word.
+        'prism-agent-docs' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#a855f7'],
         // Published and registered nowhere until the 2026-10-27 catalog audit;
         // each moved here from PLANNED, which still described them as unstarted.
         'fancy-expr' => ['group' => 'tooling', 'ecosystem' => 'polyglot', 'kind' => 'headless', 'accent' => '#0ea5e9'],
@@ -1252,8 +1255,8 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
             // the other five 404'd on PyPI; those five then published and stayed
             // unlisted, with this comment still saying they did not exist, until
             // the 2026-10-27 catalog audit. `kit:catalog-drift` now asks PyPI
-            // nightly instead of trusting a sentence. Plus prism-mcp-server-ts, a
-            // TS-only satellite with no PHP or Python twin yet.
+            // nightly instead of trusting a sentence. Plus the prism-mcp-server
+            // pair (TS and Python; there is no PHP twin), the serving side of MCP.
             [
                 'slug' => 'prism-ts',
                 'name' => '@particle-academy/prism',
@@ -1423,6 +1426,17 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'tagline' => 'Python port of prism-workspace -- Sandboxed, session-scoped agent workspaces behind a path guard.',
                 'pypi' => 'prism-ai-workspace',
                 'repo' => 'Particle-Academy/prism-workspace-py',
+                'language' => 'Python',
+            ],
+            // On PyPI since 0.2.0 and listed nowhere until 2026-12-13 (0.2.1,
+            // verified against pypi.org/pypi/prism-ai-mcp-server/json that
+            // day), with CatalogDrift still describing it as unshipped.
+            [
+                'slug' => 'prism-mcp-server-py',
+                'name' => 'prism-ai-mcp-server',
+                'tagline' => 'Python twin of prism-mcp-server -- Transport-independent MCP tool serving for the Prism ecosystem: tool registration and dispatch over a transport the host supplies, with in-memory and authenticated loopback HTTP implementations.',
+                'pypi' => 'prism-ai-mcp-server',
+                'repo' => 'Particle-Academy/prism-mcp-server-py',
                 'language' => 'Python',
             ],
             [
@@ -1812,6 +1826,21 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'repo' => 'Particle-Academy/prism-acp',
                 'packagist' => 'particle-academy/prism-acp',
                 'language' => 'PHP',
+            ],
+            // A subagent package, like charlotte and teachers-aid. v0.1.0 to
+            // v0.1.2 shipped 2026-11-21 and sat unlisted until 2026-12-13,
+            // verified against repo.packagist.org/p2 that day.
+            [
+                'slug' => 'prism-agent-docs',
+                'name' => 'particle-academy/prism-agent-docs',
+                'tagline' => 'A Word-document subagent for prism-harness: edits an existing .docx or creates one through Fancy\'s last-word writer, keeps every picture and the letterhead, knows the format\'s limits and checks its own output before handing back. Pre-1.0.',
+                'composer' => 'particle-academy/prism-agent-docs',
+                'repo' => 'Particle-Academy/prism-agent-docs',
+                'packagist' => 'particle-academy/prism-agent-docs',
+                'language' => 'PHP',
+                // The harness it runs on, the writer it edits through, and the
+                // viewer a person reads the draft in.
+                'pairs' => ['prism-harness', 'last-word', 'last-word-ui'],
             ],
             // Three packages registered as PLANNED -- "NOT YET STARTED" -- that
             // had in fact shipped. Found by the 2026-10-27 catalog audit, which

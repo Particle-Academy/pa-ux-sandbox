@@ -120,7 +120,7 @@ final class FeatureSites
             'component' => 'Features/Ai/Index',
             'theme' => ['accent' => '#7e22ce', 'accentDark' => '#d8b4fe', 'surface' => '#fdf4ff', 'surfaceDark' => '#170b1f', 'font' => 'sans'],
             'members' => ['fancy-chat-ui', 'fancy-graph', 'agent-integrations', 'fancy-diff', 'fancy-screens', 'teachers-aid-ui'],
-            'subagents' => ['charlotte', 'teachers-aid', 'agent-flo', 'agent-guard', 'charlotte-js', 'charlotte-py'],
+            'subagents' => ['charlotte', 'teachers-aid', 'prism-agent-docs', 'agent-flo', 'agent-guard', 'charlotte-js', 'charlotte-py'],
             // The agent runtime underneath the UI (owner, 2026-11-30): Prism is
             // a registered first-party estate and the chat is built on it, so
             // its published packages are listed here. Each row names one Prism
@@ -141,6 +141,7 @@ final class FeatureSites
                 ['lead' => 'prism-workspace'],
                 ['lead' => 'prism-opentelemetry'],
                 ['lead' => 'prism-perplexity'],
+                ['lead' => 'prism-agent-docs', 'with' => ['last-word', 'last-word-ui'], 'withLabel' => 'Writes and shows it with'],
             ],
             'bridges' => [
                 ['name' => 'registerAgentChatBridge', 'import' => '@particle-academy/agent-integrations/bridges/agent-chat', 'tools' => 'chat_* / hitl_list / knowledge_search'],

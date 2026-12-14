@@ -1596,6 +1596,17 @@
             "href": "/packages/prism-acp-ts"
         },
         {
+            "id": "prism-agent-docs",
+            "label": "particle-academy/prism-agent-docs",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.1.2",
+            "releasedAt": "2026-11-21T07:56:02Z",
+            "features": [],
+            "href": "/packages/prism-agent-docs"
+        },
+        {
             "id": "prism-browser",
             "label": "particle-academy/prism-browser",
             "group": "platform",
@@ -1739,6 +1750,17 @@
             "href": "/packages/prism-mcp-py"
         },
         {
+            "id": "prism-mcp-server-py",
+            "label": "prism-ai-mcp-server",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.2.1",
+            "releasedAt": "2026-11-23T03:11:42Z",
+            "features": [],
+            "href": "/packages/prism-mcp-server-py"
+        },
+        {
             "id": "prism-mcp-server-ts",
             "label": "@particle-academy/prism-mcp-server",
             "group": "platform",
@@ -1789,7 +1811,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
-            "releasedAt": "2026-10-07T19:16:45Z",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/prism-memory-ts"
         },
@@ -1910,7 +1932,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
-            "releasedAt": "2026-10-07T19:20:12Z",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/prism-workspace-ts"
         },
@@ -3035,6 +3057,21 @@
             "kind": "peer"
         },
         {
+            "source": "prism-agent-docs",
+            "target": "last-word",
+            "kind": "runtime"
+        },
+        {
+            "source": "prism-agent-docs",
+            "target": "prism",
+            "kind": "runtime"
+        },
+        {
+            "source": "prism-agent-docs",
+            "target": "prism-harness",
+            "kind": "runtime"
+        },
+        {
             "source": "prism-browser",
             "target": "prism",
             "kind": "runtime"
@@ -3072,6 +3109,11 @@
         {
             "source": "prism-mcp",
             "target": "prism",
+            "kind": "runtime"
+        },
+        {
+            "source": "prism-mcp-server-py",
+            "target": "prism-mcp-py",
             "kind": "runtime"
         },
         {

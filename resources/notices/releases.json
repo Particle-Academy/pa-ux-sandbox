@@ -123,6 +123,7 @@
         "prism": "0.155.1",
         "prism-acp": "0.2.0",
         "prism-acp-ts": "0.49.0",
+        "prism-agent-docs": "0.1.2",
         "prism-browser": "0.4.2",
         "prism-browser-py": "0.2.0",
         "prism-browser-ts": "0.3.0",
@@ -136,6 +137,7 @@
         "prism-human-plus-ts": "0.5.0",
         "prism-mcp": "0.3.0",
         "prism-mcp-py": "0.3.0",
+        "prism-mcp-server-py": "0.2.1",
         "prism-mcp-server-ts": "0.7.0",
         "prism-mcp-ts": "0.4.0",
         "prism-memory": "0.4.0",
@@ -774,6 +776,14 @@
             "summary": "Registers its Perplexity provider as an explicit replacement of the built-in"
         },
         {
+            "slug": "prism-mcp-server-py",
+            "registry": "pypi",
+            "version": "0.2.1",
+            "published_at": "2026-11-23T03:11:42Z",
+            "first": false,
+            "summary": "Package metadata names Particle Academy as the author and links the repository, so PyPI shows who publishes…"
+        },
+        {
             "slug": "fancy-chat-php",
             "registry": "composer",
             "version": "0.4.0",
@@ -868,6 +878,30 @@
             "published_at": "2026-11-21T17:30:46Z",
             "first": false,
             "summary": "Claude account selection (G-317), proven in the lab against the real Claude CLI (7 of 7 checks)"
+        },
+        {
+            "slug": "prism-agent-docs",
+            "registry": "composer",
+            "version": "0.1.2",
+            "published_at": "2026-11-21T07:56:02Z",
+            "first": false,
+            "summary": "An alternative is offered, never applied"
+        },
+        {
+            "slug": "prism-agent-docs",
+            "registry": "composer",
+            "version": "0.1.1",
+            "published_at": "2026-11-21T07:40:45Z",
+            "first": false,
+            "summary": "Widen first-party sibling constraints so later 0.x minors install: last-word >=0.21 <1.0, prism >=0.150 <1.0…"
+        },
+        {
+            "slug": "prism-agent-docs",
+            "registry": "composer",
+            "version": "0.1.0",
+            "published_at": "2026-11-21T07:22:54Z",
+            "first": true,
+            "summary": "DocsAgent: a Word-document subagent on prism-harness (agent docs, mode edit) that edits a .docx or creates one through…"
         },
         {
             "slug": "prism-harness",
@@ -1828,6 +1862,14 @@
             "published_at": "2026-11-15T01:38:25Z",
             "first": false,
             "summary": "Prism Server no longer returns exception messages to API callers (#150), and apps can decide how errors are rendered"
+        },
+        {
+            "slug": "prism-mcp-server-py",
+            "registry": "pypi",
+            "version": "0.2.0",
+            "published_at": "2026-11-15T00:56:14Z",
+            "first": true,
+            "summary": "The classic handshake is served beside the stateless revision: initialize (2025-11-25, 2025-06-18, 2025-03-26…"
         },
         {
             "slug": "prism-mcp-server-ts",
@@ -6724,758 +6766,6 @@
             "published_at": "2026-10-15T13:56:07Z",
             "first": false,
             "summary": "A write to a helper that has already exited no longer throws an uncaught EPIPE"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.38.0",
-            "published_at": "2026-10-15T02:08:58Z",
-            "first": false,
-            "summary": "Composer can put paste pills IN the message, where the paste happened"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.12.0",
-            "published_at": "2026-10-14T16:29:18Z",
-            "first": false,
-            "summary": "Claude's background tasks reach the client (#10)"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.11.0",
-            "published_at": "2026-10-13T20:20:44Z",
-            "first": false,
-            "summary": "Prompts are content blocks (issue #4)"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.10.0",
-            "published_at": "2026-10-13T15:36:04Z",
-            "first": false,
-            "summary": "Claude can ask a person before a tool runs (issue #1)"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.9.0",
-            "published_at": "2026-10-13T14:23:31Z",
-            "first": false,
-            "summary": "Claude's used now counts the context it actually holds (issue #3)"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.8.0",
-            "published_at": "2026-10-13T14:12:33Z",
-            "first": false,
-            "summary": "Choose the model a session runs on, and learn which one it got (issue #5)"
-        },
-        {
-            "slug": "holy-sheet-py",
-            "registry": "pypi",
-            "version": "0.5.0",
-            "published_at": "2026-10-11T23:50:27Z",
-            "first": false,
-            "summary": "A cell value that cannot be represented is REFUSED and names the cell, instead of being written as its repr — ['x'] in…"
-        },
-        {
-            "slug": "holy-sheet-js",
-            "registry": "npm",
-            "version": "2.6.0",
-            "published_at": "2026-10-11T23:44:22Z",
-            "first": false,
-            "summary": "A cell value that cannot be represented is REFUSED and names the cell, instead of being silently stringified"
-        },
-        {
-            "slug": "prism-mcp-py",
-            "registry": "pypi",
-            "version": "0.2.0",
-            "published_at": "2026-10-11T23:41:49Z",
-            "first": false,
-            "summary": "Breaking changes"
-        },
-        {
-            "slug": "fancy-ws",
-            "registry": "npm",
-            "version": "0.1.1",
-            "published_at": "2026-10-11T22:49:57Z",
-            "first": false,
-            "summary": "The tarball carries OIDC provenance"
-        },
-        {
-            "slug": "prism-mcp-server-ts",
-            "registry": "npm",
-            "version": "0.1.0",
-            "published_at": "2026-10-11T22:36:02Z",
-            "first": true,
-            "summary": null
-        },
-        {
-            "slug": "holy-sheet",
-            "registry": "composer",
-            "version": "2.5.0",
-            "published_at": "2026-10-11T21:07:20Z",
-            "first": false,
-            "summary": "A non-scalar cell value is REFUSED and names the cell, instead of being silently written as the literal string \"Array\""
-        },
-        {
-            "slug": "fancy-term-host",
-            "registry": "npm",
-            "version": "0.10.0",
-            "published_at": "2026-10-11T20:42:15Z",
-            "first": false,
-            "summary": "SCOPE: the engine swap covers the IN-PROCESS backend only"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.7.0",
-            "published_at": "2026-10-11T20:30:26Z",
-            "first": false,
-            "summary": "Forward the client's session MCP servers to the provider"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.37.0",
-            "published_at": "2026-10-11T16:23:37Z",
-            "first": false,
-            "summary": "<QrCode> is documented as what it always was: a byte container, not a link component"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.36.2",
-            "published_at": "2026-10-11T16:02:42Z",
-            "first": false,
-            "summary": "The <QrCode> example value was changed to an RFC 2606 reserved host"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.36.1",
-            "published_at": "2026-10-11T15:20:59Z",
-            "first": false,
-            "summary": "encodeQr spent linear time on a value it was always going to refuse"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.36.0",
-            "published_at": "2026-10-11T15:13:55Z",
-            "first": false,
-            "summary": "<QrCode> — a QR code as an SVG, with no dependencies"
-        },
-        {
-            "slug": "fancy-ws",
-            "registry": "npm",
-            "version": "0.1.0",
-            "published_at": "2026-10-11T14:52:50Z",
-            "first": true,
-            "summary": "attachWebSocketServer(server, options)"
-        },
-        {
-            "slug": "fancy-pty",
-            "registry": "npm",
-            "version": "0.1.3",
-            "published_at": "2026-10-11T03:20:44Z",
-            "first": false,
-            "summary": "A spawn failure is now visible to the HOST, not only to a terminal that may not exist"
-        },
-        {
-            "slug": "fancy-pty",
-            "registry": "npm",
-            "version": "0.1.2",
-            "published_at": "2026-10-11T03:12:07Z",
-            "first": false,
-            "summary": "The helper could not be spawned from inside a packaged Electron app"
-        },
-        {
-            "slug": "fancy-connector-core",
-            "registry": "npm",
-            "version": "0.10.1",
-            "published_at": "2026-10-11T02:08:09Z",
-            "first": false,
-            "summary": "linkRanges's trailing-punctuation trim was quadratic (CodeQL js/polynomial-redos, HIGH)"
-        },
-        {
-            "slug": "fancy-pty",
-            "registry": "npm",
-            "version": "0.1.1",
-            "published_at": "2026-10-11T01:12:23Z",
-            "first": false,
-            "summary": "The helper binaries are stripped, cutting the package from 13.64 MB to a fraction of it"
-        },
-        {
-            "slug": "fancy-pty",
-            "registry": "npm",
-            "version": "0.1.0",
-            "published_at": "2026-10-11T01:08:34Z",
-            "first": true,
-            "summary": "The Windows backend, end to end"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.6.2",
-            "published_at": "2026-10-10T23:18:17Z",
-            "first": false,
-            "summary": "Shape-guard provider CLI session ids at both trust boundaries in the Claude and"
-        },
-        {
-            "slug": "fancy-term-host",
-            "registry": "npm",
-            "version": "0.9.0",
-            "published_at": "2026-10-10T18:28:23Z",
-            "first": false,
-            "summary": "node-pty is now an optionalDependency instead of a peerDependency, because electron-builder NEVER PACKED IT"
-        },
-        {
-            "slug": "fancy-term",
-            "registry": "npm",
-            "version": "0.6.2",
-            "published_at": "2026-10-10T17:36:07Z",
-            "first": false,
-            "summary": "The ESM bundle could not be imported under plain Node"
-        },
-        {
-            "slug": "fancy-term-host",
-            "registry": "npm",
-            "version": "0.8.0",
-            "published_at": "2026-10-10T17:17:56Z",
-            "first": false,
-            "summary": "The encryption posture of snapshots is now readable through the API"
-        },
-        {
-            "slug": "fancy-term",
-            "registry": "npm",
-            "version": "0.6.1",
-            "published_at": "2026-10-10T16:24:32Z",
-            "first": false,
-            "summary": "@particle-academy/fancy-term/styles.css: the same stylesheet under the name the rest of the kit uses"
-        },
-        {
-            "slug": "fancy-term",
-            "registry": "npm",
-            "version": "0.6.0",
-            "published_at": "2026-10-10T16:19:59Z",
-            "first": false,
-            "summary": "@particle-academy/fancy-term/xterm.css — load the stylesheet without naming xterm"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.35.1",
-            "published_at": "2026-10-10T06:54:56Z",
-            "first": false,
-            "summary": "ActivityLight direction=\"both\" drew as a tofu box in a container carrying only the Liberation fonts"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.35.0",
-            "published_at": "2026-10-10T06:16:19Z",
-            "first": false,
-            "summary": "PromptInput told every Windows and Linux user to press a key they do not have"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.34.0",
-            "published_at": "2026-10-10T03:51:45Z",
-            "first": false,
-            "summary": "VirtualList — a windowed list for ledgers of tens of thousands of rows"
-        },
-        {
-            "slug": "fancy-git-gitlab-js",
-            "registry": "npm",
-            "version": "0.3.1",
-            "published_at": "2026-10-10T01:04:25Z",
-            "first": false,
-            "summary": "CHANGELOG.md is now in the published tarball"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.6.1",
-            "published_at": "2026-10-08T21:41:11Z",
-            "first": false,
-            "summary": "Provider text this package presents as a label is stripped of terminal control sequences on both drivers"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.6.0",
-            "published_at": "2026-10-08T19:34:35Z",
-            "first": false,
-            "summary": "A Claude tool denial is no longer invisible, and a client can ask whether a driver raises permission requests at all"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.5.4",
-            "published_at": "2026-10-08T06:08:02Z",
-            "first": false,
-            "summary": "prism-acp 0.5.4 — Codex is now proven against a real child, not described as proven"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.5.3",
-            "published_at": "2026-10-08T05:55:20Z",
-            "first": false,
-            "summary": "prism-acp 0.5.3 — the Codex driver reported your prompt back to you twice"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.5.2",
-            "published_at": "2026-10-08T05:28:29Z",
-            "first": false,
-            "summary": "prism-acp 0.5.2 — three measured properties a client needs and could not infer"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.5.1",
-            "published_at": "2026-10-08T04:29:41Z",
-            "first": false,
-            "summary": "prism-acp 0.5.1 — the allow-list withholds more than credentials, and now says so"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.5.0",
-            "published_at": "2026-10-08T03:39:57Z",
-            "first": false,
-            "summary": "prism-acp 0.5.0 — a Codex driver, and approvals a human actually answers"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.4.1",
-            "published_at": "2026-10-08T02:05:54Z",
-            "first": false,
-            "summary": "prism-acp 0.4.1 - the session probe reads the store the CLI actually uses"
-        },
-        {
-            "slug": "fancy-term-host",
-            "registry": "npm",
-            "version": "0.7.0",
-            "published_at": "2026-10-08T01:24:21Z",
-            "first": false,
-            "summary": "A create for a pty id can no longer overlap a dispose of the same id"
-        },
-        {
-            "slug": "last-word-js",
-            "registry": "npm",
-            "version": "0.7.0",
-            "published_at": "2026-10-08T01:11:33Z",
-            "first": false,
-            "summary": "{ template } on Agent.toBytes() and Agent.write() — render onto a house template"
-        },
-        {
-            "slug": "last-word",
-            "registry": "composer",
-            "version": "0.7.0",
-            "published_at": "2026-10-08T00:54:48Z",
-            "first": false,
-            "summary": "['template' => $dotxBytesOrPath] on Agent::toBytes() and Agent::write() — render onto a house template"
-        },
-        {
-            "slug": "dark-slide-js",
-            "registry": "npm",
-            "version": "0.12.0",
-            "published_at": "2026-10-08T00:30:58Z",
-            "first": false,
-            "summary": "metadata.created / metadata.modified now set docProps/core.xml's timestamps"
-        },
-        {
-            "slug": "dark-slide-py",
-            "registry": "pypi",
-            "version": "0.7.0",
-            "published_at": "2026-10-08T00:30:15Z",
-            "first": false,
-            "summary": "metadata.created / metadata.modified now set docProps/core.xml's timestamps"
-        },
-        {
-            "slug": "dark-slide",
-            "registry": "composer",
-            "version": "0.14.0",
-            "published_at": "2026-10-08T00:28:18Z",
-            "first": false,
-            "summary": "metadata.created / metadata.modified now set docProps/core.xml's timestamps"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.4.0",
-            "published_at": "2026-10-08T00:22:21Z",
-            "first": false,
-            "summary": "prism-acp 0.4.0 — refuse an unresumable session id at load, not a turn later"
-        },
-        {
-            "slug": "fancy-flow",
-            "registry": "npm",
-            "version": "0.81.0",
-            "published_at": "2026-10-08T00:20:22Z",
-            "first": false,
-            "summary": "transform now applies a configured expression when no mode is set"
-        },
-        {
-            "slug": "dark-slide-js",
-            "registry": "npm",
-            "version": "0.11.0",
-            "published_at": "2026-10-07T21:12:48Z",
-            "first": false,
-            "summary": "The schema now describes option.categories"
-        },
-        {
-            "slug": "dark-slide-py",
-            "registry": "pypi",
-            "version": "0.6.0",
-            "published_at": "2026-10-07T21:08:19Z",
-            "first": false,
-            "summary": "option.categories is now honoured on its own"
-        },
-        {
-            "slug": "dark-slide",
-            "registry": "composer",
-            "version": "0.13.0",
-            "published_at": "2026-10-07T21:06:17Z",
-            "first": false,
-            "summary": "option.categories is now honoured on its own"
-        },
-        {
-            "slug": "fancy-slides",
-            "registry": "npm",
-            "version": "0.18.0",
-            "published_at": "2026-10-07T20:47:09Z",
-            "first": false,
-            "summary": "A dev-time warning when a chart element's option declares nothing to plot"
-        },
-        {
-            "slug": "dark-slide-js",
-            "registry": "npm",
-            "version": "0.10.0",
-            "published_at": "2026-10-07T20:46:43Z",
-            "first": false,
-            "summary": "The published schema now describes a chart option"
-        },
-        {
-            "slug": "dark-slide-py",
-            "registry": "pypi",
-            "version": "0.5.0",
-            "published_at": "2026-10-07T20:44:34Z",
-            "first": false,
-            "summary": "The published schema now describes a chart option"
-        },
-        {
-            "slug": "dark-slide",
-            "registry": "composer",
-            "version": "0.12.0",
-            "published_at": "2026-10-07T20:42:29Z",
-            "first": false,
-            "summary": "The published schema now describes a chart option"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.3.0",
-            "published_at": "2026-10-07T20:20:49Z",
-            "first": false,
-            "summary": "Resume actually works from a client"
-        },
-        {
-            "slug": "dark-slide-js",
-            "registry": "npm",
-            "version": "0.9.0",
-            "published_at": "2026-10-07T20:00:48Z",
-            "first": false,
-            "summary": "The published schema now carries the ITEM shape of a table's columns and rows"
-        },
-        {
-            "slug": "fancy-slides",
-            "registry": "npm",
-            "version": "0.17.0",
-            "published_at": "2026-10-07T20:00:42Z",
-            "first": false,
-            "summary": "A table row given as an ARRAY is now read in COLUMN ORDER, so the shape an author guesses renders instead of silently…"
-        },
-        {
-            "slug": "dark-slide-py",
-            "registry": "pypi",
-            "version": "0.4.0",
-            "published_at": "2026-10-07T19:58:39Z",
-            "first": false,
-            "summary": "The published schema now carries the ITEM shape of a table's columns and rows"
-        },
-        {
-            "slug": "fancy-conformance",
-            "registry": "npm",
-            "version": "0.34.0",
-            "published_at": "2026-10-07T19:54:47Z",
-            "first": false,
-            "summary": "dark-slide/table-cell-model: five rows pinning a POSITIONAL table row"
-        },
-        {
-            "slug": "dark-slide",
-            "registry": "composer",
-            "version": "0.11.0",
-            "published_at": "2026-10-07T19:53:14Z",
-            "first": false,
-            "summary": "The published schema now carries the ITEM shape of a table's columns and rows"
-        },
-        {
-            "slug": "prism-browser-ts",
-            "registry": "npm",
-            "version": "0.2.0",
-            "published_at": "2026-10-07T19:22:49Z",
-            "first": false,
-            "summary": "Node 22 is the floor"
-        },
-        {
-            "slug": "prism-workspace-ts",
-            "registry": "npm",
-            "version": "0.2.0",
-            "published_at": "2026-10-07T19:20:12Z",
-            "first": false,
-            "summary": "Node 22 is the floor"
-        },
-        {
-            "slug": "prism-perplexity-ts",
-            "registry": "npm",
-            "version": "0.2.0",
-            "published_at": "2026-10-07T19:20:05Z",
-            "first": false,
-            "summary": "Node 22 is the floor"
-        },
-        {
-            "slug": "prism-mcp-ts",
-            "registry": "npm",
-            "version": "0.3.0",
-            "published_at": "2026-10-07T19:19:59Z",
-            "first": false,
-            "summary": "Node 22 is the floor"
-        },
-        {
-            "slug": "prism-ts",
-            "registry": "npm",
-            "version": "0.3.0",
-            "published_at": "2026-10-07T19:18:41Z",
-            "first": false,
-            "summary": "Node 22 is the floor"
-        },
-        {
-            "slug": "prism-opentelemetry-ts",
-            "registry": "npm",
-            "version": "0.6.0",
-            "published_at": "2026-10-07T19:18:29Z",
-            "first": false,
-            "summary": "Node 22 is the floor"
-        },
-        {
-            "slug": "prism-human-plus-ts",
-            "registry": "npm",
-            "version": "0.3.0",
-            "published_at": "2026-10-07T19:17:56Z",
-            "first": false,
-            "summary": "Node 22 is the floor"
-        },
-        {
-            "slug": "prism-harness-ts",
-            "registry": "npm",
-            "version": "0.6.0",
-            "published_at": "2026-10-07T19:17:18Z",
-            "first": false,
-            "summary": "Node 22 is the floor"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.2.0",
-            "published_at": "2026-10-07T19:16:53Z",
-            "first": false,
-            "summary": "A typed rate-limit payload, and Node 22 is the floor"
-        },
-        {
-            "slug": "prism-memory-ts",
-            "registry": "npm",
-            "version": "0.2.0",
-            "published_at": "2026-10-07T19:16:45Z",
-            "first": false,
-            "summary": "Node 22 is the floor"
-        },
-        {
-            "slug": "prism-harness-py",
-            "registry": "pypi",
-            "version": "0.2.1",
-            "published_at": "2026-10-07T19:16:15Z",
-            "first": false,
-            "summary": "Five README examples that could not run"
-        },
-        {
-            "slug": "fancy-flow-php",
-            "registry": "composer",
-            "version": "0.64.0",
-            "published_at": "2026-10-07T00:05:38Z",
-            "first": false,
-            "summary": "A nested run's node events now reach the host, not just its checkpoints"
-        },
-        {
-            "slug": "fancy-conformance",
-            "registry": "npm",
-            "version": "0.33.0",
-            "published_at": "2026-10-06T18:07:35Z",
-            "first": false,
-            "summary": "flow/graph-runs: five rows pinning a RAW (non-string) branch.condition"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.1.0",
-            "published_at": "2026-10-06T05:42:03Z",
-            "first": true,
-            "summary": null
-        },
-        {
-            "slug": "fancy-flow",
-            "registry": "npm",
-            "version": "0.80.0",
-            "published_at": "2026-10-05T06:53:20Z",
-            "first": false,
-            "summary": "A raw boolean or number branch.condition is now honoured, matching the PHP, Python and Rust runtimes"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.33.0",
-            "published_at": "2026-10-05T02:17:04Z",
-            "first": false,
-            "summary": "FileUpload with multiple={false} could never change its file"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.32.0",
-            "published_at": "2026-10-02T22:32:14Z",
-            "first": false,
-            "summary": "usePastePills — the paste-holding logic without a surface"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.31.0",
-            "published_at": "2026-10-02T22:14:22Z",
-            "first": false,
-            "summary": "Composer can hold a large paste beside the input as a pill instead of inserting it"
-        },
-        {
-            "slug": "teachers-aid-ui",
-            "registry": "npm",
-            "version": "0.3.0",
-            "published_at": "2026-10-02T09:05:38Z",
-            "first": false,
-            "summary": "PlanReview hid the attribute the review exists to check"
-        },
-        {
-            "slug": "laravel-jobs",
-            "registry": "composer",
-            "version": "0.5.0",
-            "published_at": "2026-10-02T08:46:06Z",
-            "first": false,
-            "summary": "BREAKING (timing) — a failing listener destroyed the candidate's application"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.13.0",
-            "published_at": "2026-10-02T08:39:50Z",
-            "first": false,
-            "summary": "one live conversation per address, enforced by the database"
-        },
-        {
-            "slug": "laravel-jobs",
-            "registry": "composer",
-            "version": "0.4.0",
-            "published_at": "2026-10-02T08:37:55Z",
-            "first": false,
-            "summary": "BREAKING — an unauthenticated caller could BE any candidate by saying so"
-        },
-        {
-            "slug": "fancy-flow",
-            "registry": "npm",
-            "version": "0.79.2",
-            "published_at": "2026-10-02T08:32:58Z",
-            "first": false,
-            "summary": "CHANGELOG.md is now in the published tarball"
-        },
-        {
-            "slug": "job-board",
-            "registry": "npm",
-            "version": "0.5.0",
-            "published_at": "2026-10-02T07:31:22Z",
-            "first": false,
-            "summary": "JobsClient now accepts the host's own axios instance, which is what the peer dependency was always supposed to buy"
-        },
-        {
-            "slug": "laravel-jobs",
-            "registry": "composer",
-            "version": "0.3.0",
-            "published_at": "2026-10-02T06:54:21Z",
-            "first": false,
-            "summary": "The publish gate failed OPEN when the gate column was not loaded on the employer instance"
-        },
-        {
-            "slug": "job-board",
-            "registry": "npm",
-            "version": "0.4.0",
-            "published_at": "2026-10-02T06:42:55Z",
-            "first": false,
-            "summary": "ApplicationList takes a per-row slot"
-        },
-        {
-            "slug": "holy-sheet-py",
-            "registry": "pypi",
-            "version": "0.4.0",
-            "published_at": "2026-10-02T06:36:10Z",
-            "first": false,
-            "summary": "A column's own width is honoured"
-        },
-        {
-            "slug": "holy-sheet-js",
-            "registry": "npm",
-            "version": "2.5.0",
-            "published_at": "2026-10-02T06:29:10Z",
-            "first": false,
-            "summary": "A column's own width is honoured"
-        },
-        {
-            "slug": "job-board",
-            "registry": "npm",
-            "version": "0.3.0",
-            "published_at": "2026-10-02T06:21:03Z",
-            "first": false,
-            "summary": "ApplyForm takes a slot"
-        },
-        {
-            "slug": "fancy-seo",
-            "registry": "composer",
-            "version": "0.6.0",
-            "published_at": "2026-10-02T06:07:08Z",
-            "first": false,
-            "summary": "BREAKING (loudly, on purpose): a sitemap provider that RETURNS its URLs instead of adding them now throws instead of…"
-        },
-        {
-            "slug": "holy-sheet",
-            "registry": "composer",
-            "version": "2.4.0",
-            "published_at": "2026-10-02T03:53:33Z",
-            "first": false,
-            "summary": "The tag workflow is now .github/workflows/publish.yml, named Publish"
         }
     ]
 }

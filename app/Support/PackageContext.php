@@ -72,11 +72,25 @@ class PackageContext
             'how' => '<code>composer require particle-academy/prism-acp</code> (an alpha, so your project needs a matching <code>minimum-stability</code> or an explicit <code>@alpha</code> constraint). The protocol coverage and driver rules are in the <a href="https://github.com/Particle-Academy/prism-acp" target="_blank" rel="noopener noreferrer">README</a>.',
         ],
 
-        // A TS-only satellite: no PHP or Python twin exists yet.
+        // The serving side of MCP, in TypeScript and Python; no PHP twin exists.
         'prism-mcp-server-ts' => [
             'why' => '<a href="/packages/prism-mcp">prism-mcp</a> lets a Prism agent CONSUME remote MCP tools. The other direction -- offering Prism tools to an MCP client -- should not mean writing a server per transport, so the serving logic is kept separate from whichever transport the host already runs.',
             'what' => 'Transport-independent MCP tool serving for the Prism ecosystem: Prism tools exposed to any MCP client, over the transport the host chooses.',
             'how' => '<code>npm install @particle-academy/prism-mcp-server</code>. Details in the <a href="https://github.com/Particle-Academy/prism-mcp-server-ts" target="_blank" rel="noopener noreferrer">README</a>.',
+        ],
+
+        'prism-mcp-server-py' => [
+            'why' => 'The same reason as <a href="/packages/prism-mcp-server-ts">its TypeScript twin</a>: offering Prism tools to an MCP client should not mean writing a server per transport. A Python host gets the same serving logic without routing through a Node process.',
+            'what' => 'Python twin of <a href="/packages/prism-mcp-server-ts">prism-mcp-server</a> -- MCP tool registration and dispatch over a transport the host supplies, with in-memory and authenticated loopback HTTP implementations. Serves both the stateless protocol and the <code>initialize</code> handshake on one tool registry. Python 3.10+, typed module <code>prism_mcp_server</code>; no stdio, sessions, resources or prompts.',
+            'how' => '<code>pip install prism-ai-mcp-server</code> (or <code>uv add prism-ai-mcp-server</code>). Published as <code>prism-ai-mcp-server</code>, not as the repo name -- the PyPI namespace is global, so the Prism ports carry a <code>prism-ai-</code> prefix. Details in the <a href="https://github.com/Particle-Academy/prism-mcp-server-py" target="_blank" rel="noopener noreferrer">README</a>.',
+        ],
+
+        // A subagent package on prism-harness, registered 2026-12-13 from its
+        // Packagist entry and README; the repo is not a submodule here.
+        'prism-agent-docs' => [
+            'why' => 'An agent asked to change a Word document should change the document the person is looking at, keep what it was not asked to touch, and say plainly when a request is beyond the format, rather than return a file nobody checked. That is a job for a named <a href="/packages/prism-harness">prism-harness</a> agent, with the writing done by <a href="/packages/last-word">last-word</a> rather than by the model.',
+            'what' => 'A Word-document subagent: it edits an existing <code>.docx</code> or creates one through last-word, keeps every picture and the letterhead, offers alternatives where the format has a limit, and checks the file it wrote before it hands anything back. The host decides which document is revised; the agent revises the working copy it is given and reports an outcome (ready, limit, failed or no change).',
+            'how' => '<code>composer require particle-academy/prism-agent-docs</code> (PHP 8.4+, with <code>particle-academy/prism-harness</code> 0.26.3+ and <code>particle-academy/last-word</code> 0.21). Run prism-harness&apos;s migrations first. Usage is in the <a href="https://github.com/Particle-Academy/prism-agent-docs" target="_blank" rel="noopener noreferrer">README</a>.',
         ],
 
         'prism-py' => [

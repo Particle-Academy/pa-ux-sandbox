@@ -559,6 +559,7 @@ final class PackageFamily
                     'label' => 'MCP server',
                     'capability' => 'MCP server: serve Prism tools to any MCP client, transport-independent',
                     'members' => [
+                        ['language' => 'Python', 'slug' => 'prism-mcp-server-py'],
                         ['language' => 'Node / TypeScript', 'slug' => 'prism-mcp-server-ts'],
                     ],
                 ],
@@ -613,6 +614,13 @@ final class PackageFamily
                         ['language' => 'PHP', 'slug' => 'prism-opentelemetry'],
                         ['language' => 'Python', 'slug' => 'prism-opentelemetry-py'],
                         ['language' => 'Node / TypeScript', 'slug' => 'prism-opentelemetry-ts'],
+                    ],
+                ],
+                [
+                    'label' => 'Word documents',
+                    'capability' => 'Document subagent: a prism-harness agent that edits or creates a Word .docx through last-word and checks its own output',
+                    'members' => [
+                        ['language' => 'PHP', 'slug' => 'prism-agent-docs'],
                     ],
                 ],
                 [

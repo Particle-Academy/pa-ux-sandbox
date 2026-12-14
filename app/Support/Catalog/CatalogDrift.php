@@ -358,8 +358,10 @@ final class CatalogDrift
             // can be drift. The manifest's `status` says what Prism INTENDS --
             // and before the published|planned|deprecated enum it was free text
             // ("in progress", "specified, not started") -- so an entry that has
-            // not actually shipped (the prism-conformance trio, prism-ai-mcp-server)
-            // is nothing the catalogue could list or hide, whatever it is marked.
+            // not actually shipped (the prism-conformance trio was one) is
+            // nothing the catalogue could list or hide, whatever it is marked.
+            // prism-ai-mcp-server was named here as unshipped too; it is on
+            // PyPI (0.2.1) and registered as prism-mcp-server-py.
             $probe = $this->probe($registry, $name);
 
             if ($probe['state'] !== self::PUBLISHED) {

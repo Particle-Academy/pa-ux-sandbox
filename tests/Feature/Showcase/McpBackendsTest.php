@@ -75,10 +75,13 @@ it('carries Python through the shared mirror table', function () {
     // Sixteen since 2026-11-07: fine-print-py (`fancy-fine-print` 0.1.0, the
     // reader) joined the fine-print family the day it reached PyPI.
     //
+    // Seventeen since 2026-12-13: prism-mcp-server-py (`prism-ai-mcp-server`
+    // 0.2.1), on PyPI since 0.2.0 and registered only that day.
+    //
     // A bare number rots, and that is the point here -- adding a mirror has to
     // be a deliberate edit in two places rather than a count that silently
     // drifts. Derive it from mcpPairs() and this asserts nothing.
-    expect($withPython)->toHaveCount(16);
+    expect($withPython)->toHaveCount(17);
 });
 
 it('names the framework-coupled gap instead of implying full parity', function () {

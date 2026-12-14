@@ -1,5 +1,5 @@
 {
-    "count": 412,
+    "count": 414,
     "items": [
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
@@ -11723,6 +11723,17 @@
         },
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "prism-agent-docs",
+            "type": "registry:ui",
+            "title": "particle-academy/prism-agent-docs",
+            "description": "A Word-document subagent for prism-harness: edits an existing .docx or creates one through Fancy's last-word writer, keeps every picture and the letterhead, knows the format's limits and checks its own output before handing back. Pre-1.0.",
+            "package": "prism-agent-docs",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
             "name": "prism-browser",
             "type": "registry:ui",
             "title": "particle-academy/prism-browser",
@@ -11860,6 +11871,17 @@
             "title": "prism-ai-mcp",
             "description": "Python port of prism-mcp -- Model Context Protocol -- consume remote MCP tools as ordinary Prism tools.",
             "package": "prism-mcp-py",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "prism-mcp-server-py",
+            "type": "registry:ui",
+            "title": "prism-ai-mcp-server",
+            "description": "Python twin of prism-mcp-server -- Transport-independent MCP tool serving for the Prism ecosystem: tool registration and dispatch over a transport the host supplies, with in-memory and authenticated loopback HTTP implementations.",
+            "package": "prism-mcp-server-py",
             "dependencies": [],
             "registryDependencies": [],
             "files": []

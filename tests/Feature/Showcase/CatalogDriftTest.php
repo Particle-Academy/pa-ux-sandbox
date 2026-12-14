@@ -409,15 +409,16 @@ it('is not fooled by a look-alike repository owner', function () {
 });
 
 it('does not flag a manifest entry that has not been published, however it is marked', function (array $marks) {
-    // The prism-conformance trio and prism-ai-mcp-server are in Prism's
-    // manifest and on no registry. Prism will mark them planned or hidden; until
-    // then they carry no status at all. None is something the catalogue could
-    // list or hide, so none is drift.
+    // The prism-conformance trio was in Prism's manifest and on no registry,
+    // and so, until it published, was prism-ai-mcp-server; `prism-ai-ghost-server`
+    // stands in for that case now that the real one is live. An unpublished
+    // entry may carry no status, `planned`, or `hidden`; none is something the
+    // catalogue could list or hide, so none is drift.
     fakeDrift([], ['manifest' => Http::response(driftManifest([
         'prism-conformance-ts' => ['language' => 'ts', 'registry' => 'npm', 'name' => '@particle-academy/prism-conformance', 'repository' => 'x', 'version' => '0.1.0', ...$marks],
         'prism-conformance-php' => ['language' => 'php', 'registry' => 'packagist', 'name' => 'particle-academy/prism-conformance', 'repository' => 'x', 'version' => '0.1.0', ...$marks],
         'prism-conformance-py' => ['language' => 'py', 'registry' => 'pypi', 'name' => 'prism-conformance', 'repository' => 'x', 'version' => '0.1.0', ...$marks],
-        'prism-mcp-server-py' => ['language' => 'py', 'registry' => 'pypi', 'name' => 'prism-ai-mcp-server', 'repository' => 'x', 'version' => '0.1.0', ...$marks],
+        'prism-ghost-server-py' => ['language' => 'py', 'registry' => 'pypi', 'name' => 'prism-ai-ghost-server', 'repository' => 'x', 'version' => '0.1.0', ...$marks],
     ]), 200)]);
 
     [$code, $report] = runDrift();

@@ -186,13 +186,23 @@ jobs:
       # why — do not delete the check, and do not raise it to accommodate a
       # regression rather than fixing the regression.
       #
+      # 2026-12-16: raised to 1750 MB, TEMPORARILY, by owner decision
+      # (q_feff6499, "both"). The healthy baseline crept to 1627 MB on this
+      # runner (red on every main push since 2026-11-27) and Forge still deployed
+      # at that size. Measured cause (Tynn 338): react-fancy's dynamic
+      # import('lucide-react') puts all 1,600 Lucide modules (34%) into every
+      # build, plus ECharts' register-everything entry points (863 modules).
+      # 1750 keeps ~7.5% headroom and stays under the ~1775 MB OOM shape above.
+      # The follow-up is an opt-in full-icon lookup in react-fancy; LOWER this
+      # back once that lands and a measured run shows the new peak.
+      #
       # Peak RSS scales with the whole module graph, not with any one chunk, so
       # BUILD_MASS=1 prints the per-package tally next to it: a failure names the
       # package that grew instead of only going red.
       - name: Build (peak memory is budgeted)
         env:
           BUILD_MASS: "1"
-          BUILD_PEAK_BUDGET_MB: "1550"
+          BUILD_PEAK_BUDGET_MB: "1750"
         run: |
           set -o pipefail
           /usr/bin/time -v -o build-mem.txt npm run build 2>&1 | tee build-log.txt

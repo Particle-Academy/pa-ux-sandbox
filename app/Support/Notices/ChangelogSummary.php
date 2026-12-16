@@ -52,8 +52,12 @@ final class ChangelogSummary
     /** The headings GitHub's generated release notes open with. */
     private const GENERATED_NOTES = "/^(what['\u{2019}]s changed|full changelog\\b|new contributors\\b)/iu";
 
-    /** The word before a period that does not end the sentence. */
-    private const ABBREVIATION = '/(?:\b(?:e\.g|i\.e|vs|etc|cf|approx|incl|resp)|\b\p{Lu})\.$/iu';
+    /**
+     * A standalone abbreviation or uppercase initial, never a URL suffix.
+     * Scope caseless matching to known words: PCRE 10.45+ also case-folds
+     * Unicode letter properties, so /i would turn \p{Lu} into any cased letter.
+     */
+    private const ABBREVIATION = '/(?:^|[\s(\[])(?:(?i:e\.g|i\.e|vs|etc|cf|approx|incl|resp)|\p{Lu})\.$/u';
 
     /**
      * The summary for exactly `$version`, or null when there is nothing honest to say.

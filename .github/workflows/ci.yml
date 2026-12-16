@@ -318,4 +318,6 @@ jobs:
       # noise, which is the more expensive failure: a job nobody trusts stops
       # reporting the 1010 tests that DO run here.
       - name: Run tests
-        run: php artisan test --compact --exclude-group=envelope
+        run: |
+          php -r 'printf("PHP %s; PCRE %s\n", PHP_VERSION, PCRE_VERSION);'
+          php artisan test --compact --exclude-group=envelope

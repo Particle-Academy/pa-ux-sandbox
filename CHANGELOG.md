@@ -15,3 +15,31 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
   Unicode case-folding change does not turn a lowercase URL suffix into an
   uppercase initial. Actual Unicode initials and case-insensitive abbreviations
   remain supported; the original expected summary stays unchanged.
+
+### Security
+
+- Patch the Vite development server for
+  [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7).
+  The production showcase uses builds; this patch protects development servers.
+  The advisory explains: "Vite 8.3.7 and Vite 8.2.5 relies on the fix in
+  Rolldown 1.2.17". Vite's new `~1.2.18` range resolves Rolldown 1.2.19 here.
+  The exact locked changes are:
+
+  | Package | Before | After |
+  | --- | --- | --- |
+  | vite | 8.3.5 | 8.3.7 |
+  | rolldown | 1.2.15 | 1.2.19 |
+  | All 15 existing `@rolldown/binding-*` native platform packages | 1.2.15 | 1.2.19 |
+  | @oxc-project/types | 0.155.0 | 0.156.0 |
+  | postcss | 8.5.31 | 8.5.35 |
+  | @rolldown/binding-wasm32-wasi | absent | 1.2.19 |
+  | @emnapi/core and @emnapi/runtime | absent | 2.0.0-beta.2 |
+  | @emnapi/wasi-threads | absent | 2.2.0 |
+  | @napi-rs/wasm-runtime | absent | 1.2.6 |
+  | @tybys/wasm-util | absent | 0.10.5 |
+  | tslib nested under the four new optional WASI helpers | absent | 2.9.1 |
+
+  The additional WASI packages are optional transitives of the approved Vite
+  dependency. No existing package crosses a major version; unrelated package
+  entries are unchanged. The root Vite minimum moves from `^8.0.16` to
+  `^8.3.7` so an older vulnerable release cannot satisfy a fresh install.

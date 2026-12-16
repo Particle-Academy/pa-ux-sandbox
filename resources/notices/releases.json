@@ -120,7 +120,7 @@
         "last-word-py": "0.12.2",
         "last-word-ui": "0.8.0",
         "mcp-relay-client": "0.4.0",
-        "prism": "0.155.1",
+        "prism": "0.156.0",
         "prism-acp": "0.2.0",
         "prism-acp-ts": "0.49.0",
         "prism-agent-docs": "0.1.2",
@@ -129,7 +129,7 @@
         "prism-browser-ts": "0.3.0",
         "prism-graph": "0.4.0",
         "prism-graph-ts": "0.3.0",
-        "prism-harness": "0.26.10",
+        "prism-harness": "0.26.11",
         "prism-harness-py": "0.5.4",
         "prism-harness-ts": "0.11.3",
         "prism-human-plus": "0.6.0",
@@ -159,6 +159,22 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "prism-harness",
+            "registry": "composer",
+            "version": "0.26.11",
+            "published_at": "2026-12-15T21:16:40Z",
+            "first": false,
+            "summary": "0.26 line"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.156.0",
+            "published_at": "2026-12-15T20:18:18Z",
+            "first": false,
+            "summary": "Every streamed response now has a total deadline, 300 seconds by default (prism#199; #200, #201)"
+        },
         {
             "slug": "react-fancy",
             "registry": "npm",

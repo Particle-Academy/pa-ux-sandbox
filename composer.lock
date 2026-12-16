@@ -4201,31 +4201,34 @@
         },
         {
             "name": "particle-academy/fancy-flow-php",
-            "version": "v0.66.0",
+            "version": "v0.67.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-flow-php.git",
-                "reference": "7bf5a15d5ee01cf1b78fcfdc893ae56c999c2bb5"
+                "reference": "8587a7ec92697bbd8a02e280b8ee4b3999788e8e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-flow-php/zipball/7bf5a15d5ee01cf1b78fcfdc893ae56c999c2bb5",
-                "reference": "7bf5a15d5ee01cf1b78fcfdc893ae56c999c2bb5",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-flow-php/zipball/8587a7ec92697bbd8a02e280b8ee4b3999788e8e",
+                "reference": "8587a7ec92697bbd8a02e280b8ee4b3999788e8e",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.4"
             },
+            "conflict": {
+                "illuminate/support": "<13.0",
+                "laravel/framework": "<13.0"
+            },
             "require-dev": {
                 "laravel/ai": "^0.9",
-                "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
-                "particle-academy/fancy-conformance": "0.33",
+                "laravel/framework": "^13.0",
+                "particle-academy/fancy-conformance": "0.62",
                 "particle-academy/prism": ">=0.114 <1.0",
-                "pestphp/pest": "^2.0|^3.0|^4.0",
-                "phpunit/phpunit": "^10.0|^11.0|^12.0"
+                "pestphp/pest": "^5.0"
             },
             "suggest": {
-                "illuminate/support": "Enables the optional Laravel layer — service provider, facade, queued durable runs, #[FlowNode] discovery, Artisan, and RunEvent → Laravel events. Compatible with 10.x through 13.x. The framework-free core (Workflow, FlowRunner, registries, the 26 built-ins) needs no framework.",
+                "illuminate/support": "Enables the optional Laravel layer — service provider, facade, queued durable runs, #[FlowNode] discovery, Artisan, and RunEvent → Laravel events. Requires ^13.0. The framework-free core (Workflow, FlowRunner, registries, the 26 built-ins) needs no framework.",
                 "laravel/ai": "Makes the `llm_branch` node work with zero glue — auto-detected and wired through the shipped laravel/ai adapter (structured output constrained to the declared routes).",
                 "particle-academy/prism": "Makes the `llm_branch` node work with zero glue — auto-detected and wired through the shipped Prism adapter (structured output constrained to the declared routes). Particle Academy’s maintained fork of prism-php/prism, carrying the same Prism\\Prism\\ namespace — do not install both."
             },
@@ -4272,7 +4275,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-flow-php/issues",
                 "source": "https://github.com/Particle-Academy/fancy-flow-php"
             },
-            "time": "2026-11-04T22:02:30+00:00"
+            "time": "2026-11-27T01:39:17+00:00",
+            "published-time": "2026-11-27T18:22:17+00:00"
         },
         {
             "name": "particle-academy/fancy-formula",
@@ -5204,16 +5208,16 @@
         },
         {
             "name": "particle-academy/prism",
-            "version": "v0.155.1",
+            "version": "v0.156.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/prism.git",
-                "reference": "d25dc6707ec60e125893c54f20afa857cce017e4"
+                "reference": "46bf5bcb9bc46d533295be4081cea81e60bcdf91"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/prism/zipball/d25dc6707ec60e125893c54f20afa857cce017e4",
-                "reference": "d25dc6707ec60e125893c54f20afa857cce017e4",
+                "url": "https://api.github.com/repos/Particle-Academy/prism/zipball/46bf5bcb9bc46d533295be4081cea81e60bcdf91",
+                "reference": "46bf5bcb9bc46d533295be4081cea81e60bcdf91",
                 "shasum": ""
             },
             "require": {
@@ -5235,7 +5239,7 @@
             "require-dev": {
                 "brianium/paratest": "^7.8.4",
                 "laravel/mcp": "^0.6.0|^1.0",
-                "laravel/pint": "1.30.4",
+                "laravel/pint": "1.30.7",
                 "mockery/mockery": "^1.6",
                 "orchestra/testbench": "^10|^11",
                 "pestphp/pest": "^3.0|^4.0",
@@ -5245,6 +5249,7 @@
                 "rector/rector": "2.3.3"
             },
             "suggest": {
+                "ext-curl": "Required by Media::fetchPublicUrlContent(), which refuses to fetch without it (libcurl 7.34.0 or later with SSL on Guzzle 8, 7.21.2 or later on Guzzle 7).",
                 "laravel/mcp": "Required to expose Prism tools through a Laravel MCP server (LaravelMcpTool)."
             },
             "type": "library",
@@ -5279,7 +5284,7 @@
             "description": "A powerful Laravel package for integrating Large Language Models (LLMs) into your applications. Actively maintained fork of prism-php/prism.",
             "support": {
                 "issues": "https://github.com/Particle-Academy/prism/issues",
-                "source": "https://github.com/Particle-Academy/prism/tree/v0.155.1"
+                "source": "https://github.com/Particle-Academy/prism/tree/v0.156.0"
             },
             "funding": [
                 {
@@ -5287,26 +5292,26 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-27T13:34:26+00:00",
-            "published-time": "2026-11-27T17:28:14+00:00"
+            "time": "2026-12-15T20:18:18+00:00",
+            "published-time": "2026-12-15T20:31:06+00:00"
         },
         {
             "name": "particle-academy/prism-harness",
-            "version": "v0.26.9",
+            "version": "v0.26.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/prism-harness.git",
-                "reference": "ee10f9e827d35b64c16426c384a3414ce0d67e25"
+                "reference": "2bf543d077ddb7292be5fde1599c719323bc6bb3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/prism-harness/zipball/ee10f9e827d35b64c16426c384a3414ce0d67e25",
-                "reference": "ee10f9e827d35b64c16426c384a3414ce0d67e25",
+                "url": "https://api.github.com/repos/Particle-Academy/prism-harness/zipball/2bf543d077ddb7292be5fde1599c719323bc6bb3",
+                "reference": "2bf543d077ddb7292be5fde1599c719323bc6bb3",
                 "shasum": ""
             },
             "require": {
                 "laravel/framework": "^12.69.0|^13.30.0",
-                "particle-academy/prism": "^0.155",
+                "particle-academy/prism": "^0.155.1 || ^0.156",
                 "php": "^8.2"
             },
             "require-dev": {
@@ -5353,10 +5358,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Particle-Academy/prism-harness/issues",
-                "source": "https://github.com/Particle-Academy/prism-harness/tree/v0.26.9"
+                "source": "https://github.com/Particle-Academy/prism-harness/tree/v0.26.11"
             },
-            "time": "2026-11-26T18:22:05+00:00",
-            "published-time": "2026-11-26T18:30:22+00:00"
+            "time": "2026-12-15T21:16:40+00:00",
+            "published-time": "2026-12-15T21:49:28+00:00"
         },
         {
             "name": "phpoption/phpoption",

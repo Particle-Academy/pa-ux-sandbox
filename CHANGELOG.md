@@ -22,6 +22,8 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Security
 
+- Dogfood Prism 0.156.1: derived Gemini/Vertex stable-prefix cache resources are isolated by credential and endpoint. Patch Guzzle 7.17.4 to 7.19.1 for GHSA-jxpx-53gf-mvvw, with required PSR-7 2.13.7 to 2.13.8. Manifest ranges, other packages and run budgets are unchanged. Refresh only Prism in the dependency map and release index so both reflect the installed security patch.
+
 - Patch the Vite development server for
   [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7).
   The production showcase uses builds; this patch protects development servers.

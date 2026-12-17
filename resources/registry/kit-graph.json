@@ -1568,8 +1568,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.156.0",
-            "releasedAt": "2026-12-15T20:18:18Z",
+            "version": "0.156.1",
+            "releasedAt": "2026-12-17T18:33:01Z",
             "features": [],
             "href": "/packages/prism"
         },

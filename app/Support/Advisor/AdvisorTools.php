@@ -28,6 +28,14 @@ final class AdvisorTools
     /** The tool names, in the order the model is offered them. */
     public const NAMES = ['start_project', 'search_components', 'search_backend_packages', 'search_nodes', 'install_instructions'];
 
+    public const CLASSES = [
+        'start_project' => StartProject::class,
+        'search_components' => SearchComponents::class,
+        'search_backend_packages' => SearchBackendPackages::class,
+        'search_nodes' => SearchNodes::class,
+        'install_instructions' => InstallInstructions::class,
+    ];
+
     /** @return list<Tool> */
     public function all(): array
     {
@@ -70,14 +78,11 @@ final class AdvisorTools
     public function run(string $class, array $arguments): string
     {
         try {
-            $response = app()->call([app($class), 'handle'], ['request' => new McpRequest($arguments)]);
-            $value = $response instanceof McpResponse
-                ? json_decode((string) $response->content(), true, flags: JSON_THROW_ON_ERROR)
-                : null;
-            if (! is_array($value)) {
+            $value = $this->metadata($class, $arguments);
+            if ($value === null) {
                 return 'The registry returned no advisor metadata. Try another lookup.';
             }
-            $text = json_encode($this->withoutCode($value, AdvisorOutputGuard::fromConfig()), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+            $text = json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
         } catch (Throwable $e) {
             report($e);
 
@@ -87,6 +92,26 @@ final class AdvisorTools
         $max = (int) config('advisor.limits.tool_result_chars');
 
         return mb_strlen($text) > $max ? mb_substr($text, 0, $max).' [truncated]' : $text;
+    }
+
+    /**
+     * Complete filtered server metadata, before the model's character ceiling.
+     * It is never emitted to events or replay by this method.
+     *
+     * @param  class-string  $class
+     * @param  array<string, string>  $arguments
+     * @return array<array-key, mixed>|null
+     */
+    public function metadata(string $class, array $arguments): ?array
+    {
+        if (! in_array($class, self::CLASSES, true)) {
+            return null;
+        }
+        $response = app()->call([app($class), 'handle'], ['request' => new McpRequest($arguments)]);
+        $value = $response instanceof McpResponse
+            ? json_decode((string) $response->content(), true, flags: JSON_THROW_ON_ERROR) : null;
+
+        return is_array($value) ? $this->withoutCode($value, AdvisorOutputGuard::fromConfig()) : null;
     }
 
     /**

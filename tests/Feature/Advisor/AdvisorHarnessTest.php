@@ -36,6 +36,9 @@ uses(TestCase::class);
 
 beforeEach(function () {
     config()->set('advisor.enabled', true);
+    // These fixtures count the primary chat calls. Title calls have their own
+    // real-provider-path fake and shared-cap proof in AdvisorTitleTest.
+    config()->set('advisor.title.enabled', false);
     Http::preventStrayRequests();
 });
 

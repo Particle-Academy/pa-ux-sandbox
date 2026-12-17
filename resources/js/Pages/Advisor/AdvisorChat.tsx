@@ -1,7 +1,8 @@
-import { usePage } from "@inertiajs/react";
-import { useMemo, useState } from "react";
+import { router, usePage } from "@inertiajs/react";
+import { useEffect, useMemo, useState } from "react";
 import { Callout, Icon, Text, type PromptDraft } from "@particle-academy/react-fancy";
 import { AgentComposer, AgentThread, createHttpTransport, useAgentThread } from "@particle-academy/fancy-chat-ui";
+import AdvisorHandoff from "./AdvisorHandoff";
 
 /**
  * One advisor chat: fancy-chat-ui's AgentThread and AgentComposer over the
@@ -43,6 +44,10 @@ export default function AdvisorChat({ threadId, baseUrl, paused, turnsUsed, turn
     const [drafts, setDrafts] = useState<Record<string, PromptDraft>>({});
     const [error, setError] = useState<string | null>(null);
     const [sent, setSent] = useState(0);
+    const settledTurn = chat.state.turns.filter((turn) => turn.state === "settled").slice(-1)[0]?.turnId;
+    useEffect(() => {
+        if (settledTurn) router.reload({ only: ["chats"] });
+    }, [settledTurn]);
 
     const turnsLeft = Math.max(0, turnsPerChat - turnsUsed - sent);
     const todayLeft = Math.max(0, remainingToday - sent);
@@ -57,6 +62,12 @@ export default function AdvisorChat({ threadId, baseUrl, paused, turnsUsed, turn
                 onDecide={chat.decide}
                 onAnswer={chat.answer}
                 height={480}
+                renderRow={(row) => {
+                    if (row.kind !== "message" || row.role !== "assistant" || !row.id.startsWith("advisor_handoff_")) return undefined;
+                    const prompt = row.parts.filter((part) => part.kind === "text" && part.format === "plain")
+                        .map((part) => typeof part.text === "string" ? part.text : "").join("");
+                    return prompt ? <AdvisorHandoff prompt={prompt} /> : undefined;
+                }}
             />
             {error && (
                 <Callout color="amber" icon={<Icon name="circle-alert" />} dismissible onDismiss={() => setError(null)} data-advisor-error="">
@@ -86,6 +97,7 @@ export default function AdvisorChat({ threadId, baseUrl, paused, turnsUsed, turn
                         await chat.send({ parts: [{ id: "p1", kind: "text", format: "plain", text }] });
                         setError(null);
                         setSent((n) => n + 1);
+                        router.reload({ only: ["chats"] });
                     } catch (e) {
                         const message = (e as SendError).body?.message ?? "The message could not be sent. Try again in a moment.";
                         setError(message);

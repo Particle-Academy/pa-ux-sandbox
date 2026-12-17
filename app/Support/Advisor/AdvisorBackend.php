@@ -2,8 +2,10 @@
 
 namespace App\Support\Advisor;
 
+use App\Models\AdvisorChat;
 use FancyChat\Backend\AgentBackend;
 use FancyChat\Backend\TurnInput;
+use FancyChat\FancyChat;
 use Generator;
 use Throwable;
 
@@ -42,11 +44,12 @@ final class AdvisorBackend implements AgentBackend
         private AdvisorOutputGuard $guard,
         private AdvisorSpendLedger $ledger,
         private ?AdvisorHistory $history = null,
+        private ?AdvisorTitle $titles = null,
     ) {}
 
     public function start(TurnInput $input): iterable
     {
-        return $this->run($input);
+        return $this->ledger->turn($input->turnId, fn () => $this->run($input));
     }
 
     public function cancel(string $threadId, string $turnId, string $mode, int $confirmWaitMs): string
@@ -70,15 +73,44 @@ final class AdvisorBackend implements AgentBackend
             return;
         }
 
+        $chat = AdvisorChat::query()->where('thread_id', $input->threadId)->first();
+        $snapshot = $chat === null ? [] : app(FancyChat::class)->snapshot($input->threadId);
+        $firstUser = collect($snapshot['messages'] ?? [])->first(fn ($message) => ($message['role'] ?? null) === 'user');
+        $parts = $firstUser['parts'] ?? $input->parts;
+        $text = implode("\n", array_column(array_filter($parts, fn ($part) => ($part['kind'] ?? null) === 'text'), 'text'));
+        if ($input->kind === 'message' && $chat !== null) {
+            if ($this->titles !== null) {
+                $this->titles->assign($chat, $text, $input->turnId);
+            } else {
+                AdvisorChat::query()->whereKey($chat->getKey())->whereNull('title')
+                    ->update(['title' => AdvisorTitle::plain($text) ?: 'New chat']);
+            }
+        }
+        $handoff = new AdvisorHandoff($text);
+        $calls = [];
+        if ($chat !== null) {
+            foreach ($snapshot['tools'] ?? [] as $tool) {
+                if (($tool['outcome'] ?? null) === 'ok' && is_string($tool['output'] ?? null)) {
+                    $handoff->record($tool['name'], $tool['output'], $tool['args'] ?? []);
+                }
+            }
+        }
+
         /** @var array{messageId: string, partId: string, events: list<array<string, mixed>>, text: string}|null $held */
         $held = null;
         foreach ($this->inner->start($input) as $event) {
             $type = $event['type'] ?? null;
             $data = is_array($event['data'] ?? null) ? $event['data'] : [];
+            if ($type === 'tool.called') {
+                $calls[$data['toolCallId'] ?? ''] = ['name' => $data['name'] ?? '', 'args' => $data['args'] ?? []];
+            } elseif ($type === 'tool.result' && ($data['outcome'] ?? null) === 'ok' && is_string($data['output'] ?? null)) {
+                $call = $calls[$data['toolCallId'] ?? ''] ?? ['name' => '', 'args' => []];
+                $handoff->record($call['name'], $data['output'], $call['args']);
+            }
 
             if ($type === 'message.created' && ($data['message']['role'] ?? null) === 'assistant') {
                 if ($held !== null) {
-                    yield from $this->release($held);
+                    yield from $this->release($held, $handoff);
                 }
                 $held = ['messageId' => (string) ($data['message']['id'] ?? ''), 'partId' => '', 'events' => [$event], 'text' => ''];
 
@@ -91,7 +123,7 @@ final class AdvisorBackend implements AgentBackend
                     $held['text'] .= is_string($data['text'] ?? null) ? $data['text'] : '';
                 }
                 if ($type === 'part.completed') {
-                    yield from $this->release($held);
+                    yield from $this->release($held, $handoff);
                     $held = null;
                 }
 
@@ -99,7 +131,7 @@ final class AdvisorBackend implements AgentBackend
             }
 
             if ($held !== null) {
-                yield from $this->release($held);
+                yield from $this->release($held, $handoff);
                 $held = null;
             }
 
@@ -107,7 +139,7 @@ final class AdvisorBackend implements AgentBackend
         }
 
         if ($held !== null) {
-            yield from $this->release($held);
+            yield from $this->release($held, $handoff);
         }
 
         // The inner stream is exhausted, so Harness has recorded the run and
@@ -139,11 +171,15 @@ final class AdvisorBackend implements AgentBackend
      * @param  array{messageId: string, partId: string, events: list<array<string, mixed>>, text: string}  $held
      * @return Generator<int, array<string, mixed>>
      */
-    private function release(array $held): Generator
+    private function release(array $held, AdvisorHandoff $handoff): Generator
     {
         $violation = $this->guard->violation($held['text']);
         if ($violation === null) {
             yield from $held['events'];
+            $prompt = $handoff->forReply($held['text']);
+            if ($prompt !== null) {
+                yield from self::message('advisor_handoff_'.$held['messageId'], $prompt, 'plain');
+            }
 
             return;
         }
@@ -175,10 +211,10 @@ final class AdvisorBackend implements AgentBackend
      *
      * @return Generator<int, array<string, mixed>>
      */
-    private static function message(string $messageId, string $text): Generator
+    private static function message(string $messageId, string $text, string $format = 'markdown'): Generator
     {
         yield ['type' => 'message.created', 'data' => ['message' => ['id' => $messageId, 'role' => 'assistant', 'parts' => []]]];
-        yield ['type' => 'part.started', 'data' => ['messageId' => $messageId, 'part' => ['id' => 'text', 'kind' => 'text', 'format' => 'markdown', 'text' => '']]];
+        yield ['type' => 'part.started', 'data' => ['messageId' => $messageId, 'part' => ['id' => 'text', 'kind' => 'text', 'format' => $format, 'text' => '']]];
         yield ['type' => 'part.delta', 'data' => ['messageId' => $messageId, 'partId' => 'text', 'text' => $text]];
         yield ['type' => 'part.completed', 'data' => ['messageId' => $messageId, 'partId' => 'text']];
     }

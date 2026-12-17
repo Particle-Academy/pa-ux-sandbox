@@ -2,10 +2,12 @@
 
 use App\Models\AdvisorSpend;
 use App\Support\Advisor\AdvisorSpendLedger;
+use App\Support\Advisor\AdvisorTitle;
 use Illuminate\Support\Carbon;
 use Prism\Harness\Exceptions\CallRefused;
 use Prism\Harness\Subagents\CallReservation;
 use Prism\Harness\Subagents\CallSettlement;
+use Prism\Harness\Subagents\RunBudget;
 use Prism\Harness\Subagents\RunContext;
 use Tests\TestCase;
 
@@ -50,6 +52,23 @@ it('keeps counting a call that never settled at its reservation', function () {
     Carbon::setTestNow(now()->addHours(6));
     expect(ledger()->spentUsd())->toBe(0.45);
     Carbon::setTestNow();
+});
+
+it('clears the bound turn when its backend stream throws', function () {
+    AdvisorSpend::query()->create([
+        'call_id' => AdvisorTitle::callId('failed-stream'),
+        'month' => AdvisorSpendLedger::month(), 'provider' => 'anthropic', 'model' => 'claude-haiku-5-5',
+        'reserved_usd' => 0.001, 'charged_usd' => 0.001, 'settled_at' => now(),
+    ]);
+    $stream = ledger()->turn('failed-stream', function () {
+        yield ['type' => 'message.created'];
+        throw new RuntimeException('interrupted');
+    });
+    expect(fn () => iterator_to_array($stream))->toThrow(RuntimeException::class, 'interrupted');
+    $run = RunContext::root('unrelated', new RunBudget(1, 0.5));
+    $run->ledger->reserveCost($run->budget, 0.5);
+    ledger()->reserving(reservation('unrelated', 0.5), $run);
+    expect(AdvisorSpend::query()->where('call_id', 'unrelated')->exists())->toBeTrue();
 });
 
 it('pauses once what is left cannot cover one more turn at its cap, and resets next month', function () {

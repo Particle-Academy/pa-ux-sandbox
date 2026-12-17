@@ -6,6 +6,8 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Fixed
 
+- The package advisor saves a short first-message chat title with a bounded Haiku call and a plain-text fallback, counts its cost inside the existing turn and monthly caps, and refreshes the sidebar. Registry-grounded recommendations now include a copyable coding-agent hand-off with verified install commands, documentation and the Fancy UI MCP.
+
 - Dogfood uses the reviewed organization allowlist at
   `0d0ec2daa121874801cf78c8c5d1408a9f2e1260`, with all three source hashes
   verified, matching the main CI workflow.

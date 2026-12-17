@@ -29,6 +29,7 @@ uses(TestCase::class);
 
 beforeEach(function () {
     config()->set('advisor.enabled', true);
+    config()->set('advisor.title.enabled', false);
     config()->set('advisor.limits.tool_result_chars', 100000);
     Http::preventStrayRequests();
 });

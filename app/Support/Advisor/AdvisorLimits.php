@@ -82,9 +82,8 @@ final class AdvisorLimits
     {
         AdvisorMessage::query()->create(['user_id' => $user->getKey(), 'advisor_chat_id' => $chat->getKey()]);
 
-        if ($chat->title === null && $firstText !== null && trim($firstText) !== '') {
-            $chat->title = mb_strimwidth(trim(preg_replace('/\s+/', ' ', $firstText) ?? ''), 0, 80, '...');
-        }
+        // The backend claims and titles the first message when its job starts.
+        // Setting a fallback here would suppress generation for queued turns.
         $chat->touch();
     }
 }

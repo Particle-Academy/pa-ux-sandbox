@@ -3,6 +3,7 @@
 namespace App\Support\Advisor;
 
 use App\Models\AdvisorSpend;
+use Generator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Prism\Harness\Contracts\CallCostObserver;
@@ -27,9 +28,41 @@ final class AdvisorSpendLedger implements CallCostObserver
 {
     public const REFUSAL = 'advisor_monthly_cap';
 
+    private ?string $turnId = null;
+
+    /**
+     * Bind the server's turn for the lifetime of its synchronous backend stream.
+     * Some Harness versions keep metadata-only turn ids on events, but omit
+     * them from the cost observer context. Always clear the binding on unwind.
+     *
+     * @param  callable(): iterable<array<string, mixed>>  $events
+     * @return Generator<int, array<string, mixed>>
+     */
+    public function turn(string $turnId, callable $events): Generator
+    {
+        $previous = $this->turnId;
+        $this->turnId = $turnId;
+        try {
+            yield from $events();
+        } finally {
+            $this->turnId = $previous;
+        }
+    }
+
     public function reserving(CallReservation $call, RunContext $run): void
     {
-        Cache::lock('advisor-spend-ledger', 10)->block(5, function () use ($call): void {
+        Cache::lock('advisor-spend-ledger', 10)->block(5, function () use ($call, $run): void {
+            // Harness already reserved this call in its run ledger. The title is
+            // outside that run, but inside the same hard turn cap. Its deterministic
+            // row also survives a worker restart or a resumed turn.
+            $turnId = $run->turnId ?? $this->turnId;
+            if ($turnId !== null && $call->callId !== AdvisorTitle::callId($turnId)) {
+                $title = AdvisorSpend::query()->where('call_id', AdvisorTitle::callId($turnId))->first();
+                $titleCost = $title === null ? 0.0 : ($title->settled_at === null ? $title->reserved_usd : $title->charged_usd);
+                if ($titleCost + $run->ledger->costUsd() + $run->ledger->reservedCostUsd() > (float) config('advisor.limits.turn_budget_usd')) {
+                    throw new CallRefused('advisor_turn_cap');
+                }
+            }
             $month = self::month();
             if ($this->spentUsd($month) + $call->worstCaseUsd > $this->budgetUsd()) {
                 throw new CallRefused(self::REFUSAL);

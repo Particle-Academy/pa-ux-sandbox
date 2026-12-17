@@ -43,7 +43,7 @@ it('answers a message and saves it to the user’s chat', function () {
         ->toContain('fancy-chat-ui')
         ->toContain('npm install @particle-academy/fancy-chat-ui');
     expect(AdvisorMessage::query()->where('user_id', $this->user->id)->count())->toBe(1)
-        ->and($this->chat->fresh()->title)->toBe('I am building a support chat on Laravel');
+        ->and($this->chat->fresh()->title)->toBe('I am building');
 });
 
 it('replaces a reply that carries code with the refusal, so the code never reaches the thread', function () {

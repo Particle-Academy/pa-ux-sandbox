@@ -27,6 +27,21 @@ return [
     'provider' => env('ADVISOR_PROVIDER', 'anthropic'),
     'model' => env('ADVISOR_MODEL', 'claude-sonnet-5-5'),
 
+    'title' => [
+        'enabled' => (bool) env('ADVISOR_TITLE_ENABLED', true),
+        'model' => env('ADVISOR_TITLE_MODEL', 'claude-haiku-5-5'),
+        'output_tokens' => (int) env('ADVISOR_TITLE_OUTPUT_TOKENS', 64),
+        'budget_usd' => (float) env('ADVISOR_TITLE_BUDGET_USD', 0.001),
+        'timeout_seconds' => (int) env('ADVISOR_TITLE_TIMEOUT_SECONDS', 10),
+        'words' => (int) env('ADVISOR_TITLE_WORDS', 3),
+        'max_chars' => (int) env('ADVISOR_TITLE_MAX_CHARS', 80),
+    ],
+
+    'handoff' => [
+        // Below the chat contract's part limit, including UTF-8 bytes.
+        'max_bytes' => (int) env('ADVISOR_HANDOFF_MAX_BYTES', 16384),
+    ],
+
     /*
      * Passed to the provider unchanged (Prism's Anthropic map sends `effort`
      * as output_config.effort). A chat about packages needs little thinking,
@@ -77,6 +92,22 @@ return [
      */
     'pricing' => [
         'anthropic' => [
+            // Official Haiku5.5 rates, checked2026-12-17. Titles are <=2000
+            // characters; longer configured inputs retain the priced tier too.
+            'claude-haiku-5-5' => [
+                'inputPerMTok' => 0.10,
+                'outputPerMTok' => 0.50,
+                'cacheWritePerMTok' => 0.125,
+                'cacheReadPerMTok' => 0.01,
+                'toolOverheadTokens' => 0,
+                'tiers' => [[
+                    'aboveInputTokens' => 100000,
+                    'inputPerMTok' => 0.50,
+                    'outputPerMTok' => 2.50,
+                    'cacheWritePerMTok' => 0.625,
+                    'cacheReadPerMTok' => 0.05,
+                ]],
+            ],
             'claude-sonnet-5-5' => [
                 'inputPerMTok' => 2.0,
                 'outputPerMTok' => 10.0,

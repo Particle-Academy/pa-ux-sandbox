@@ -9,6 +9,7 @@ use App\Support\Advisor\AdvisorHistory;
 use App\Support\Advisor\AdvisorInstructions;
 use App\Support\Advisor\AdvisorOutputGuard;
 use App\Support\Advisor\AdvisorSpendLedger;
+use App\Support\Advisor\AdvisorTitle;
 use App\Support\Advisor\AdvisorTools;
 use FancyChat\Facades\FancyChat;
 use FancyChat\Prism\HarnessBackend;
@@ -96,6 +97,7 @@ class AdvisorServiceProvider extends ServiceProvider
                 AdvisorOutputGuard::fromConfig(),
                 $this->app->make(AdvisorSpendLedger::class),
                 new AdvisorHistory(fn (string $threadId): Session => $this->session($threadId), AdvisorOutputGuard::fromConfig()),
+                $this->app->make(AdvisorTitle::class),
             ));
     }
 

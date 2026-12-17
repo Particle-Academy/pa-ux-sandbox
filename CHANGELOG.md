@@ -6,6 +6,8 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Fixed
 
+- Dogfood fancy-graph 0.6.0, which fixes 3D links on light backgrounds, and refresh the kit dependency map and its release notice. Existing demo themes stay as configured.
+
 - The package advisor saves a short first-message chat title with a bounded Haiku call and a plain-text fallback, counts its cost inside the existing turn and monthly caps, and refreshes the sidebar. Registry-grounded recommendations now include a copyable coding-agent hand-off with verified install commands, documentation and the Fancy UI MCP.
 
 - Dogfood uses the reviewed organization allowlist at

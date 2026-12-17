@@ -42,7 +42,7 @@ it('installs fancy-graph from npm, with the fancy-3d-three its 3D view needs', f
     // fancy-3d-three 0.5.1 releases its WebGL context on unmount.
     expect($manifest['dependencies']['@particle-academy/fancy-graph'] ?? null)->toBe('>=0.5.0 <2.0')
         ->and($manifest['dependencies']['@particle-academy/fancy-3d-three'] ?? null)->toBe('>=0.5.1 <2.0')
-        ->and($lock['packages']['node_modules/@particle-academy/fancy-graph']['version'] ?? null)->toBe('0.5.0');
+        ->and($lock['packages']['node_modules/@particle-academy/fancy-graph']['version'] ?? null)->toBe('0.6.0');
 });
 
 it('serves the package page and both component pages', function (string $path) {

@@ -1162,9 +1162,10 @@ section.ticker { padding: 0; background: var(--bg-1); }
    visible and sit under the thumb, instead of behind a control at the top of a
    screen held at the bottom.
 
-   It replaces the burger below 640px rather than joining it — two routes to the
-   same nav on one screen is clutter, and the bar's More item already opens the
-   flyout the burger opened. Between 640 and 1180 the burger still rules, which
+   It joins the burger below 640px rather than replacing it. Replacing it was
+   tried and read as "no menu" on a real phone: nothing at the top of the screen
+   opened a menu, and the badge covered the bar's More item. Between 640 and
+   1280 the burger alone rules, which
    is where a tablet has the width for a drawer and not the ergonomics for a bar. */
 .site-bottom-nav { display: none; }
 
@@ -1175,15 +1176,28 @@ section.ticker { padding: 0; background: var(--bg-1); }
      Includes the safe-area inset so it clears a home indicator too. */
   body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
 
-  /* The bar carries the nav now. */
-  .nav-burger { display: none; }
+  /* The burger STAYS on phones, beside the bar (owner, 2026-12-16: "It has no
+     menu"). The bar holds four destinations; the full nav lives in the flyout,
+     and a phone with no menu button at the top read as a site with no menu.
+     The radio and the What's new button give up their header slots to make
+     room: the radio is a toy and the What's new notice still shows itself. */
+  .nav-burger { display: inline-flex; align-items: center; }
+  .nav-actions .radio-toggle,
+  .nav-actions button[aria-label="What's new"] { display: none; }
+
+  /* The Fancy Pixel badge is fixed 16px into the bottom-right corner, which on
+     a phone is on top of the bar's More item. Lift it clear of the bar.
+     `!important` because the offset is an inline style from mountPixel. */
+  body > [data-fancy-badge] {
+    bottom: calc(58px + 12px + env(safe-area-inset-bottom)) !important;
+  }
 
   /* The site's "What's new" notice (resources/js/lib/whats-new.tsx) sits in the
      bottom-right corner; lift it clear of the bar. `!important` because the
      corner's offset is an inline style from the package's position preset.
      `className` lands INSIDE the fixed root, hence `:has()` to reach the root. */
   [data-fancy-whats-new-stack]:has(.showcase-whats-new) {
-    bottom: calc(58px + 12px + env(safe-area-inset-bottom)) !important;
+    bottom: calc(58px + 12px + 32px + 12px + env(safe-area-inset-bottom)) !important;
   }
 
   /* The consent card (Layout.tsx, fancy-compliance-ui variant="card") spans the

@@ -53,18 +53,29 @@ describe("the main nav is reachable at every width", () => {
         expect(block).toMatch(/\.nav-burger \{ display: inline-flex/);
     });
 
-    it("hands the nav to the bottom bar on phones, and only then drops the burger", () => {
-        // The guarantee has never been "keep the burger" — it is that the site
-        // is always navigable. On phones that job moved to the bottom bar, so
-        // the burger goes: two routes to the same nav on one screen is clutter.
-        //
-        // The pairing is what matters. Hiding the burger WITHOUT showing the bar
-        // is the original bug wearing new clothes, so assert both in the same
-        // block rather than trusting them to be edited together.
+    it("keeps the burger on phones, beside the bottom bar", () => {
+        // Hiding the burger on phones and leaving only the bottom bar shipped,
+        // and on a real phone it read as a site with no menu (owner,
+        // 2026-12-16). The burger is the menu people look for at the top; the
+        // bar is the thumb shortcut. Both, asserted in the same block.
         const block = mediaBlock(640);
 
         expect(block).toMatch(/\.site-bottom-nav \{ display: block; \}/);
-        expect(block).toMatch(/\.nav-burger \{ display: none; \}/);
+        expect(block).toMatch(/\.nav-burger \{ display: inline-flex/);
+        expect(block).not.toMatch(/\.nav-burger \{ display: none; \}/);
+    });
+
+    it("makes room for the burger in the phone header", () => {
+        // The actions row already ran 9px past a 375px screen before the
+        // burger came back, so two decorative buttons give up their slots.
+        const block = mediaBlock(640);
+
+        expect(block).toMatch(/\.nav-actions \.radio-toggle,/);
+        expect(block).toMatch(/\.nav-actions button\[aria-label="What's new"\] \{ display: none; \}/);
+    });
+
+    it("lifts the Fancy Pixel badge off the bottom bar's More item", () => {
+        expect(mediaBlock(640)).toMatch(/body > \[data-fancy-badge\] \{\s*bottom: calc\(58px \+ 12px/);
     });
 
     it("reserves space for the fixed bar so the page does not end under it", () => {

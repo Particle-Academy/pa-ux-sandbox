@@ -185,6 +185,87 @@ class PackageRegistry
      * @var array<string, array{name: string, repo: string, registries: array<string,string>, why: string}>
      */
     public const PLANNED = [
+        // Language-parity ports, tiers 1 and 2: owner decided 2026-12-17
+        // (q_71352981). Scoped the same day; every name answered 404 on its
+        // registry, which says the exact name is free, not that it will be accepted.
+        'fancy-passkeys-py' => [
+            'name' => 'fancy-passkeys',
+            'repo' => 'Particle-Academy/fancy-passkeys-py',
+            'registries' => ['pypi' => 'fancy-passkeys'],
+            'why' => 'Python twin of fancy-passkeys-php / fancy-passkeys-js: passkey (WebAuthn) registration and sign-in with no cryptography of our own. Wraps Yubico python-fido2, owner-approved 2026-12-17 as a package-only grant (q_6bbcfaa6). NOT YET STARTED.',
+        ],
+        'fancy-mlm-py' => [
+            'name' => 'fancy-mlm',
+            'repo' => 'Particle-Academy/fancy-mlm-py',
+            'registries' => ['pypi' => 'fancy-mlm'],
+            'why' => 'Python twin of fancy-mlm-php / fancy-mlm-js: referral engine, compensation plans, unilevel/binary/matrix trees, held to the shared referral-attribution and sponsor-correction tables. NOT YET STARTED.',
+        ],
+        'fancy-x-files-py' => [
+            'name' => 'fancy-x-files',
+            'repo' => 'Particle-Academy/fancy-x-files-py',
+            'registries' => ['pypi' => 'fancy-x-files'],
+            'why' => 'Python twin of fancy-x-files / fancy-x-files-js: robots.txt, llms.txt, agents, humans and security.txt, and the sitemap. NOT YET STARTED.',
+        ],
+        'fancy-git-py' => [
+            'name' => 'fancy-git',
+            'repo' => 'Particle-Academy/fancy-git-py',
+            'registries' => ['pypi' => 'fancy-git'],
+            'why' => 'Python twin of fancy-git-php / fancy-git-js: headless Git with proposal-first mutations, secret redaction and the normalized provider contracts. Comes before its three provider adapters. NOT YET STARTED.',
+        ],
+        'fancy-git-github-py' => [
+            'name' => 'fancy-git-github',
+            'repo' => 'Particle-Academy/fancy-git-github-py',
+            'registries' => ['pypi' => 'fancy-git-github'],
+            'why' => 'GitHub provider adapter for fancy-git-py, standard library only, like the JS adapter. NOT YET STARTED.',
+        ],
+        'fancy-git-gitlab-py' => [
+            'name' => 'fancy-git-gitlab',
+            'repo' => 'Particle-Academy/fancy-git-gitlab-py',
+            'registries' => ['pypi' => 'fancy-git-gitlab'],
+            'why' => 'GitLab provider adapter for fancy-git-py, standard library only. NOT YET STARTED.',
+        ],
+        'fancy-git-bitbucket-py' => [
+            'name' => 'fancy-git-bitbucket',
+            'repo' => 'Particle-Academy/fancy-git-bitbucket-py',
+            'registries' => ['pypi' => 'fancy-git-bitbucket'],
+            'why' => 'Bitbucket provider adapter for fancy-git-py, standard library only. NOT YET STARTED.',
+        ],
+        'fancy-heuristics-py' => [
+            'name' => 'fancy-heuristics',
+            'repo' => 'Particle-Academy/fancy-heuristics-py',
+            'registries' => ['pypi' => 'fancy-heuristics'],
+            'why' => 'Python server for EUO interaction analytics (collect endpoint wire v2, sessions, heatmaps, retention), the twin of the PHP fancy-heuristics. In-memory and stdlib sqlite3 stores; the wire v2 contract moves into fancy-conformance first, with PHP producing the expected outputs (owner, q_6bbcfaa6). NOT YET STARTED.',
+        ],
+        'fancy-chat-py' => [
+            'name' => 'fancy-chat',
+            'repo' => 'Particle-Academy/fancy-chat-py',
+            'registries' => ['pypi' => 'fancy-chat'],
+            'why' => 'Python twin of fancy-chat-js / fancy-chat-php: the chat-v1 wire contract (225 shared fixtures) and an AgentBackend interface first; the Prism-harness backend becomes an optional extra once Prism confirms the Python harness covers what chat-php uses (owner, q_6bbcfaa6). NOT YET STARTED.',
+        ],
+        'fancy-cowork-py' => [
+            'name' => 'fancy-cowork',
+            'repo' => 'Particle-Academy/fancy-cowork-py',
+            'registries' => ['pypi' => 'fancy-cowork'],
+            'why' => 'Python twin of fancy-cowork-php / fancy-cowork-js: intents, presence and ranked control, held to the shared cowork-v1 table. NOT YET STARTED.',
+        ],
+        'fancy-inertia-server-js' => [
+            'name' => '@particle-academy/fancy-inertia-server',
+            'repo' => 'Particle-Academy/fancy-inertia-server-js',
+            'registries' => ['npm' => '@particle-academy/fancy-inertia-server'],
+            'why' => 'Node server adapter for Inertia, the twin of the Python fancy-inertia-server, so a Node backend can serve the Fancy React UI. Core on the Fetch Request/Response, Express and Fastify shims typed structurally (no framework dependency), Inertia v3 props (owner, q_6bbcfaa6). NOT YET STARTED.',
+        ],
+        'fancy-seo-js' => [
+            'name' => '@particle-academy/fancy-seo',
+            'repo' => 'Particle-Academy/fancy-seo-js',
+            'registries' => ['npm' => '@particle-academy/fancy-seo'],
+            'why' => 'Node twin of fancy-seo: head tags, JSON-LD, sitemap and markdown mirror for server-rendered pages. NOT YET STARTED.',
+        ],
+        'fancy-formula-ts' => [
+            'name' => '@particle-academy/fancy-formula',
+            'repo' => 'Particle-Academy/fancy-formula',
+            'registries' => ['npm' => '@particle-academy/fancy-formula'],
+            'why' => 'TypeScript leg of fancy-formula, in the same repo (as fancy-expr does), held to the 687-case formula conformance suite. On ship this entry goes and META fancy-formula becomes polyglot. NOT YET STARTED.',
+        ],
         'charlotte-js' => [
             'name' => '@particle-academy/charlotte',
             'repo' => 'Particle-Academy/charlotte-js',

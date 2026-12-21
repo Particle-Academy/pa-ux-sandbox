@@ -5,7 +5,7 @@
         "agent-integrations": "0.68.0",
         "change-council": "0.9.3",
         "charlotte": "0.4.0",
-        "classroom": "0.7.0",
+        "classroom": "0.8.0",
         "dark-slide": "0.23.0",
         "dark-slide-js": "0.20.3",
         "dark-slide-py": "0.15.3",
@@ -24,7 +24,7 @@
         "fancy-cf-relay": "0.2.0",
         "fancy-chat-js": "0.3.1",
         "fancy-chat-php": "0.5.0",
-        "fancy-chat-ui": "0.5.2",
+        "fancy-chat-ui": "0.6.0",
         "fancy-cli": "0.9.1",
         "fancy-cms": "0.9.1",
         "fancy-cms-ui": "0.14.1",
@@ -36,9 +36,9 @@
         "fancy-cowork": "0.5.0",
         "fancy-cowork-js": "0.3.0",
         "fancy-devtools": "0.1.1",
-        "fancy-diff": "0.6.0",
+        "fancy-diff": "0.7.0",
         "fancy-doc-commons": "0.4.0",
-        "fancy-docs": "0.4.0",
+        "fancy-docs": "0.5.0",
         "fancy-echarts": "6.3.0",
         "fancy-expr": "0.2.0",
         "fancy-features-js": "0.5.0",
@@ -79,7 +79,7 @@
         "fancy-motion": "0.3.0",
         "fancy-passkeys": "0.4.0",
         "fancy-passkeys-js": "0.3.0",
-        "fancy-passkeys-ui": "0.2.2",
+        "fancy-passkeys-ui": "0.3.0",
         "fancy-pixel": "0.5.0",
         "fancy-pty": "0.5.0",
         "fancy-pwa": "0.2.0",
@@ -93,14 +93,14 @@
         "fancy-service-token-py": "0.2.0",
         "fancy-sheets": "0.14.0",
         "fancy-sign": "0.7.1",
-        "fancy-sign-ui": "0.7.0",
-        "fancy-slides": "0.25.2",
+        "fancy-sign-ui": "0.8.0",
+        "fancy-slides": "0.26.0",
         "fancy-template": "0.5.0",
-        "fancy-template-ui": "0.1.0",
+        "fancy-template-ui": "0.2.0",
         "fancy-term": "0.8.1",
         "fancy-term-host": "0.13.0",
         "fancy-trading-js": "0.2.1",
-        "fancy-trading-ui": "0.1.1",
+        "fancy-trading-ui": "0.2.0",
         "fancy-tui": "0.11.0",
         "fancy-walkthrough": "0.4.1",
         "fancy-whats-new": "0.1.1",
@@ -108,13 +108,13 @@
         "fancy-ws": "0.2.0",
         "fancy-x-files": "0.3.0",
         "fancy-x-files-js": "0.2.0",
-        "fancy-x-files-ui": "0.2.1",
+        "fancy-x-files-ui": "0.3.0",
         "fine-print": "0.8.0",
         "fine-print-py": "0.1.0",
         "holy-sheet": "2.15.1",
         "holy-sheet-js": "2.15.0",
         "holy-sheet-py": "0.14.1",
-        "job-board": "0.5.1",
+        "job-board": "0.6.0",
         "laravel-catalog": "0.13.0",
         "laravel-courses": "0.5.0",
         "laravel-fms": "0.12.0",
@@ -129,7 +129,6 @@
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
         "prism-acp-ts": "0.50.0",
-        "prism-agent-docs": "0.1.2",
         "prism-browser": "0.4.2",
         "prism-browser-py": "0.2.0",
         "prism-browser-ts": "0.3.0",
@@ -165,6 +164,94 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-chat-ui",
+            "registry": "npm",
+            "version": "0.6.0",
+            "published_at": "2026-12-21T21:31:10Z",
+            "first": false,
+            "summary": "BREAKING: needs @particle-academy/react-fancy 6.33.0 or newer"
+        },
+        {
+            "slug": "fancy-slides",
+            "registry": "npm",
+            "version": "0.26.0",
+            "published_at": "2026-12-21T20:51:05Z",
+            "first": false,
+            "summary": "Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged"
+        },
+        {
+            "slug": "fancy-trading-ui",
+            "registry": "npm",
+            "version": "0.2.0",
+            "published_at": "2026-12-21T20:50:53Z",
+            "first": false,
+            "summary": "Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged"
+        },
+        {
+            "slug": "fancy-docs",
+            "registry": "npm",
+            "version": "0.5.0",
+            "published_at": "2026-12-21T20:50:21Z",
+            "first": false,
+            "summary": "Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged"
+        },
+        {
+            "slug": "fancy-sign-ui",
+            "registry": "npm",
+            "version": "0.8.0",
+            "published_at": "2026-12-21T20:22:48Z",
+            "first": false,
+            "summary": "BREAKING: needs @particle-academy/react-fancy 6.33.0 or newer"
+        },
+        {
+            "slug": "fancy-passkeys-ui",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-21T20:19:05Z",
+            "first": false,
+            "summary": "BREAKING: needs @particle-academy/react-fancy 6.33.0 or newer"
+        },
+        {
+            "slug": "fancy-template-ui",
+            "registry": "npm",
+            "version": "0.2.0",
+            "published_at": "2026-12-21T20:17:28Z",
+            "first": false,
+            "summary": "Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged"
+        },
+        {
+            "slug": "job-board",
+            "registry": "npm",
+            "version": "0.6.0",
+            "published_at": "2026-12-21T20:17:06Z",
+            "first": false,
+            "summary": "BREAKING: needs @particle-academy/react-fancy 6.33.0 or newer"
+        },
+        {
+            "slug": "classroom",
+            "registry": "npm",
+            "version": "0.8.0",
+            "published_at": "2026-12-21T20:16:39Z",
+            "first": false,
+            "summary": "BREAKING: needs @particle-academy/react-fancy 6.33.0 or newer"
+        },
+        {
+            "slug": "fancy-diff",
+            "registry": "npm",
+            "version": "0.7.0",
+            "published_at": "2026-12-21T20:16:38Z",
+            "first": false,
+            "summary": "Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged"
+        },
+        {
+            "slug": "fancy-x-files-ui",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-21T20:15:28Z",
+            "first": false,
+            "summary": "Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged"
+        },
         {
             "slug": "react-fancy",
             "registry": "npm",
@@ -988,30 +1075,6 @@
             "published_at": "2026-11-21T17:30:46Z",
             "first": false,
             "summary": "Claude account selection (G-317), proven in the lab against the real Claude CLI (7 of 7 checks)"
-        },
-        {
-            "slug": "prism-agent-docs",
-            "registry": "composer",
-            "version": "0.1.2",
-            "published_at": "2026-11-21T07:56:02Z",
-            "first": false,
-            "summary": "An alternative is offered, never applied"
-        },
-        {
-            "slug": "prism-agent-docs",
-            "registry": "composer",
-            "version": "0.1.1",
-            "published_at": "2026-11-21T07:40:45Z",
-            "first": false,
-            "summary": "Widen first-party sibling constraints so later 0.x minors install: last-word >=0.21 <1.0, prism >=0.150 <1.0…"
-        },
-        {
-            "slug": "prism-agent-docs",
-            "registry": "composer",
-            "version": "0.1.0",
-            "published_at": "2026-11-21T07:22:54Z",
-            "first": true,
-            "summary": "DocsAgent: a Word-document subagent on prism-harness (agent docs, mode edit) that edits a .docx or creates one through…"
         },
         {
             "slug": "prism-harness",
@@ -5788,14 +5851,6 @@
             "published_at": "2026-10-22T22:38:18Z",
             "first": false,
             "summary": "TimeGrid column windowing (typed grid)"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.23.0",
-            "published_at": "2026-10-22T21:06:51Z",
-            "first": false,
-            "summary": "Codex approval policy and sandbox options"
         }
     ]
 }

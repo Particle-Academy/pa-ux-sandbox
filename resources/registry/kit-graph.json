@@ -135,8 +135,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.7.0",
-            "releasedAt": null,
+            "version": "0.8.0",
+            "releasedAt": "2026-12-21T20:16:39Z",
             "features": [],
             "href": "/packages/classroom"
         },
@@ -366,8 +366,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.5.2",
-            "releasedAt": "2026-11-25T23:58:53Z",
+            "version": "0.6.0",
+            "releasedAt": null,
             "features": [
                 "ai"
             ],
@@ -516,8 +516,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.6.0",
-            "releasedAt": "2026-11-14T01:09:40Z",
+            "version": "0.7.0",
+            "releasedAt": "2026-12-21T20:16:38Z",
             "features": [
                 "human-plus",
                 "ai"
@@ -543,8 +543,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.0",
-            "releasedAt": "2026-11-04T19:56:42Z",
+            "version": "0.5.0",
+            "releasedAt": "2026-12-21T20:50:21Z",
             "features": [],
             "href": "/packages/fancy-docs"
         },
@@ -1052,8 +1052,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.2.2",
-            "releasedAt": "2026-11-19T23:12:10Z",
+            "version": "0.3.0",
+            "releasedAt": "2026-12-21T20:19:05Z",
             "features": [
                 "security"
             ],
@@ -1224,8 +1224,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.7.0",
-            "releasedAt": "2026-11-28T09:05:42Z",
+            "version": "0.8.0",
+            "releasedAt": "2026-12-21T20:22:48Z",
             "features": [
                 "documents"
             ],
@@ -1237,8 +1237,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.25.2",
-            "releasedAt": "2026-11-14T01:16:03Z",
+            "version": "0.26.0",
+            "releasedAt": "2026-12-21T20:51:05Z",
             "features": [],
             "href": "/packages/fancy-slides"
         },
@@ -1272,8 +1272,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.1.0",
-            "releasedAt": "2026-11-18T16:35:48Z",
+            "version": "0.2.0",
+            "releasedAt": "2026-12-21T20:17:28Z",
             "features": [
                 "documents"
             ],
@@ -1318,8 +1318,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.1.1",
-            "releasedAt": "2026-11-14T03:55:17Z",
+            "version": "0.2.0",
+            "releasedAt": "2026-12-21T20:50:53Z",
             "features": [],
             "href": "/packages/fancy-trading-ui"
         },
@@ -1412,8 +1412,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.2.1",
-            "releasedAt": "2026-11-14T01:20:14Z",
+            "version": "0.3.0",
+            "releasedAt": "2026-12-21T20:15:28Z",
             "features": [
                 "security"
             ],
@@ -1490,8 +1490,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.5.1",
-            "releasedAt": "2026-11-19T19:52:53Z",
+            "version": "0.6.0",
+            "releasedAt": "2026-12-21T20:17:06Z",
             "features": [],
             "href": "/packages/job-board"
         },
@@ -1664,17 +1664,6 @@
             "releasedAt": "2026-12-17T18:56:33Z",
             "features": [],
             "href": "/packages/prism-acp-ts"
-        },
-        {
-            "id": "prism-agent-docs",
-            "label": "particle-academy/prism-agent-docs",
-            "group": "platform",
-            "ecosystem": "php",
-            "registry": "composer",
-            "version": "0.1.2",
-            "releasedAt": "2026-11-21T07:56:02Z",
-            "features": [],
-            "href": "/packages/prism-agent-docs"
         },
         {
             "id": "prism-browser",
@@ -3150,21 +3139,6 @@
             "source": "last-word-ui",
             "target": "react-fancy",
             "kind": "peer"
-        },
-        {
-            "source": "prism-agent-docs",
-            "target": "last-word",
-            "kind": "runtime"
-        },
-        {
-            "source": "prism-agent-docs",
-            "target": "prism",
-            "kind": "runtime"
-        },
-        {
-            "source": "prism-agent-docs",
-            "target": "prism-harness",
-            "kind": "runtime"
         },
         {
             "source": "prism-browser",

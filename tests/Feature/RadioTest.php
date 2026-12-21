@@ -44,14 +44,14 @@ it('answers a Range request with 206 and exactly those bytes', function (string 
     expect($body)->toBe(substr((string) file_get_contents(RadioTracks::path($slug)), 100, 1024));
 })->with(RadioTracks::slugs());
 
-it('answers a range past the end of the file with the whole file, as Symfony does', function () {
-    // BinaryFileResponse ignores a Range it cannot satisfy and sends 200 with
-    // the full body; a player then simply has the file. Pinned so a change in
-    // that behaviour is noticed rather than assumed.
+it('refuses a range past the end of the file and says how long the file is', function () {
+    // RFC 9110: a range that starts past the end is 416 with the real size, so
+    // the client can ask again. Symfony sent 200 with the whole file until
+    // http-foundation 8.2. Pinned so a change is noticed rather than assumed.
     $response = $this->get('/radio/locked-on.mp3', ['Range' => 'bytes=999999999-']);
 
-    $response->assertOk();
-    expect((int) $response->headers->get('Content-Length'))->toBe(filesize(RadioTracks::path('locked-on')));
+    $response->assertStatus(416);
+    expect($response->headers->get('Content-Range'))->toBe('bytes */'.filesize(RadioTracks::path('locked-on')));
 });
 
 it('serves nothing it was not approved to', function (string $path) {

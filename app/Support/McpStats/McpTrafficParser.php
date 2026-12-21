@@ -82,9 +82,11 @@ class McpTrafficParser
         $params = is_array($message['params'] ?? null) ? $message['params'] : [];
         $target = null;
         $arguments = null;
-        $clientName = null;
-        $clientVersion = null;
-        $protocol = null;
+
+        // Since protocol 2026-07-28 there is no handshake: a client names
+        // itself in the `_meta` of every request.
+        $meta = is_array($params['_meta'] ?? null) ? $params['_meta'] : [];
+        unset($params['_meta']);
 
         switch ($method) {
             case 'tools/call':
@@ -96,14 +98,21 @@ class McpTrafficParser
                 $target = is_string($params['uri'] ?? null) ? $params['uri'] : null;
                 break;
             case 'initialize':
-                $info = is_array($params['clientInfo'] ?? null) ? $params['clientInfo'] : [];
-                $clientName = is_string($info['name'] ?? null) ? Str::limit($info['name'], 100, '') : null;
-                $clientVersion = is_string($info['version'] ?? null) ? Str::limit($info['version'], 50, '') : null;
-                $protocol = is_string($params['protocolVersion'] ?? null) ? Str::limit($params['protocolVersion'], 20, '') : null;
                 break;
             default:
                 $arguments = $params;
         }
+
+        $info = $method === 'initialize'
+            ? ($params['clientInfo'] ?? null)
+            : ($meta['io.modelcontextprotocol/clientInfo'] ?? null);
+        $version = $method === 'initialize'
+            ? ($params['protocolVersion'] ?? null)
+            : ($meta['io.modelcontextprotocol/protocolVersion'] ?? null);
+
+        $clientName = is_string($info['name'] ?? null) ? Str::limit($info['name'], 100, '') : null;
+        $clientVersion = is_string($info['version'] ?? null) ? Str::limit($info['version'], 50, '') : null;
+        $protocol = is_string($version) ? Str::limit($version, 20, '') : null;
 
         $sanitized = $this->sanitizer->sanitize($arguments);
 

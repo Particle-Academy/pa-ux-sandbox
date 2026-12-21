@@ -135,6 +135,18 @@ jobs:
       - name: Check
         run: php artisan kit:dogfood
 
+      # Does either lockfile hold a package with a published advisory?
+      #
+      # On 2026-12-21 `composer audit` found more than 60 advisories in this
+      # lock while Dependabot showed 2. Nothing else ran the audit. Nightly and
+      # not in ci.yml, because a new advisory must raise its own signal instead
+      # of reddening an unrelated pull request.
+      - name: No published advisories in either lockfile
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          composer audit --locked
+          npm audit --package-lock-only
+
       # The same question about the Laravel STARTER KIT, read from its committed
       # lockfiles on GitHub main. A fresh `laravel new --using=` installs from
       # those, so a stale kit hands every new user an old release -- and nothing

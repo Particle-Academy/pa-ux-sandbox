@@ -116,6 +116,38 @@ it('attaches the session client to every later request in that session', functio
     expect(McpSession::query()->where('session_id', $session)->value('request_count'))->toBe(3);
 });
 
+it('issues a new session id per initialize, and none for any other request', function () {
+    $first = mcpInitialize();
+    $second = mcpInitialize();
+    expect($first)->not->toBe('')->and($second)->not->toBe($first);
+
+    $list = mcpPost(['jsonrpc' => '2.0', 'id' => 2, 'method' => 'tools/list'], $first)->assertOk();
+    expect($list->headers->has('MCP-Session-Id'))->toBeFalse();
+});
+
+it('records the client of a sessionless request, which names itself in every message', function () {
+    test()->withServerVariables(['REMOTE_ADDR' => MCP_TEST_IP])->postJson('/mcp', [
+        'jsonrpc' => '2.0',
+        'id' => 1,
+        'method' => 'tools/list',
+        'params' => ['_meta' => [
+            'io.modelcontextprotocol/protocolVersion' => '2026-07-28',
+            'io.modelcontextprotocol/clientInfo' => ['name' => 'cursor', 'version' => '3.0.1'],
+            'io.modelcontextprotocol/clientCapabilities' => (object) [],
+        ]],
+    ], [
+        'Accept' => 'application/json, text/event-stream',
+        'MCP-Protocol-Version' => '2026-07-28',
+        'MCP-Method' => 'tools/list',
+    ])->assertOk();
+
+    $row = McpRequest::query()->sole();
+    expect($row->client_name)->toBe('cursor')
+        ->and($row->client_version)->toBe('3.0.1')
+        ->and($row->protocol_version)->toBe('2026-07-28')
+        ->and($row->session_id)->toBeNull();
+});
+
 it('records an empty search as a zero result count', function () {
     $session = mcpInitialize();
 

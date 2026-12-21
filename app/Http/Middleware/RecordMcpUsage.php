@@ -6,6 +6,7 @@ use App\Jobs\RecordMcpRequest;
 use App\Support\McpStats\McpUsageRecorder;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
@@ -17,6 +18,11 @@ use Throwable;
  * the response has been sent (FastCGI's finish_request has already closed the
  * connection), so the caller never waits on analytics. With
  * `mcp-stats.queue` set, even the database writes move to a worker.
+ *
+ * It also issues the session id. laravel/mcp 1.x is stateless and no longer
+ * sends one, but clients on a protocol before 2026-07-28 name themselves only
+ * in `initialize`, so without an id to echo back their later calls could not
+ * be tied to a client. The id groups statistics and grants nothing.
  *
  * Nothing here may fail a request: every error is reported and swallowed.
  */
@@ -31,6 +37,13 @@ class RecordMcpUsage
         $request->attributes->set(self::STARTED, hrtime(true));
 
         $response = $next($request);
+
+        if (config('mcp-stats.enabled', true)
+            && $response->isSuccessful()
+            && $request->json('method') === 'initialize'
+            && ! $response->headers->has('MCP-Session-Id')) {
+            $response->headers->set('MCP-Session-Id', (string) Str::uuid());
+        }
 
         $request->attributes->set(self::LATENCY, (int) round((hrtime(true) - $request->attributes->get(self::STARTED)) / 1_000_000));
 

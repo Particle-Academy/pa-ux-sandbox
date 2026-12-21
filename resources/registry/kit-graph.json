@@ -67,6 +67,19 @@
     ],
     "nodes": [
         {
+            "id": "agent-flo",
+            "label": "particle-academy/agent-flo",
+            "group": "surfaces",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.1.0",
+            "releasedAt": "2026-11-04T22:11:00Z",
+            "features": [
+                "flow"
+            ],
+            "href": "/packages/agent-flo"
+        },
+        {
             "id": "agent-integrations",
             "label": "agent-integrations",
             "group": "core",
@@ -461,6 +474,28 @@
                 "connectors"
             ],
             "href": "/packages/fancy-connector-core"
+        },
+        {
+            "id": "fancy-cowork",
+            "label": "particle-academy/fancy-cowork",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.5.0",
+            "releasedAt": "2026-11-25T00:12:22Z",
+            "features": [],
+            "href": "/packages/fancy-cowork"
+        },
+        {
+            "id": "fancy-cowork-js",
+            "label": "@particle-academy/fancy-cowork",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.0",
+            "releasedAt": "2026-11-16T00:05:52Z",
+            "features": [],
+            "href": "/packages/fancy-cowork-js"
         },
         {
             "id": "fancy-devtools",
@@ -866,6 +901,19 @@
             "href": "/packages/fancy-http-errors"
         },
         {
+            "id": "fancy-http-guard",
+            "label": "particle-academy/fancy-http-guard",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.2.0",
+            "releasedAt": "2026-11-25T01:59:36Z",
+            "features": [
+                "security"
+            ],
+            "href": "/packages/fancy-http-guard"
+        },
+        {
             "id": "fancy-http-guard-py",
             "label": "fancy-http-guard",
             "group": "platform",
@@ -877,6 +925,17 @@
                 "security"
             ],
             "href": "/packages/fancy-http-guard-py"
+        },
+        {
+            "id": "fancy-i18n",
+            "label": "@particle-academy/fancy-i18n",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.1.0",
+            "releasedAt": "2026-11-15T19:49:44Z",
+            "features": [],
+            "href": "/packages/fancy-i18n"
         },
         {
             "id": "fancy-inertia",
@@ -1585,6 +1644,17 @@
             "href": "/packages/prism-acp"
         },
         {
+            "id": "prism-acp-py",
+            "label": "prism-ai-acp",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "releasedAt": "2026-12-17T19:46:23Z",
+            "features": [],
+            "href": "/packages/prism-acp-py"
+        },
+        {
             "id": "prism-acp-ts",
             "label": "@particle-academy/prism-acp",
             "group": "platform",
@@ -1976,6 +2046,26 @@
         }
     ],
     "links": [
+        {
+            "source": "agent-flo",
+            "target": "fancy-flow-mcp",
+            "kind": "runtime"
+        },
+        {
+            "source": "agent-flo",
+            "target": "fancy-flow-php",
+            "kind": "runtime"
+        },
+        {
+            "source": "agent-flo",
+            "target": "prism",
+            "kind": "runtime"
+        },
+        {
+            "source": "agent-flo",
+            "target": "prism-harness",
+            "kind": "runtime"
+        },
         {
             "source": "agent-integrations",
             "target": "fancy-artboard",
@@ -2635,6 +2725,11 @@
             "source": "fancy-heuristics-js",
             "target": "fancy-auto-common",
             "kind": "peer"
+        },
+        {
+            "source": "fancy-http-guard",
+            "target": "holy-sheet",
+            "kind": "dev"
         },
         {
             "source": "fancy-inertia",

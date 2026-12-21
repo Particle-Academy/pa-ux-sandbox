@@ -59,14 +59,15 @@ it('shares fancy-graph with the 3D feature', function () {
 it('lists only the published subagents, each with the UI it pairs with', function () {
     $subagents = collect(aiFeaturePage($this)['props']['feature']['subagents'])->keyBy('slug');
 
-    expect($subagents->keys()->all())->toBe(['charlotte', 'teachers-aid', 'prism-agent-docs'])
+    expect($subagents->keys()->all())->toBe(['charlotte', 'teachers-aid', 'prism-agent-docs', 'agent-flo'])
         ->and(array_column($subagents['charlotte']['pairs'], 'slug'))->toContain('fancy-cms-ui')
         ->and(array_column($subagents['teachers-aid']['pairs'], 'slug'))->toContain('teachers-aid-ui')
         ->and(array_column($subagents['prism-agent-docs']['pairs'], 'slug'))->toBe(['prism-harness', 'last-word', 'last-word-ui'])
+        ->and(array_column($subagents['agent-flo']['pairs'], 'slug'))->toBe(['prism-harness', 'fancy-flow-php', 'fancy-flow-mcp'])
         ->and($subagents['charlotte']['href'])->toBe('/packages/charlotte');
 
     // The planned ones are named in FeatureSites and held back until published.
-    foreach (['agent-flo', 'agent-guard', 'charlotte-js', 'charlotte-py'] as $planned) {
+    foreach (['agent-guard', 'charlotte-js', 'charlotte-py'] as $planned) {
         expect(FeatureSites::subagentSlugs()['ai'])->toContain($planned)
             ->and(PackageRegistry::PLANNED)->toHaveKey($planned)
             ->and($subagents->has($planned))->toBeFalse();

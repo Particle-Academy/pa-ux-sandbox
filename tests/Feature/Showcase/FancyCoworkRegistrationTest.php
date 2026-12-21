@@ -9,9 +9,8 @@ uses(TestCase::class);
 /*
  * CC-fancy-0037, owner approved 2026-11-13: generic human co-work sessions.
  * Moved out of PLANNED on 2026-11-14, the day the repos were created and the
- * build started. Both names 404 until the owner bootstraps them, so the
- * entries are built but HIDDEN: no public surface may offer an install for a
- * name that does not resolve. Design: .ai/plans/human-cobrowse-and-chat.md.
+ * build started, and listed on 2026-12-21, once Packagist served v0.5.0 and npm
+ * 0.3.0. Design: .ai/plans/human-cobrowse-and-chat.md.
  */
 dataset('fancy-cowork', [
     ['fancy-cowork', 'php', 'Particle-Academy/fancy-cowork-php', 'particle-academy/fancy-cowork'],
@@ -33,12 +32,11 @@ it('is built, no longer planned', function (string $slug, string $ecosystem, str
         ->and($row['repo'])->toBe($repo);
 })->with('fancy-cowork');
 
-it('stays off every public listing until its registry name resolves', function (string $slug) {
-    expect(PackageRegistry::isHidden($slug))->toBeTrue();
+it('is publicly listed, with a page', function (string $slug) {
+    expect(PackageRegistry::isHidden($slug))->toBeFalse();
     $public = collect(PackageRegistry::all())->merge(PackageRegistry::companions())->pluck('slug');
-    expect($public)->not->toContain($slug);
-    expect(PackageRegistry::findAny($slug))->toBeNull();
-    $this->get("/packages/{$slug}")->assertNotFound();
+    expect($public)->toContain($slug);
+    $this->get("/packages/{$slug}")->assertOk();
 })->with('fancy-cowork');
 
 it('describes both backends as one family, never as chat', function () {

@@ -72,6 +72,22 @@ class PackageContext
             'how' => '<code>composer require particle-academy/prism-acp</code> (an alpha, so your project needs a matching <code>minimum-stability</code> or an explicit <code>@alpha</code> constraint). The protocol coverage and driver rules are in the <a href="https://github.com/Particle-Academy/prism-acp" target="_blank" rel="noopener noreferrer">README</a>.',
         ],
 
+        // The Python half, registered 2026-12-21 from its PyPI page; the repo is
+        // not a submodule of this envelope.
+        'prism-acp-py' => [
+            'why' => 'The same reason as <a href="/packages/prism-acp-ts">its TypeScript twin</a>: a user who has signed in to the Claude or Codex CLI already has working credentials, and the way to use them is to run the CLI they belong to. A Python host gets that without a Node sidecar.',
+            'what' => 'Python port of <a href="/packages/prism-acp-ts">prism-acp</a>: an <a href="https://agentclientprotocol.com" target="_blank" rel="noopener noreferrer">Agent Client Protocol</a> client that drives the signed-in Claude and Codex CLIs, with zero runtime dependencies. It covers what the <a href="/packages/prism-acp">PHP port</a> v0.2.0 covers. <strong>Windows only:</strong> it contains the provider&apos;s process tree in a Windows Job Object, and refuses to start on Linux and macOS.',
+            'how' => '<code>pip install prism-ai-acp</code> (or <code>uv add prism-ai-acp</code>), Python 3.10+; import it as <code>prism_acp</code>. Published as <code>prism-ai-acp</code>, not as the repo name -- the PyPI namespace is global, so the Prism ports carry a <code>prism-ai-</code> prefix. Details in the <a href="https://github.com/Particle-Academy/prism-acp-py" target="_blank" rel="noopener noreferrer">README</a>.',
+        ],
+
+        // The subagent for workflows. Its README is two sentences, so the page
+        // is written from the repo's AGENTS.md.
+        'agent-flo' => [
+            'why' => 'An app with <a href="/packages/fancy-flow">fancy-flow</a> workflows soon wants its agent to find a flow, explain a failed run or draft a change. Giving a general agent write access to workflows is the wrong way to get there. agent-flo is a named subagent with its own tools, and a proposal between it and your flows.',
+            'what' => 'A headless subagent on <a href="/packages/prism-harness">prism-harness</a> that reads, diagnoses, authors and runs flows on behalf of a parent agent. Flows and runs stay yours, behind a store contract with a conformance kit. A change is a <strong>proposal</strong> by default, approved by your code in a person&apos;s scope and never by a tool. Run data is treated as hostile: a delegation that has read it can only propose. Who is asking, and for which tenant, always comes from your code and never from a tool argument.',
+            'how' => '<code>composer require particle-academy/agent-flo</code> (PHP 8.4+, Laravel 13, with <a href="/packages/prism-harness">prism-harness</a>, <a href="/packages/fancy-flow-php">fancy-flow-php</a> and <a href="/packages/fancy-flow-mcp">fancy-flow-mcp</a>). Implement the two store contracts or use the fancy-flow-php store, bind a <code>FloScope</code> each turn, and add Flo to a parent mode&apos;s subagents. API and settings are in <a href="https://github.com/Particle-Academy/agent-flo/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>.',
+        ],
+
         // The serving side of MCP, in TypeScript and Python; no PHP twin exists.
         'prism-mcp-server-ts' => [
             'why' => '<a href="/packages/prism-mcp">prism-mcp</a> lets a Prism agent CONSUME remote MCP tools. The other direction -- offering Prism tools to an MCP client -- should not mean writing a server per transport, so the serving logic is kept separate from whichever transport the host already runs.',

@@ -155,7 +155,7 @@ final class FeatureSites
             'icon' => 'workflow',
             'component' => 'Features/Flow/Index',
             'theme' => ['accent' => '#0284c7', 'accentDark' => '#38bdf8', 'surface' => '#f0f9ff', 'surfaceDark' => '#0a1722', 'font' => 'sans'],
-            'members' => ['family:fancy-flow', 'fancy-flow-mcp'],
+            'members' => ['family:fancy-flow', 'fancy-flow-mcp', 'agent-flo'],
             'bridges' => [['name' => 'registerFlowBridge', 'import' => '@particle-academy/agent-integrations/bridges/flow', 'tools' => 'flow_*']],
         ],
         'tui' => [
@@ -283,10 +283,9 @@ final class FeatureSites
             'bridges' => [],
         ],
         // Every security-shaped capability in the kit, across packages. Only
-        // published packages are members; the planned service tokens and
-        // request guards (CC-fancy-0030, CC-fancy-0031) wait in
-        // `whenPublished` and join on their own. Signing belongs under
-        // Documents when fancy-sign ships, not here.
+        // published packages are members. The service tokens and request guards
+        // (CC-fancy-0030, CC-fancy-0031) are listed through `whenPublished`,
+        // and all six are published. Signing belongs under Documents, not here.
         'security' => [
             'course' => null,
             'name' => 'Security',

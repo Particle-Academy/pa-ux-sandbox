@@ -1,5 +1,5 @@
 {
-    "count": 414,
+    "count": 420,
     "items": [
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
@@ -199,6 +199,17 @@
                     "target": "components/fancy/agent-cursor/index.ts"
                 }
             ]
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "agent-flo",
+            "type": "registry:ui",
+            "title": "particle-academy/agent-flo",
+            "description": "A headless subagent for Laravel apps built on prism-harness: it reads, diagnoses, authors and runs fancy-flow flows on behalf of a parent agent. Changes are proposals by default, approved by your own code, and run data is treated as hostile. Pre-1.0.",
+            "package": "agent-flo",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
         },
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
@@ -5652,6 +5663,28 @@
         },
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-cowork",
+            "type": "registry:ui",
+            "title": "particle-academy/fancy-cowork",
+            "description": "Generic human co-work sessions for Laravel: one person driving another's view, several sharing one space, a support rep activating an anonymous visitor's request, editors on different pages of one document. Per-participant views with follow and drive, a server intent pipeline with pluggable middleware and a minimal default set, channel auth and audit events. Identity, membership and permissions come only from host resolvers, and nothing is allowed until the host configures them. No chat. Headless; the client side is in agent-integrations.",
+            "package": "fancy-cowork",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-cowork-js",
+            "type": "registry:ui",
+            "title": "@particle-academy/fancy-cowork",
+            "description": "Node/TS twin of particle-academy/fancy-cowork: the same host contracts, intent pipeline and wire contract, held to the PHP leg by shared fixtures, with a storage-adapter interface and no ORM. Default deny, no chat, zero runtime dependencies.",
+            "package": "fancy-cowork-js",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
             "name": "fancy-diff",
             "type": "registry:ui",
             "title": "FancyDiff",
@@ -6027,11 +6060,33 @@
         },
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-http-guard",
+            "type": "registry:ui",
+            "title": "particle-academy/fancy-http-guard",
+            "description": "Request guards for Laravel, checked before the body is parsed: body size, nesting depth, list length and finite numbers only, every limit configurable per route, plus workbook row, column and cell caps read through holy-sheet. Every JSON error is one envelope with a request id, and a normaliser reads the errors your HTTP client receives. No third-party runtime dependency. Pairs with fancy-http-guard (PyPI) and @particle-academy/fancy-http-errors.",
+            "package": "fancy-http-guard",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
             "name": "fancy-http-guard-py",
             "type": "registry:ui",
             "title": "fancy-http-guard",
-            "description": "Request guards for Starlette and FastAPI, checked before the body is parsed: body size, list length and nesting depth, finite numbers only, every limit configurable per route. Errors render as the one Fancy error envelope with the request id. Pure ASGI, zero runtime dependencies. Pairs with @particle-academy/fancy-http-errors.",
+            "description": "Request guards for Starlette and FastAPI, checked before the body is parsed: body size, list length and nesting depth, finite numbers only, every limit configurable per route. Errors render as the one Fancy error envelope with the request id. Pure ASGI, zero runtime dependencies. Pairs with particle-academy/fancy-http-guard and @particle-academy/fancy-http-errors.",
             "package": "fancy-http-guard-py",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-i18n",
+            "type": "registry:ui",
+            "title": "@particle-academy/fancy-i18n",
+            "description": "The runtime label layer for React: English defaults beside each component, with your own strings and locale packs on top, in Laravel's message format, so one lang file works in __() on the server and in the browser. Laravel's plural rules, cached Intl formatters, typed keys and a missing-key hook. Zero runtime dependencies. Pre-1.0.",
+            "package": "fancy-i18n",
             "dependencies": [],
             "registryDependencies": [],
             "files": []
@@ -11712,6 +11767,17 @@
             "title": "particle-academy/prism-acp",
             "description": "Agent Client Protocol for Prism in PHP -- drive the Claude and Codex CLIs the user has already authenticated, on a subscription or an app API key, with no third-party runtime dependencies. Pre-release (alpha).",
             "package": "prism-acp",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "prism-acp-py",
+            "type": "registry:ui",
+            "title": "prism-ai-acp",
+            "description": "Python port of prism-acp -- an Agent Client Protocol (ACP) client that drives the signed-in Claude and Codex CLIs. Windows, zero runtime dependencies.",
+            "package": "prism-acp-py",
             "dependencies": [],
             "registryDependencies": [],
             "files": []

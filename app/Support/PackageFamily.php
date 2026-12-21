@@ -263,6 +263,28 @@ final class PackageFamily
             ],
         ],
         [
+            'slug' => 'fancy-http-guard',
+            'name' => 'Fancy HTTP Guard',
+            'tagline' => 'Requests checked before the body is parsed, and one error envelope with a request id on the way out, for Laravel, Starlette and FastAPI, with a TypeScript normaliser that turns any error response into one sentence for the UI.',
+            'group' => 'platform',
+            'kind' => 'headless',
+            'sections' => [
+                [
+                    'label' => 'Request guard + error envelope',
+                    'capability' => 'Request guards before the body is parsed (size, depth, list length, finite numbers) and one error envelope',
+                    'members' => [
+                        ['language' => 'PHP', 'slug' => 'fancy-http-guard'],
+                        ['language' => 'Python', 'slug' => 'fancy-http-guard-py'],
+                    ],
+                ],
+                [
+                    'label' => 'Error normaliser',
+                    'capability' => null,
+                    'members' => [['language' => 'Node / TypeScript', 'slug' => 'fancy-http-errors']],
+                ],
+            ],
+        ],
+        [
             'slug' => 'laravel-fun-lab',
             'name' => 'Fancy Fun Lab',
             'tagline' => 'Gamification from your own analytics: XP per gamed metric, levels, achievements, prizes and leaderboards in Laravel, and React surfaces for profiles, per-metric boards and live level-ups.',
@@ -552,6 +574,7 @@ final class PackageFamily
                     'capability' => 'Agent Client Protocol: drive an already-authenticated Claude or Codex CLI, no API key',
                     'members' => [
                         ['language' => 'PHP', 'slug' => 'prism-acp'],
+                        ['language' => 'Python', 'slug' => 'prism-acp-py'],
                         ['language' => 'Node / TypeScript', 'slug' => 'prism-acp-ts'],
                     ],
                 ],

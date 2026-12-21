@@ -24,8 +24,8 @@ import { TargetSizeDemo } from "./TargetSizeDemo";
  * react-fancy release it shipped in, from react-fancy's CHANGELOG; every number
  * in a demo table is measured in the visitor's browser, never typed.
  *
- * Languages get their own lesson when fancy-i18n 0.1 ships. Until then the
- * page says only that it is coming, and claims nothing about it.
+ * The fancy-i18n callout says what 0.1 does and no more: it is the runtime, and
+ * no react-fancy component reads its labels through it.
  */
 export default function AccessibilityFeature({ feature, versions }: FeaturePageProps) {
     return (
@@ -280,9 +280,14 @@ export default function AccessibilityFeature({ feature, versions }: FeaturePageP
             </Lesson>
 
             <section id="languages" className="feature-section">
-                <Callout color="indigo" icon={<Icon name="languages" size="sm" />} data-a11y-coming="fancy-i18n">
-                    Translating every {__BRAND_NAME__} label is coming with fancy-i18n. This page gets a Languages lesson when it can be
-                    installed.
+                <Callout color="indigo" icon={<Icon name="languages" size="sm" />} data-a11y-i18n="fancy-i18n">
+                    To translate the labels in your own components, run <code>npm install @particle-academy/fancy-i18n</code>. You
+                    keep an English default beside each component and put your strings and locale packs on top, in Laravel&apos;s
+                    message format, so one lang file serves the server and the browser. Version 0.1 is that runtime: the{" "}
+                    {__BRAND_NAME__} components do not read from it.{" "}
+                    <Link href="/packages/fancy-i18n" className="feature-link">
+                        The fancy-i18n package
+                    </Link>
                 </Callout>
             </section>
 

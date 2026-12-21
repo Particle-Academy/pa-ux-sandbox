@@ -11,8 +11,7 @@ uses(TestCase::class);
  * release it shipped in), and demos the real components.
  *
  * PHP cannot render the React page, so this pins the props, the lesson list,
- * the criteria, and the promise kept about fancy-i18n: it is "coming", never
- * described as shipped, until 0.1 can be installed.
+ * the criteria, and that the page claims only what fancy-i18n 0.1 does.
  */
 
 const ACCESSIBILITY_DIR = 'resources/js/Pages/Features/Accessibility';
@@ -93,23 +92,30 @@ it('demos the real components, and measures instead of typing numbers', function
     }
 });
 
-it('says fancy-i18n is coming and claims nothing else about it', function () {
+it('says what fancy-i18n 0.1 does, and that the kit components do not read it', function () {
     $index = accessibilitySources()['Index.tsx'];
 
-    preg_match_all('/fancy-i18n/', $index, $mentions);
-    expect($index)->toContain('coming with fancy-i18n')
-        ->and($index)->not->toMatch('/npm install @particle-academy\/fancy-i18n|fancy-i18n (ships|is available|supports)/');
-    // One mention in the docblock, one in the callout and its handle.
-    expect(count($mentions[0]))->toBeLessThanOrEqual(4);
+    expect($index)->toContain('data-a11y-i18n="fancy-i18n"')
+        ->toContain('npm install @particle-academy/fancy-i18n')
+        ->toContain('href="/packages/fancy-i18n"')
+        // 0.1 ships the runtime only. Until a kit component depends on it, the
+        // page may not suggest that installing it translates the kit.
+        ->toContain('do not read from it')
+        ->not->toContain('is coming');
+
+    // The claim above, checked: the day react-fancy adopts it, this fails and
+    // the copy changes with it.
+    $manifest = json_decode((string) file_get_contents(base_path('node_modules/@particle-academy/react-fancy/package.json')), true, 512, JSON_THROW_ON_ERROR);
+    expect($manifest['name'])->toBe('@particle-academy/react-fancy')
+        ->and(($manifest['dependencies'] ?? []) + ($manifest['peerDependencies'] ?? []))->not->toHaveKey('@particle-academy/fancy-i18n');
 });
 
-it('registers fancy-i18n as planned, off every public listing', function () {
-    expect(PackageRegistry::PLANNED)->toHaveKey('fancy-i18n');
-    $entry = PackageRegistry::PLANNED['fancy-i18n'];
+it('lists fancy-i18n as a published package, with a page', function () {
+    $package = PackageRegistry::findAny('fancy-i18n');
 
-    expect($entry['repo'])->toBe('Particle-Academy/fancy-i18n')
-        ->and($entry['registries'])->toBe(['npm' => '@particle-academy/fancy-i18n'])
-        ->and($entry['why'])->toContain('.ai/plans/kit-i18n.md')
-        ->and(PackageRegistry::find('fancy-i18n'))->toBeNull();
-    $this->get('/packages/fancy-i18n')->assertNotFound();
+    expect(PackageRegistry::PLANNED)->not->toHaveKey('fancy-i18n')
+        ->and($package)->not->toBeNull()
+        ->and($package['repo'])->toBe('Particle-Academy/fancy-i18n')
+        ->and($package['npm'])->toBe('@particle-academy/fancy-i18n');
+    $this->get('/packages/fancy-i18n')->assertOk();
 });

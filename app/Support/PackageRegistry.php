@@ -59,19 +59,6 @@ class PackageRegistry
         // person to rely on it left a shipped package invisible for weeks.
         'fancy-schema',
 
-        // `fancy-cowork` + `fancy-cowork-js` -- CC-fancy-0037, BUILDING from
-        // 2026-11-14 (moved out of PLANNED the day the repos were created).
-        // Neither name exists on a registry: Packagist needs the owner's
-        // one-time submit and npm the owner's first publish, so listing them
-        // would offer `composer require particle-academy/fancy-cowork` and
-        // `npm install @particle-academy/fancy-cowork` for names that 404.
-        //
-        // REMOVE BOTH SLUGS when repo.packagist.org/p2/particle-academy/fancy-cowork.json
-        // and registry.npmjs.org/@particle-academy%2Ffancy-cowork each serve a
-        // version -- read from the registry, not `npm view`.
-        'fancy-cowork',
-        'fancy-cowork-js',
-
         // `fancy-sockets` -- CC-fancy-0041, BUILT 2026-11-14 (moved out of
         // PLANNED the day the repo was built). The npm name does not exist
         // until the owner's first publish, so listing it would offer
@@ -278,18 +265,6 @@ class PackageRegistry
             'registries' => ['pypi' => 'fancy-charlotte'],
             'why' => 'Python core twin of Charlotte, under the same owner ruling: all supported languages after PHP works perfectly. NOT YET STARTED, sequenced after PHP. Check whether a Python prism-harness exists before starting. NAMED `fancy-charlotte`, like the other Python siblings (fancy-holy-sheet, fancy-flow): this entry originally planned the bare PyPI name `charlotte`, which is TAKEN by an unrelated project (author Jack King, github.com/Jack-Kingdom/charlotte, 17 releases, 0.2.4). The 2026-10-27 catalog audit found the collision; `fancy-charlotte` answered 404 on PyPI the same day. Re-check at publish time: a 404 says the exact name is free, not that PyPI will accept it.',
         ],
-        'agent-flo' => [
-            'name' => 'particle-academy/agent-flo',
-            'repo' => 'Particle-Academy/agent-flo',
-            'registries' => ['packagist' => 'particle-academy/agent-flo'],
-            'why' => 'Subagent that manages fancy-flow flows for any Laravel app on prism-harness: find, read, diagnose, triage, author, start and control, with host-owned flows and runs behind a store contract, configurable names, proposals by default, and run data treated as hostile. The repo exists with a test suite, but nothing is published or usable yet. Design: .ai/plans/flo.md and .ai/plans/agent-packages.md.',
-        ],
-        'fancy-i18n' => [
-            'name' => '@particle-academy/fancy-i18n',
-            'repo' => 'Particle-Academy/fancy-i18n',
-            'registries' => ['npm' => '@particle-academy/fancy-i18n'],
-            'why' => 'Kit-wide runtime i18n: the label layer every '.Brand::NAME.' component reads, with English defaults, fast enough to add no UI lag, and en/es/de/ru/zh built in. Owner approved the plan 2026-11-07: .ai/plans/kit-i18n.md. Its Languages section on /features/accessibility lands when 0.1 ships. NOT YET STARTED.',
-        ],
         'fancy-translations' => [
             'name' => 'particle-academy/fancy-translations',
             'repo' => 'Particle-Academy/fancy-translations',
@@ -380,15 +355,9 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         ],
         // CC-fancy-0030: all three fancy-service-token legs published 0.1.0 on
         // 2026-11-18 and moved to META.
-        'fancy-http-guard' => [
-            'name' => 'particle-academy/fancy-http-guard',
-            'repo' => 'Particle-Academy/fancy-http-guard',
-            'registries' => ['packagist' => 'particle-academy/fancy-http-guard'],
-            'why' => 'Laravel leg of CC-fancy-0031: request guards checked BEFORE the body is parsed (body size 413, list length and nesting depth, finite numbers only with a 422 naming the field, and the workbook rows x columns cap paired with holy-sheet reader limits), every limit per route and configurable, plus one error envelope with the request id on every response, and an HTTP-client normaliser. Contract and fixtures in fancy-conformance http/*. Design: .ai/plans/request-guards-and-error-envelope.md (owner approved 2026-11-12). Packagist name 404 on 2026-11-12.',
-        ],
         // CC-fancy-0031: fancy-http-guard-py (PyPI) and fancy-http-errors (npm)
-        // published 0.1.0 on 2026-11-18 and moved to META. The Laravel leg
-        // above is tagged v0.1.0 and waits here for its first Packagist submit.
+        // published on 2026-11-18, and the Laravel leg, fancy-http-guard, was
+        // on Packagist by 2026-12-21. All three are in META.
         // CC-fancy-0036 -- e-signature. Owner approved 2026-11-13, eIDAS
         // ADVANCED included. Design: .ai/plans/fancy-sign.md. Phase 1 (SES)
         // shipped 2026-11-18: fancy-sign and fancy-sign-ui moved to META. What
@@ -520,6 +489,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'prism-ts' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#a855f7'],
         'prism-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#a855f7'],
         'prism-acp-ts' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#a855f7'],
+        'prism-acp-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#a855f7'],
         'prism-browser-ts' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#a855f7'],
         'prism-browser-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#a855f7'],
         'prism-harness-ts' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#a855f7'],
@@ -552,6 +522,8 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'fancy-pwa' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#0ea5e9'],
         'docs-mcp' => ['group' => 'tooling', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#0ea5e9'],
         'fancy-cli' => ['group' => 'tooling', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#a78bfa'],
+        // The runtime label layer: a provider and hooks, no rendered UI.
+        'fancy-i18n' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#4f46e5'],
         // Headless PHP backends + infra.
         'holy-sheet' => ['group' => 'documents', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#10b981'],
         'dark-slide' => ['group' => 'documents', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#8b5cf6'],
@@ -567,10 +539,13 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'fancy-captcha' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#ea580c'],
         'fancy-service-token' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#475569'],
         'fancy-service-token-js' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#475569'],
+        'fancy-http-guard' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#b91c1c'],
         'fancy-http-errors' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#b91c1c'],
         'fancy-x-files' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#64748b'],
         'fancy-cms' => ['group' => 'surfaces', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0ea5e9'],
         'charlotte' => ['group' => 'surfaces', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0ea5e9'],
+        // Charlotte's counterpart for workflows: a headless subagent, no UI.
+        'agent-flo' => ['group' => 'surfaces', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0ea5e9'],
         'fancy-live' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#10b981'],
         'laravel-catalog' => ['group' => 'commerce', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0ea5e9'],
         'laravel-fms' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#f59e0b'],
@@ -987,10 +962,21 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'repo' => 'Particle-Academy/fancy-service-token-js',
                 'language' => 'TypeScript',
             ],
+            // Live on Packagist (v0.2.0) while PLANNED still called it
+            // unpublished; found by `kit:catalog-drift`, 2026-12-21.
+            [
+                'slug' => 'fancy-http-guard',
+                'name' => 'particle-academy/fancy-http-guard',
+                'tagline' => 'Request guards for Laravel, checked before the body is parsed: body size, nesting depth, list length and finite numbers only, every limit configurable per route, plus workbook row, column and cell caps read through holy-sheet. Every JSON error is one envelope with a request id, and a normaliser reads the errors your HTTP client receives. No third-party runtime dependency. Pairs with fancy-http-guard (PyPI) and @particle-academy/fancy-http-errors.',
+                'composer' => 'particle-academy/fancy-http-guard',
+                'repo' => 'Particle-Academy/fancy-http-guard',
+                'packagist' => 'particle-academy/fancy-http-guard',
+                'language' => 'PHP',
+            ],
             [
                 'slug' => 'fancy-http-guard-py',
                 'name' => 'fancy-http-guard',
-                'tagline' => 'Request guards for Starlette and FastAPI, checked before the body is parsed: body size, list length and nesting depth, finite numbers only, every limit configurable per route. Errors render as the one Fancy error envelope with the request id. Pure ASGI, zero runtime dependencies. Pairs with @particle-academy/fancy-http-errors.',
+                'tagline' => 'Request guards for Starlette and FastAPI, checked before the body is parsed: body size, list length and nesting depth, finite numbers only, every limit configurable per route. Errors render as the one Fancy error envelope with the request id. Pure ASGI, zero runtime dependencies. Pairs with particle-academy/fancy-http-guard and @particle-academy/fancy-http-errors.',
                 'pypi' => 'fancy-http-guard',
                 'repo' => 'Particle-Academy/fancy-http-guard-py',
                 'language' => 'Python',
@@ -1066,9 +1052,10 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
             ],
             // Agent chat on Prism Harness (CC-fancy-0042). Published 2026-11-16
             // and listed here the day after; fancy-chat-prism-php was merged
-            // into fancy-chat-php 0.2.0 and is abandoned. fancy-chat-ui has no
-            // component pages yet, so it lists as an install row, like
-            // fancy-captcha-ui.
+            // into fancy-chat-php 0.2.0 and is abandoned on Packagist in its
+            // favour, which `kit:catalog-drift` reads and reports as skipped.
+            // fancy-chat-ui has no component pages yet, so it lists as an install
+            // row, like fancy-captcha-ui.
             [
                 'slug' => 'fancy-chat-php',
                 'name' => 'particle-academy/fancy-chat-php',
@@ -1244,6 +1231,20 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 // person uses on the same documents.
                 'pairs' => ['fancy-cms', 'fancy-cms-ui'],
             ],
+            // A subagent package, like charlotte. On Packagist (v0.1.0) while
+            // PLANNED still called it unpublished; found 2026-12-21.
+            [
+                'slug' => 'agent-flo',
+                'name' => 'particle-academy/agent-flo',
+                'tagline' => 'A headless subagent for Laravel apps built on prism-harness: it reads, diagnoses, authors and runs fancy-flow flows on behalf of a parent agent. Changes are proposals by default, approved by your own code, and run data is treated as hostile. Pre-1.0.',
+                'composer' => 'particle-academy/agent-flo',
+                'repo' => 'Particle-Academy/agent-flo',
+                'packagist' => 'particle-academy/agent-flo',
+                'language' => 'PHP',
+                // The harness it runs on, the engine it drives and the authoring
+                // tools it calls in process.
+                'pairs' => ['prism-harness', 'fancy-flow-php', 'fancy-flow-mcp'],
+            ],
             [
                 'slug' => 'fancy-live',
                 'name' => 'particle-academy/fancy-live',
@@ -1315,6 +1316,17 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'language' => 'TypeScript',
                 'core' => true,
             ],
+            // On npm (0.1.0) while PLANNED still said NOT YET STARTED; found
+            // 2026-12-21. The runtime only: no kit component reads it yet, and
+            // the tagline must not suggest that installing it translates the kit.
+            [
+                'slug' => 'fancy-i18n',
+                'name' => '@particle-academy/fancy-i18n',
+                'tagline' => 'The runtime label layer for React: English defaults beside each component, with your own strings and locale packs on top, in Laravel\'s message format, so one lang file works in __() on the server and in the browser. Laravel\'s plural rules, cached Intl formatters, typed keys and a missing-key hook. Zero runtime dependencies. Pre-1.0.',
+                'npm' => '@particle-academy/fancy-i18n',
+                'repo' => 'Particle-Academy/fancy-i18n',
+                'language' => 'TypeScript',
+            ],
             [
                 'slug' => 'dark-slide-js',
                 'name' => '@particle-academy/dark-slide',
@@ -1353,6 +1365,15 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'npm' => '@particle-academy/prism-acp',
                 'repo' => 'Particle-Academy/prism-acp-ts',
                 'language' => 'TypeScript',
+            ],
+            // PyPI 0.1.0, registered 2026-12-21.
+            [
+                'slug' => 'prism-acp-py',
+                'name' => 'prism-ai-acp',
+                'tagline' => 'Python port of prism-acp -- an Agent Client Protocol (ACP) client that drives the signed-in Claude and Codex CLIs. Windows, zero runtime dependencies.',
+                'pypi' => 'prism-ai-acp',
+                'repo' => 'Particle-Academy/prism-acp-py',
+                'language' => 'Python',
             ],
             [
                 'slug' => 'prism-browser-ts',
@@ -1628,6 +1649,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'tagline' => 'Shared cross-language fixture tables, so parity between a PHP twin and its Node/Python siblings is a TEST RESULT rather than a claim in a README.',
                 'npm' => '@particle-academy/fancy-conformance',
                 'composer' => 'particle-academy/fancy-conformance',
+                'pypi' => 'fancy-conformance',
                 'repo' => 'Particle-Academy/fancy-conformance',
                 'language' => 'Polyglot',
             ],

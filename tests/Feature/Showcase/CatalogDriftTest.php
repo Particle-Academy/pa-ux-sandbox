@@ -305,6 +305,50 @@ it('FAILS a Packagist package under the vendor that is registered nowhere', func
         ]);
 });
 
+/** A p2 answer for a package Packagist marks abandoned: `true`, or the named replacement. */
+function driftAbandoned(string $name, string|bool $abandoned): Closure
+{
+    return fn () => Http::response(['packages' => [$name => [['version' => 'v0.1.0', 'abandoned' => $abandoned], ['version' => 'v0.0.1']]]], 200);
+}
+
+it('skips a Packagist package abandoned for a registered first-party replacement, and SAYS so', function () {
+    // fancy-chat-prism-php, merged into fancy-chat-php 0.2.0. Listing it would
+    // offer an install Packagist itself warns against.
+    $retired = 'particle-academy/fancy-chat-prism-php';
+    fakeDrift(
+        ["packagist:{$retired}" => driftAbandoned($retired, 'particle-academy/fancy-chat-php')],
+        ['packagist' => [...driftPublished()['packagist'], $retired]],
+    );
+
+    [$code, $report] = runDrift();
+    $check = collect($report['checks'])->firstWhere('id', 'packagist-discovered');
+
+    expect($code)->toBe(0)
+        ->and(driftFindings($report))->toBe([])
+        ->and($check['abandoned'])->toBe([['name' => $retired, 'replacement' => 'particle-academy/fancy-chat-php', 'slug' => 'fancy-chat-php']]);
+
+    Artisan::call('kit:catalog-drift', ['--repos' => driftEmptyRepos()]);
+    expect(Artisan::output())->toContain("abandoned on Packagist, skipped: {$retired} -> particle-academy/fancy-chat-php");
+});
+
+it('still FAILS an abandoned package with no registered first-party replacement', function (string|bool $abandoned) {
+    fakeDrift(
+        ['packagist:particle-academy/ghost' => driftAbandoned('particle-academy/ghost', $abandoned)],
+        ['packagist' => [...driftPublished()['packagist'], 'particle-academy/ghost']],
+    );
+
+    [$code, $report] = runDrift();
+
+    expect($code)->toBe(1)
+        ->and(collect(driftFindings($report))->pluck('class', 'name')->all())->toBe(['particle-academy/ghost' => 'unregistered'])
+        ->and(collect($report['checks'])->firstWhere('id', 'packagist-discovered')['abandoned'])->toBe([]);
+})->with([
+    'no replacement named' => [true],
+    'not abandoned' => [false],
+    'a replacement registered nowhere' => ['particle-academy/ghost-two'],
+    'a third-party replacement' => ['somebody-else/fancy-chat-php'],
+]);
+
 it('counts a connector package as registered through connectors.json', function () {
     $connectorPhp = collect(app(ConnectorSource::class)->connectors())->pluck('packages.php.name')->filter()->first();
     expect($connectorPhp)->toBeString('connectors.json has no Packagist package to test with');

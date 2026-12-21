@@ -35,6 +35,8 @@ use Illuminate\Support\Facades\Http;
  *   query found all 130. Every page is read, and a search hit is confirmed by a
  *   direct lookup before it counts, because the search index lags both ways.
  * - **packagist-discovered** -- Packagist's vendor listing, which is complete.
+ *   A package Packagist marks ABANDONED in favour of a first-party package we
+ *   list must not be listed itself: it is skipped, and reported as skipped.
  * - **pypi-candidates** -- PyPI has no vendor listing, so the candidates are
  *   every PyPI name the Prism manifest, PackageRegistry and our Python repos'
  *   `pyproject.toml` files mention. A published name that is not ours is a
@@ -76,7 +78,7 @@ final class CatalogDrift
 
     private const UNKNOWN = 'unknown';
 
-    /** @var array<string, array{state: string, ours: ?bool, reason: ?string}> */
+    /** @var array<string, array{state: string, ours: ?bool, reason: ?string, replacement?: ?string}> */
     private array $probes = [];
 
     /** @var list<array{registry: string, name: string, reason: string}> */
@@ -190,6 +192,7 @@ final class CatalogDrift
     private function discoveryCheck(string $id, string $label, string $registry, array $names, string $unit): array
     {
         $findings = [];
+        $abandoned = [];
         $known = $this->knownNames();
         sort($names);
 
@@ -199,13 +202,29 @@ final class CatalogDrift
             }
 
             $probe = $this->probe($registry, $name);
+            $replacement = $probe['replacement'] ?? null;
+            $slug = $replacement === null ? null : $this->listedReplacement($registry, $replacement);
 
-            if ($probe['state'] === self::PUBLISHED) {
+            if ($slug !== null) {
+                $abandoned[] = ['name' => $name, 'replacement' => $replacement, 'slug' => $slug];
+            } elseif ($probe['state'] === self::PUBLISHED) {
                 $findings[] = $this->finding('unregistered', $registry, $name, 'published, and in no PackageRegistry list, connectors.json or PLANNED');
             }
         }
 
-        return $this->check($id, $label, count($names), $unit, $findings);
+        return $this->check($id, $label, count($names), $unit, $findings) + ['abandoned' => $abandoned];
+    }
+
+    /**
+     * The slug of the first-party package that replaces an abandoned one, or
+     * null when the replacement is third-party, registered nowhere or HIDDEN.
+     * Only a replacement a reader can find makes the old name safe to skip.
+     */
+    private function listedReplacement(string $registry, string $replacement): ?string
+    {
+        $slug = $this->registered()[$registry][$replacement] ?? null;
+
+        return $slug === null || in_array($slug, $this->hidden, true) ? null : $slug;
     }
 
     /**
@@ -616,7 +635,10 @@ final class CatalogDrift
      * One registry name: published, absent, or unknown -- memoised, so a name
      * several checks ask about is fetched once.
      *
-     * @return array{state: string, ours: ?bool, reason: ?string}
+     * `replacement` is the package Packagist names when it marks this one
+     * abandoned. `abandoned: true` names none, so it is null too.
+     *
+     * @return array{state: string, ours: ?bool, reason: ?string, replacement?: ?string}
      */
     private function probe(string $registry, string $name): array
     {
@@ -673,7 +695,15 @@ final class CatalogDrift
 
         [$ours, $reason] = $registry === 'pypi' && $published ? $this->pypiOwnership($json['info']) : [null, null];
 
-        return $this->probes[$key] = ['state' => $published ? self::PUBLISHED : self::ABSENT, 'ours' => $ours, 'reason' => $reason];
+        // p2 is minified: only the first (newest) entry carries every field.
+        $abandoned = $registry === 'packagist' && $published ? ($json['packages'][$name][0]['abandoned'] ?? null) : null;
+
+        return $this->probes[$key] = [
+            'state' => $published ? self::PUBLISHED : self::ABSENT,
+            'ours' => $ours,
+            'reason' => $reason,
+            'replacement' => is_string($abandoned) && $abandoned !== '' ? $abandoned : null,
+        ];
     }
 
     /**

@@ -1,6 +1,7 @@
 {
     "window_days": 60,
     "latest": {
+        "agent-flo": "0.1.0",
         "agent-integrations": "0.68.0",
         "change-council": "0.9.3",
         "charlotte": "0.4.0",
@@ -32,6 +33,8 @@
         "fancy-compliance-ui": "0.4.0",
         "fancy-conformance": "0.64.0",
         "fancy-connector-core": "0.17.0",
+        "fancy-cowork": "0.5.0",
+        "fancy-cowork-js": "0.3.0",
         "fancy-devtools": "0.1.1",
         "fancy-diff": "0.6.0",
         "fancy-doc-commons": "0.4.0",
@@ -64,7 +67,9 @@
         "fancy-heuristics": "0.8.0",
         "fancy-heuristics-js": "0.4.0",
         "fancy-http-errors": "0.2.0",
+        "fancy-http-guard": "0.2.0",
         "fancy-http-guard-py": "0.2.0",
+        "fancy-i18n": "0.1.0",
         "fancy-inertia": "0.16.0",
         "fancy-live": "0.2.0",
         "fancy-map": "0.2.1",
@@ -122,6 +127,7 @@
         "mcp-relay-client": "0.4.0",
         "prism": "0.156.2",
         "prism-acp": "0.3.1",
+        "prism-acp-py": "0.1.0",
         "prism-acp-ts": "0.50.0",
         "prism-agent-docs": "0.1.2",
         "prism-browser": "0.4.2",
@@ -174,6 +180,14 @@
             "published_at": "2026-12-19T00:45:39Z",
             "first": false,
             "summary": "Stored tool calls that do not pair with a call are refused before the request carrying them is sent"
+        },
+        {
+            "slug": "prism-acp-py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "published_at": "2026-12-17T19:46:23Z",
+            "first": true,
+            "summary": "Covers what particle-academy/prism-acp 0.2.0 covers, with the same behaviour and the same refusals"
         },
         {
             "slug": "prism-acp",
@@ -656,12 +670,28 @@
             "summary": "maxMessageLength, a limit setting for public error messages (CC-fancy-0063): how many code points of the app's own…"
         },
         {
+            "slug": "fancy-http-guard",
+            "registry": "composer",
+            "version": "0.2.0",
+            "published_at": "2026-11-25T01:59:36Z",
+            "first": false,
+            "summary": "limits.maxMessageLength, a setting for public error messages (CC-fancy-0063): how many code points of the app's own…"
+        },
+        {
             "slug": "fancy-conformance",
             "registry": "npm",
             "version": "0.64.0",
             "published_at": "2026-11-25T01:55:02Z",
             "first": false,
             "summary": null
+        },
+        {
+            "slug": "fancy-cowork",
+            "registry": "composer",
+            "version": "0.5.0",
+            "published_at": "2026-11-25T00:12:22Z",
+            "first": false,
+            "summary": "fancy-cowork.publish: how hard the fancy-pusher driver tries"
         },
         {
             "slug": "agent-integrations",
@@ -1416,6 +1446,14 @@
             "summary": "The Python loader publishes to PyPI"
         },
         {
+            "slug": "fancy-http-guard",
+            "registry": "composer",
+            "version": "0.1.0",
+            "published_at": "2026-11-18T16:50:21Z",
+            "first": true,
+            "summary": "FancyHttpGuard::install(): prepends the guard to the global middleware, so it runs before TrimStrings parses the body"
+        },
+        {
             "slug": "fancy-service-token",
             "registry": "composer",
             "version": "0.1.0",
@@ -1760,6 +1798,14 @@
             "summary": "A hanging request can no longer stop a page applying anything"
         },
         {
+            "slug": "fancy-cowork",
+            "registry": "composer",
+            "version": "0.4.2",
+            "published_at": "2026-11-16T06:13:58Z",
+            "first": false,
+            "summary": "Broadcasts go out after the response"
+        },
+        {
             "slug": "fancy-cli",
             "registry": "npm",
             "version": "0.9.1",
@@ -1816,6 +1862,22 @@
             "summary": "PromptInput Stop control: running, onStop, stopSlot, labels.stop"
         },
         {
+            "slug": "fancy-cowork-js",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-11-16T00:05:52Z",
+            "first": true,
+            "summary": "The re-sync publishes ranked control"
+        },
+        {
+            "slug": "fancy-cowork",
+            "registry": "composer",
+            "version": "0.4.1",
+            "published_at": "2026-11-15T23:15:35Z",
+            "first": false,
+            "summary": "The re-sync publishes ranked control"
+        },
+        {
             "slug": "agent-integrations",
             "registry": "npm",
             "version": "0.64.1",
@@ -1856,6 +1918,22 @@
             "summary": "One ref, one identity"
         },
         {
+            "slug": "fancy-cowork",
+            "registry": "composer",
+            "version": "0.4.0",
+            "published_at": "2026-11-15T20:58:54Z",
+            "first": false,
+            "summary": "Live presence and abandoned sessions"
+        },
+        {
+            "slug": "fancy-i18n",
+            "registry": "npm",
+            "version": "0.1.0",
+            "published_at": "2026-11-15T19:49:44Z",
+            "first": true,
+            "summary": "FancyI18nProvider: takes locale, host strings (for example an Inertia lang prop), optional version, packs, pluralRules…"
+        },
+        {
             "slug": "prism-graph-ts",
             "registry": "npm",
             "version": "0.2.0",
@@ -1878,6 +1956,14 @@
             "published_at": "2026-11-15T17:56:42Z",
             "first": false,
             "summary": "Ranked control across the whole session"
+        },
+        {
+            "slug": "fancy-cowork",
+            "registry": "composer",
+            "version": "0.3.0",
+            "published_at": "2026-11-15T17:35:30Z",
+            "first": false,
+            "summary": "Ranked control can span the session"
         },
         {
             "slug": "last-word-ui",
@@ -1974,6 +2060,14 @@
             "published_at": "2026-11-14T22:27:42Z",
             "first": false,
             "summary": "@particle-academy/prism-acp 0.42.0: a prompt Claude Code folds into a running turn now settles (G-266)"
+        },
+        {
+            "slug": "fancy-cowork",
+            "registry": "composer",
+            "version": "0.2.0",
+            "published_at": "2026-11-14T22:03:59Z",
+            "first": true,
+            "summary": "fancy-pusher broadcast driver"
         },
         {
             "slug": "last-word-js",
@@ -3262,6 +3356,14 @@
             "published_at": "2026-11-04T22:13:17Z",
             "first": false,
             "summary": "A package whose [Content_Types].xml carries a DOCTYPE is now refused"
+        },
+        {
+            "slug": "agent-flo",
+            "registry": "composer",
+            "version": "0.1.0",
+            "published_at": "2026-11-04T22:11:00Z",
+            "first": true,
+            "summary": "Package skeleton: composer.json (PHP ^8.4, Laravel 13, prism-harness >=0.22, fancy-flow-php >=0.66, fancy-flow-mcp…"
         },
         {
             "slug": "holy-sheet-py",
@@ -5694,14 +5796,6 @@
             "published_at": "2026-10-22T21:06:51Z",
             "first": false,
             "summary": "Codex approval policy and sandbox options"
-        },
-        {
-            "slug": "prism-mcp-server-ts",
-            "registry": "npm",
-            "version": "0.3.1",
-            "published_at": "2026-10-22T17:22:15Z",
-            "first": false,
-            "summary": "tools/list never sends a null field"
         }
     ]
 }

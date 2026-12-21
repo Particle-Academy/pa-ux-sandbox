@@ -27,6 +27,8 @@ function catalogDriftRepairs(): array
 {
     return [
         'prism-acp' => [['composer' => 'particle-academy/prism-acp', 'packagist' => 'particle-academy/prism-acp'], 'php', 'prism-acp-ts'],
+        // Found 2026-12-21: PyPI 0.1.0, the Python half of the ACP trio.
+        'prism-acp-py' => [['pypi' => 'prism-ai-acp'], 'py', 'prism-acp'],
         'prism-mcp-server-ts' => [['npm' => '@particle-academy/prism-mcp-server'], 'ts', null],
         // Found 2026-12-13: PyPI 0.2.1, with CatalogDrift still calling it unshipped.
         'prism-mcp-server-py' => [['pypi' => 'prism-ai-mcp-server'], 'py', 'prism-mcp-server-ts'],
@@ -40,6 +42,14 @@ function catalogDriftRepairs(): array
         'fancy-expr' => [['npm' => '@particle-academy/fancy-expr', 'composer' => 'particle-academy/fancy-expr'], 'polyglot', null],
         'fancy-template' => [['npm' => '@particle-academy/fancy-template', 'composer' => 'particle-academy/fancy-template', 'pypi' => 'fancy-template'], 'polyglot', null],
         'change-council' => [['composer' => 'particle-academy/change-council', 'packagist' => 'particle-academy/change-council'], 'php', null],
+        // Found 2026-12-21: live, and still in PLANNED or HIDDEN.
+        'fancy-cowork' => [['composer' => 'particle-academy/fancy-cowork', 'packagist' => 'particle-academy/fancy-cowork'], 'php', 'fancy-cowork-js'],
+        'fancy-cowork-js' => [['npm' => '@particle-academy/fancy-cowork'], 'ts', 'fancy-cowork'],
+        'agent-flo' => [['composer' => 'particle-academy/agent-flo', 'packagist' => 'particle-academy/agent-flo'], 'php', null],
+        'fancy-http-guard' => [['composer' => 'particle-academy/fancy-http-guard', 'packagist' => 'particle-academy/fancy-http-guard'], 'php', 'fancy-http-guard-py'],
+        'fancy-i18n' => [['npm' => '@particle-academy/fancy-i18n'], 'ts', null],
+        // Registered on npm and Packagist only, while PyPI had served it since 0.55.1.
+        'fancy-conformance' => [['npm' => '@particle-academy/fancy-conformance', 'composer' => 'particle-academy/fancy-conformance', 'pypi' => 'fancy-conformance'], 'polyglot', null],
         // Found by `kit:catalog-drift` on 2026-10-27: on Packagist since v1.0.0
         // and in no list. `packagist`, NOT `composer` -- see the tests below.
         'fancy-starter-kit' => [['packagist' => 'particle-academy/fancy-starter-kit'], 'php', null],
@@ -63,7 +73,7 @@ it('registers every published package the audit found missing, on a public surfa
         ->and(PackageRegistry::PLANNED)->not->toHaveKey($slug);
 })->with(array_keys(catalogDriftRepairs()));
 
-it('pairs each Prism port with its existing sibling in the Prism family', function (string $slug) {
+it('pairs each language port with its existing sibling in one family', function (string $slug) {
     $sibling = catalogDriftRepairs()[$slug][2];
 
     if ($sibling === null) {

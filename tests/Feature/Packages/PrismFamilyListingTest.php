@@ -46,6 +46,8 @@ const PRISM_MEMBERS = [
     // Registered 2026-12-13: PyPI prism-ai-mcp-server 0.2.1 and Packagist
     // prism-agent-docs v0.1.2, both published weeks earlier and listed nowhere.
     'prism-mcp-server-py', 'prism-agent-docs',
+    // Registered 2026-12-21: PyPI prism-ai-acp 0.1.0.
+    'prism-acp-py',
 ];
 
 function prismBackendSearch(string $query): array

@@ -67,8 +67,9 @@ it('links our packages from their published manifests, typed runtime, peer or de
                 ['version' => 'v2.15.0'],
             ]],
         ]),
-        // Polyglot: published to both. A 404 on one is an answer, not a failure.
+        // Polyglot: published to all three. A 404 on one is an answer, not a failure.
         'registry.npmjs.org/@particle-academy%2Ffancy-conformance/latest' => Http::response('Not Found', 404),
+        'pypi.org/pypi/fancy-conformance/json' => Http::response('Not Found', 404),
         'repo.packagist.org/p2/particle-academy/fancy-conformance.json' => Http::response([
             'minified' => 'composer/2.0',
             'packages' => ['particle-academy/fancy-conformance' => [['version' => '0.37.0', 'require' => ['php' => '^8.4']]]],

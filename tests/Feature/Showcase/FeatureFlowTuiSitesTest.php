@@ -45,7 +45,7 @@ it('serves /features/flow with the Flow feature data from the registry', functio
         ->and($page['props']['feature']['slug'] ?? null)->toBe('flow');
 
     $members = array_column($page['props']['feature']['members'] ?? [], 'slug');
-    expect($members)->toContain('fancy-flow', 'fancy-flow-php', 'fancy-flow-py', 'fancy-flow-mcp')
+    expect($members)->toContain('fancy-flow', 'fancy-flow-php', 'fancy-flow-py', 'fancy-flow-mcp', 'agent-flo')
         ->and(array_column($page['props']['feature']['bridges'] ?? [], 'name'))->toContain('registerFlowBridge');
 });
 

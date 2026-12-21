@@ -58,6 +58,10 @@ final class KitCatalogDrift extends Command
                 $this->line(sprintf('      <fg=red>%s</>  %s %s  <fg=gray>%s</>', strtoupper($f['class']), $f['registry'], $f['name'], $f['detail']));
             }
 
+            foreach ($check['abandoned'] ?? [] as $a) {
+                $this->line("      <fg=gray>abandoned on Packagist, skipped: {$a['name']} -> {$a['replacement']}</>");
+            }
+
             if (($check['skipped'] ?? []) !== []) {
                 $this->line('      <fg=gray>no registry to ask (vendorable blocks): '.implode(', ', $check['skipped']).'</>');
             }

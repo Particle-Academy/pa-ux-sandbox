@@ -43,9 +43,8 @@ const PRISM_MEMBERS = [
     'prism-perplexity-py', 'prism-workspace-py',
     // Registered 2026-11-14: Packagist v0.2.1 and npm 0.1.0.
     'prism-graph', 'prism-graph-ts',
-    // Registered 2026-12-13: PyPI prism-ai-mcp-server 0.2.1 and Packagist
-    // prism-agent-docs v0.1.2, both published weeks earlier and listed nowhere.
-    'prism-mcp-server-py', 'prism-agent-docs',
+    // Registered 2026-12-13: PyPI prism-ai-mcp-server 0.2.1.
+    'prism-mcp-server-py',
     // Registered 2026-12-21: PyPI prism-ai-acp 0.1.0.
     'prism-acp-py',
 ];

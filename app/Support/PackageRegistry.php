@@ -59,6 +59,11 @@ class PackageRegistry
         // person to rely on it left a shipped package invisible for weeks.
         'fancy-schema',
 
+        // `prism-agent-docs` -- live on Packagist, hidden at Prism's request
+        // (2026-12-21). The reason is in HIDDEN_REASONS. Prism says when to
+        // list it again, by setting its manifest entry to public.
+        'prism-agent-docs',
+
         // `fancy-sockets` -- CC-fancy-0041, BUILT 2026-11-14 (moved out of
         // PLANNED the day the repo was built). The npm name does not exist
         // until the owner's first publish, so listing it would offer
@@ -127,7 +132,9 @@ class PackageRegistry
      *
      * @var array<string, string>
      */
-    public const HIDDEN_REASONS = [];
+    public const HIDDEN_REASONS = [
+        'prism-agent-docs' => '0.1.0 to 0.1.2 are on Packagist, but no further release ships until the package reaches full parity with Word (owner decision, 2026-11-22), so it stays out of the public catalogue until then. Prism manifest: catalog_reason.',
+    ];
 
     /**
      * Packages that are DECIDED but do not exist yet.

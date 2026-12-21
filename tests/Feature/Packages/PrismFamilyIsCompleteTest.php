@@ -60,10 +60,8 @@ final class PrismFamilyIsCompleteTest extends TestCase
         // v0.1.0 to v0.2.1 shipped unlisted; registered 2026-11-14 at Prism's
         // request, verified against the packagist.org package API that day.
         'prism-graph',
-        // v0.1.0 to v0.1.2 shipped 2026-11-21 and sat unlisted until
-        // 2026-12-13, verified against repo.packagist.org/p2 that day. A
-        // Word-document subagent for prism-harness.
-        'prism-agent-docs',
+        // prism-agent-docs is published too, and hidden on purpose since
+        // 2026-12-21: see PackageRegistry::HIDDEN_REASONS.
     ];
 
     public function test_every_published_prism_package_is_registered(): void

@@ -32,8 +32,6 @@ function catalogDriftRepairs(): array
         'prism-mcp-server-ts' => [['npm' => '@particle-academy/prism-mcp-server'], 'ts', null],
         // Found 2026-12-13: PyPI 0.2.1, with CatalogDrift still calling it unshipped.
         'prism-mcp-server-py' => [['pypi' => 'prism-ai-mcp-server'], 'py', 'prism-mcp-server-ts'],
-        // Found 2026-12-13: Packagist v0.1.2, shipped 2026-11-21.
-        'prism-agent-docs' => [['composer' => 'particle-academy/prism-agent-docs', 'packagist' => 'particle-academy/prism-agent-docs'], 'php', null],
         'prism-human-plus-py' => [['pypi' => 'prism-ai-human-plus'], 'py', 'prism-human-plus-ts'],
         'prism-mcp-py' => [['pypi' => 'prism-ai-mcp'], 'py', 'prism-mcp-ts'],
         'prism-opentelemetry-py' => [['pypi' => 'prism-ai-opentelemetry'], 'py', 'prism-opentelemetry-ts'],

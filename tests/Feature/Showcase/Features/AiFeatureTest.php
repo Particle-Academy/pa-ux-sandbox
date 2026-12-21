@@ -59,10 +59,9 @@ it('shares fancy-graph with the 3D feature', function () {
 it('lists only the published subagents, each with the UI it pairs with', function () {
     $subagents = collect(aiFeaturePage($this)['props']['feature']['subagents'])->keyBy('slug');
 
-    expect($subagents->keys()->all())->toBe(['charlotte', 'teachers-aid', 'prism-agent-docs', 'agent-flo'])
+    expect($subagents->keys()->all())->toBe(['charlotte', 'teachers-aid', 'agent-flo'])
         ->and(array_column($subagents['charlotte']['pairs'], 'slug'))->toContain('fancy-cms-ui')
         ->and(array_column($subagents['teachers-aid']['pairs'], 'slug'))->toContain('teachers-aid-ui')
-        ->and(array_column($subagents['prism-agent-docs']['pairs'], 'slug'))->toBe(['prism-harness', 'last-word', 'last-word-ui'])
         ->and(array_column($subagents['agent-flo']['pairs'], 'slug'))->toBe(['prism-harness', 'fancy-flow-php', 'fancy-flow-mcp'])
         ->and($subagents['charlotte']['href'])->toBe('/packages/charlotte');
 
@@ -72,6 +71,12 @@ it('lists only the published subagents, each with the UI it pairs with', functio
             ->and(PackageRegistry::PLANNED)->toHaveKey($planned)
             ->and($subagents->has($planned))->toBeFalse();
     }
+
+    // Live on Packagist, and hidden on purpose with a recorded reason.
+    expect($subagents->has('prism-agent-docs'))->toBeFalse()
+        ->and(PackageRegistry::isHidden('prism-agent-docs'))->toBeTrue()
+        ->and(PackageRegistry::HIDDEN_REASONS)->toHaveKey('prism-agent-docs');
+    $this->get('/packages/prism-agent-docs')->assertNotFound();
 });
 
 /*

@@ -44,6 +44,8 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Security
 
+- Patch the Axios lock to 1.23.0 for GHSA-6746-99mh-37fc (unsafe inherited unsubscribe during fetch AbortSignal cleanup), removing its now-unused proxy-from-env child. Application version ranges are unchanged.
+
 - Dogfood Prism 0.156.2 for GHSA-v3xq-j9j7-672h: refuse unpaired stored tool calls before sending them to a model provider. Only Prism moves in the Composer lock; manifest ranges, other packages and run budgets are unchanged. Refresh only Prism in the release index and dependency map, preserving existing summaries.
 
 - Dogfood Prism 0.156.1: derived Gemini/Vertex stable-prefix cache resources are isolated by credential and endpoint. Patch Guzzle 7.17.4 to 7.19.1 for GHSA-jxpx-53gf-mvvw, with required PSR-7 2.13.7 to 2.13.8. Manifest ranges, other packages and run budgets are unchanged. Refresh only Prism in the dependency map and release index so both reflect the installed security patch.

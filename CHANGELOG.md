@@ -11,6 +11,10 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Changed
 
+- Dogfood fancy-echarts 6.4.0, fancy-cms-ui 0.15.0 with fancy-cms 0.10.0,
+  last-word 0.22.0 (PHP) and 0.18.0 (Node), and agent-integrations 0.70.1, and
+  rebuild the registry, READMEs, release notices and kit graph from the pins.
+  The registry serves the released chart and page-builder source again.
 - Dogfood agent-integrations 0.70.0 and refresh the registry, READMEs, release
   notices and kit graph for it, fancy-cowork 0.6.0 (PHP) and
   `@particle-academy/fancy-cowork` 0.4.0 (Node). Their breaking changes are all in

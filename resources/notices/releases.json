@@ -2,7 +2,7 @@
     "window_days": 60,
     "latest": {
         "agent-flo": "0.1.0",
-        "agent-integrations": "0.70.0",
+        "agent-integrations": "0.70.1",
         "change-council": "0.9.3",
         "charlotte": "0.4.0",
         "classroom": "0.8.0",
@@ -26,8 +26,8 @@
         "fancy-chat-php": "0.5.0",
         "fancy-chat-ui": "0.6.0",
         "fancy-cli": "0.9.1",
-        "fancy-cms": "0.9.1",
-        "fancy-cms-ui": "0.14.1",
+        "fancy-cms": "0.10.0",
+        "fancy-cms-ui": "0.15.0",
         "fancy-code": "0.17.2",
         "fancy-compliance": "0.1.2",
         "fancy-compliance-ui": "0.4.0",
@@ -39,7 +39,7 @@
         "fancy-diff": "0.7.0",
         "fancy-doc-commons": "0.4.0",
         "fancy-docs": "0.5.0",
-        "fancy-echarts": "6.3.0",
+        "fancy-echarts": "6.4.0",
         "fancy-expr": "0.2.0",
         "fancy-features-js": "0.5.0",
         "fancy-features-py": "0.2.0",
@@ -77,8 +77,8 @@
         "fancy-mlm-js": "0.5.0",
         "fancy-mlm-ui": "0.5.0",
         "fancy-motion": "0.3.0",
-        "fancy-passkeys": "0.4.0",
-        "fancy-passkeys-js": "0.3.0",
+        "fancy-passkeys": "0.5.0",
+        "fancy-passkeys-js": "0.4.0",
         "fancy-passkeys-ui": "0.3.0",
         "fancy-pixel": "0.6.0",
         "fancy-pty": "0.5.0",
@@ -120,9 +120,9 @@
         "laravel-fms": "0.12.0",
         "laravel-fun-lab": "0.9.0",
         "laravel-jobs": "0.6.0",
-        "last-word": "0.21.0",
-        "last-word-js": "0.17.0",
-        "last-word-py": "0.12.2",
+        "last-word": "0.22.0",
+        "last-word-js": "0.18.0",
+        "last-word-py": "0.13.0",
         "last-word-ui": "0.9.0",
         "mcp-relay-client": "0.4.0",
         "prism": "0.156.2",
@@ -154,8 +154,8 @@
         "prism-perplexity": "0.4.3",
         "prism-perplexity-py": "0.2.0",
         "prism-perplexity-ts": "0.3.0",
-        "prism-py": "0.12.0",
-        "prism-ts": "0.13.0",
+        "prism-py": "0.12.1",
+        "prism-ts": "0.13.1",
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
@@ -164,6 +164,86 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "agent-integrations",
+            "registry": "npm",
+            "version": "0.70.1",
+            "published_at": "2026-12-22T21:57:58Z",
+            "first": false,
+            "summary": "ScreensActivityBridge clears a screen's agent highlight again"
+        },
+        {
+            "slug": "fancy-cms-ui",
+            "registry": "npm",
+            "version": "0.15.0",
+            "published_at": "2026-12-22T18:36:04Z",
+            "first": false,
+            "summary": "Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged"
+        },
+        {
+            "slug": "fancy-cms",
+            "registry": "composer",
+            "version": "0.10.0",
+            "published_at": "2026-12-22T17:22:54Z",
+            "first": false,
+            "summary": "IslandCatalogue::kit(): the built-ins plus every Fancy kit component as an island (180 types, react-fancy:Tabs and the…"
+        },
+        {
+            "slug": "fancy-echarts",
+            "registry": "npm",
+            "version": "6.4.0",
+            "published_at": "2026-12-22T17:21:33Z",
+            "first": false,
+            "summary": "A chart with no theme follows the kit's --fancy-* tokens"
+        },
+        {
+            "slug": "prism-ts",
+            "registry": "npm",
+            "version": "0.13.1",
+            "published_at": "2026-12-22T16:50:30Z",
+            "first": false,
+            "summary": "On Anthropic, a thinking block of a streamed reply no longer arrives as a tool call"
+        },
+        {
+            "slug": "last-word-py",
+            "registry": "pypi",
+            "version": "0.13.0",
+            "published_at": "2026-12-22T16:32:37Z",
+            "first": false,
+            "summary": "last_word.reduce_with_report(doc, ops) says which ops reduce() skipped, and why"
+        },
+        {
+            "slug": "prism-py",
+            "registry": "pypi",
+            "version": "0.12.1",
+            "published_at": "2026-12-22T16:30:59Z",
+            "first": false,
+            "summary": "On OpenAI Responses, a conversation can go on after a streamed tool call"
+        },
+        {
+            "slug": "last-word-js",
+            "registry": "npm",
+            "version": "0.18.0",
+            "published_at": "2026-12-22T16:26:13Z",
+            "first": false,
+            "summary": "Agent.reduceWithReport(doc, ops) says which ops reduce() skipped, and why"
+        },
+        {
+            "slug": "fancy-passkeys-js",
+            "registry": "npm",
+            "version": "0.4.0",
+            "published_at": "2026-12-22T14:52:39Z",
+            "first": false,
+            "summary": "BREAKING: login/options no longer lists passkeys for a typed email"
+        },
+        {
+            "slug": "fancy-passkeys",
+            "registry": "composer",
+            "version": "0.5.0",
+            "published_at": "2026-12-22T14:45:22Z",
+            "first": false,
+            "summary": "BREAKING: login/options no longer lists passkeys for a typed email"
+        },
         {
             "slug": "agent-integrations",
             "registry": "npm",
@@ -235,6 +315,14 @@
             "published_at": "2026-12-22T08:05:23Z",
             "first": false,
             "summary": "CI: re-pin org third-party allowlist to 2614224"
+        },
+        {
+            "slug": "last-word",
+            "registry": "composer",
+            "version": "0.22.0",
+            "published_at": "2026-12-22T07:58:06Z",
+            "first": false,
+            "summary": "Agent::reduceWithReport($doc, $ops) says which ops reduce() skipped, and why"
         },
         {
             "slug": "fancy-git-bitbucket-js",
@@ -5851,70 +5939,6 @@
             "published_at": "2026-10-24T02:06:01Z",
             "first": false,
             "summary": "fancy-query/socket exports a dependency-free createSocketEcho client for Pusher protocol v7 servers (including Reverb)"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.60.0",
-            "published_at": "2026-10-23T21:45:26Z",
-            "first": false,
-            "summary": "ResizablePanels: two panels with an accessible, draggable separator"
-        },
-        {
-            "slug": "fancy-cms-ui",
-            "registry": "npm",
-            "version": "0.9.0",
-            "published_at": "2026-10-23T21:37:37Z",
-            "first": false,
-            "summary": "BREAKING (markup + CSS): one fixed base stylesheet replaces inline styles"
-        },
-        {
-            "slug": "fancy-cms",
-            "registry": "composer",
-            "version": "0.5.0",
-            "published_at": "2026-10-23T21:30:46Z",
-            "first": false,
-            "summary": "FancyCms\\Agent::guide() ships the professional-page guide used by the website-builder lab"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.24.1",
-            "published_at": "2026-10-23T21:14:29Z",
-            "first": false,
-            "summary": "Codex driver fixes"
-        },
-        {
-            "slug": "fancy-cms-ui",
-            "registry": "npm",
-            "version": "0.8.0",
-            "published_at": "2026-10-23T21:07:22Z",
-            "first": false,
-            "summary": "BREAKING (markup): the [data-cms] element is now the semantic element"
-        },
-        {
-            "slug": "prism-browser",
-            "registry": "composer",
-            "version": "0.2.0",
-            "published_at": "2026-10-23T21:04:32Z",
-            "first": false,
-            "summary": "Page capture"
-        },
-        {
-            "slug": "fancy-cms",
-            "registry": "composer",
-            "version": "0.4.0",
-            "published_at": "2026-10-23T17:53:36Z",
-            "first": false,
-            "summary": "Server page-operation spine matching fancy-cms-ui 0.8: all thirteen PageOp variants, pure Reducer::reduce/reduceAll…"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.24.0",
-            "published_at": "2026-10-23T16:32:22Z",
-            "first": false,
-            "summary": "API-key mode"
         }
     ]
 }

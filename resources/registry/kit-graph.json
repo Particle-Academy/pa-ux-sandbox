@@ -85,8 +85,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.70.0",
-            "releasedAt": "2026-12-22T11:25:40Z",
+            "version": "0.70.1",
+            "releasedAt": "2026-12-22T21:57:58Z",
             "features": [
                 "human-plus",
                 "ai"
@@ -390,8 +390,8 @@
             "group": "surfaces",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.9.1",
-            "releasedAt": "2026-11-13T18:14:09Z",
+            "version": "0.10.0",
+            "releasedAt": "2026-12-22T17:22:54Z",
             "features": [
                 "human-plus",
                 "cms"
@@ -404,8 +404,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.14.1",
-            "releasedAt": "2026-11-13T19:56:17Z",
+            "version": "0.15.0",
+            "releasedAt": "2026-12-22T18:36:04Z",
             "features": [
                 "human-plus",
                 "cms"
@@ -554,8 +554,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "6.3.0",
-            "releasedAt": "2026-11-12T02:25:42Z",
+            "version": "6.4.0",
+            "releasedAt": "2026-12-22T17:21:33Z",
             "features": [],
             "href": "/packages/fancy-echarts"
         },
@@ -1026,8 +1026,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.4.0",
-            "releasedAt": "2026-11-19T18:30:11Z",
+            "version": "0.5.0",
+            "releasedAt": "2026-12-22T14:45:22Z",
             "features": [
                 "security"
             ],
@@ -1039,8 +1039,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.0",
-            "releasedAt": "2026-11-13T21:13:34Z",
+            "version": "0.4.0",
+            "releasedAt": "2026-12-22T14:52:39Z",
             "features": [
                 "security"
             ],
@@ -1562,8 +1562,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.21.0",
-            "releasedAt": "2026-11-14T19:29:28Z",
+            "version": "0.22.0",
+            "releasedAt": "2026-12-22T07:58:06Z",
             "features": [
                 "documents"
             ],
@@ -1575,8 +1575,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.17.0",
-            "releasedAt": "2026-11-14T21:26:57Z",
+            "version": "0.18.0",
+            "releasedAt": "2026-12-22T16:26:13Z",
             "features": [
                 "documents"
             ],
@@ -1588,8 +1588,8 @@
             "group": "documents",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.12.2",
-            "releasedAt": "2026-11-11T00:51:25Z",
+            "version": "0.13.0",
+            "releasedAt": "2026-12-22T16:32:37Z",
             "features": [
                 "documents"
             ],
@@ -1946,8 +1946,8 @@
             "group": "platform",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.12.0",
-            "releasedAt": "2026-11-26T09:26:06Z",
+            "version": "0.12.1",
+            "releasedAt": "2026-12-22T16:30:59Z",
             "features": [],
             "href": "/packages/prism-py"
         },
@@ -1957,8 +1957,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.13.0",
-            "releasedAt": "2026-12-16T19:19:46Z",
+            "version": "0.13.1",
+            "releasedAt": "2026-12-22T16:50:30Z",
             "features": [],
             "href": "/packages/prism-ts"
         },
@@ -2387,13 +2387,163 @@
         },
         {
             "source": "fancy-cms-ui",
+            "target": "classroom",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-3d",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-3d-babylon",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-3d-three",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-app-update",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-artboard",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-brand-icons",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-captcha-ui",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-code",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-diff",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
             "target": "fancy-doc-commons",
             "kind": "runtime"
         },
         {
             "source": "fancy-cms-ui",
-            "target": "fancy-echarts",
-            "kind": "peer"
+            "target": "fancy-docs",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-file-commons",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-flow",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-fun-lab-ui",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-git-js",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-git-ui",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-grid",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-mlm-ui",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-motion",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-passkeys-ui",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-sheets",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-slides",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-term",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-trading-js",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-trading-ui",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-walkthrough",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-whats-new",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-whiteboard",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "fancy-x-files-ui",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "job-board",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "last-word-ui",
+            "kind": "dev"
         },
         {
             "source": "fancy-cms-ui",
@@ -2404,6 +2554,11 @@
             "source": "fancy-cms-ui",
             "target": "react-fancy",
             "kind": "peer"
+        },
+        {
+            "source": "fancy-cms-ui",
+            "target": "teachers-aid-ui",
+            "kind": "dev"
         },
         {
             "source": "fancy-code",

@@ -117,6 +117,63 @@ it('compiles exactly the packages production cannot read any other way', functio
 })->skip(fn () => ! app(ReadmeSource::class)->liveSourceAvailable(), 'needs the sibling repos');
 
 /**
+ * "Not installed" has two meanings, and the build must not confuse them.
+ *
+ * The envelope's CI ran `composer install` and not `npm ci`, so every npm package
+ * looked like one this app does not use and was copied into the artifact, which
+ * came out at more than twice its size and was reported as stale.
+ */
+it('names the locked packages that are not on disk', function () {
+    $root = storage_path('framework/testing/readmes-half-installed');
+    File::deleteDirectory($root);
+    File::ensureDirectoryExists("{$root}/node_modules/@particle-academy/react-fancy");
+    File::put("{$root}/package-lock.json", json_encode(['packages' => [
+        'node_modules/@particle-academy/react-fancy' => ['version' => '1.0.0'],
+        'node_modules/@particle-academy/fancy-code' => ['version' => '1.0.0'],
+        'node_modules/react' => ['version' => '19.0.0'],
+    ]]));
+    File::put("{$root}/composer.lock", json_encode([
+        'packages' => [['name' => 'particle-academy/laravel-catalog']],
+        'packages-dev' => [],
+    ]));
+
+    try {
+        expect((new ReadmeSource)->lockedButNotInstalled($root))
+            ->toEqualCanonicalizing(['@particle-academy/fancy-code', 'particle-academy/laravel-catalog']);
+    } finally {
+        File::deleteDirectory($root);
+    }
+});
+
+it('refuses to compile while a locked package is not installed, and writes nothing', function () {
+    $this->app->instance(ReadmeSource::class, new class extends ReadmeSource
+    {
+        public function liveSourceAvailable(): bool
+        {
+            return true;
+        }
+
+        public function lockedButNotInstalled(?string $root = null): array
+        {
+            return ['@particle-academy/react-fancy'];
+        }
+    });
+
+    $path = ReadmeSource::compiledPath();
+    $before = File::get($path);
+
+    try {
+        $this->artisan('readmes:build')
+            ->expectsOutputToContain('npm ci')
+            ->assertFailed();
+
+        expect(File::get($path) === $before)->toBeTrue('a refused build must leave the artifact alone');
+    } finally {
+        File::put($path, $before);
+    }
+});
+
+/**
  * An INSTALLED package's README comes from the package, not from a copy of it.
  *
  * `readmes.json` is a 695KB duplicate of content that already exists on disk.

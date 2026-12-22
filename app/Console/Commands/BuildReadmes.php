@@ -35,6 +35,21 @@ class BuildReadmes extends Command
             return self::FAILURE;
         }
 
+        // Refuse on a half-installed app. Which packages belong in the artifact
+        // depends on what is installed, so without `npm ci` every npm package
+        // reads as "not installed" and is copied in: 1,042,665 bytes against
+        // 472,595, reported as a stale artifact (2026-12-22).
+        $uninstalled = $readmes->lockedButNotInstalled();
+        if ($uninstalled !== []) {
+            $this->error(
+                count($uninstalled).' package(s) in the lockfiles are not installed ('
+                .implode(', ', array_slice($uninstalled, 0, 3)).(count($uninstalled) > 3 ? ', ...' : '')
+                .'). Run `composer install` and `npm ci` first; nothing written.'
+            );
+
+            return self::FAILURE;
+        }
+
         $compiled = [];
         $missing = [];
         $skipped = [];

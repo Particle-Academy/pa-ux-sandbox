@@ -227,6 +227,44 @@ class ReadmeSource
         return $this->fromInstalled($pkg) !== null;
     }
 
+    /**
+     * Our packages that a lockfile installs and the disk does not have.
+     *
+     * {@see isInstalled()} cannot tell "this app does not use it" from "nobody ran
+     * the install", and `readmes:build` gives the two opposite answers. Not empty
+     * means the install is incomplete and `isInstalled()` is not to be trusted.
+     *
+     * `$root` is the app to look at instead of this one (tests).
+     *
+     * @return list<string> npm and Composer names
+     */
+    public function lockedButNotInstalled(?string $root = null): array
+    {
+        $root ??= base_path();
+        $read = fn (string $file): array => File::exists("{$root}/{$file}")
+            ? (array) json_decode(File::get("{$root}/{$file}"), true)
+            : [];
+
+        $npm = $read('package-lock.json')['packages'] ?? [];
+        $composer = $read('composer.lock');
+        $php = array_column([...$composer['packages'] ?? [], ...$composer['packages-dev'] ?? []], 'name');
+
+        $missing = [];
+        foreach ($this->everyPackage() as $pkg) {
+            $name = $pkg['npm'] ?? null;
+            if (is_string($name) && isset($npm["node_modules/{$name}"]) && ! is_dir("{$root}/node_modules/{$name}")) {
+                $missing[] = $name;
+            }
+
+            $name = $pkg['composer'] ?? null;
+            if (is_string($name) && in_array($name, $php, true) && ! is_dir("{$root}/vendor/{$name}")) {
+                $missing[] = $name;
+            }
+        }
+
+        return array_values(array_unique($missing));
+    }
+
     private function fromInstalled(array $pkg): ?string
     {
         $dirs = array_filter([

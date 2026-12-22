@@ -6,6 +6,16 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Fixed
 
+- `readmes:build` refuses when a package in the lockfiles is not installed.
+  After `composer install` alone it copied in every npm package's README and
+  the artifact came out at more than twice its size.
+- `registry.json` and `readmes.json` are rebuilt from the envelope's pins. The
+  registry was serving component source from unreleased fancy-echarts 6.4.0 and
+  fancy-cms-ui 0.15.0 work, so `fancy-cli add echart` copied code no release has.
+- The component docs check finds a page by its real spelling on every system.
+  It passed on Windows and reported `inputs` as undocumented on Linux; the page
+  exists and the site always served it.
+
 - Dogfood fancy-graph 0.6.0, which fixes 3D links on light backgrounds, and refresh the kit dependency map and its release notice. Existing demo themes stay as configured.
 
 - The package advisor saves a short first-message chat title with a bounded Haiku call and a plain-text fallback, counts its cost inside the existing turn and monthly caps, and refreshes the sidebar. Registry-grounded recommendations now include a copyable coding-agent hand-off with verified install commands, documentation and the Fancy UI MCP.

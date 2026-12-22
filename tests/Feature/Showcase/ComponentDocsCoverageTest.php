@@ -129,6 +129,25 @@ function docsCoverageMentions(string $docs, string $needle): bool
 }
 
 /**
+ * The docs page for a component folder, spelled exactly as it is on disk.
+ *
+ * Read from the directory listing and not with `is_file()`: Windows and macOS
+ * answer yes to `inputs.tsx` when the file is `Inputs.tsx`, and Linux says no.
+ * The react-fancy folder `inputs` is a group, so its name is lower case while its
+ * page follows the pages' naming, `Inputs.tsx`. Guessing the path passed on every
+ * developer's machine and failed only in CI.
+ *
+ * The page name is the folder name with its first letter upper case. Nothing
+ * looser: a page spelled any other way is reported missing on every system.
+ */
+function docsCoveragePage(string $docsDir, string $entry): ?string
+{
+    $page = ucfirst($entry).'.tsx';
+
+    return in_array($page, scandir($docsDir) ?: [], true) ? $docsDir.'/'.$page : null;
+}
+
+/**
  * The gap per component, measured from source.
  *
  * @return array{missing: array<string, list<string>>, noDocs: list<string>, surface: int, covered: int, visited: int}
@@ -170,9 +189,9 @@ function docsCoverageMeasure(): array
         }
 
         $visited++;
-        $docPath = $docsDir.'/'.$entry.'.tsx';
+        $docPath = docsCoveragePage($docsDir, $entry);
 
-        if (! is_file($docPath)) {
+        if ($docPath === null) {
             $noDocs[] = $entry;
 
             continue;
@@ -215,6 +234,18 @@ function docsCoverageBaseline(): array
 
     return $baseline;
 }
+
+it('finds a docs page by its real spelling, on any filesystem', function () {
+    $docsDir = resource_path('js/Pages/Packages/ComponentDocs');
+
+    // Compared with the listing, so a case-insensitive filesystem cannot hide it.
+    expect(basename((string) docsCoveragePage($docsDir, 'inputs')))->toBe('Inputs.tsx')
+        ->and(scandir($docsDir))->toContain('Inputs.tsx')
+        ->and(basename((string) docsCoveragePage($docsDir, 'Card')))->toBe('Card.tsx')
+        // A wrong spelling is missing here too, not only on Linux.
+        ->and(docsCoveragePage($docsDir, 'CARD'))->toBeNull()
+        ->and(docsCoveragePage($docsDir, 'NoSuchComponent'))->toBeNull();
+});
 
 it('demonstrates every public prop and part, or records the gap in the baseline', function () {
     $measured = docsCoverageMeasure();

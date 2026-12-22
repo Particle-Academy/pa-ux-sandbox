@@ -4,6 +4,18 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+
+- The Human+ and AI features list `registerGraphBridge`, which agents use to read
+  and move a fancy-graph view. It ships in agent-integrations 0.70.0.
+
+### Changed
+
+- Dogfood agent-integrations 0.70.0 and refresh the registry, READMEs, release
+  notices and kit graph for it, fancy-cowork 0.6.0 (PHP) and
+  `@particle-academy/fancy-cowork` 0.4.0 (Node). Their breaking changes are all in
+  co-work configuration, channels and rules, which the showcase does not use.
+
 ### Fixed
 
 - `readmes:build` refuses when a package in the lockfiles is not installed.

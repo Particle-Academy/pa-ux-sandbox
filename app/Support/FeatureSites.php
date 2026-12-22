@@ -87,6 +87,7 @@ final class FeatureSites
                 ['name' => 'registerChartsBridge', 'import' => '@particle-academy/agent-integrations/bridges/charts', 'tools' => 'chart_*'],
                 ['name' => 'registerSlidesBridge', 'import' => '@particle-academy/agent-integrations/bridges/slides', 'tools' => 'deck_* / slide_* / element_*'],
                 ['name' => 'registerSceneBridge', 'import' => '@particle-academy/agent-integrations/bridges/scene', 'tools' => 'scene_*'],
+                ['name' => 'registerGraphBridge', 'import' => '@particle-academy/agent-integrations/bridges/graph', 'tools' => 'graph_*'],
                 ['name' => 'registerMapBridge', 'import' => '@particle-academy/agent-integrations/bridges/map', 'tools' => 'map_*'],
                 ['name' => 'registerFilesBridge', 'import' => '@particle-academy/agent-integrations/bridges/files', 'tools' => 'files_*'],
                 ['name' => 'registerTerminalBridge', 'import' => '@particle-academy/agent-integrations/bridges/terminal', 'tools' => 'terminal_*'],
@@ -110,8 +111,6 @@ final class FeatureSites
         // named on the page, not listed. `subagents` are the headless agent
         // packages, each shown with the UI it pairs with; a planned one joins
         // the day the registry resolves it (the same rule as `whenPublished`).
-        // registerGraphBridge is left out until agent-integrations 0.69.0,
-        // which carries it, is on npm.
         'ai' => [
             'course' => null,
             'name' => 'AI',
@@ -145,6 +144,7 @@ final class FeatureSites
             ],
             'bridges' => [
                 ['name' => 'registerAgentChatBridge', 'import' => '@particle-academy/agent-integrations/bridges/agent-chat', 'tools' => 'chat_* / hitl_list / knowledge_search'],
+                ['name' => 'registerGraphBridge', 'import' => '@particle-academy/agent-integrations/bridges/graph', 'tools' => 'graph_*'],
                 ['name' => 'registerScreensBridge', 'import' => '@particle-academy/agent-integrations/bridges/screens', 'tools' => 'screens_*'],
             ],
         ],

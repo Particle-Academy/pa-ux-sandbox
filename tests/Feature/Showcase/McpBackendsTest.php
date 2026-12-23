@@ -84,10 +84,12 @@ it('carries Python through the shared mirror table', function () {
     // Twenty-two since 2026-12-23: fancy-x-files-py and fancy-mlm-py joined their
     // families, and fancy-inertia-server got one when its Node twin shipped.
     //
+    // Twenty-three with fancy-git-py (`fancy-git-core` on PyPI).
+    //
     // A bare number rots, and that is the point here -- adding a mirror has to
     // be a deliberate edit in two places rather than a count that silently
     // drifts. Derive it from mcpPairs() and this asserts nothing.
-    expect($withPython)->toHaveCount(22);
+    expect($withPython)->toHaveCount(23);
 });
 
 it('offers Node the SEO package, and lists each capability once', function () {
@@ -115,7 +117,7 @@ it('names the Inertia server adapters we publish, for Python and for Node', func
     $node = json_encode(callPrivate('node'), JSON_UNESCAPED_SLASHES);
 
     expect($python)->not->toContain('does not publish one')
-        ->and(callPrivate('python')['server_packages'])->toContain('fancy-inertia-server', 'fancy-x-files', 'fancy-mlm')
+        ->and(callPrivate('python')['server_packages'])->toContain('fancy-inertia-server', 'fancy-x-files', 'fancy-mlm', 'fancy-git-core')
         ->and($node)->toContain('@particle-academy/fancy-inertia-server');
 });
 
@@ -125,7 +127,8 @@ it('never says a package is missing from PyPI while it recommends it', function 
 
     expect($m[0] ?? '')->not->toBe('')
         ->not->toContain('well-known files')
-        ->not->toContain('MLM');
+        ->not->toContain('MLM')
+        ->not->toContain('SEO, passkeys, git, CMS');
 });
 
 it('stops telling Python users their only option is a JS sidecar', function () {

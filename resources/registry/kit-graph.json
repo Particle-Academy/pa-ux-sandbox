@@ -824,6 +824,19 @@
             "href": "/packages/fancy-git-js"
         },
         {
+            "id": "fancy-git-py",
+            "label": "fancy-git-core",
+            "group": "tooling",
+            "ecosystem": "py",
+            "registry": null,
+            "version": null,
+            "releasedAt": null,
+            "features": [
+                "git"
+            ],
+            "href": "/packages/fancy-git-py"
+        },
+        {
             "id": "fancy-git-ui",
             "label": "fancy-git-ui",
             "group": "tooling",

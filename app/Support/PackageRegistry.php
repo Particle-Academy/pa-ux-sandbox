@@ -169,12 +169,6 @@ class PackageRegistry
             'registries' => ['pypi' => 'fancy-passkeys'],
             'why' => 'Python twin of fancy-passkeys-php / fancy-passkeys-js: passkey (WebAuthn) registration and sign-in with no cryptography of our own. Wraps Yubico python-fido2, owner-approved 2026-12-17 as a package-only grant (q_6bbcfaa6). NOT YET STARTED.',
         ],
-        'fancy-git-py' => [
-            'name' => 'fancy-git',
-            'repo' => 'Particle-Academy/fancy-git-py',
-            'registries' => ['pypi' => 'fancy-git'],
-            'why' => 'Python twin of fancy-git-php / fancy-git-js: headless Git with proposal-first mutations, secret redaction and the normalized provider contracts. Comes before its three provider adapters. Built 2026-12-22, not published yet.',
-        ],
         'fancy-git-github-py' => [
             'name' => 'fancy-git-github',
             'repo' => 'Particle-Academy/fancy-git-github-py',
@@ -515,6 +509,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'fancy-mlm-py' => ['group' => 'commerce', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#14b8a6'],
         'fancy-mlm-js' => ['group' => 'commerce', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#14b8a6'],
         'fancy-git' => ['group' => 'tooling', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#f97316'],
+        'fancy-git-py' => ['group' => 'tooling', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#f97316'],
         'fancy-git-js' => ['group' => 'tooling', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#f97316'],
         // Previously unclassified — these silently fell through to the fallback
         // and looked like second-class "companions" despite being first-class.
@@ -1070,6 +1065,16 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'npm' => '@particle-academy/fancy-git',
                 'repo' => 'Particle-Academy/fancy-git-js',
                 'language' => 'TypeScript',
+            ],
+            // PyPI refuses `fancy-git` as too similar to an unrelated `fancygit`,
+            // so the distribution is `fancy-git-core` and the import `fancy_git`.
+            [
+                'slug' => 'fancy-git-py',
+                'name' => 'fancy-git-core',
+                'tagline' => 'Python twin of fancy-git — headless Git over the installed git binary: status, log, diff and branches, every write available as a proposal before it runs, credentials redacted from errors, and one normalized contract for hosted providers. Standard library only. Install fancy-git-core; import fancy_git.',
+                'pypi' => 'fancy-git-core',
+                'repo' => 'Particle-Academy/fancy-git-py',
+                'language' => 'Python',
             ],
             // Git provider adapters — one PHP + Node mirror per host, plugged
             // into the fancy-git engine's normalized provider contract.

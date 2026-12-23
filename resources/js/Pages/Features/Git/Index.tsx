@@ -79,13 +79,13 @@ export default function GitFeature({ feature, versions }: FeaturePageProps) {
                     },
                     {
                         icon: "languages",
-                        title: "PHP and Node, mirrored",
-                        body: "GitRepository runs the installed git binary from PHP (through Symfony Process) and from Node. Every provider adapter ships in both languages, and the core carries no GitHub, GitLab or Bitbucket SDK.",
+                        title: "PHP, Node and Python",
+                        body: "GitRepository runs the installed git binary from PHP (through Symfony Process) and from Node and Python. Every provider adapter ships for PHP and Node, and the core carries no GitHub, GitLab or Bitbucket SDK.",
                     },
                     {
                         icon: "hand",
                         title: "Proposal-first writes",
-                        body: "Repository writes can return a JSON proposal instead of changing anything: pendingMode: \"propose\" in Node (stage, unstage, commit, checkout, fetch, pull, push) and propose: true in PHP (the same, less commit).",
+                        body: "Repository writes can return a JSON proposal instead of changing anything: pendingMode: \"propose\" in Node (stage, unstage, commit, checkout, fetch, pull, push), propose: true in PHP (the same, less commit), and propose=True in Python (all seven).",
                     },
                     {
                         icon: "bot",
@@ -108,7 +108,7 @@ export default function GitFeature({ feature, versions }: FeaturePageProps) {
             <HowItFits
                 members={feature.members}
                 bridges={feature.bridges}
-                intro="The engine and every provider adapter ship as a PHP and Node pair; the UI is one React package that works with either backend."
+                intro="The engine ships for PHP, Node and Python, and every provider adapter for PHP and Node; the UI is one React package that works with any of them."
             />
             <InstallSteps members={feature.members} versions={versions} intro="Install the engine for your backend, an adapter for each host you use, and the UI." />
             <PackagesGrid members={feature.members} versions={versions} />

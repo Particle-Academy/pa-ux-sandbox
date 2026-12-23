@@ -54,8 +54,8 @@ it('folds related packages into one family card on /packages', function () {
 
             $git = $pkgs->firstWhere('slug', 'fancy-git');
             expect($git['family'])->toBeTrue();
-            expect($git['member_count'])->toBe(9);
-            expect($git['languages'])->toContain('PHP')->toContain('Node / TypeScript')->toContain('React');
+            expect($git['member_count'])->toBe(10);
+            expect($git['languages'])->toContain('PHP')->toContain('Python')->toContain('Node / TypeScript')->toContain('React');
 
             // A UI-headlined family lands in Surfaces and keeps its preview tile.
             $flow = $pkgs->firstWhere('slug', 'fancy-flow');

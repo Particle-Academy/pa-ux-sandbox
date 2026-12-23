@@ -1,5 +1,5 @@
 {
-    "count": 424,
+    "count": 425,
     "items": [
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
@@ -6035,6 +6035,17 @@
             "title": "@particle-academy/fancy-git",
             "description": "Node/TypeScript Git engine and normalized GitHub, GitLab, and Bitbucket provider contracts.",
             "package": "fancy-git-js",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-git-py",
+            "type": "registry:ui",
+            "title": "fancy-git-core",
+            "description": "Python twin of fancy-git \u2014 headless Git over the installed git binary: status, log, diff and branches, every write available as a proposal before it runs, credentials redacted from errors, and one normalized contract for hosted providers. Standard library only. Install fancy-git-core; import fancy_git.",
+            "package": "fancy-git-py",
             "dependencies": [],
             "registryDependencies": [],
             "files": []

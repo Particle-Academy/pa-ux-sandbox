@@ -194,6 +194,7 @@ class StartProject extends Tool
                 'Inertia server adapter (Starlette / FastAPI, ASGI)' => 'fancy-inertia-server',
                 'well-known files (robots / security / llms / AGENTS)' => 'fancy-x-files',
                 'multi-level referrals (compensation plans, attribution)' => 'fancy-mlm',
+                'headless Git (proposal-first writes, provider contract)' => 'fancy-git-core',
                 'xlsx writer/reader' => 'fancy-holy-sheet',
                 'pptx writer/reader' => 'fancy-dark-slide',
                 'docx writer/reader (+ markdown bridges)' => 'fancy-last-word',
@@ -201,7 +202,7 @@ class StartProject extends Tool
             'notes' => [
                 'These are FRAMEWORK-FREE libraries, not Django/FastAPI plugins — instantiate them in your handlers; they take injected clients (a Stripe client, an LLM client) rather than owning the framework.',
                 'Behaviour is asserted against the SAME cross-language fixture tables as the PHP and Node twins (particle-academy/fancy-conformance), so parity is a test result rather than a claim. Money is integer minor units in every runtime.',
-                'NOT YET on PyPI: interaction analytics, SEO, passkeys, git, CMS. For those, run the `-js` package from a small sidecar or call it over HTTP, exactly as the "other" path describes.',
+                'NOT YET on PyPI: interaction analytics, SEO, passkeys, the GitHub / GitLab / Bitbucket adapters, CMS. For those, run the `-js` package from a small sidecar or call it over HTTP, exactly as the "other" path describes.',
             ],
             'scaffold' => [
                 'pip install fancy-flow                 # or: uv add fancy-flow',

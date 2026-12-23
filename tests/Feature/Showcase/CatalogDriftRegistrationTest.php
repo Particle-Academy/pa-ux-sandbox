@@ -32,6 +32,8 @@ function catalogDriftRepairs(): array
         'prism-mcp-server-ts' => [['npm' => '@particle-academy/prism-mcp-server'], 'ts', null],
         // Found 2026-12-13: PyPI 0.2.1, with CatalogDrift still calling it unshipped.
         'prism-mcp-server-py' => [['pypi' => 'prism-ai-mcp-server'], 'py', 'prism-mcp-server-ts'],
+        // PyPI refuses `fancy-git`, so the distribution is `fancy-git-core`.
+        'fancy-git-py' => [['pypi' => 'fancy-git-core'], 'py', 'fancy-git'],
         'prism-human-plus-py' => [['pypi' => 'prism-ai-human-plus'], 'py', 'prism-human-plus-ts'],
         'prism-mcp-py' => [['pypi' => 'prism-ai-mcp'], 'py', 'prism-mcp-ts'],
         'prism-opentelemetry-py' => [['pypi' => 'prism-ai-opentelemetry'], 'py', 'prism-opentelemetry-ts'],

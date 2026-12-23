@@ -80,7 +80,7 @@ final class PackageFamily
         [
             'slug' => 'fancy-git',
             'name' => 'Fancy Git',
-            'tagline' => 'Git as a first-class, agent-driveable surface — a headless engine with proposal-first mutations, normalized provider adapters for GitHub / GitLab / Bitbucket, and a React UI. Mirrored in PHP and Node.',
+            'tagline' => 'Git as a first-class, agent-driveable surface — a headless engine with proposal-first mutations, normalized provider adapters for GitHub / GitLab / Bitbucket, and a React UI. The engine ships for PHP, Node and Python; the adapters for PHP and Node.',
             'group' => 'tooling',
             'kind' => 'headless',
             'sections' => [
@@ -89,6 +89,7 @@ final class PackageFamily
                     'capability' => 'Local Git + GitHub / GitLab / Bitbucket collaboration',
                     'members' => [
                         ['language' => 'PHP', 'slug' => 'fancy-git'],
+                        ['language' => 'Python', 'slug' => 'fancy-git-py'],
                         ['language' => 'Node / TypeScript', 'slug' => 'fancy-git-js'],
                     ],
                 ],

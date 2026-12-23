@@ -37,7 +37,7 @@ it('renders the Git micro-site with its registry members and the git bridge', fu
     expect($page['component'] ?? null)->toBe('Features/Git/Index')
         ->and($page['props']['feature']['slug'])->toBe('git')
         ->and(array_column($page['props']['feature']['members'], 'slug'))
-        ->toContain('fancy-git-ui', 'fancy-git', 'fancy-git-js', 'fancy-git-github-php', 'fancy-git-gitlab-js', 'fancy-git-bitbucket-php')
+        ->toContain('fancy-git-ui', 'fancy-git', 'fancy-git-py', 'fancy-git-js', 'fancy-git-github-php', 'fancy-git-gitlab-js', 'fancy-git-bitbucket-php')
         ->and(array_column($page['props']['feature']['bridges'], 'name'))->toBe(['registerGitBridge']);
 });
 

@@ -6,6 +6,7 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- `fancy-git-py` (PyPI `fancy-git-core`) is listed in the fancy-git family.
 - `fancy-inertia-server` (Python) is listed, now that it is on PyPI.
 - `fancy-inertia-server-js` (npm), `fancy-x-files-py` and `fancy-mlm-py` (PyPI) are
   listed, and `fancy-formula` lists its TypeScript package beside the PHP one. The

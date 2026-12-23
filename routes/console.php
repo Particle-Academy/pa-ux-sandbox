@@ -39,3 +39,7 @@ Schedule::command('mcp-stats:prune')
 Schedule::command('packages:fetch-downloads')
     ->dailyAt((string) config('package-downloads.schedule_at', '04:30'))
     ->withoutOverlapping();
+
+// The package advisor answers inside its web request. If that request dies, the
+// reaper ends the abandoned turn, so the person can write again.
+Schedule::command('fancy-chat:reap')->everyFiveMinutes()->withoutOverlapping();

@@ -6,11 +6,19 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- `fancy-inertia-server` (Python) is listed, now that it is on PyPI.
 - The Human+ and AI features list `registerGraphBridge`, which agents use to read
   and move a fancy-graph view. It ships in agent-integrations 0.70.0.
 
 ### Changed
 
+- Dogfood classroom 0.10.0, whose certificates show the same issue date in every
+  time zone, and fancy-3d-three 0.6.0, fancy-3d-babylon 0.5.0, fancy-graph 0.7.0
+  and fancy-docs 0.6.0, whose default colours follow the kit theme.
+- Dogfood classroom 0.9.0 and job-board 0.8.0, and take the es-toolkit 1.54.0 and
+  league/commonmark 2.11.1 security patches.
+- Tests that request hundreds of pages scan the sibling repos once instead of on
+  every request.
 - Dogfood fancy-echarts 6.4.0, fancy-cms-ui 0.15.0 with fancy-cms 0.10.0,
   last-word 0.22.0 (PHP) and 0.18.0 (Node), and agent-integrations 0.70.1, and
   rebuild the registry, READMEs, release notices and kit graph from the pins.

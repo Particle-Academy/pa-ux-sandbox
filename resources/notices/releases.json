@@ -5,14 +5,14 @@
         "agent-integrations": "0.70.1",
         "change-council": "0.9.3",
         "charlotte": "0.4.0",
-        "classroom": "0.9.0",
+        "classroom": "0.10.0",
         "dark-slide": "0.23.0",
         "dark-slide-js": "0.20.3",
         "dark-slide-py": "0.15.3",
         "docs-mcp": "0.3.0",
         "fancy-3d": "0.7.1",
-        "fancy-3d-babylon": "0.4.1",
-        "fancy-3d-three": "0.5.1",
+        "fancy-3d-babylon": "0.5.0",
+        "fancy-3d-three": "0.6.0",
         "fancy-app-update": "0.8.0",
         "fancy-artboard": "0.5.1",
         "fancy-auto-common": "0.2.0",
@@ -38,7 +38,7 @@
         "fancy-devtools": "0.1.1",
         "fancy-diff": "0.7.0",
         "fancy-doc-commons": "0.4.0",
-        "fancy-docs": "0.5.0",
+        "fancy-docs": "0.6.0",
         "fancy-echarts": "6.4.0",
         "fancy-expr": "0.2.0",
         "fancy-features-js": "0.5.0",
@@ -62,7 +62,7 @@
         "fancy-git-gitlab-php": "0.3.2",
         "fancy-git-js": "0.4.0",
         "fancy-git-ui": "0.5.0",
-        "fancy-graph": "0.6.0",
+        "fancy-graph": "0.7.0",
         "fancy-grid": "0.4.1",
         "fancy-heuristics": "0.8.0",
         "fancy-heuristics-js": "0.4.0",
@@ -165,6 +165,46 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-3d-babylon",
+            "registry": "npm",
+            "version": "0.5.0",
+            "published_at": "2026-12-23T11:36:03Z",
+            "first": false,
+            "summary": "Default colours follow the kit's theme tokens"
+        },
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.7.0",
+            "published_at": "2026-12-23T11:34:42Z",
+            "first": false,
+            "summary": "The 2D and 3D themes follow the kit's theme tokens"
+        },
+        {
+            "slug": "fancy-docs",
+            "registry": "npm",
+            "version": "0.6.0",
+            "published_at": "2026-12-23T11:34:39Z",
+            "first": false,
+            "summary": "The area around the page follows the kit's theme"
+        },
+        {
+            "slug": "fancy-3d-three",
+            "registry": "npm",
+            "version": "0.6.0",
+            "published_at": "2026-12-23T11:34:21Z",
+            "first": false,
+            "summary": "Default colours follow the kit's theme tokens"
+        },
+        {
+            "slug": "classroom",
+            "registry": "npm",
+            "version": "0.10.0",
+            "published_at": "2026-12-23T10:43:00Z",
+            "first": false,
+            "summary": "CertificateView takes locale (default en) and timeZone (default UTC) for the issue date"
+        },
         {
             "slug": "prism-acp-ts",
             "registry": "npm",

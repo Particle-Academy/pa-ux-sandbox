@@ -65,7 +65,8 @@ describe("docs app — the frame fits the terminal it was given", () => {
 
                 expect(tooTall).toEqual([]);
                 expect(tooWide).toEqual([]);
-            });
+                // It draws every example, which passed the default 5 s on a slow CI runner.
+            }, 30_000);
         }
 
         // The three things a windowed, fixed-height layout is most at risk of

@@ -5,7 +5,7 @@
         "agent-integrations": "0.70.1",
         "change-council": "0.9.3",
         "charlotte": "0.4.0",
-        "classroom": "0.8.0",
+        "classroom": "0.9.0",
         "dark-slide": "0.23.0",
         "dark-slide-js": "0.20.3",
         "dark-slide-py": "0.15.3",
@@ -71,6 +71,7 @@
         "fancy-http-guard-py": "0.2.0",
         "fancy-i18n": "0.1.0",
         "fancy-inertia": "0.16.0",
+        "fancy-inertia-server": "0.3.0",
         "fancy-live": "0.2.0",
         "fancy-map": "0.2.1",
         "fancy-mlm": "0.6.0",
@@ -114,7 +115,7 @@
         "holy-sheet": "2.15.1",
         "holy-sheet-js": "2.15.0",
         "holy-sheet-py": "0.14.1",
-        "job-board": "0.7.0",
+        "job-board": "0.8.0",
         "laravel-catalog": "0.13.0",
         "laravel-courses": "0.5.0",
         "laravel-fms": "0.12.0",
@@ -128,8 +129,8 @@
         "prism": "0.156.2",
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
-        "prism-acp-ts": "0.50.0",
-        "prism-browser": "0.4.2",
+        "prism-acp-ts": "0.50.1",
+        "prism-browser": "0.4.3",
         "prism-browser-py": "0.2.0",
         "prism-browser-ts": "0.3.0",
         "prism-graph": "0.4.0",
@@ -152,8 +153,8 @@
         "prism-opentelemetry-py": "0.4.0",
         "prism-opentelemetry-ts": "0.7.0",
         "prism-perplexity": "0.4.3",
-        "prism-perplexity-py": "0.2.0",
-        "prism-perplexity-ts": "0.3.0",
+        "prism-perplexity-py": "0.2.1",
+        "prism-perplexity-ts": "0.3.1",
         "prism-py": "0.12.1",
         "prism-ts": "0.13.1",
         "prism-workspace": "0.3.0",
@@ -164,6 +165,62 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "prism-acp-ts",
+            "registry": "npm",
+            "version": "0.50.1",
+            "published_at": "2026-12-23T08:19:39Z",
+            "first": false,
+            "summary": "The launch settings written for permissionPrompts now also state disableAllHooks: false"
+        },
+        {
+            "slug": "fancy-inertia-server",
+            "registry": "pypi",
+            "version": "0.3.0",
+            "published_at": "2026-12-23T06:29:55Z",
+            "first": true,
+            "summary": "BREAKING: location() refuses an unsafe target"
+        },
+        {
+            "slug": "prism-browser",
+            "registry": "composer",
+            "version": "0.4.3",
+            "published_at": "2026-12-23T05:09:32Z",
+            "first": false,
+            "summary": "Sidecar redirects stay on the sidecar's own origin, and the model reads page content in a stricter frame"
+        },
+        {
+            "slug": "prism-perplexity-py",
+            "registry": "pypi",
+            "version": "0.2.1",
+            "published_at": "2026-12-23T05:02:58Z",
+            "first": false,
+            "summary": "Security: the API key is no longer sent to another server, and the package's own errors no longer repeat it"
+        },
+        {
+            "slug": "prism-perplexity-ts",
+            "registry": "npm",
+            "version": "0.3.1",
+            "published_at": "2026-12-23T05:01:25Z",
+            "first": false,
+            "summary": "fetchTransport() follows a redirect only within the endpoint's own origin"
+        },
+        {
+            "slug": "classroom",
+            "registry": "npm",
+            "version": "0.9.0",
+            "published_at": "2026-12-23T00:20:47Z",
+            "first": false,
+            "summary": "BREAKING: axios 1.21.0 or later is required"
+        },
+        {
+            "slug": "job-board",
+            "registry": "npm",
+            "version": "0.8.0",
+            "published_at": "2026-12-23T00:19:37Z",
+            "first": false,
+            "summary": "BREAKING: axios 1.21.0 or later is required"
+        },
         {
             "slug": "agent-integrations",
             "registry": "npm",
@@ -1146,7 +1203,7 @@
             "version": "0.9.3",
             "published_at": "2026-11-23T05:52:38Z",
             "first": false,
-            "summary": null
+            "summary": "The Audit tab on Council/Show is readable"
         },
         {
             "slug": "prism-harness",
@@ -1210,7 +1267,7 @@
             "version": "0.9.2",
             "published_at": "2026-11-23T01:42:07Z",
             "first": false,
-            "summary": null
+            "summary": "CI: re-pin org third-party allowlist to 2614224"
         },
         {
             "slug": "fancy-conformance",
@@ -5827,118 +5884,6 @@
             "published_at": "2026-10-24T15:49:07Z",
             "first": false,
             "summary": "prism 0.4.0: replay provider state across turns"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.17.0",
-            "published_at": "2026-10-24T09:03:48Z",
-            "first": false,
-            "summary": "OpenRouter capped calls trust only complete reported billing"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.135.0",
-            "published_at": "2026-10-24T08:55:34Z",
-            "first": false,
-            "summary": "Count the whole cost of an OpenRouter BYOK call"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.25.2",
-            "published_at": "2026-10-24T07:07:14Z",
-            "first": false,
-            "summary": "Private directories on Windows are private to the current user only (G-118)"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.16.1",
-            "published_at": "2026-10-24T05:19:08Z",
-            "first": false,
-            "summary": "a stream end with unknown usage is charged the reserved maximum"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.25.1",
-            "published_at": "2026-10-24T05:15:13Z",
-            "first": false,
-            "summary": "An API key can no longer leak through Claude's stderr (G-116)"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.16.0",
-            "published_at": "2026-10-24T04:59:33Z",
-            "first": false,
-            "summary": "truncated streams are charged in full; abnormal ends report as failed"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.134.0",
-            "published_at": "2026-10-24T04:54:44Z",
-            "first": false,
-            "summary": "Report an Anthropic stream that ends early as an error, with unknown usage"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.15.1",
-            "published_at": "2026-10-24T04:41:34Z",
-            "first": false,
-            "summary": "unknown or unfinished capped usage is charged the reserved maximum"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.15.0",
-            "published_at": "2026-10-24T03:39:33Z",
-            "first": false,
-            "summary": "a host cost observer at every capped model call"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.25.0",
-            "published_at": "2026-10-24T03:33:26Z",
-            "first": false,
-            "summary": "Session MCP credentials are now the ones actually used, and they stay out of model-run shell commands (G-108)"
-        },
-        {
-            "slug": "fancy-live",
-            "registry": "composer",
-            "version": "0.1.0",
-            "published_at": "2026-10-24T02:37:34Z",
-            "first": true,
-            "summary": "Framework-independent Pusher HTTP publisher, native verified HTTP transport, private/presence channel signing and…"
-        },
-        {
-            "slug": "fancy-cms-ui",
-            "registry": "npm",
-            "version": "0.10.0",
-            "published_at": "2026-10-24T02:32:44Z",
-            "first": false,
-            "summary": "Editor accepts controlled value, native-operation onOp and disabled props for server-owned shared documents"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.14.0",
-            "published_at": "2026-10-24T02:12:28Z",
-            "first": false,
-            "summary": "hard per-call cost budgets"
-        },
-        {
-            "slug": "fancy-query",
-            "registry": "npm",
-            "version": "0.9.0",
-            "published_at": "2026-10-24T02:06:01Z",
-            "first": false,
-            "summary": "fancy-query/socket exports a dependency-free createSocketEcho client for Pusher protocol v7 servers (including Reverb)"
         }
     ]
 }

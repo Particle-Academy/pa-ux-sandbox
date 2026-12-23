@@ -4,6 +4,7 @@ use App\Models\FlowNodePackage;
 use App\Support\Registry\ConnectorFacet;
 use Illuminate\Support\Facades\File;
 use Tests\Support\JsonSchema;
+use Tests\Support\ScannedOnceRegistry;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -181,6 +182,7 @@ it('validates the component index against its schema, current and versioned', fu
 });
 
 it('validates every component bundle against its schema', function () {
+    ScannedOnceRegistry::bind();
     $items = $this->get('/r/index.json')->json('items');
 
     expect(count($items))->toBeGreaterThan(100);

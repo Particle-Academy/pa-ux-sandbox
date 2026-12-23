@@ -11,6 +11,7 @@ use App\Support\PackageRegistry;
 use App\Support\Registry\ConnectorCatalogue;
 use App\Support\UseCases\UseCaseContent;
 use Illuminate\Support\Facades\File;
+use Tests\Support\ScannedOnceRegistry;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -109,6 +110,7 @@ function headOf(string $html): array
 }
 
 it('gives every public page its own title, description and share card', function () {
+    ScannedOnceRegistry::bind();
     $base = rtrim((string) config('app.url'), '/');
     $defaultTitle = (string) config('fancy-seo.site_name');
     $defaultDescription = (string) config('fancy-seo.description');

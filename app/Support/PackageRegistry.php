@@ -24,25 +24,6 @@ class PackageRegistry
      * someone to `composer require` something that 404s.
      */
     public const HIDDEN = [
-        // `fancy-inertia-server` -- BUILT and PUSHED (0.1.0), not on PyPI.
-        //
-        // PyPI needs a PENDING PUBLISHER configured BEFORE the first publish and
-        // only the owner can do that, so the package is real, tested and
-        // consumable FROM GIT today:
-        //
-        //     pip install git+https://github.com/Particle-Academy/fancy-inertia-server@main
-        //
-        // which is how the YouGene estate consumes it. It is hidden rather than
-        // listed because a public entry would offer `pip install
-        // fancy-inertia-server` for a name that 404s -- the precise mistake
-        // `fancy-trading-ui` made from this list.
-        //
-        // REMOVE THIS SLUG when `pip index versions fancy-inertia-server`
-        // returns a version. Checking the NAME is not enough: PyPI refuses a
-        // name merely SIMILAR to an existing one, so a 404 answers "is this
-        // taken exactly" and not "may I create it".
-        'fancy-inertia-server',
-
         // `fancy-schema` -- BUILT and TAGGED (v0.2.0), not installable.
         //
         // The npm name `@particle-academy/fancy-schema` does not exist yet, and

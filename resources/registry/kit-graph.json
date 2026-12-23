@@ -135,8 +135,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.8.0",
-            "releasedAt": "2026-12-21T20:16:39Z",
+            "version": "0.9.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/classroom"
         },
@@ -949,6 +949,17 @@
             "href": "/packages/fancy-inertia"
         },
         {
+            "id": "fancy-inertia-server",
+            "label": "fancy-inertia-server",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.3.0",
+            "releasedAt": null,
+            "features": [],
+            "href": "/packages/fancy-inertia-server"
+        },
+        {
             "id": "fancy-live",
             "label": "particle-academy/fancy-live",
             "group": "platform",
@@ -1490,8 +1501,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.7.0",
-            "releasedAt": "2026-12-22T08:06:51Z",
+            "version": "0.8.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/job-board"
         },
@@ -1660,8 +1671,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.50.0",
-            "releasedAt": "2026-12-17T18:56:33Z",
+            "version": "0.50.1",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/prism-acp-ts"
         },
@@ -1671,8 +1682,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.4.2",
-            "releasedAt": "2026-11-18T03:23:32Z",
+            "version": "0.4.3",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/prism-browser"
         },
@@ -1924,8 +1935,8 @@
             "group": "platform",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.2.0",
-            "releasedAt": "2026-11-05T02:03:46Z",
+            "version": "0.2.1",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/prism-perplexity-py"
         },
@@ -1935,8 +1946,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.0",
-            "releasedAt": "2026-11-05T02:00:33Z",
+            "version": "0.3.1",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/prism-perplexity-ts"
         },

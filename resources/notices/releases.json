@@ -11,7 +11,7 @@
         "dark-slide-py": "0.15.3",
         "docs-mcp": "0.3.0",
         "fancy-3d": "0.7.1",
-        "fancy-3d-babylon": "0.5.0",
+        "fancy-3d-babylon": "0.5.1",
         "fancy-3d-three": "0.6.0",
         "fancy-app-update": "0.8.0",
         "fancy-artboard": "0.5.1",
@@ -33,7 +33,7 @@
         "fancy-compliance-ui": "0.4.0",
         "fancy-conformance": "0.64.0",
         "fancy-connector-core": "0.17.0",
-        "fancy-cowork": "0.6.0",
+        "fancy-cowork": "0.6.1",
         "fancy-cowork-js": "0.4.0",
         "fancy-devtools": "0.1.1",
         "fancy-diff": "0.7.0",
@@ -76,7 +76,7 @@
         "fancy-live": "0.2.0",
         "fancy-map": "0.2.1",
         "fancy-mlm": "0.6.0",
-        "fancy-mlm-js": "0.5.0",
+        "fancy-mlm-js": "0.5.1",
         "fancy-mlm-py": "0.1.0",
         "fancy-mlm-ui": "0.5.0",
         "fancy-motion": "0.3.0",
@@ -89,8 +89,9 @@
         "fancy-qr": "0.1.0",
         "fancy-query": "0.10.0",
         "fancy-schema-php": "0.1.0",
-        "fancy-screens": "0.7.1",
+        "fancy-screens": "0.7.2",
         "fancy-seo": "0.7.0",
+        "fancy-seo-js": "0.1.0",
         "fancy-service-token": "0.1.0",
         "fancy-service-token-js": "0.2.0",
         "fancy-service-token-py": "0.2.0",
@@ -110,7 +111,7 @@
         "fancy-whiteboard": "0.6.0",
         "fancy-ws": "0.2.0",
         "fancy-x-files": "0.3.0",
-        "fancy-x-files-js": "0.2.0",
+        "fancy-x-files-js": "0.3.0",
         "fancy-x-files-py": "0.1.0",
         "fancy-x-files-ui": "0.3.0",
         "fine-print": "0.8.0",
@@ -124,9 +125,9 @@
         "laravel-fms": "0.12.0",
         "laravel-fun-lab": "0.9.0",
         "laravel-jobs": "0.6.0",
-        "last-word": "0.22.0",
-        "last-word-js": "0.18.0",
-        "last-word-py": "0.13.0",
+        "last-word": "0.23.0",
+        "last-word-js": "0.19.0",
+        "last-word-py": "0.14.0",
         "last-word-ui": "0.9.0",
         "mcp-relay-client": "0.4.0",
         "prism": "0.156.2",
@@ -144,11 +145,11 @@
         "prism-human-plus": "0.6.0",
         "prism-human-plus-py": "0.3.0",
         "prism-human-plus-ts": "0.5.0",
-        "prism-mcp": "0.3.0",
-        "prism-mcp-py": "0.3.0",
+        "prism-mcp": "0.3.1",
+        "prism-mcp-py": "0.3.1",
         "prism-mcp-server-py": "0.2.1",
         "prism-mcp-server-ts": "0.7.0",
-        "prism-mcp-ts": "0.4.0",
+        "prism-mcp-ts": "0.4.1",
         "prism-memory": "0.4.0",
         "prism-memory-py": "0.1.0",
         "prism-memory-ts": "0.2.0",
@@ -163,11 +164,51 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.33.0",
+        "react-fancy": "6.33.1",
         "teachers-aid": "0.3.0",
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-seo-js",
+            "registry": "npm",
+            "version": "0.1.0",
+            "published_at": "2026-12-23T19:51:56Z",
+            "first": true,
+            "summary": "FancySeo: site defaults, per-route payloads, resolvers for every request and a page's own values, resolved by…"
+        },
+        {
+            "slug": "last-word-py",
+            "registry": "pypi",
+            "version": "0.14.0",
+            "published_at": "2026-12-23T16:59:36Z",
+            "first": false,
+            "summary": "page.background and page.border: a page colour and a frame around every page"
+        },
+        {
+            "slug": "last-word-js",
+            "registry": "npm",
+            "version": "0.19.0",
+            "published_at": "2026-12-23T16:59:22Z",
+            "first": false,
+            "summary": "read(bytes, { maxRepeatedBytes })"
+        },
+        {
+            "slug": "prism-mcp-py",
+            "registry": "pypi",
+            "version": "0.3.1",
+            "published_at": "2026-12-23T16:37:45Z",
+            "first": false,
+            "summary": "Breaking: a pin that is None, empty or not text is refused"
+        },
+        {
+            "slug": "prism-mcp-ts",
+            "registry": "npm",
+            "version": "0.4.1",
+            "published_at": "2026-12-23T16:25:42Z",
+            "first": false,
+            "summary": "Breaking: a pin that is undefined, null, empty or not text is refused"
+        },
         {
             "slug": "fancy-x-files-py",
             "registry": "pypi",
@@ -199,6 +240,62 @@
             "published_at": "2026-12-23T16:13:19Z",
             "first": true,
             "summary": "createInertia(): on the Fetch API's Request and Response: pages as HTML or JSON, shared props, asset versions…"
+        },
+        {
+            "slug": "fancy-mlm-js",
+            "registry": "npm",
+            "version": "0.5.1",
+            "published_at": "2026-12-23T16:12:39Z",
+            "first": false,
+            "summary": "error.name is right in the published build"
+        },
+        {
+            "slug": "fancy-x-files-js",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-23T16:12:24Z",
+            "first": false,
+            "summary": "BREAKING: the longest robots rule is now measured in UTF-8 bytes"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.33.1",
+            "published_at": "2026-12-23T16:04:53Z",
+            "first": false,
+            "summary": "DatePicker shows the right day in view mode"
+        },
+        {
+            "slug": "fancy-screens",
+            "registry": "npm",
+            "version": "0.7.2",
+            "published_at": "2026-12-23T14:40:34Z",
+            "first": false,
+            "summary": "Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged"
+        },
+        {
+            "slug": "fancy-cowork",
+            "registry": "composer",
+            "version": "0.6.1",
+            "published_at": "2026-12-23T13:21:12Z",
+            "first": false,
+            "summary": "A refused request no longer counts as being seen"
+        },
+        {
+            "slug": "fancy-3d-babylon",
+            "registry": "npm",
+            "version": "0.5.1",
+            "published_at": "2026-12-23T13:18:41Z",
+            "first": false,
+            "summary": "createSign shows its panel to the default camera"
+        },
+        {
+            "slug": "last-word",
+            "registry": "composer",
+            "version": "0.23.0",
+            "published_at": "2026-12-23T11:56:46Z",
+            "first": false,
+            "summary": "A tracked change's old borders are checked like every other border"
         },
         {
             "slug": "fancy-3d-babylon",
@@ -247,6 +344,14 @@
             "published_at": "2026-12-23T08:19:39Z",
             "first": false,
             "summary": "The launch settings written for permissionPrompts now also state disableAllHooks: false"
+        },
+        {
+            "slug": "prism-mcp",
+            "registry": "composer",
+            "version": "0.3.1",
+            "published_at": "2026-12-23T07:30:59Z",
+            "first": false,
+            "summary": "A pin that is null, empty, not text or the digest of the empty text is refused, and so is a gate that is not a name"
         },
         {
             "slug": "fancy-inertia-server",
@@ -5049,28 +5154,12 @@
             "summary": "doMath preview: an optional spreadsheet-formula tool backed by fancy-formula"
         },
         {
-            "slug": "fancy-formula",
-            "registry": "composer",
-            "version": "0.1.0",
-            "published_at": "2026-10-29T07:42:47Z",
-            "first": false,
-            "summary": "Formula::parse($source, $maxBytes = 8192, $maxDepth = 64) with ->normalized(), ->ast(), ->references() and ->spans()"
-        },
-        {
             "slug": "fancy-conformance",
             "registry": "npm",
             "version": "0.39.0",
             "published_at": "2026-10-29T04:02:05Z",
             "first": false,
             "summary": "The first Google Sheets goldens: 687 rows in 13 formula/* suites"
-        },
-        {
-            "slug": "fancy-formula",
-            "registry": "composer",
-            "version": "0.0.1",
-            "published_at": "2026-10-29T03:35:53Z",
-            "first": true,
-            "summary": "The capture workbook is rebuilt with holy-sheet 2.11.3"
         },
         {
             "slug": "change-council",
@@ -5903,62 +5992,6 @@
             "published_at": "2026-10-24T20:06:53Z",
             "first": false,
             "summary": "Scoped screen-content bridge: import registerScreenDocBridge, SCREEN_TEXT_NODE_TYPE, DocAdapter…"
-        },
-        {
-            "slug": "prism-ts",
-            "registry": "npm",
-            "version": "0.5.0",
-            "published_at": "2026-10-24T17:36:53Z",
-            "first": false,
-            "summary": "prism 0.5.0: an Anthropic stream that ends early is reported, not passed off as finished"
-        },
-        {
-            "slug": "prism-py",
-            "registry": "pypi",
-            "version": "0.5.0",
-            "published_at": "2026-10-24T17:36:14Z",
-            "first": false,
-            "summary": "prism 0.5.0: an Anthropic stream that ends early is reported, not passed off as finished"
-        },
-        {
-            "slug": "laravel-courses",
-            "registry": "composer",
-            "version": "0.3.0",
-            "published_at": "2026-10-24T16:15:38Z",
-            "first": false,
-            "summary": "BREAKING — a learner can no longer self-enrol in a priced course"
-        },
-        {
-            "slug": "fancy-cms-ui",
-            "registry": "npm",
-            "version": "0.11.0",
-            "published_at": "2026-10-24T16:13:32Z",
-            "first": false,
-            "summary": "Full Fancy Lucide 0.511.0 catalogue (1,803 names/aliases, 1,594 glyphs) and bounded searchIcons(query,cursor) for agent…"
-        },
-        {
-            "slug": "fancy-cms",
-            "registry": "composer",
-            "version": "0.6.0",
-            "published_at": "2026-10-24T16:08:38Z",
-            "first": false,
-            "summary": "Full Fancy Lucide 0.511.0 catalogue (1,803 names/aliases, 1,594 glyphs), bounded Agent::icons/Icons::search pagination…"
-        },
-        {
-            "slug": "prism-ts",
-            "registry": "npm",
-            "version": "0.4.0",
-            "published_at": "2026-10-24T15:49:47Z",
-            "first": false,
-            "summary": "prism 0.4.0: replay provider state across turns"
-        },
-        {
-            "slug": "prism-py",
-            "registry": "pypi",
-            "version": "0.4.0",
-            "published_at": "2026-10-24T15:49:07Z",
-            "first": false,
-            "summary": "prism 0.4.0: replay provider state across turns"
         }
     ]
 }

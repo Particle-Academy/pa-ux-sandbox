@@ -49,8 +49,8 @@ it('accepts the framework someone would actually name', function () {
 });
 
 it('NAMES a capability that exists in another stack instead of returning nothing', function () {
-    // Workflow graphs ship in all three, so pick something Python does not have.
-    $body = backendSearch(['query' => 'referral', 'stack' => 'python']);
+    // Pick something Python does not have. When it gains compliance, pick another.
+    $body = backendSearch(['query' => 'compliance', 'stack' => 'python']);
 
     expect($body['packages'])->toBe([])
         ->and($body)->toHaveKey('not_in_your_stack');

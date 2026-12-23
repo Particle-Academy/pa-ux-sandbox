@@ -108,7 +108,7 @@ it('gives every listing a basket that agrees with its kind', function () {
             $git = $pkgs->firstWhere('slug', 'fancy-git');
             expect($git['basket'])->toBe('both');
             expect($git['ui_count'])->toBe(1);
-            expect($git['backend_count'])->toBe(8);
+            expect($git['backend_count'])->toBe(9);
         });
 });
 
@@ -136,7 +136,7 @@ it('serves a family page with the lane counts its map is drawn from', function (
             $family = $page->toArray()['props']['family'];
 
             expect($family)->toHaveKeys(['accent', 'languages', 'basket', 'ui_count', 'backend_count', 'previews']);
-            expect($family['ui_count'] + $family['backend_count'])->toBe(9);
+            expect($family['ui_count'] + $family['backend_count'])->toBe(10);
             expect($family['previews'])->toBeGreaterThan(0);
         });
 });

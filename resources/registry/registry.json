@@ -1,5 +1,5 @@
 {
-    "count": 423,
+    "count": 424,
     "items": [
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
@@ -6299,6 +6299,17 @@
             "title": "particle-academy/fancy-seo",
             "description": "Server-rendered SEO + crawlability for Laravel + Inertia \u2014 per-route meta / Open Graph / Twitter / JSON-LD on the first byte, dynamic sitemap.xml / robots.txt / llms.txt, and per-page Markdown. The PHP baseline that pairs with @particle-academy/fancy-inertia's <Seo>.",
             "package": "fancy-seo",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-seo-js",
+            "type": "registry:ui",
+            "title": "@particle-academy/fancy-seo",
+            "description": "Server-rendered SEO for a Node or edge app \u2014 title, meta, Open Graph, Twitter and JSON-LD tags in the first response, plus sitemap.xml and a Markdown mirror of each page, on strings and the Fetch API. TypeScript twin of the PHP fancy-seo; robots.txt and llms.txt come from @particle-academy/fancy-x-files. Zero runtime dependencies.",
+            "package": "fancy-seo-js",
             "dependencies": [],
             "registryDependencies": [],
             "files": []

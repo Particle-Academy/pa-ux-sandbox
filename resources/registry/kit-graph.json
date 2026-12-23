@@ -1191,6 +1191,17 @@
             "href": "/packages/fancy-seo"
         },
         {
+            "id": "fancy-seo-js",
+            "label": "@particle-academy/fancy-seo",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": null,
+            "version": null,
+            "releasedAt": null,
+            "features": [],
+            "href": "/packages/fancy-seo-js"
+        },
+        {
             "id": "fancy-service-token",
             "label": "particle-academy/fancy-service-token",
             "group": "platform",

@@ -5,6 +5,8 @@ Two packages provide it:
 - **`@particle-academy/fancy-inertia`** — the SSR server entry + a per-page `<Seo>` head helper (`/server` and `/seo` subpaths).
 - **`particle-academy/fancy-seo`** — the Laravel side: the server-rendered head baseline plus `sitemap.xml` / `robots.txt` / `llms.txt` and per-page Markdown.
 
+On a Node or edge server, **`@particle-academy/fancy-seo`** renders the same head, JSON-LD, sitemap and per-page Markdown. It leaves `robots.txt` and `llms.txt` to `@particle-academy/fancy-x-files`.
+
 ## Server-side rendering
 
 Inertia ships SSR; `fancy-inertia` makes wiring it a couple of lines, and keeps the **server and client render the exact same tree** so hydration is clean.

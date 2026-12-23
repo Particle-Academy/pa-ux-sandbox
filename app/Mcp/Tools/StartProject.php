@@ -156,10 +156,11 @@ class StartProject extends Tool
                 'xlsx writer/reader' => '@particle-academy/holy-sheet',
                 'pptx writer/reader' => '@particle-academy/dark-slide',
                 'docx writer/reader (+ markdown bridges)' => '@particle-academy/last-word',
-                'SEO' => 'use the client `<Seo>` head helper from @particle-academy/fancy-inertia/seo, or your framework\'s head/metadata API — no server package needed',
+                'server SEO (meta / OG / JSON-LD / sitemap)' => '@particle-academy/fancy-seo',
             ],
             'notes' => [
                 'The `-js` server packages are framework-agnostic HEADLESS libraries — instantiate them in your API routes / server actions; they take an injected client (e.g. a Stripe client) rather than owning the framework.',
+                'fancy-seo prints the head on the server. With Inertia, the client `<Seo>` helper from @particle-academy/fancy-inertia/seo takes the same tags over on navigation.',
                 'fancy-features gates features, access and metered quotas in ANY app and depends on nothing else of ours — install it on its own. fancy-catalog is one CONSUMER of it: catalog plugs into the FeatureSource contract features owns, via its ./features bridge. The dependency runs catalog -> features, never the reverse.',
             ],
             'scaffold' => [
@@ -228,22 +229,16 @@ class StartProject extends Tool
 
     /**
      * Each server-side capability + its current per-language mirror packages.
-     * PHP + Node ship today; null = no native mirror yet for that language.
+     * null = no native mirror yet for that language.
      *
-     * The real parity groups come from {@see PackageFamily} — the single source
-     * of truth shared with the /packages listing — so the two never drift. The
-     * php-only baselines below (Node mirror still on the roadmap) are appended
-     * here because the listing does not treat a single-language package as a
-     * parity group.
+     * All of them come from {@see PackageFamily} — the single source of truth
+     * shared with the /packages listing — so the two never drift.
      *
      * @return array<int, array<string, mixed>>
      */
     private function mirrorPairs(): array
     {
-        return [
-            ...PackageFamily::mcpPairs(),
-            ['capability' => 'Server SEO (meta / OG / JSON-LD / sitemap)', 'php' => 'particle-academy/fancy-seo', 'node' => null],
-        ];
+        return PackageFamily::mcpPairs();
     }
 
     /** @return array<string, JsonSchema> */

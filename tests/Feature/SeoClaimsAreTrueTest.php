@@ -73,7 +73,7 @@ it('names exactly the languages the kit ships for, in the home title and link pr
 });
 
 it('never claims every server capability ships for both PHP and Node', function () {
-    // Most PHP packages have no Node twin (fancy-seo, laravel-fun-lab, the
+    // Most PHP packages have no Node twin (fine-print, fancy-qr, the
     // prism family...). "Every" was the sentence in the preview.
     $meta = metaOf($this->get('/')->assertOk()->getContent());
 

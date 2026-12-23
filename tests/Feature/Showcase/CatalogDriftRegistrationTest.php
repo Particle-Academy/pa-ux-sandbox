@@ -47,6 +47,8 @@ function catalogDriftRepairs(): array
         'fancy-template' => [['npm' => '@particle-academy/fancy-template', 'composer' => 'particle-academy/fancy-template', 'pypi' => 'fancy-template'], 'polyglot', null],
         'change-council' => [['composer' => 'particle-academy/change-council', 'packagist' => 'particle-academy/change-council'], 'php', null],
         // Found 2026-12-21: live, and still in PLANNED or HIDDEN.
+        // The Node twin of fancy-seo, moved out of PLANNED on its 0.1.0 release.
+        'fancy-seo-js' => [['npm' => '@particle-academy/fancy-seo'], 'ts', 'fancy-seo'],
         'fancy-cowork' => [['composer' => 'particle-academy/fancy-cowork', 'packagist' => 'particle-academy/fancy-cowork'], 'php', 'fancy-cowork-js'],
         'fancy-cowork-js' => [['npm' => '@particle-academy/fancy-cowork'], 'ts', 'fancy-cowork'],
         'agent-flo' => [['composer' => 'particle-academy/agent-flo', 'packagist' => 'particle-academy/agent-flo'], 'php', null],

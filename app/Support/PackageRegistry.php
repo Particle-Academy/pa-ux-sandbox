@@ -211,12 +211,6 @@ class PackageRegistry
             'registries' => ['pypi' => 'fancy-cowork'],
             'why' => 'Python twin of fancy-cowork-php / fancy-cowork-js: intents, presence and ranked control, held to the shared cowork-v1 table. Built 2026-12-22, not published yet.',
         ],
-        'fancy-seo-js' => [
-            'name' => '@particle-academy/fancy-seo',
-            'repo' => 'Particle-Academy/fancy-seo-js',
-            'registries' => ['npm' => '@particle-academy/fancy-seo'],
-            'why' => 'Node twin of fancy-seo: head tags, JSON-LD, sitemap and markdown mirror for server-rendered pages. Built 2026-12-22, not published yet.',
-        ],
         'charlotte-js' => [
             'name' => '@particle-academy/charlotte',
             'repo' => 'Particle-Academy/charlotte-js',
@@ -403,6 +397,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'fancy-app-update' => ['group' => 'core', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#f59e0b'],
         'fancy-whats-new' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#f59e0b'],
         'fancy-seo' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0ea5e9'],
+        'fancy-seo-js' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#0ea5e9'],
         // An APP TEMPLATE, not a library: Fancy Core already wired into a fresh
         // Laravel app. "Start here" is literally what it is for, so it lists
         // under core. `headless` because it has no component previews to tile;
@@ -1238,6 +1233,14 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'packagist' => 'particle-academy/fancy-seo',
                 'language' => 'PHP',
                 'core' => true,
+            ],
+            [
+                'slug' => 'fancy-seo-js',
+                'name' => '@particle-academy/fancy-seo',
+                'tagline' => 'Server-rendered SEO for a Node or edge app — title, meta, Open Graph, Twitter and JSON-LD tags in the first response, plus sitemap.xml and a Markdown mirror of each page, on strings and the Fetch API. TypeScript twin of the PHP fancy-seo; robots.txt and llms.txt come from @particle-academy/fancy-x-files. Zero runtime dependencies.',
+                'npm' => '@particle-academy/fancy-seo',
+                'repo' => 'Particle-Academy/fancy-seo-js',
+                'language' => 'TypeScript',
             ],
             [
                 'slug' => 'fancy-x-files',

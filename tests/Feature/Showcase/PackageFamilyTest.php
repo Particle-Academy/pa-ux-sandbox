@@ -15,6 +15,9 @@ it('derives the MCP start_project mirror pairs from the family table', function 
     $holy = $pairs->firstWhere('php', 'particle-academy/holy-sheet');
     expect($holy['node'])->toBe('@particle-academy/holy-sheet');
 
+    // SEO had a hand-written PHP-only pair until its Node twin shipped.
+    expect($pairs->firstWhere('php', 'particle-academy/fancy-seo')['node'])->toBe('@particle-academy/fancy-seo');
+
     // A family can contribute more than one pair — fancy-git ships an engine
     // plus a mirrored adapter per host.
     expect($pairs->firstWhere('php', 'particle-academy/fancy-git')['node'])->toBe('@particle-academy/fancy-git');

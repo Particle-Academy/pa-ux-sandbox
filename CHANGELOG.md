@@ -13,6 +13,8 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
   adapter on PyPI.
 - The Human+ and AI features list `registerGraphBridge`, which agents use to read
   and move a fancy-graph view. It ships in agent-integrations 0.70.0.
+- `fancy-seo-js` (npm `@particle-academy/fancy-seo`) is listed beside the PHP
+  `fancy-seo`, as one family.
 
 ### Changed
 

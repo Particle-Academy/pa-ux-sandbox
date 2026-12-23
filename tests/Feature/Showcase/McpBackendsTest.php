@@ -90,6 +90,15 @@ it('carries Python through the shared mirror table', function () {
     expect($withPython)->toHaveCount(22);
 });
 
+it('offers Node the SEO package, and lists each capability once', function () {
+    $node = callPrivate('node')['server_packages'];
+    $seo = array_filter(callPrivate('mirrorPairs'), fn (array $p): bool => $p['php'] === 'particle-academy/fancy-seo');
+
+    expect($node)->toContain('@particle-academy/fancy-seo')
+        ->and($seo)->toHaveCount(1)
+        ->and(array_values($seo)[0]['node'])->toBe('@particle-academy/fancy-seo');
+});
+
 it('names the framework-coupled gap instead of implying full parity', function () {
     // Python has the framework-free cores and not the rest. Saying so is the
     // difference between a useful answer and one that sends someone looking for

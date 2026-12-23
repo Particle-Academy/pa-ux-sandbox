@@ -305,6 +305,21 @@ final class PackageFamily
             ],
         ],
         [
+            'slug' => 'fancy-seo',
+            'name' => 'Fancy SEO',
+            'tagline' => 'Server-rendered SEO for Laravel and Node: per-page meta, Open Graph, Twitter cards and JSON-LD on the first byte, a sitemap, and a Markdown version of each page.',
+            'group' => 'platform',
+            'kind' => 'headless',
+            'sections' => [[
+                'label' => 'Server-rendered head',
+                'capability' => 'Server SEO (meta / OG / JSON-LD / sitemap)',
+                'members' => [
+                    ['language' => 'PHP', 'slug' => 'fancy-seo'],
+                    ['language' => 'Node / TypeScript', 'slug' => 'fancy-seo-js'],
+                ],
+            ]],
+        ],
+        [
             'slug' => 'fancy-x-files',
             'name' => 'Fancy X-Files',
             'tagline' => 'Well-known + agent-facing files from one declarative registry — robots.txt, security.txt, humans, llms, sitemap, AGENTS — with a leak-safe protect() guard, plus an admin UI to edit them.',

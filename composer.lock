@@ -3743,16 +3743,16 @@
         },
         {
             "name": "particle-academy/fancy-chat-php",
-            "version": "v0.5.0",
+            "version": "v0.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-chat-php.git",
-                "reference": "31dc181abc10b99e85190e08c33a9ab9160996a9"
+                "reference": "e96d4dcaee6b9908c506d59933f7face43e198e6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-chat-php/zipball/31dc181abc10b99e85190e08c33a9ab9160996a9",
-                "reference": "31dc181abc10b99e85190e08c33a9ab9160996a9",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-chat-php/zipball/e96d4dcaee6b9908c506d59933f7face43e198e6",
+                "reference": "e96d4dcaee6b9908c506d59933f7face43e198e6",
                 "shasum": ""
             },
             "require": {
@@ -3809,7 +3809,7 @@
                     "homepage": "https://github.com/Particle-Academy"
                 }
             ],
-            "description": "Laravel agent chat on Prism Harness: runs each turn on a Harness session (RunStep contract g282.1, streamed approvals, attachments) and serves it as an append-only thread log with an atomic, gapless seq, SSE plus long-poll with resumable replay, the turn machine, staged writes and decision endpoints that accept human actors only. Optional knowledge explorer on prism-graph. Twin of @particle-academy/fancy-chat-js.",
+            "description": "Laravel agent chat on Prism Harness: runs each turn on a Harness session (RunStep g282.1 plus tool-call-only g282.4, streamed approvals, attachments) and serves it as an append-only thread log with an atomic, gapless seq, SSE plus long-poll with resumable replay, the turn machine, staged writes and decision endpoints that accept human actors only. Optional knowledge explorer on prism-graph. Twin of @particle-academy/fancy-chat-js.",
             "homepage": "https://github.com/Particle-Academy/fancy-chat-php",
             "keywords": [
                 "Agent",
@@ -3830,8 +3830,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-chat-php/issues",
                 "source": "https://github.com/Particle-Academy/fancy-chat-php"
             },
-            "time": "2026-11-25T03:58:38+00:00",
-            "published-time": "2026-11-25T04:20:33+00:00"
+            "time": "2026-12-23T09:25:46+00:00",
+            "published-time": "2026-12-23T22:42:50+00:00"
         },
         {
             "name": "particle-academy/fancy-cms",
@@ -4376,16 +4376,16 @@
         },
         {
             "name": "particle-academy/fancy-seo",
-            "version": "v0.7.0",
+            "version": "v0.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-seo.git",
-                "reference": "cd949345a04f0bc7eabf80884709978040880efb"
+                "reference": "6c0a824fa5112b1ad9751a8d0ea657c606d689dc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-seo/zipball/cd949345a04f0bc7eabf80884709978040880efb",
-                "reference": "cd949345a04f0bc7eabf80884709978040880efb",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-seo/zipball/6c0a824fa5112b1ad9751a8d0ea657c606d689dc",
+                "reference": "6c0a824fa5112b1ad9751a8d0ea657c606d689dc",
                 "shasum": ""
             },
             "require": {
@@ -4446,8 +4446,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-seo/issues",
                 "source": "https://github.com/Particle-Academy/fancy-seo"
             },
-            "time": "2026-11-20T08:32:20+00:00",
-            "published-time": "2026-11-20T08:42:57+00:00"
+            "time": "2026-12-22T07:12:55+00:00",
+            "published-time": "2026-12-23T22:41:52+00:00"
         },
         {
             "name": "particle-academy/fancy-template",
@@ -4510,16 +4510,16 @@
         },
         {
             "name": "particle-academy/fancy-x-files",
-            "version": "v0.3.0",
+            "version": "v0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-x-files.git",
-                "reference": "67fff5aa29d2577b07daa3c53e0332e488cee016"
+                "reference": "b9ed1ed22b2c3f1a4bd2b996b77d0a11c707cb28"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-x-files/zipball/67fff5aa29d2577b07daa3c53e0332e488cee016",
-                "reference": "67fff5aa29d2577b07daa3c53e0332e488cee016",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-x-files/zipball/b9ed1ed22b2c3f1a4bd2b996b77d0a11c707cb28",
+                "reference": "b9ed1ed22b2c3f1a4bd2b996b77d0a11c707cb28",
                 "shasum": ""
             },
             "require": {
@@ -4576,8 +4576,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-x-files/issues",
                 "source": "https://github.com/Particle-Academy/fancy-x-files"
             },
-            "time": "2026-11-19T18:30:12+00:00",
-            "published-time": "2026-11-19T19:49:15+00:00"
+            "time": "2026-12-21T21:33:38+00:00",
+            "published-time": "2026-12-23T22:41:32+00:00"
         },
         {
             "name": "particle-academy/fine-print",
@@ -11341,16 +11341,16 @@
         },
         {
             "name": "particle-academy/fancy-git",
-            "version": "v0.5.0",
+            "version": "v0.5.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-git-php.git",
-                "reference": "03af6c730ea308c2a71918192771cc1937d304f8"
+                "reference": "9ddb6c6e8739a602ea139b88c5a1fa9ce3b2e97b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-git-php/zipball/03af6c730ea308c2a71918192771cc1937d304f8",
-                "reference": "03af6c730ea308c2a71918192771cc1937d304f8",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-git-php/zipball/9ddb6c6e8739a602ea139b88c5a1fa9ce3b2e97b",
+                "reference": "9ddb6c6e8739a602ea139b88c5a1fa9ce3b2e97b",
                 "shasum": ""
             },
             "require": {
@@ -11375,8 +11375,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-git-php/issues",
                 "source": "https://github.com/Particle-Academy/fancy-git-php"
             },
-            "time": "2026-12-22T07:07:39+00:00",
-            "published-time": "2026-12-22T08:03:23+00:00"
+            "time": "2026-12-23T16:08:16+00:00",
+            "published-time": "2026-12-23T20:37:53+00:00"
         },
         {
             "name": "pestphp/pest",

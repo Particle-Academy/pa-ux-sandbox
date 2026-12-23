@@ -153,6 +153,7 @@ final class PackageFamily
                     'capability' => 'Multi-level referral / network-marketing engine (unilevel / binary / matrix)',
                     'members' => [
                         ['language' => 'PHP', 'slug' => 'fancy-mlm'],
+                        ['language' => 'Python', 'slug' => 'fancy-mlm-py'],
                         ['language' => 'Node / TypeScript', 'slug' => 'fancy-mlm-js'],
                     ],
                 ],
@@ -315,6 +316,7 @@ final class PackageFamily
                     'capability' => 'Well-known files (robots / security / llms / sitemap / AGENTS)',
                     'members' => [
                         ['language' => 'PHP', 'slug' => 'fancy-x-files'],
+                        ['language' => 'Python', 'slug' => 'fancy-x-files-py'],
                         ['language' => 'Node / TypeScript', 'slug' => 'fancy-x-files-js'],
                     ],
                 ],
@@ -324,6 +326,21 @@ final class PackageFamily
                     'members' => [['language' => 'React', 'slug' => 'fancy-x-files-ui']],
                 ],
             ],
+        ],
+        [
+            'slug' => 'fancy-inertia-server',
+            'name' => 'Fancy Inertia Server',
+            'tagline' => 'The server half of Inertia for Python and Node: a route returns a component name and its props, and the fancy-inertia client renders them. ASGI middleware for Starlette and FastAPI; the Fetch API, Express and Fastify on Node.',
+            'group' => 'platform',
+            'kind' => 'headless',
+            'sections' => [[
+                'label' => 'Server adapter',
+                'capability' => 'Inertia server adapter (Starlette / FastAPI, or Fetch / Express / Fastify)',
+                'members' => [
+                    ['language' => 'Python', 'slug' => 'fancy-inertia-server'],
+                    ['language' => 'Node / TypeScript', 'slug' => 'fancy-inertia-server-js'],
+                ],
+            ]],
         ],
         [
             'slug' => 'fancy-3d',

@@ -34,7 +34,7 @@ class StartProject extends Tool
                 'agents' => '@particle-academy/agent-integrations — MCP bridges so an embedded agent co-drives the SAME UI. Backend-agnostic.',
             ],
             'mirror_strategy' => [
-                'idea' => 'Every server-side capability is a language-agnostic CONTRACT shipped as per-language "mirror" packages, so you get the same feature behind the same UI no matter your backend. PHP and Node ship the full set; PYTHON ships the framework-free cores (workflow, catalog, features, xlsx/pptx/docx) and is filling in the rest. Parity is asserted against shared conformance fixtures, not claimed.',
+                'idea' => 'Every server-side capability is a language-agnostic CONTRACT shipped as per-language "mirror" packages, so you get the same feature behind the same UI no matter your backend. PHP and Node ship the full set; PYTHON ships the framework-free cores (workflow, catalog, features, xlsx/pptx/docx, well-known files, referrals) and is filling in the rest. Parity is asserted against shared conformance fixtures, not claimed.',
                 'pairs' => $this->mirrorPairs(),
             ],
             // When focused, return just that backend; otherwise the full tree.
@@ -145,13 +145,14 @@ class StartProject extends Tool
                 '@particle-academy/react-fancy — UI primitives',
                 'your own data layer — fetch / server actions / tRPC / TanStack Query.',
                 '@particle-academy/fancy-query — server-state on TanStack Query, and it needs NO Inertia: its root (FancyDataRoot, useFancyQuery, useFancyMutation, useFancyStream, live contracts) is backend-independent. Only its `/inertia` entry (page-prop hydration) needs @inertiajs/react, an optional peer.',
-                '@particle-academy/fancy-inertia — only if you use Inertia. It needs an Inertia SERVER adapter, not Laravel (zero PHP/Laravel runtime deps), so it works with Adonis, Rails and others.',
+                '@particle-academy/fancy-inertia — only if you use Inertia. It needs an Inertia SERVER adapter, not Laravel (zero PHP/Laravel runtime deps), so it works with Adonis, Rails and others. For the Fetch API, Express or Fastify, ours is @particle-academy/fancy-inertia-server.',
             ],
             'server_packages' => [
                 'catalog (Stripe products/prices/checkout)' => '@particle-academy/fancy-catalog',
                 'feature + access gating (flags, permissions, metered quotas)' => '@particle-academy/fancy-features',
                 'interaction analytics (EUO)' => '@particle-academy/fancy-heuristics-js',
                 'well-known files (robots / security / llms / AGENTS)' => '@particle-academy/fancy-x-files',
+                'Inertia server adapter (Fetch API, Express, Fastify)' => '@particle-academy/fancy-inertia-server',
                 'xlsx writer/reader' => '@particle-academy/holy-sheet',
                 'pptx writer/reader' => '@particle-academy/dark-slide',
                 'docx writer/reader (+ markdown bridges)' => '@particle-academy/last-word',
@@ -183,12 +184,15 @@ class StartProject extends Tool
                 '@particle-academy/react-fancy — UI primitives. Plain React 19 + Tailwind v4; serve it from a Vite SPA or any bundle your app can host.',
                 'your own data layer — fetch / HTMX / an Inertia adapter.',
                 '@particle-academy/fancy-query — server-state on TanStack Query, and it needs NO Inertia: its root (FancyDataRoot, useFancyQuery, useFancyMutation, useFancyStream) works against any HTTP API your Python app serves. Only its `/inertia` entry needs @inertiajs/react, an optional peer.',
-                '@particle-academy/fancy-inertia — only if you use Inertia, with a Python Inertia server adapter. Fancy does not publish one on PyPI today.',
+                '@particle-academy/fancy-inertia — only if you use Inertia, with an Inertia server adapter. For Starlette and FastAPI (ASGI) ours is fancy-inertia-server; it does not cover Django or WSGI.',
             ],
             'server_packages' => [
                 'workflow graphs (engine + durable runs)' => 'fancy-flow',
                 'catalog (Stripe products/prices/checkout)' => 'fancy-catalog',
                 'feature + access gating (flags, permissions, metered quotas)' => 'fancy-features',
+                'Inertia server adapter (Starlette / FastAPI, ASGI)' => 'fancy-inertia-server',
+                'well-known files (robots / security / llms / AGENTS)' => 'fancy-x-files',
+                'multi-level referrals (compensation plans, attribution)' => 'fancy-mlm',
                 'xlsx writer/reader' => 'fancy-holy-sheet',
                 'pptx writer/reader' => 'fancy-dark-slide',
                 'docx writer/reader (+ markdown bridges)' => 'fancy-last-word',
@@ -196,7 +200,7 @@ class StartProject extends Tool
             'notes' => [
                 'These are FRAMEWORK-FREE libraries, not Django/FastAPI plugins — instantiate them in your handlers; they take injected clients (a Stripe client, an LLM client) rather than owning the framework.',
                 'Behaviour is asserted against the SAME cross-language fixture tables as the PHP and Node twins (particle-academy/fancy-conformance), so parity is a test result rather than a claim. Money is integer minor units in every runtime.',
-                'NOT YET on PyPI: the framework-coupled capabilities — interaction analytics, well-known files, SEO, MLM, passkeys, git, CMS. For those, run the `-js` package from a small sidecar or call it over HTTP, exactly as the "other" path describes.',
+                'NOT YET on PyPI: interaction analytics, SEO, passkeys, git, CMS. For those, run the `-js` package from a small sidecar or call it over HTTP, exactly as the "other" path describes.',
             ],
             'scaffold' => [
                 'pip install fancy-flow                 # or: uv add fancy-flow',

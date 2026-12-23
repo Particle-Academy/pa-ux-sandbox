@@ -1,5 +1,5 @@
 {
-    "count": 420,
+    "count": 423,
     "items": [
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
@@ -5911,8 +5911,8 @@
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
             "name": "fancy-formula",
             "type": "registry:ui",
-            "title": "particle-academy/fancy-formula",
-            "description": "A deterministic spreadsheet-formula engine with Google Sheets semantics, so an agent never does arithmetic in the model. Formulas are code and inputs are always typed values; every result carries a trace of what it read and which lookup row matched. Static checks before evaluation, no eval, no I/O, and hard limits that abort with a stable code.",
+            "title": "@particle-academy/fancy-formula",
+            "description": "A deterministic spreadsheet-formula engine with Google Sheets semantics, so an agent never does arithmetic in the model. Formulas are code and inputs are always typed values; every result carries a trace of what it read and which lookup row matched. Static checks before evaluation, no eval, no I/O, and hard limits that abort with a stable code. One specification for PHP and TypeScript, zero runtime dependencies in both.",
             "package": "fancy-formula",
             "dependencies": [],
             "registryDependencies": [],
@@ -6151,6 +6151,17 @@
         },
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-inertia-server-js",
+            "type": "registry:ui",
+            "title": "@particle-academy/fancy-inertia-server",
+            "description": "The server half of Inertia 3 for Node: a route returns a component name and its props, and the client renders them. Partial reloads, optional, deferred, merged, once and infinite-scroll props, asset versions and redirects, on the Fetch API's Request and Response, with shims for Express and Fastify. No server-side rendering. Zero runtime dependencies. Node twin of the Python fancy-inertia-server.",
+            "package": "fancy-inertia-server-js",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
             "name": "fancy-live",
             "type": "registry:ui",
             "title": "particle-academy/fancy-live",
@@ -6178,6 +6189,17 @@
             "title": "@particle-academy/fancy-mlm",
             "description": "Node/TS mirror of particle-academy/fancy-mlm \u2014 the same CompensationPlan JSON + unilevel / binary / matrix trees yield identical rewards, isomorphic (browser or Node). Headless; no UI.",
             "package": "fancy-mlm-js",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-mlm-py",
+            "type": "registry:ui",
+            "title": "fancy-mlm",
+            "description": "Python twin of fancy-mlm \u2014 compensation plans that pay up unilevel, binary and matrix trees, plus referral codes, scan logging and permanent, audited sponsor attribution. One plan JSON pays the same rewards as the PHP and Node packages. Standard library only. Headless; no UI.",
+            "package": "fancy-mlm-py",
             "dependencies": [],
             "registryDependencies": [],
             "files": []
@@ -6496,6 +6518,17 @@
             "title": "@particle-academy/fancy-x-files",
             "description": "Node/TS port of fancy-x-files \u2014 the same robots / security.txt / humans / llms / sitemap model, builders, and validators, isomorphic (browser or Node). Headless; no UI.",
             "package": "fancy-x-files-js",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-x-files-py",
+            "type": "registry:ui",
+            "title": "fancy-x-files",
+            "description": "Python twin of fancy-x-files \u2014 robots.txt, security.txt, llms.txt, humans.txt, sitemap.xml and an ai.txt agent manifest, built in code and validated, with protect() covering every crawler group. Also reads another site's robots.txt, so your crawler can honour it. Standard library only. Headless; no UI.",
+            "package": "fancy-x-files-py",
             "dependencies": [],
             "registryDependencies": [],
             "files": []

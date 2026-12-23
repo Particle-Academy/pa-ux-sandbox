@@ -418,7 +418,7 @@ export default function DocumentsFeature({ feature, versions }: FeaturePageProps
                 <HowItFits
                     members={feature.members}
                     bridges={feature.bridges}
-                    intro="Pick the package for the runtime you are in; the schema is the same in each. Holy Sheet, Dark Slide and Last Word each have a PHP, Node and Python mirror, FinePrint has PHP and Python, and fancy-template ships all three from one package."
+                    intro="Pick the package for the runtime you are in; the schema is the same in each. Holy Sheet, Dark Slide and Last Word each have a PHP, Node and Python mirror, FinePrint has PHP and Python, fancy-template ships all three from one package, and fancy-formula ships PHP and Node."
                 />
                 <InstallSteps
                     members={nodeWriters}

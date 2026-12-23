@@ -108,7 +108,7 @@ export default function EcommerceFeature({ feature, versions }: FeaturePageProps
                     {
                         icon: "network",
                         title: "Referrals in three tree shapes",
-                        body: "fancy-mlm runs unilevel, binary and matrix trees with per-level decay, tier multipliers and compression. PHP and Node load the same plan JSON and compute identical rewards; fancy-mlm-ui draws the tree, the statement and rank progress.",
+                        body: "fancy-mlm runs unilevel, binary and matrix trees with per-level decay, tier multipliers and compression. PHP, Node and Python load the same plan JSON and compute identical rewards; fancy-mlm-ui draws the tree, the statement and rank progress.",
                     },
                 ]}
             />

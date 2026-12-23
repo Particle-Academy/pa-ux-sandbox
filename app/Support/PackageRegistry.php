@@ -169,18 +169,6 @@ class PackageRegistry
             'registries' => ['pypi' => 'fancy-passkeys'],
             'why' => 'Python twin of fancy-passkeys-php / fancy-passkeys-js: passkey (WebAuthn) registration and sign-in with no cryptography of our own. Wraps Yubico python-fido2, owner-approved 2026-12-17 as a package-only grant (q_6bbcfaa6). NOT YET STARTED.',
         ],
-        'fancy-mlm-py' => [
-            'name' => 'fancy-mlm',
-            'repo' => 'Particle-Academy/fancy-mlm-py',
-            'registries' => ['pypi' => 'fancy-mlm'],
-            'why' => 'Python twin of fancy-mlm-php / fancy-mlm-js: referral engine, compensation plans, unilevel/binary/matrix trees, held to the shared referral-attribution and sponsor-correction tables. Built 2026-12-22, not published yet.',
-        ],
-        'fancy-x-files-py' => [
-            'name' => 'fancy-x-files',
-            'repo' => 'Particle-Academy/fancy-x-files-py',
-            'registries' => ['pypi' => 'fancy-x-files'],
-            'why' => 'Python twin of fancy-x-files / fancy-x-files-js: robots.txt, llms.txt, agents, humans and security.txt, and the sitemap. Built 2026-12-22, not published yet.',
-        ],
         'fancy-git-py' => [
             'name' => 'fancy-git',
             'repo' => 'Particle-Academy/fancy-git-py',
@@ -223,23 +211,11 @@ class PackageRegistry
             'registries' => ['pypi' => 'fancy-cowork'],
             'why' => 'Python twin of fancy-cowork-php / fancy-cowork-js: intents, presence and ranked control, held to the shared cowork-v1 table. Built 2026-12-22, not published yet.',
         ],
-        'fancy-inertia-server-js' => [
-            'name' => '@particle-academy/fancy-inertia-server',
-            'repo' => 'Particle-Academy/fancy-inertia-server-js',
-            'registries' => ['npm' => '@particle-academy/fancy-inertia-server'],
-            'why' => 'Node server adapter for Inertia, the twin of the Python fancy-inertia-server, so a Node backend can serve the Fancy React UI. Core on the Fetch Request/Response, Express and Fastify shims typed structurally (no framework dependency), Inertia v3 props (owner, q_6bbcfaa6). Built 2026-12-22, not published yet.',
-        ],
         'fancy-seo-js' => [
             'name' => '@particle-academy/fancy-seo',
             'repo' => 'Particle-Academy/fancy-seo-js',
             'registries' => ['npm' => '@particle-academy/fancy-seo'],
             'why' => 'Node twin of fancy-seo: head tags, JSON-LD, sitemap and markdown mirror for server-rendered pages. Built 2026-12-22, not published yet.',
-        ],
-        'fancy-formula-ts' => [
-            'name' => '@particle-academy/fancy-formula',
-            'repo' => 'Particle-Academy/fancy-formula',
-            'registries' => ['npm' => '@particle-academy/fancy-formula'],
-            'why' => 'TypeScript leg of fancy-formula, in the same repo (as fancy-expr does), held to the 687-case formula conformance suite. On ship this entry goes and META fancy-formula becomes polyglot. NOT YET STARTED.',
         ],
         'charlotte-js' => [
             'name' => '@particle-academy/charlotte',
@@ -529,6 +505,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'fancy-service-token-js' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#475569'],
         'fancy-http-guard' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#b91c1c'],
         'fancy-http-errors' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#b91c1c'],
+        'fancy-x-files-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#64748b'],
         'fancy-x-files' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#64748b'],
         'fancy-cms' => ['group' => 'surfaces', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0ea5e9'],
         'charlotte' => ['group' => 'surfaces', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0ea5e9'],
@@ -540,6 +517,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'laravel-fun-lab' => ['group' => 'commerce', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#f43f5e'],
         'fancy-fun-lab-js' => ['group' => 'commerce', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#f43f5e'],
         'fancy-mlm' => ['group' => 'commerce', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#14b8a6'],
+        'fancy-mlm-py' => ['group' => 'commerce', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#14b8a6'],
         'fancy-mlm-js' => ['group' => 'commerce', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#14b8a6'],
         'fancy-git' => ['group' => 'tooling', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#f97316'],
         'fancy-git-js' => ['group' => 'tooling', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#f97316'],
@@ -608,10 +586,10 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'fancy-expr' => ['group' => 'tooling', 'ecosystem' => 'polyglot', 'kind' => 'headless', 'accent' => '#0ea5e9'],
         'fancy-template' => ['group' => 'documents', 'ecosystem' => 'polyglot', 'kind' => 'headless', 'accent' => '#2563eb'],
         'change-council' => ['group' => 'tooling', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#14b8a6'],
-        // Planned 2026-10-28, released 0.1.0 (PHP leg only). `php`, not
-        // `polyglot`: the repo is laid out for three languages, but only one
-        // is installable, and the ecosystem badge is a claim about installs.
-        'fancy-formula' => ['group' => 'documents', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#16a34a'],
+        // Planned 2026-10-28, PHP leg released at 0.1.0. `polyglot` since the
+        // TypeScript leg reached npm at 0.2.0 (2026-12-23): the ecosystem badge
+        // is a claim about installs, and there are now two.
+        'fancy-formula' => ['group' => 'documents', 'ecosystem' => 'polyglot', 'kind' => 'headless', 'accent' => '#16a34a'],
         // Polyglot single-file client.
         'mcp-relay-client' => ['group' => 'tooling', 'ecosystem' => 'polyglot', 'kind' => 'headless', 'accent' => '#22c55e'],
         // Cross-language conformance fixtures -- parity as a test result.
@@ -640,6 +618,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         // Python backends -- each the third runtime of an existing pair.
         'fancy-flow-py' => ['group' => 'surfaces', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#0ea5e9'],
         'fancy-inertia-server' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#0ea5e9'],
+        'fancy-inertia-server-js' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#0ea5e9'],
         'fancy-service-token-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#475569'],
         'fancy-http-guard-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#b91c1c'],
         'fancy-features-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#f59e0b'],
@@ -1003,6 +982,14 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'language' => 'TypeScript',
             ],
             [
+                'slug' => 'fancy-mlm-py',
+                'name' => 'fancy-mlm',
+                'tagline' => 'Python twin of fancy-mlm — compensation plans that pay up unilevel, binary and matrix trees, plus referral codes, scan logging and permanent, audited sponsor attribution. One plan JSON pays the same rewards as the PHP and Node packages. Standard library only. Headless; no UI.',
+                'pypi' => 'fancy-mlm',
+                'repo' => 'Particle-Academy/fancy-mlm-py',
+                'language' => 'Python',
+            ],
+            [
                 'slug' => 'fancy-passkeys',
                 'name' => 'particle-academy/fancy-passkeys',
                 'tagline' => 'Passkey (WebAuthn) login for PHP — registration + authentication ceremonies, discoverable (usernameless) credentials, single-use server-side challenges, clone detection via the signature counter, and a Laravel bridge that augments Fortify rather than replacing it. A thin wrapper over web-auth/webauthn-lib: no cryptography of our own. Headless; pairs with @particle-academy/fancy-passkeys-ui.',
@@ -1268,6 +1255,14 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'npm' => '@particle-academy/fancy-x-files',
                 'repo' => 'Particle-Academy/fancy-x-files-js',
                 'language' => 'TypeScript',
+            ],
+            [
+                'slug' => 'fancy-x-files-py',
+                'name' => 'fancy-x-files',
+                'tagline' => 'Python twin of fancy-x-files — robots.txt, security.txt, llms.txt, humans.txt, sitemap.xml and an ai.txt agent manifest, built in code and validated, with protect() covering every crawler group. Also reads another site\'s robots.txt, so your crawler can honour it. Standard library only. Headless; no UI.',
+                'pypi' => 'fancy-x-files',
+                'repo' => 'Particle-Academy/fancy-x-files-py',
+                'language' => 'Python',
             ],
             [
                 'slug' => 'fancy-auto-common',
@@ -1683,6 +1678,14 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'language' => 'Python',
             ],
             [
+                'slug' => 'fancy-inertia-server-js',
+                'name' => '@particle-academy/fancy-inertia-server',
+                'tagline' => 'The server half of Inertia 3 for Node: a route returns a component name and its props, and the client renders them. Partial reloads, optional, deferred, merged, once and infinite-scroll props, asset versions and redirects, on the Fetch API\'s Request and Response, with shims for Express and Fastify. No server-side rendering. Zero runtime dependencies. Node twin of the Python fancy-inertia-server.',
+                'npm' => '@particle-academy/fancy-inertia-server',
+                'repo' => 'Particle-Academy/fancy-inertia-server-js',
+                'language' => 'TypeScript',
+            ],
+            [
                 'slug' => 'fancy-flow-py',
                 'name' => 'fancy-flow',
                 'tagline' => 'Python runtime twin of the fancy-flow engine -- the same graph, the same node kinds, durable and queued runs. Pairs with fancy-flow (TS) and fancy-flow-php.',
@@ -1964,17 +1967,18 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'packagist' => 'particle-academy/change-council',
                 'language' => 'PHP',
             ],
-            // Moved from PLANNED on its 0.1.0 release. Only the PHP leg is
-            // published: no `npm` / `pypi` until those names exist, because
-            // every install surface turns them into a command.
+            // Moved from PLANNED on its 0.1.0 release (PHP); the TypeScript leg
+            // joined at 0.2.0 from the same repo. No `pypi`: there is no Python
+            // leg, and every install surface turns the field into a command.
             [
                 'slug' => 'fancy-formula',
-                'name' => 'particle-academy/fancy-formula',
-                'tagline' => 'A deterministic spreadsheet-formula engine with Google Sheets semantics, so an agent never does arithmetic in the model. Formulas are code and inputs are always typed values; every result carries a trace of what it read and which lookup row matched. Static checks before evaluation, no eval, no I/O, and hard limits that abort with a stable code.',
+                'name' => '@particle-academy/fancy-formula',
+                'tagline' => 'A deterministic spreadsheet-formula engine with Google Sheets semantics, so an agent never does arithmetic in the model. Formulas are code and inputs are always typed values; every result carries a trace of what it read and which lookup row matched. Static checks before evaluation, no eval, no I/O, and hard limits that abort with a stable code. One specification for PHP and TypeScript, zero runtime dependencies in both.',
+                'npm' => '@particle-academy/fancy-formula',
                 'composer' => 'particle-academy/fancy-formula',
                 'repo' => 'Particle-Academy/fancy-formula',
                 'packagist' => 'particle-academy/fancy-formula',
-                'language' => 'PHP',
+                'language' => 'Polyglot',
             ],
             // On Packagist since v1.0.0 and registered nowhere until
             // `kit:catalog-drift` named it (2026-10-27). It is an app template,

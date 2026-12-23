@@ -145,7 +145,7 @@ export default function SecurityFeature({ feature, versions }: FeaturePageProps)
             <HowItFits
                 members={feature.members}
                 bridges={feature.bridges}
-                intro="Passkeys and security.txt each ship as a PHP and Node pair with one React UI; the captcha is a Laravel package and a React component."
+                intro="Passkeys ship for PHP and Node, and security.txt for PHP, Node and Python, each with one React UI; the captcha is a Laravel package and a React component."
             />
             <InstallSteps members={feature.members} versions={versions} />
             <PackagesGrid members={feature.members} versions={versions} />

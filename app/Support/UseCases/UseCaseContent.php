@@ -1770,7 +1770,7 @@ PHP,
             'steps' => [
                 [
                     'title' => 'Install the engine and the surface',
-                    'body' => 'The engine ships as a matched PHP and Node pair, so the same compensation rules run whichever backend you have.',
+                    'body' => 'The engine ships for PHP, Node and Python, so the same compensation rules run whichever backend you have.',
                     'code' => 'composer require particle-academy/fancy-mlm',
                 ],
                 [

@@ -81,10 +81,13 @@ it('carries Python through the shared mirror table', function () {
     // Nineteen since 2026-12-21: prism-acp-py (`prism-ai-acp` 0.1.0), and
     // fancy-http-guard-py, whose Laravel twin was listed that day.
     //
+    // Twenty-two since 2026-12-23: fancy-x-files-py and fancy-mlm-py joined their
+    // families, and fancy-inertia-server got one when its Node twin shipped.
+    //
     // A bare number rots, and that is the point here -- adding a mirror has to
     // be a deliberate edit in two places rather than a count that silently
     // drifts. Derive it from mcpPairs() and this asserts nothing.
-    expect($withPython)->toHaveCount(19);
+    expect($withPython)->toHaveCount(22);
 });
 
 it('names the framework-coupled gap instead of implying full parity', function () {
@@ -94,6 +97,26 @@ it('names the framework-coupled gap instead of implying full parity', function (
     $notes = implode(' ', callPrivate('python')['notes']);
 
     expect($notes)->toContain('NOT YET on PyPI');
+});
+
+it('names the Inertia server adapters we publish, for Python and for Node', function () {
+    // The Python guide said "Fancy does not publish one on PyPI today" after
+    // fancy-inertia-server had reached PyPI.
+    $python = json_encode(callPrivate('python'), JSON_UNESCAPED_SLASHES);
+    $node = json_encode(callPrivate('node'), JSON_UNESCAPED_SLASHES);
+
+    expect($python)->not->toContain('does not publish one')
+        ->and(callPrivate('python')['server_packages'])->toContain('fancy-inertia-server', 'fancy-x-files', 'fancy-mlm')
+        ->and($node)->toContain('@particle-academy/fancy-inertia-server');
+});
+
+it('never says a package is missing from PyPI while it recommends it', function () {
+    $notes = implode(' ', callPrivate('python')['notes']);
+    preg_match('/NOT YET on PyPI:[^.]*\./', $notes, $m);
+
+    expect($m[0] ?? '')->not->toBe('')
+        ->not->toContain('well-known files')
+        ->not->toContain('MLM');
 });
 
 it('stops telling Python users their only option is a JS sidecar', function () {

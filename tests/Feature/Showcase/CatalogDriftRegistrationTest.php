@@ -38,6 +38,12 @@ function catalogDriftRepairs(): array
         'prism-perplexity-py' => [['pypi' => 'prism-ai-perplexity'], 'py', 'prism-perplexity-ts'],
         'prism-workspace-py' => [['pypi' => 'prism-ai-workspace'], 'py', 'prism-workspace-ts'],
         'fancy-expr' => [['npm' => '@particle-academy/fancy-expr', 'composer' => 'particle-academy/fancy-expr'], 'polyglot', null],
+        // The TypeScript leg reached npm at 0.2.0, from the same repo as the PHP one.
+        'fancy-formula' => [['npm' => '@particle-academy/fancy-formula', 'composer' => 'particle-academy/fancy-formula'], 'polyglot', null],
+        // Language ports published 2026-12-23, moved out of PLANNED the same day.
+        'fancy-inertia-server-js' => [['npm' => '@particle-academy/fancy-inertia-server'], 'ts', 'fancy-inertia-server'],
+        'fancy-x-files-py' => [['pypi' => 'fancy-x-files'], 'py', 'fancy-x-files'],
+        'fancy-mlm-py' => [['pypi' => 'fancy-mlm'], 'py', 'fancy-mlm'],
         'fancy-template' => [['npm' => '@particle-academy/fancy-template', 'composer' => 'particle-academy/fancy-template', 'pypi' => 'fancy-template'], 'polyglot', null],
         'change-council' => [['composer' => 'particle-academy/change-council', 'packagist' => 'particle-academy/change-council'], 'php', null],
         // Found 2026-12-21: live, and still in PLANNED or HIDDEN.

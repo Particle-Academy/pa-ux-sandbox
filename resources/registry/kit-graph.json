@@ -673,12 +673,12 @@
         },
         {
             "id": "fancy-formula",
-            "label": "particle-academy/fancy-formula",
+            "label": "@particle-academy/fancy-formula",
             "group": "documents",
-            "ecosystem": "php",
-            "registry": "composer",
-            "version": "0.1.0",
-            "releasedAt": "2026-10-29T07:42:47Z",
+            "ecosystem": "polyglot",
+            "registry": "npm",
+            "version": "0.2.0",
+            "releasedAt": "2026-12-23T16:15:21Z",
             "features": [
                 "documents"
             ],
@@ -960,6 +960,17 @@
             "href": "/packages/fancy-inertia-server"
         },
         {
+            "id": "fancy-inertia-server-js",
+            "label": "@particle-academy/fancy-inertia-server",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.1.0",
+            "releasedAt": "2026-12-23T16:13:19Z",
+            "features": [],
+            "href": "/packages/fancy-inertia-server-js"
+        },
+        {
             "id": "fancy-live",
             "label": "particle-academy/fancy-live",
             "group": "platform",
@@ -1006,6 +1017,19 @@
                 "ecommerce"
             ],
             "href": "/packages/fancy-mlm-js"
+        },
+        {
+            "id": "fancy-mlm-py",
+            "label": "fancy-mlm",
+            "group": "commerce",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "releasedAt": "2026-12-23T16:16:24Z",
+            "features": [
+                "ecommerce"
+            ],
+            "href": "/packages/fancy-mlm-py"
         },
         {
             "id": "fancy-mlm-ui",
@@ -1416,6 +1440,19 @@
                 "security"
             ],
             "href": "/packages/fancy-x-files-js"
+        },
+        {
+            "id": "fancy-x-files-py",
+            "label": "fancy-x-files",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "releasedAt": "2026-12-23T16:16:26Z",
+            "features": [
+                "security"
+            ],
+            "href": "/packages/fancy-x-files-py"
         },
         {
             "id": "fancy-x-files-ui",

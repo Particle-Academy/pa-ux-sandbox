@@ -49,7 +49,7 @@
         "fancy-flow-mcp-js": "0.2.0",
         "fancy-flow-php": "0.67.0",
         "fancy-flow-py": "0.30.3",
-        "fancy-formula": "0.1.0",
+        "fancy-formula": "0.2.0",
         "fancy-fun-lab-js": "0.1.1",
         "fancy-fun-lab-py": "0.1.1",
         "fancy-fun-lab-ui": "0.2.0",
@@ -72,10 +72,12 @@
         "fancy-i18n": "0.1.0",
         "fancy-inertia": "0.16.0",
         "fancy-inertia-server": "0.3.0",
+        "fancy-inertia-server-js": "0.1.0",
         "fancy-live": "0.2.0",
         "fancy-map": "0.2.1",
         "fancy-mlm": "0.6.0",
         "fancy-mlm-js": "0.5.0",
+        "fancy-mlm-py": "0.1.0",
         "fancy-mlm-ui": "0.5.0",
         "fancy-motion": "0.3.0",
         "fancy-passkeys": "0.5.0",
@@ -109,6 +111,7 @@
         "fancy-ws": "0.2.0",
         "fancy-x-files": "0.3.0",
         "fancy-x-files-js": "0.2.0",
+        "fancy-x-files-py": "0.1.0",
         "fancy-x-files-ui": "0.3.0",
         "fine-print": "0.8.0",
         "fine-print-py": "0.1.0",
@@ -165,6 +168,38 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-x-files-py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "published_at": "2026-12-23T16:16:26Z",
+            "first": true,
+            "summary": "Builders: for robots.txt, security.txt, llms.txt, humans.txt, sitemap.xml and ai.txt: RobotsTxt, SecurityTxt, LlmsTxt…"
+        },
+        {
+            "slug": "fancy-mlm-py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "published_at": "2026-12-23T16:16:24Z",
+            "first": true,
+            "summary": "CompensationPlan and ReferralEngine"
+        },
+        {
+            "slug": "fancy-formula",
+            "registry": "npm",
+            "version": "0.2.0",
+            "published_at": "2026-12-23T16:15:21Z",
+            "first": true,
+            "summary": "@particle-academy/fancy-formula, for Node 22 or newer, with zero runtime dependencies: Engine (check(), evaluate()…"
+        },
+        {
+            "slug": "fancy-inertia-server-js",
+            "registry": "npm",
+            "version": "0.1.0",
+            "published_at": "2026-12-23T16:13:19Z",
+            "first": true,
+            "summary": "createInertia(): on the Fetch API's Request and Response: pages as HTML or JSON, shared props, asset versions…"
+        },
         {
             "slug": "fancy-3d-babylon",
             "registry": "npm",

@@ -22,28 +22,29 @@ it('lists published fancy-formula and no longer plans it', function () {
     expect($package)->not->toBeNull()
         ->and($package['composer'])->toBe('particle-academy/fancy-formula')
         ->and($package['packagist'])->toBe('particle-academy/fancy-formula')
-        ->and($package['ecosystem'])->toBe('php')
+        ->and($package['npm'])->toBe('@particle-academy/fancy-formula')
+        ->and($package['ecosystem'])->toBe('polyglot')
         ->and($package['kind'])->toBe('headless')
         ->and($package['group'])->toBe('documents')
         ->and(mb_strlen(trim((string) $package['tagline'])))->toBeGreaterThan(40)
         ->and(PackageRegistry::isHidden('fancy-formula'))->toBeFalse();
 });
 
-it('does not offer the npm or PyPI legs, which are not published yet', function () {
-    // Only the PHP leg shipped (0.1.0). An install surface turns `npm` into
-    // `npm install`, which would 404 for every reader who tried it.
-    expect(PackageRegistry::findAny('fancy-formula'))
-        ->not->toHaveKey('npm')
-        ->not->toHaveKey('pypi');
+it('retires the planned TypeScript leg, and does not offer a PyPI one', function () {
+    // The npm leg shipped at 0.2.0 from the same repo. There is no Python leg,
+    // and an install surface would turn `pypi` into a command that 404s.
+    expect(PackageRegistry::PLANNED)->not->toHaveKey('fancy-formula-ts')
+        ->and(PackageRegistry::findAny('fancy-formula'))->not->toHaveKey('pypi');
 });
 
-it('gives fancy-formula curated page context that says only PHP is installable', function () {
+it('gives fancy-formula curated page context with both install commands', function () {
     $context = PackageContext::find('fancy-formula');
 
     expect($context)->not->toBeNull()
         ->and($context['how'])->toContain('composer require particle-academy/fancy-formula')
-        // The npm and PyPI names do not exist yet; the page must not offer them.
-        ->and($context['how'])->not->toContain('npm install')
+        ->and($context['how'])->toContain('npm install @particle-academy/fancy-formula')
+        ->and($context['how'])->not->toContain('PHP only')
+        ->and($context['how'])->not->toContain('pip install')
         ->and($context['why'].$context['what'])->toContain('trace');
 });
 

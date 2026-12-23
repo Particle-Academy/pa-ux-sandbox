@@ -46,7 +46,7 @@ it('serves the Security page with passkeys, captcha and security.txt, from the r
         ->and($slugs)->toBe([
             'fancy-passkeys', 'fancy-passkeys-js', 'fancy-passkeys-ui',
             'fancy-captcha', 'fancy-captcha-ui',
-            'fancy-x-files', 'fancy-x-files-js', 'fancy-x-files-ui',
+            'fancy-x-files', 'fancy-x-files-py', 'fancy-x-files-js', 'fancy-x-files-ui',
             // whenPublished: the service-token trio shipped 0.1.0 on 2026-11-18.
             'fancy-service-token', 'fancy-service-token-js', 'fancy-service-token-py',
             // ...and all three CC-fancy-0031 legs, on Packagist, PyPI and npm.

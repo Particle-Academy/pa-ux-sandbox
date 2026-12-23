@@ -7,6 +7,10 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 ### Added
 
 - `fancy-inertia-server` (Python) is listed, now that it is on PyPI.
+- `fancy-inertia-server-js` (npm), `fancy-x-files-py` and `fancy-mlm-py` (PyPI) are
+  listed, and `fancy-formula` lists its TypeScript package beside the PHP one. The
+  MCP's `start_project` names them, and no longer says there is no Inertia server
+  adapter on PyPI.
 - The Human+ and AI features list `registerGraphBridge`, which agents use to read
   and move a fancy-graph view. It ships in agent-integrations 0.70.0.
 

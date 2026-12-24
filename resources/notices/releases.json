@@ -2,7 +2,7 @@
     "window_days": 60,
     "latest": {
         "agent-flo": "0.1.0",
-        "agent-integrations": "0.70.1",
+        "agent-integrations": "0.71.0",
         "change-council": "0.9.3",
         "charlotte": "0.4.0",
         "classroom": "0.10.0",
@@ -21,7 +21,7 @@
         "fancy-captcha-ui": "0.2.1",
         "fancy-catalog-js": "0.6.1",
         "fancy-catalog-py": "0.2.0",
-        "fancy-cf-relay": "0.2.0",
+        "fancy-cf-relay": "0.3.0",
         "fancy-chat-js": "0.3.1",
         "fancy-chat-php": "0.6.0",
         "fancy-chat-ui": "0.6.0",
@@ -172,6 +172,22 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "agent-integrations",
+            "registry": "npm",
+            "version": "0.71.0",
+            "published_at": "2026-12-24T11:42:53Z",
+            "first": false,
+            "summary": "onError on SseRelayTransport / attachSseRelay"
+        },
+        {
+            "slug": "fancy-cf-relay",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-24T11:36:28Z",
+            "first": false,
+            "summary": "sendRetry (attempts 5, baseDelayMs 500, maxDelayMs 10000), sendTimeoutMs (30000) and maxQueuedFrames (1000) on…"
+        },
         {
             "slug": "react-fancy",
             "registry": "npm",

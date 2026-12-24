@@ -85,8 +85,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.70.1",
-            "releasedAt": "2026-12-22T21:57:58Z",
+            "version": "0.71.0",
+            "releasedAt": null,
             "features": [
                 "human-plus",
                 "ai"
@@ -331,7 +331,7 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.2.0",
+            "version": "0.3.0",
             "releasedAt": null,
             "features": [
                 "human-plus"

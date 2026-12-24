@@ -246,8 +246,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.5.1",
-            "releasedAt": "2026-11-14T01:27:36Z",
+            "version": "0.5.2",
+            "releasedAt": "2026-12-24T08:23:53Z",
             "features": [],
             "href": "/packages/fancy-artboard"
         },
@@ -391,7 +391,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.10.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T04:40:53Z",
             "features": [
                 "human-plus",
                 "cms"
@@ -405,7 +405,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.15.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T06:07:10Z",
             "features": [
                 "human-plus",
                 "cms"
@@ -1368,8 +1368,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.8.1",
-            "releasedAt": "2026-10-30T14:43:12Z",
+            "version": "0.9.0",
+            "releasedAt": "2026-12-24T08:22:59Z",
             "features": [],
             "href": "/packages/fancy-term"
         },
@@ -1756,8 +1756,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.50.1",
-            "releasedAt": "2026-12-23T08:19:39Z",
+            "version": "0.51.0",
+            "releasedAt": "2026-12-24T09:16:07Z",
             "features": [],
             "href": "/packages/prism-acp-ts"
         },
@@ -2097,8 +2097,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "6.33.1",
-            "releasedAt": "2026-12-23T16:04:53Z",
+            "version": "6.33.2",
+            "releasedAt": "2026-12-24T09:49:56Z",
             "features": [
                 "media",
                 "accessibility"
@@ -2112,7 +2112,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.3.0",
-            "releasedAt": "2026-10-25T03:48:39Z",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/teachers-aid"
         },

@@ -14,7 +14,7 @@
         "fancy-3d-babylon": "0.5.1",
         "fancy-3d-three": "0.6.0",
         "fancy-app-update": "0.8.0",
-        "fancy-artboard": "0.5.1",
+        "fancy-artboard": "0.5.2",
         "fancy-auto-common": "0.2.1",
         "fancy-brand-icons": "0.4.0",
         "fancy-captcha": "0.1.0",
@@ -104,7 +104,7 @@
         "fancy-slides": "0.26.0",
         "fancy-template": "0.5.0",
         "fancy-template-ui": "0.2.0",
-        "fancy-term": "0.8.1",
+        "fancy-term": "0.9.0",
         "fancy-term-host": "0.13.0",
         "fancy-trading-js": "0.2.1",
         "fancy-trading-ui": "0.2.0",
@@ -136,7 +136,7 @@
         "prism": "0.156.2",
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
-        "prism-acp-ts": "0.50.1",
+        "prism-acp-ts": "0.51.0",
         "prism-browser": "0.4.3",
         "prism-browser-py": "0.2.0",
         "prism-browser-ts": "0.3.0",
@@ -167,11 +167,43 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.33.1",
+        "react-fancy": "6.33.2",
         "teachers-aid": "0.3.0",
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.33.2",
+            "published_at": "2026-12-24T09:49:56Z",
+            "first": false,
+            "summary": "Content is now sanitised when it is rendered on a server"
+        },
+        {
+            "slug": "prism-acp-ts",
+            "registry": "npm",
+            "version": "0.51.0",
+            "published_at": "2026-12-24T09:16:07Z",
+            "first": false,
+            "summary": "Permission prompts for Claude travel on the CLI's own control stream"
+        },
+        {
+            "slug": "fancy-artboard",
+            "registry": "npm",
+            "version": "0.5.2",
+            "published_at": "2026-12-24T08:23:53Z",
+            "first": false,
+            "summary": "The built-in HTML sanitizer no longer misses four kinds of active content"
+        },
+        {
+            "slug": "fancy-term",
+            "registry": "npm",
+            "version": "0.9.0",
+            "published_at": "2026-12-24T08:22:59Z",
+            "first": false,
+            "summary": "The default terminal theme follows the kit tokens"
+        },
         {
             "slug": "fancy-cms-ui",
             "registry": "npm",

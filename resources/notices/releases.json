@@ -31,7 +31,7 @@
         "fancy-code": "0.17.2",
         "fancy-compliance": "0.1.2",
         "fancy-compliance-ui": "0.4.0",
-        "fancy-conformance": "0.65.0",
+        "fancy-conformance": "0.67.0",
         "fancy-connector-core": "0.17.0",
         "fancy-cowork": "0.6.1",
         "fancy-cowork-js": "0.4.0",
@@ -87,11 +87,11 @@
         "fancy-passkeys-py": "0.1.0",
         "fancy-passkeys-ui": "0.3.0",
         "fancy-pixel": "0.6.0",
-        "fancy-pty": "0.5.0",
+        "fancy-pty": "0.5.1",
         "fancy-pwa": "0.2.0",
         "fancy-qr": "0.1.0",
         "fancy-query": "0.10.0",
-        "fancy-schema-php": "0.2.0",
+        "fancy-schema-php": "0.3.0",
         "fancy-screens": "0.7.2",
         "fancy-seo": "0.8.0",
         "fancy-seo-js": "0.1.0",
@@ -99,13 +99,13 @@
         "fancy-service-token-js": "0.2.0",
         "fancy-service-token-py": "0.2.0",
         "fancy-sheets": "0.14.0",
-        "fancy-sign": "0.7.1",
+        "fancy-sign": "0.7.3",
         "fancy-sign-ui": "0.9.0",
         "fancy-slides": "0.26.0",
         "fancy-template": "0.5.0",
         "fancy-template-ui": "0.2.0",
         "fancy-term": "0.9.0",
-        "fancy-term-host": "0.13.0",
+        "fancy-term-host": "0.13.1",
         "fancy-trading-js": "0.2.1",
         "fancy-trading-ui": "0.2.0",
         "fancy-tui": "0.11.0",
@@ -167,11 +167,75 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.33.2",
+        "react-fancy": "6.33.3",
         "teachers-aid": "0.3.0",
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.33.3",
+            "published_at": "2026-12-24T18:41:08Z",
+            "first": false,
+            "summary": "Tooltip no longer stays up after a quick press"
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.67.0",
+            "published_at": "2026-12-24T17:40:25Z",
+            "first": false,
+            "summary": "Five authored heuristics suites (65 cases): v1/v2 ingestion and replay identities, credentialed collector CORS, sparse…"
+        },
+        {
+            "slug": "fancy-sign",
+            "registry": "composer",
+            "version": "0.7.3",
+            "published_at": "2026-12-24T16:49:36Z",
+            "first": false,
+            "summary": "On a database that enforces column lengths (confirmed on PostgreSQL), an actor longer than 191 characters could change…"
+        },
+        {
+            "slug": "fancy-schema-php",
+            "registry": "composer",
+            "version": "0.3.0",
+            "published_at": "2026-12-24T14:32:26Z",
+            "first": false,
+            "summary": "BREAKING: minimum, maximum, const and enum accepted numbers past 2^53 that break them"
+        },
+        {
+            "slug": "fancy-sign",
+            "registry": "composer",
+            "version": "0.7.2",
+            "published_at": "2026-12-24T14:08:37Z",
+            "first": false,
+            "summary": "A test that event chains stored by the released 0.7.1 keep verifying, to the same head hash and row count…"
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.66.0",
+            "published_at": "2026-12-24T14:03:15Z",
+            "first": false,
+            "summary": "New suite sign/stored-chain, 3 rows, each since: 0.66.0: event chains that the released fancy-sign v0.7.1 stored on…"
+        },
+        {
+            "slug": "fancy-pty",
+            "registry": "npm",
+            "version": "0.5.1",
+            "published_at": "2026-12-24T13:54:05Z",
+            "first": false,
+            "summary": "The batch-file check runs in linear time"
+        },
+        {
+            "slug": "fancy-term-host",
+            "registry": "npm",
+            "version": "0.13.1",
+            "published_at": "2026-12-24T13:50:50Z",
+            "first": false,
+            "summary": "Shell startup files are written to a folder only this user can use"
+        },
         {
             "slug": "fancy-http-guard-py",
             "registry": "pypi",

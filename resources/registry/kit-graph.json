@@ -457,7 +457,7 @@
             "group": "tooling",
             "ecosystem": "polyglot",
             "registry": "npm",
-            "version": "0.65.0",
+            "version": "0.67.0",
             "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-conformance"
@@ -918,7 +918,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T13:34:24Z",
             "features": [
                 "security"
             ],
@@ -931,7 +931,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.3.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T13:21:05Z",
             "features": [
                 "security"
             ],
@@ -944,7 +944,7 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.3.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T13:34:43Z",
             "features": [
                 "security"
             ],
@@ -1151,8 +1151,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.5.0",
-            "releasedAt": "2026-11-03T20:04:01Z",
+            "version": "0.5.1",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-pty"
         },
@@ -1197,7 +1197,7 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.2.0",
+            "version": "0.3.0",
             "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-schema-php"
@@ -1294,8 +1294,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.7.1",
-            "releasedAt": "2026-11-19T23:21:25Z",
+            "version": "0.7.3",
+            "releasedAt": null,
             "features": [
                 "documents"
             ],
@@ -1379,8 +1379,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.13.0",
-            "releasedAt": "2026-11-03T21:26:41Z",
+            "version": "0.13.1",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-term-host"
         },
@@ -2097,8 +2097,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "6.33.2",
-            "releasedAt": "2026-12-24T09:49:56Z",
+            "version": "6.33.3",
+            "releasedAt": null,
             "features": [
                 "media",
                 "accessibility"

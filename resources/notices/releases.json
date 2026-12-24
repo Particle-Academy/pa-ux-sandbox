@@ -15,7 +15,7 @@
         "fancy-3d-three": "0.6.0",
         "fancy-app-update": "0.8.0",
         "fancy-artboard": "0.5.1",
-        "fancy-auto-common": "0.2.0",
+        "fancy-auto-common": "0.2.1",
         "fancy-brand-icons": "0.4.0",
         "fancy-captcha": "0.1.0",
         "fancy-captcha-ui": "0.2.1",
@@ -76,7 +76,7 @@
         "fancy-inertia-server": "0.3.0",
         "fancy-inertia-server-js": "0.1.0",
         "fancy-live": "0.2.0",
-        "fancy-map": "0.2.1",
+        "fancy-map": "0.3.0",
         "fancy-mlm": "0.6.0",
         "fancy-mlm-js": "0.5.1",
         "fancy-mlm-py": "0.1.0",
@@ -172,6 +172,22 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-map",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-24T01:15:55Z",
+            "first": false,
+            "summary": "Map pins follow the kit's theme on both engines"
+        },
+        {
+            "slug": "fancy-auto-common",
+            "registry": "npm",
+            "version": "0.2.1",
+            "published_at": "2026-12-24T01:12:23Z",
+            "first": false,
+            "summary": "CI: the lab-certificate gate verifies against the lab's rotated key list"
+        },
         {
             "slug": "fancy-cowork-py",
             "registry": "pypi",

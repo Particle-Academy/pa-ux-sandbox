@@ -23,7 +23,7 @@
         "fancy-catalog-py": "0.2.0",
         "fancy-cf-relay": "0.2.0",
         "fancy-chat-js": "0.3.1",
-        "fancy-chat-php": "0.5.0",
+        "fancy-chat-php": "0.6.0",
         "fancy-chat-ui": "0.6.0",
         "fancy-cli": "0.9.1",
         "fancy-cms": "0.10.0",
@@ -35,6 +35,7 @@
         "fancy-connector-core": "0.17.0",
         "fancy-cowork": "0.6.1",
         "fancy-cowork-js": "0.4.0",
+        "fancy-cowork-py": "0.1.0",
         "fancy-devtools": "0.1.1",
         "fancy-diff": "0.7.0",
         "fancy-doc-commons": "0.4.0",
@@ -53,15 +54,16 @@
         "fancy-fun-lab-js": "0.1.1",
         "fancy-fun-lab-py": "0.1.1",
         "fancy-fun-lab-ui": "0.2.0",
-        "fancy-git": "0.5.0",
-        "fancy-git-bitbucket-js": "0.3.1",
-        "fancy-git-bitbucket-php": "0.3.1",
-        "fancy-git-github-js": "0.4.1",
-        "fancy-git-github-php": "0.4.1",
-        "fancy-git-gitlab-js": "0.3.3",
-        "fancy-git-gitlab-php": "0.3.2",
-        "fancy-git-js": "0.4.0",
-        "fancy-git-ui": "0.5.0",
+        "fancy-git": "0.5.1",
+        "fancy-git-bitbucket-js": "0.3.2",
+        "fancy-git-bitbucket-php": "0.3.2",
+        "fancy-git-github-js": "0.4.2",
+        "fancy-git-github-php": "0.4.2",
+        "fancy-git-gitlab-js": "0.3.4",
+        "fancy-git-gitlab-php": "0.3.3",
+        "fancy-git-js": "0.4.1",
+        "fancy-git-py": "0.1.0",
+        "fancy-git-ui": "0.6.0",
         "fancy-graph": "0.7.0",
         "fancy-grid": "0.4.1",
         "fancy-heuristics": "0.8.0",
@@ -82,6 +84,7 @@
         "fancy-motion": "0.3.0",
         "fancy-passkeys": "0.5.0",
         "fancy-passkeys-js": "0.4.0",
+        "fancy-passkeys-py": "0.1.0",
         "fancy-passkeys-ui": "0.3.0",
         "fancy-pixel": "0.6.0",
         "fancy-pty": "0.5.0",
@@ -90,7 +93,7 @@
         "fancy-query": "0.10.0",
         "fancy-schema-php": "0.1.0",
         "fancy-screens": "0.7.2",
-        "fancy-seo": "0.7.0",
+        "fancy-seo": "0.8.0",
         "fancy-seo-js": "0.1.0",
         "fancy-service-token": "0.1.0",
         "fancy-service-token-js": "0.2.0",
@@ -110,7 +113,7 @@
         "fancy-whats-new": "0.1.1",
         "fancy-whiteboard": "0.6.0",
         "fancy-ws": "0.2.0",
-        "fancy-x-files": "0.3.0",
+        "fancy-x-files": "0.4.0",
         "fancy-x-files-js": "0.3.0",
         "fancy-x-files-py": "0.1.0",
         "fancy-x-files-ui": "0.3.0",
@@ -169,6 +172,70 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-cowork-py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "published_at": "2026-12-24T00:11:55Z",
+            "first": true,
+            "summary": "Cowork: the handlers for a co-working session: create, start, request, activate, join, consent, leave, end, follow…"
+        },
+        {
+            "slug": "fancy-passkeys-py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "published_at": "2026-12-24T00:11:11Z",
+            "first": true,
+            "summary": "PasskeyServer: registration, sign-in with or without a username, and listing, renaming and deleting passkeys"
+        },
+        {
+            "slug": "fancy-git-ui",
+            "registry": "npm",
+            "version": "0.6.0",
+            "published_at": "2026-12-23T21:44:59Z",
+            "first": false,
+            "summary": "Chrome colours read the kit-wide --fancy-* tokens"
+        },
+        {
+            "slug": "fancy-git-bitbucket-js",
+            "registry": "npm",
+            "version": "0.3.2",
+            "published_at": "2026-12-23T20:45:09Z",
+            "first": false,
+            "summary": "The LICENSE file carries the full MIT text"
+        },
+        {
+            "slug": "fancy-git-gitlab-js",
+            "registry": "npm",
+            "version": "0.3.4",
+            "published_at": "2026-12-23T20:43:28Z",
+            "first": false,
+            "summary": "The LICENSE file carries the full MIT text"
+        },
+        {
+            "slug": "fancy-git-github-js",
+            "registry": "npm",
+            "version": "0.4.2",
+            "published_at": "2026-12-23T20:42:11Z",
+            "first": false,
+            "summary": "The LICENSE file carries the full MIT text"
+        },
+        {
+            "slug": "fancy-git-py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "published_at": "2026-12-23T20:40:43Z",
+            "first": true,
+            "summary": "GitRepository: info, status, log, diff and branches, and the mutations stage, unstage, commit, checkout, fetch, pull…"
+        },
+        {
+            "slug": "fancy-git-js",
+            "registry": "npm",
+            "version": "0.4.1",
+            "published_at": "2026-12-23T20:39:10Z",
+            "first": false,
+            "summary": "The LICENSE file carries the full MIT text"
+        },
         {
             "slug": "fancy-seo-js",
             "registry": "npm",
@@ -258,6 +325,38 @@
             "summary": "BREAKING: the longest robots rule is now measured in UTF-8 bytes"
         },
         {
+            "slug": "fancy-git-github-php",
+            "registry": "composer",
+            "version": "0.4.2",
+            "published_at": "2026-12-23T16:08:25Z",
+            "first": false,
+            "summary": "The LICENSE file carries the full MIT text"
+        },
+        {
+            "slug": "fancy-git",
+            "registry": "composer",
+            "version": "0.5.1",
+            "published_at": "2026-12-23T16:08:16Z",
+            "first": false,
+            "summary": "The LICENSE file carries the full MIT text"
+        },
+        {
+            "slug": "fancy-git-bitbucket-php",
+            "registry": "composer",
+            "version": "0.3.2",
+            "published_at": "2026-12-23T16:07:50Z",
+            "first": false,
+            "summary": "The LICENSE file carries the full MIT text"
+        },
+        {
+            "slug": "fancy-git-gitlab-php",
+            "registry": "composer",
+            "version": "0.3.3",
+            "published_at": "2026-12-23T16:07:36Z",
+            "first": false,
+            "summary": "The LICENSE file carries the full MIT text"
+        },
+        {
             "slug": "react-fancy",
             "registry": "npm",
             "version": "6.33.1",
@@ -336,6 +435,14 @@
             "published_at": "2026-12-23T10:43:00Z",
             "first": false,
             "summary": "CertificateView takes locale (default en) and timeZone (default UTC) for the issue date"
+        },
+        {
+            "slug": "fancy-chat-php",
+            "registry": "composer",
+            "version": "0.6.0",
+            "published_at": "2026-12-23T09:25:46Z",
+            "first": false,
+            "summary": "Support the announced Prism Harness 0.27 g282.4 contract for tool_call steps only"
         },
         {
             "slug": "prism-acp-ts",
@@ -586,6 +693,14 @@
             "summary": "The token no longer appears in error messages"
         },
         {
+            "slug": "fancy-seo",
+            "registry": "composer",
+            "version": "0.8.0",
+            "published_at": "2026-12-22T07:12:55Z",
+            "first": false,
+            "summary": "/sitemap.xml and SitemapBuilder::toXml() escape lastmod, changefreq and priority"
+        },
+        {
             "slug": "fancy-git",
             "registry": "composer",
             "version": "0.5.0",
@@ -616,6 +731,14 @@
             "published_at": "2026-12-22T07:07:39Z",
             "first": false,
             "summary": "The token no longer appears in exception messages"
+        },
+        {
+            "slug": "fancy-x-files",
+            "registry": "composer",
+            "version": "0.4.0",
+            "published_at": "2026-12-21T21:33:38Z",
+            "first": false,
+            "summary": "A crafted robots.txt could make RobotsPolicy answer \"allowed\" for a path it disallows"
         },
         {
             "slug": "fancy-chat-ui",
@@ -5984,14 +6107,6 @@
             "published_at": "2026-10-25T03:48:39Z",
             "first": false,
             "summary": "Read tools"
-        },
-        {
-            "slug": "agent-integrations",
-            "registry": "npm",
-            "version": "0.48.0",
-            "published_at": "2026-10-24T20:06:53Z",
-            "first": false,
-            "summary": "Scoped screen-content bridge: import registerScreenDocBridge, SCREEN_TEXT_NODE_TYPE, DocAdapter…"
         }
     ]
 }

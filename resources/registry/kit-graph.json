@@ -355,8 +355,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.5.0",
-            "releasedAt": "2026-11-25T03:58:38Z",
+            "version": "0.6.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-chat-php"
         },
@@ -496,6 +496,17 @@
             "releasedAt": "2026-12-22T11:05:21Z",
             "features": [],
             "href": "/packages/fancy-cowork-js"
+        },
+        {
+            "id": "fancy-cowork-py",
+            "label": "fancy-cowork",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "releasedAt": null,
+            "features": [],
+            "href": "/packages/fancy-cowork-py"
         },
         {
             "id": "fancy-devtools",
@@ -725,8 +736,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.5.0",
-            "releasedAt": "2026-12-22T07:07:39Z",
+            "version": "0.5.1",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -738,8 +749,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.1",
-            "releasedAt": "2026-12-22T07:15:50Z",
+            "version": "0.3.2",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -751,8 +762,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.3.1",
-            "releasedAt": "2026-12-22T07:07:39Z",
+            "version": "0.3.2",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -764,8 +775,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.1",
-            "releasedAt": "2026-12-22T07:15:16Z",
+            "version": "0.4.2",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -777,8 +788,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.4.1",
-            "releasedAt": "2026-12-22T07:07:39Z",
+            "version": "0.4.2",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -790,8 +801,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.3",
-            "releasedAt": "2026-12-22T07:13:10Z",
+            "version": "0.3.4",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -803,8 +814,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.3.2",
-            "releasedAt": "2026-12-22T07:07:39Z",
+            "version": "0.3.3",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -816,8 +827,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.0",
-            "releasedAt": "2026-12-22T08:32:11Z",
+            "version": "0.4.1",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -828,8 +839,8 @@
             "label": "fancy-git-core",
             "group": "tooling",
             "ecosystem": "py",
-            "registry": null,
-            "version": null,
+            "registry": "pypi",
+            "version": "0.1.0",
             "releasedAt": null,
             "features": [
                 "git"
@@ -842,7 +853,7 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.5.0",
+            "version": "0.6.0",
             "releasedAt": null,
             "features": [
                 "git"
@@ -1095,6 +1106,19 @@
             "href": "/packages/fancy-passkeys-js"
         },
         {
+            "id": "fancy-passkeys-py",
+            "label": "fancy-passkeys",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "releasedAt": null,
+            "features": [
+                "security"
+            ],
+            "href": "/packages/fancy-passkeys-py"
+        },
+        {
             "id": "fancy-passkeys-ui",
             "label": "fancy-passkeys-ui",
             "group": "platform",
@@ -1198,8 +1222,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.7.0",
-            "releasedAt": "2026-11-20T08:32:20Z",
+            "version": "0.8.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-seo"
         },
@@ -1445,8 +1469,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.3.0",
-            "releasedAt": "2026-11-19T18:30:12Z",
+            "version": "0.4.0",
+            "releasedAt": null,
             "features": [
                 "security"
             ],

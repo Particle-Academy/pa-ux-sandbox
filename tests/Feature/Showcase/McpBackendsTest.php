@@ -84,12 +84,13 @@ it('carries Python through the shared mirror table', function () {
     // Twenty-two since 2026-12-23: fancy-x-files-py and fancy-mlm-py joined their
     // families, and fancy-inertia-server got one when its Node twin shipped.
     //
-    // Twenty-three with fancy-git-py (`fancy-git-core` on PyPI).
+    // Twenty-three with fancy-git-py (`fancy-git-core` on PyPI). Twenty-five with
+    // fancy-passkeys-py and fancy-cowork-py, released the same evening.
     //
     // A bare number rots, and that is the point here -- adding a mirror has to
     // be a deliberate edit in two places rather than a count that silently
     // drifts. Derive it from mcpPairs() and this asserts nothing.
-    expect($withPython)->toHaveCount(23);
+    expect($withPython)->toHaveCount(25);
 });
 
 it('offers Node the SEO package, and lists each capability once', function () {

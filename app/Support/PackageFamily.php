@@ -168,7 +168,7 @@ final class PackageFamily
         [
             'slug' => 'fancy-passkeys',
             'name' => 'Fancy Passkeys',
-            'tagline' => 'Passkey (WebAuthn) sign-in as a drop-in capability — a mirrored PHP + Node backend speaking one wire contract, and React surfaces for signing in and managing credentials. No cryptography of our own: web-auth/webauthn-lib and @simplewebauthn/server do it, as peers.',
+            'tagline' => 'Passkey (WebAuthn) sign-in as a drop-in capability — a mirrored PHP, Python and Node backend speaking one wire contract, and React surfaces for signing in and managing credentials. No cryptography of our own: web-auth/webauthn-lib, python-fido2 and @simplewebauthn/server do it.',
             'group' => 'platform',
             'kind' => 'headless',
             'sections' => [
@@ -177,6 +177,7 @@ final class PackageFamily
                     'capability' => 'Passkey (WebAuthn) registration + login',
                     'members' => [
                         ['language' => 'PHP', 'slug' => 'fancy-passkeys'],
+                        ['language' => 'Python', 'slug' => 'fancy-passkeys-py'],
                         ['language' => 'Node / TypeScript', 'slug' => 'fancy-passkeys-js'],
                     ],
                 ],
@@ -190,7 +191,7 @@ final class PackageFamily
         [
             'slug' => 'fancy-cowork',
             'name' => 'Fancy Cowork',
-            'tagline' => 'Co-working sessions as a drop-in capability: people and agents share live UI through intents, never the DOM, under the host\'s own identity, membership and policy. A mirrored PHP + Node backend on one wire contract; the room hook, presence and cursors live in agent-integrations. No chat.',
+            'tagline' => 'Co-working sessions as a drop-in capability: people and agents share live UI through intents, never the DOM, under the host\'s own identity, membership and policy. A mirrored PHP, Python and Node backend on one wire contract; the room hook, presence and cursors live in agent-integrations. No chat.',
             'group' => 'platform',
             'kind' => 'headless',
             'sections' => [[
@@ -198,6 +199,7 @@ final class PackageFamily
                 'capability' => 'Co-work sessions, intent pipeline and channel auth',
                 'members' => [
                     ['language' => 'PHP', 'slug' => 'fancy-cowork'],
+                    ['language' => 'Python', 'slug' => 'fancy-cowork-py'],
                     ['language' => 'Node / TypeScript', 'slug' => 'fancy-cowork-js'],
                 ],
             ]],

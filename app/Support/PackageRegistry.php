@@ -163,12 +163,6 @@ class PackageRegistry
         // Language-parity ports, tiers 1 and 2: owner decided 2026-12-17
         // (q_71352981). Scoped the same day; every name answered 404 on its
         // registry, which says the exact name is free, not that it will be accepted.
-        'fancy-passkeys-py' => [
-            'name' => 'fancy-passkeys',
-            'repo' => 'Particle-Academy/fancy-passkeys-py',
-            'registries' => ['pypi' => 'fancy-passkeys'],
-            'why' => 'Python twin of fancy-passkeys-php / fancy-passkeys-js: passkey (WebAuthn) registration and sign-in with no cryptography of our own. Wraps Yubico python-fido2, owner-approved 2026-12-17 as a package-only grant (q_6bbcfaa6). NOT YET STARTED.',
-        ],
         'fancy-git-github-py' => [
             'name' => 'fancy-git-github',
             'repo' => 'Particle-Academy/fancy-git-github-py',
@@ -198,12 +192,6 @@ class PackageRegistry
             'repo' => 'Particle-Academy/fancy-chat-py',
             'registries' => ['pypi' => 'fancy-chat'],
             'why' => 'Python twin of fancy-chat-js / fancy-chat-php: the chat-v1 wire contract (225 shared fixtures) and an AgentBackend interface first; the Prism-harness backend becomes an optional extra once Prism confirms the Python harness covers what chat-php uses (owner, q_6bbcfaa6). NOT YET STARTED.',
-        ],
-        'fancy-cowork-py' => [
-            'name' => 'fancy-cowork',
-            'repo' => 'Particle-Academy/fancy-cowork-py',
-            'registries' => ['pypi' => 'fancy-cowork'],
-            'why' => 'Python twin of fancy-cowork-php / fancy-cowork-js: intents, presence and ranked control, held to the shared cowork-v1 table. Built 2026-12-22, not published yet.',
         ],
         'charlotte-js' => [
             'name' => '@particle-academy/charlotte',
@@ -525,9 +513,11 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'fancy-git-bitbucket-js' => ['group' => 'tooling', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#0052cc'],
         // Passkeys (WebAuthn) — a PHP + Node backend mirror plus a React UI.
         'fancy-passkeys' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0891b2'],
+        'fancy-passkeys-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#0891b2'],
         'fancy-passkeys-js' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#0891b2'],
         'fancy-passkeys-ui' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#0891b2'],
         'fancy-cowork' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0d9488'],
+        'fancy-cowork-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#0d9488'],
         'fancy-cowork-js' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#0d9488'],
         // Agent chat on Prism Harness (CC-fancy-0042) — a Laravel server, the
         // isomorphic wire contract it speaks, and the React surfaces.
@@ -989,6 +979,14 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'language' => 'PHP',
             ],
             [
+                'slug' => 'fancy-passkeys-py',
+                'name' => 'fancy-passkeys',
+                'tagline' => 'Passkey (WebAuthn) sign-in for any Python web app: registration, sign-in and management with one call per route, single-use challenges, stored credentials with in-memory and SQLite stores, and answers that never reveal who has an account. The same JSON as the PHP and Node packages, so one React UI works against any of them. All verification is done by Yubico python-fido2; no cryptography of our own.',
+                'pypi' => 'fancy-passkeys',
+                'repo' => 'Particle-Academy/fancy-passkeys-py',
+                'language' => 'Python',
+            ],
+            [
                 'slug' => 'fancy-passkeys-js',
                 'name' => '@particle-academy/fancy-passkeys',
                 'tagline' => 'Node/TS mirror of particle-academy/fancy-passkeys — the same four-endpoint wire contract, byte-compatible options payloads (pinned by shared fixtures), and the same challenge / counter / redaction policy, so one React UI works against either backend. Wraps @simplewebauthn/server. Headless; framework-free with a dependency-free HTTP adapter.',
@@ -1004,6 +1002,15 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'repo' => 'Particle-Academy/fancy-cowork-php',
                 'packagist' => 'particle-academy/fancy-cowork',
                 'language' => 'PHP',
+                'pairs' => ['agent-integrations'],
+            ],
+            [
+                'slug' => 'fancy-cowork-py',
+                'name' => 'fancy-cowork',
+                'tagline' => 'Python twin of particle-academy/fancy-cowork: co-working sessions where people and agents share one live UI through intents your server checks first. The same host contracts and wire format as the PHP and Node packages. Default deny, no chat, standard library only, no web framework required.',
+                'pypi' => 'fancy-cowork',
+                'repo' => 'Particle-Academy/fancy-cowork-py',
+                'language' => 'Python',
                 'pairs' => ['agent-integrations'],
             ],
             [

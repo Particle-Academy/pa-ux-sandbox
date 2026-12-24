@@ -15,6 +15,7 @@ uses(TestCase::class);
 dataset('fancy-cowork', [
     ['fancy-cowork', 'php', 'Particle-Academy/fancy-cowork-php', 'particle-academy/fancy-cowork'],
     ['fancy-cowork-js', 'ts', 'Particle-Academy/fancy-cowork-js', '@particle-academy/fancy-cowork'],
+    ['fancy-cowork-py', 'py', 'Particle-Academy/fancy-cowork-py', 'fancy-cowork'],
 ]);
 
 it('is built, no longer planned', function (string $slug, string $ecosystem, string $repo, string $name) {
@@ -39,13 +40,13 @@ it('is publicly listed, with a page', function (string $slug) {
     $this->get("/packages/{$slug}")->assertOk();
 })->with('fancy-cowork');
 
-it('describes both backends as one family, never as chat', function () {
+it('describes every backend as one family, never as chat', function () {
     $family = collect((new ReflectionClass(PackageFamily::class))->getConstant('FAMILIES'))->firstWhere('slug', 'fancy-cowork');
     expect($family)->not->toBeNull();
     expect(collect($family['sections'])->flatMap(fn ($s) => $s['members'])->pluck('slug')->all())
-        ->toBe(['fancy-cowork', 'fancy-cowork-js']);
+        ->toBe(['fancy-cowork', 'fancy-cowork-py', 'fancy-cowork-js']);
 
-    foreach (['fancy-cowork', 'fancy-cowork-js'] as $slug) {
+    foreach (['fancy-cowork', 'fancy-cowork-py', 'fancy-cowork-js'] as $slug) {
         $tagline = strtolower(collect(PackageRegistry::everything())->firstWhere('slug', $slug)['tagline']);
         expect($tagline)->not->toContain('impersonat');
     }

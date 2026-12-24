@@ -46,6 +46,8 @@ function catalogDriftRepairs(): array
         'fancy-inertia-server-js' => [['npm' => '@particle-academy/fancy-inertia-server'], 'ts', 'fancy-inertia-server'],
         'fancy-x-files-py' => [['pypi' => 'fancy-x-files'], 'py', 'fancy-x-files'],
         'fancy-mlm-py' => [['pypi' => 'fancy-mlm'], 'py', 'fancy-mlm'],
+        'fancy-passkeys-py' => [['pypi' => 'fancy-passkeys'], 'py', 'fancy-passkeys'],
+        'fancy-cowork-py' => [['pypi' => 'fancy-cowork'], 'py', 'fancy-cowork'],
         'fancy-template' => [['npm' => '@particle-academy/fancy-template', 'composer' => 'particle-academy/fancy-template', 'pypi' => 'fancy-template'], 'polyglot', null],
         'change-council' => [['composer' => 'particle-academy/change-council', 'packagist' => 'particle-academy/change-council'], 'php', null],
         // Found 2026-12-21: live, and still in PLANNED or HIDDEN.

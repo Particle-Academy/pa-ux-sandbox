@@ -230,7 +230,7 @@ class AgentRelayController extends Controller
                         // client it must never be delivered again.
                         $frame = array_shift($unwritten);
                         echo "event: mcp\n";
-                        echo 'data: '.$frame."\n\n";
+                        echo 'data: '.$frame['frame']."\n\n";
                         $this->flush();
                     }
                 }
@@ -332,7 +332,7 @@ class AgentRelayController extends Controller
             $this->join($session, $direction, $subscriberId);
         }
 
-        return response()->json(['subscriber' => $subscriberId, 'frames' => $frames]);
+        return response()->json(['subscriber' => $subscriberId, 'frames' => array_column($frames, 'frame')]);
     }
 
     /** Register a session token. Browsers POST here on share start. */
@@ -396,7 +396,7 @@ class AgentRelayController extends Controller
     }
 
     /**
-     * @return list<string> Empty when the queues were busy; the frames are still there.
+     * @return list<array{n: int|null, frame: string}> Empty when the queues were busy; the frames are still there.
      */
     private function take(string $session, string $direction, string $subscriberId): array
     {

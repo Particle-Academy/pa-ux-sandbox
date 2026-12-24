@@ -6,6 +6,9 @@
  *   relay-worker.php <path> send <name> <count>   post <count> frames, retrying a 503
  *   relay-worker.php <path> read <count>          long-poll until <count> frames arrived, or
  *                                                 none has for a while; print their ids as JSON
+ *   relay-worker.php <path> page                  answer every call, until stopped
+ *   relay-worker.php <path> stream <n>            once open-<n> exists, read one SSE stream into
+ *                                                 received-<n>; close-<n> closes the client's end
  *
  * Used by AgentRelayConcurrencyTest.
  */
@@ -55,6 +58,47 @@ if ($mode === 'send') {
             exit(1);
         }
     }
+    exit(0);
+}
+
+if ($mode === 'page') {
+    $subscriber = '';
+    while (true) {
+        $data = $relay->poll($request('GET', ['subscriber' => $subscriber, 'wait' => $subscriber === '' ? 0 : 1000]), 'procs')->getData(true);
+        $subscriber = $data['subscriber'];
+        touch("{$path}/ready-page");
+        foreach ($data['frames'] as $frame) {
+            $call = json_decode($frame, true);
+            if ($call['method'] === 'ping') {
+                $answer = (string) json_encode(['jsonrpc' => '2.0', 'id' => $call['id'], 'result' => []]);
+                do {
+                    $status = $relay->outbox($request('POST', body: $answer), 'procs')->getStatusCode();
+                } while ($status === 503);
+                touch("{$path}/answered-{$call['id']}");
+            }
+        }
+    }
+}
+
+if ($mode === 'stream') {
+    require __DIR__.'/../Support/Relay/client-gone.php';
+    $n = $argv[3];
+    touch("{$path}/ready-{$n}");
+    while (! file_exists("{$path}/open-{$n}")) {
+        usleep(1000);
+        clearstatcache();
+    }
+    ob_start(function (string $written) use ($path, $n): string {
+        clearstatcache();
+        if (file_exists("{$path}/close-{$n}")) {
+            $GLOBALS['relayClientGone'] = true;
+        } else {
+            file_put_contents("{$path}/received-{$n}", $written, FILE_APPEND);
+        }
+
+        return '';
+    });
+    $relay->events($request('GET', ['direction' => 'outbound']), 'procs')->sendContent();
     exit(0);
 }
 

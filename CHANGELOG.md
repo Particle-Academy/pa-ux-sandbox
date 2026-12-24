@@ -37,6 +37,11 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Fixed
 
+- An answer queued for an agent relay stream that had already closed now reaches
+  the reader that connected after it. It was dropped as soon as anyone else was
+  listening. A frame somebody already received is still never sent again. The
+  relay remembers the last 1000 delivered frames per session and direction
+  (`AGENT_RELAY_REMEMBERED_FRAMES`).
 - The agent relay no longer loses or repeats frames when requests overlap. Every
   change to a session's queues, held-back frames and subscriber list now happens
   under a cache lock, a stream that fell off the list rejoins at its next

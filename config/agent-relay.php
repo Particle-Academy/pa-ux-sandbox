@@ -24,4 +24,12 @@ return [
     */
     'lock_seconds' => (int) env('AGENT_RELAY_LOCK_SECONDS', 10),
     'lock_wait_ms' => (int) env('AGENT_RELAY_LOCK_WAIT_MS', 5000),
+
+    /*
+    | How many delivered frames the relay remembers per session and direction.
+    | When a stream closes with frames it never wrote, they go to a reader that
+    | came later, unless somebody else already got them. A frame too old to be
+    | remembered is dropped, never repeated.
+    */
+    'remembered_frames' => (int) env('AGENT_RELAY_REMEMBERED_FRAMES', 1000),
 ];

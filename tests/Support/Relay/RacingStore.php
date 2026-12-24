@@ -3,6 +3,8 @@
 namespace Tests\Support\Relay;
 
 use Closure;
+use ErrorException;
+use Illuminate\Cache\ArrayLock;
 use Illuminate\Cache\ArrayStore;
 
 /**
@@ -13,6 +15,9 @@ final class RacingStore extends ArrayStore
 {
     /** @var list<int> The hold time asked for by each lock. */
     public array $lockSeconds = [];
+
+    /** How many of the next locks cannot be opened, as when another process deletes the file. */
+    public int $unopenableLocks = 0;
 
     private ?Closure $rival = null;
 
@@ -54,7 +59,19 @@ final class RacingStore extends ArrayStore
     {
         $this->lockSeconds[] = $seconds;
 
-        return parent::lock($name, $seconds, $owner);
+        return new class($this, $name, $seconds, $owner) extends ArrayLock
+        {
+            public function acquire()
+            {
+                if ($this->store->unopenableLocks > 0) {
+                    $this->store->unopenableLocks--;
+
+                    throw new ErrorException('fopen(): Failed to open stream: Permission denied');
+                }
+
+                return parent::acquire();
+            }
+        };
     }
 
     private function letRivalIn(string $key): void

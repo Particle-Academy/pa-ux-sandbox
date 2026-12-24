@@ -100,6 +100,53 @@ it('FAILS on a malformed response rather than reading it as zero tools', functio
     $this->artisan('mcp:served')->assertFailed();
 });
 
+/** The live server answers in pages of 15; this fakes that, keyed by cursor. */
+function fakePagedTools(array $names, ?callable $second = null): void
+{
+    Http::fake(function ($request) use ($names, $second) {
+        if ((array) $request['params'] === []) {
+            $page = toolsListResponse(array_slice($names, 0, 15));
+            $page['result']['nextCursor'] = 'page-two';
+
+            return Http::response($page, 200);
+        }
+
+        expect((array) $request['params'])->toBe(['cursor' => 'page-two']);
+
+        return $second === null ? Http::response(toolsListResponse(array_slice($names, 15)), 200) : $second();
+    });
+}
+
+it('reads every page before calling a tool missing', function () {
+    // The real false alarm: four tools on page two were reported as unreachable.
+    expect(count(declaredNames()))->toBeGreaterThan(15);
+    fakePagedTools(declaredNames());
+
+    $this->artisan('mcp:served')->assertSuccessful();
+});
+
+it('still FAILS when a tool is on no page', function () {
+    $served = declaredNames();
+    $dropped = array_pop($served);
+    fakePagedTools($served);
+
+    $this->artisan('mcp:served')->expectsOutputToContain($dropped)->assertFailed();
+});
+
+it('FAILS as unreadable when a later page cannot be read or repeats its cursor', function (callable $second) {
+    fakePagedTools(declaredNames(), $second);
+
+    $this->artisan('mcp:served')->expectsOutputToContain('Could not read tools/list')->assertFailed();
+})->with([
+    'server error' => [fn () => fn () => Http::response('upstream exploded', 500)],
+    'the same cursor again' => [fn () => function () {
+        $page = toolsListResponse(['x']);
+        $page['result']['nextCursor'] = 'page-two';
+
+        return Http::response($page, 200);
+    }],
+]);
+
 it('compares NAMES, not a count', function () {
     // One tool added and another removed keeps the count identical. A count
     // check passes there, for the wrong reason.

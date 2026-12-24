@@ -130,6 +130,9 @@ jobs:
         id: prepare
         run: |
           cp .env.example .env
+          # .env.example caches in the database, and this job has none.
+          sed -i 's/^CACHE_STORE=.*/CACHE_STORE=array/' .env
+          grep -qx 'CACHE_STORE=array' .env
           php artisan key:generate
 
       - name: Check
@@ -171,7 +174,10 @@ jobs:
       # consumers actually receive -- and on a schedule, where a deploy that
       # goes stale at 3pm raises its own signal instead of reddening an
       # unrelated pull request.
+      # Like every check below, it runs whatever the ones above decided. Without
+      # that, one failure hid four checks for at least twelve nights in 2026-12.
       - name: Every declared MCP tool is actually served
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.prepare.outcome == 'success' }}
         run: php artisan mcp:served
 
       # Does every package version the connector catalogue CLAIMS still resolve?
@@ -196,6 +202,7 @@ jobs:
       # than counting as current -- a network blip that reads as "published" is
       # worse than no check, because it is a check people trust.
       - name: Every connector package version still resolves
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.prepare.outcome == 'success' }}
         run: php artisan connectors:check
 
       # resources/flow-nodes/_connector is GENERATED from the latest
@@ -207,12 +214,15 @@ jobs:
       # newest release tag, since the showcase must run the latest of everything.
       - name: Latest fancy-connector-core release
         id: connector_core
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.prepare.outcome == 'success' }}
         run: |
           tag=$(git ls-remote --tags --refs https://github.com/Particle-Academy/fancy-connector-core.git 'v*' | sed 's#.*refs/tags/##' | sort -V | tail -1)
           test -n "$tag"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Check out fancy-connector-core ${{ steps.connector_core.outputs.tag }}
+        id: connector_checkout
+        if: ${{ !cancelled() && steps.connector_core.outcome == 'success' }}
         uses: actions/checkout@v7
         with:
           repository: Particle-Academy/fancy-connector-core
@@ -221,6 +231,7 @@ jobs:
           persist-credentials: false
 
       - name: Vendored connector runtime matches that release
+        if: ${{ !cancelled() && steps.connector_checkout.outcome == 'success' }}
         run: |
           node .fancy-connector-core/scripts/vendor.mjs --target resources/flow-nodes/_connector --check
           node -e "require('node:fs').rmSync('.fancy-connector-core',{recursive:true,force:true})"

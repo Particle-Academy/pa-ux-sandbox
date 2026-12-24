@@ -31,9 +31,9 @@
         "fancy-code": "0.17.2",
         "fancy-compliance": "0.1.2",
         "fancy-compliance-ui": "0.4.0",
-        "fancy-conformance": "0.67.0",
+        "fancy-conformance": "0.68.0",
         "fancy-connector-core": "0.17.0",
-        "fancy-cowork": "0.6.1",
+        "fancy-cowork": "0.6.2",
         "fancy-cowork-js": "0.4.0",
         "fancy-cowork-py": "0.1.0",
         "fancy-devtools": "0.1.1",
@@ -56,11 +56,11 @@
         "fancy-fun-lab-ui": "0.2.0",
         "fancy-git": "0.5.1",
         "fancy-git-bitbucket-js": "0.3.2",
-        "fancy-git-bitbucket-php": "0.3.2",
+        "fancy-git-bitbucket-php": "0.3.3",
         "fancy-git-github-js": "0.4.2",
-        "fancy-git-github-php": "0.4.2",
+        "fancy-git-github-php": "0.4.3",
         "fancy-git-gitlab-js": "0.3.4",
-        "fancy-git-gitlab-php": "0.3.3",
+        "fancy-git-gitlab-php": "0.3.4",
         "fancy-git-js": "0.4.1",
         "fancy-git-py": "0.1.0",
         "fancy-git-ui": "0.6.0",
@@ -172,6 +172,46 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.68.0",
+            "published_at": "2026-12-24T20:39:48Z",
+            "first": false,
+            "summary": "24 append-only heuristics cases for the reviewed 0.68 contracts: seven exact bounded event-identity rows, twelve pixel…"
+        },
+        {
+            "slug": "fancy-git-gitlab-php",
+            "registry": "composer",
+            "version": "0.3.4",
+            "published_at": "2026-12-24T20:10:02Z",
+            "first": false,
+            "summary": "Guzzle's minimum is now 7.19.1"
+        },
+        {
+            "slug": "fancy-git-github-php",
+            "registry": "composer",
+            "version": "0.4.3",
+            "published_at": "2026-12-24T20:09:57Z",
+            "first": false,
+            "summary": "Guzzle's minimum is now 7.19.1"
+        },
+        {
+            "slug": "fancy-git-bitbucket-php",
+            "registry": "composer",
+            "version": "0.3.3",
+            "published_at": "2026-12-24T20:09:52Z",
+            "first": false,
+            "summary": "Guzzle's minimum is now 7.19.1"
+        },
+        {
+            "slug": "fancy-cowork",
+            "registry": "composer",
+            "version": "0.6.2",
+            "published_at": "2026-12-24T20:09:16Z",
+            "first": false,
+            "summary": "Guzzle's minimum is now 7.19.1, or 8.8.1 on Guzzle 8"
+        },
         {
             "slug": "react-fancy",
             "registry": "npm",

@@ -457,7 +457,7 @@
             "group": "tooling",
             "ecosystem": "polyglot",
             "registry": "npm",
-            "version": "0.67.0",
+            "version": "0.68.0",
             "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-conformance"
@@ -481,8 +481,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.6.1",
-            "releasedAt": "2026-12-23T13:21:12Z",
+            "version": "0.6.2",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-cowork"
         },
@@ -762,8 +762,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.3.2",
-            "releasedAt": "2026-12-23T16:07:50Z",
+            "version": "0.3.3",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -788,8 +788,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.4.2",
-            "releasedAt": "2026-12-23T16:08:25Z",
+            "version": "0.4.3",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -814,8 +814,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.3.3",
-            "releasedAt": "2026-12-23T16:07:36Z",
+            "version": "0.3.4",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -1152,7 +1152,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T13:54:05Z",
             "features": [],
             "href": "/packages/fancy-pty"
         },
@@ -1198,7 +1198,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.3.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T14:32:26Z",
             "features": [],
             "href": "/packages/fancy-schema-php"
         },
@@ -1295,7 +1295,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.7.3",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T16:49:36Z",
             "features": [
                 "documents"
             ],
@@ -1380,7 +1380,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.13.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T13:50:50Z",
             "features": [],
             "href": "/packages/fancy-term-host"
         },
@@ -2098,7 +2098,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "6.33.3",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T18:41:08Z",
             "features": [
                 "media",
                 "accessibility"

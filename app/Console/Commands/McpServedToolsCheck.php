@@ -37,6 +37,9 @@ use ReflectionClass;
  * tool is added and another removed in the same change. It compares the NAMES,
  * both ways, and reports each side of the difference separately — declared but
  * not served is a deploy problem; served but not declared is a stale server.
+ *
+ * It does not stop at the first page. `tools/list` is paginated, and this command
+ * once read one page of 15 and reported every tool on page two as missing.
  */
 class McpServedToolsCheck extends Command
 {
@@ -159,35 +162,48 @@ class McpServedToolsCheck extends Command
      */
     private function servedToolNames(string $url): ?array
     {
-        try {
-            $response = Http::timeout(30)
-                ->withHeaders(['Accept' => 'application/json, text/event-stream'])
-                ->post($url, [
-                    'jsonrpc' => '2.0',
-                    'id' => 1,
-                    'method' => 'tools/list',
-                    'params' => (object) [],
-                ]);
-        } catch (ConnectionException) {
-            return null;
-        }
-
-        if (! $response->successful()) {
-            return null;
-        }
-
-        $tools = $response->json('result.tools');
-
-        if (! is_array($tools)) {
-            return null;
-        }
-
         $names = [];
-        foreach ($tools as $tool) {
-            if (is_array($tool) && is_string($tool['name'] ?? null)) {
-                $names[] = $tool['name'];
+        $seen = [];
+        $cursor = null;
+
+        do {
+            try {
+                $response = Http::timeout(30)
+                    ->withHeaders(['Accept' => 'application/json, text/event-stream'])
+                    ->post($url, [
+                        'jsonrpc' => '2.0',
+                        'id' => count($seen) + 1,
+                        'method' => 'tools/list',
+                        'params' => $cursor === null ? (object) [] : ['cursor' => $cursor],
+                    ]);
+            } catch (ConnectionException) {
+                return null;
             }
-        }
+
+            $tools = $response->successful() ? $response->json('result.tools') : null;
+
+            // A page that could not be read makes the whole answer unknown.
+            if (! is_array($tools)) {
+                return null;
+            }
+
+            foreach ($tools as $tool) {
+                if (is_array($tool) && is_string($tool['name'] ?? null)) {
+                    $names[] = $tool['name'];
+                }
+            }
+
+            $cursor = $response->json('result.nextCursor');
+
+            // A repeated cursor would loop forever and never list everything.
+            if ($cursor !== null && (! is_string($cursor) || isset($seen[$cursor]))) {
+                return null;
+            }
+
+            if ($cursor !== null) {
+                $seen[$cursor] = true;
+            }
+        } while ($cursor !== null);
 
         sort($names);
 

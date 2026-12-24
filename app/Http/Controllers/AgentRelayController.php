@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\AgentRelay\RelayBusy;
+use App\Support\AgentRelay\RelayQueues;
 use App\Support\SelfSite;
 use FancyHeuristics\Facades\Heuristics;
-use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
@@ -31,20 +31,21 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  * clients (curl, custom agents) hit `/inbox` to send tool calls. Both
  * directions are JSON-RPC 2.0 framing — no transformation here.
  *
- * Storage is the cache (file driver in dev, redis in prod). Each session
- * has a queue of pending frames keyed by subscriber id; the SSE handler
- * polls its own queue every 200ms and emits whatever's there. Sessions
- * auto-expire after 1 hour of inactivity (cache TTL is bumped on every
- * read/write).
+ * Storage is the cache store in config/agent-relay.php; {@see RelayQueues}
+ * owns every read and write of it. Each session has a queue of pending frames
+ * keyed by subscriber id; the SSE handler looks at its own queue every 200ms
+ * and emits whatever's there. Sessions auto-expire after 1 hour of inactivity
+ * (cache TTL is bumped on every read/write).
+ *
+ * A sender that cannot get at the queues in time gets a 503 `relay_busy`. The
+ * frame was not accepted, so sending it again is safe.
  */
 class AgentRelayController extends Controller
 {
-    private const TTL_SECONDS = 3600;
-
-    /** Max frames held for a session nobody has joined yet. */
-    private const PENDING_CAP = 64;
-
     private const POLL_INTERVAL_MS = 200;
+
+    /** Time for a closed connection to answer the first probe. {@see clientIsGone()} */
+    private const PROBE_GAP_MS = 5;
 
     /**
      * The longest a long-poll may park. Well under Cloudflare's 100-second
@@ -59,6 +60,8 @@ class AgentRelayController extends Controller
      * well inside that.
      */
     public const SSE_KEEPALIVE_SECONDS = 15;
+
+    public function __construct(private readonly RelayQueues $queues) {}
 
     /**
      * The park window for a requested `wait`, clamped to 0..MAX_POLL_WAIT_MS.
@@ -80,7 +83,9 @@ class AgentRelayController extends Controller
             return response()->json(['error' => 'invalid_frame'], 400);
         }
 
-        $this->fanOut($session, 'inbound', $payload);
+        if (! $this->send($session, 'inbound', $payload)) {
+            return $this->busy();
+        }
 
         // Record agent tool calls as heuristics activity (server-side path —
         // catches headless relay clients that never open a collecting browser
@@ -158,7 +163,9 @@ class AgentRelayController extends Controller
             return response()->json(['error' => 'invalid_frame'], 400);
         }
 
-        $this->fanOut($session, 'outbound', $payload);
+        if (! $this->send($session, 'outbound', $payload)) {
+            return $this->busy();
+        }
 
         return response()->json(['ok' => true]);
     }
@@ -190,78 +197,63 @@ class AgentRelayController extends Controller
             @ini_set('output_buffering', 'off');
             @ini_set('zlib.output_compression', '0');
 
-            $key = $this->queueKey($session, $direction, $subscriberId);
-            // Register the subscriber so fanOut writes to its queue.
-            $subsKey = $this->subscribersKey($session, $direction);
-            $subs = $this->cache()->get($subsKey, []);
-            $isNew = ! isset($subs[$subscriberId]);
-            $subs[$subscriberId] = time();
-            $this->cache()->put($subsKey, $subs, self::TTL_SECONDS);
+            // Outlive the client. By default PHP ends the script inside the write that
+            // finds the client gone, and the cleanup below never runs.
+            ignore_user_abort(true);
 
-            // A newly-arrived subscriber takes anything that was fanned out before
-            // it existed. `pull` so the SECOND subscriber does not get it too:
-            // redelivering an already-answered initialize is worse than dropping it.
-            if ($isNew) {
-                $held = $this->cache()->pull($this->pendingKey($session, $direction), []);
-                if ($held !== []) {
-                    $qKey = $this->queueKey($session, $direction, $subscriberId);
-                    $this->cache()->put(
-                        $qKey,
-                        array_merge($this->cache()->get($qKey, []), $held),
-                        self::TTL_SECONDS,
-                    );
-                }
-            }
-
+            // Register first, so frames are queued for this stream before the client
+            // hears that it is open. A busy lock is no reason to fail: the loop tries again.
+            $joined = $this->join($session, $direction, $subscriberId) !== null;
             // Outbound subscribers are external agents reading frames from
             // the browser. Notify the browser (inbound side) when one joins.
-            if ($direction === 'outbound') {
-                $this->fanOut($session, 'inbound', json_encode([
-                    'jsonrpc' => '2.0',
-                    'method' => 'notifications/peer_joined',
-                    'params' => ['subscriberId' => $subscriberId, 'ts' => time() * 1000],
-                ]));
-            }
+            $announce = $direction === 'outbound';
 
             echo "retry: 2000\n\n";
             $this->flush();
 
             $lastBeat = time();
+            $unwritten = [];
             while (! connection_aborted()) {
-                $frames = $this->cache()->pull($key, []);
-                foreach ($frames as $frame) {
-                    echo "event: mcp\n";
-                    echo 'data: '.$frame."\n\n";
+                $joined = $joined || $this->join($session, $direction, $subscriberId) !== null;
+                if ($joined && $announce) {
+                    $announce = ! $this->announce($session, 'notifications/peer_joined', $subscriberId, self::POLL_INTERVAL_MS);
                 }
-                if (! empty($frames)) {
-                    $this->flush();
+
+                if ($this->queues->hasFrames($session, $direction, $subscriberId)) {
+                    if ($this->clientIsGone()) {
+                        break;
+                    }
+
+                    $unwritten = $this->take($session, $direction, $subscriberId);
+                    while ($unwritten !== [] && ! connection_aborted()) {
+                        // Off the list BEFORE the write: once it may have reached the
+                        // client it must never be delivered again.
+                        $frame = array_shift($unwritten);
+                        echo "event: mcp\n";
+                        echo 'data: '.$frame."\n\n";
+                        $this->flush();
+                    }
                 }
+
                 if ((time() - $lastBeat) >= self::SSE_KEEPALIVE_SECONDS) {
                     echo ": keepalive\n\n";
                     $this->flush();
                     $lastBeat = time();
-                    // Stay fresh so fanOut()'s 60s GC prune keeps this stream.
-                    $subsNow = $this->cache()->get($subsKey, []);
-                    if (isset($subsNow[$subscriberId])) {
-                        $subsNow[$subscriberId] = time();
-                        $this->cache()->put($subsKey, $subsNow, self::TTL_SECONDS);
-                    }
+                    // Join again: it keeps this stream fresh so a sender's 60s prune
+                    // spares it, and puts it back if it fell off the list.
+                    $joined = false;
                 }
                 usleep(self::POLL_INTERVAL_MS * 1000);
             }
 
-            // Clean up subscriber record on disconnect.
-            $subs = $this->cache()->get($subsKey, []);
-            unset($subs[$subscriberId]);
-            $this->cache()->put($subsKey, $subs, self::TTL_SECONDS);
-            $this->cache()->forget($key);
+            try {
+                $this->queues->leave($session, $direction, $subscriberId, $unwritten);
+            } catch (RelayBusy $e) {
+                report($e);
+            }
 
-            if ($direction === 'outbound') {
-                $this->fanOut($session, 'inbound', json_encode([
-                    'jsonrpc' => '2.0',
-                    'method' => 'notifications/peer_left',
-                    'params' => ['subscriberId' => $subscriberId, 'ts' => time() * 1000],
-                ]));
+            if ($direction === 'outbound' && ! $this->announce($session, 'notifications/peer_left', $subscriberId, $this->queues->lockWaitMs())) {
+                report(new RelayBusy("Could not announce that a peer left session [{$session}]."));
             }
         }, 200, [
             'content-type' => 'text/event-stream',
@@ -304,58 +296,41 @@ class AgentRelayController extends Controller
         // unlimited budget (CLI/tests, where set_time_limit persists across the
         // whole process) fataled the test suite five seconds after the first poll.
         $waitMs = self::parkWindowMs((int) $request->query('wait', 20000));
-        $needed = (int) ceil($waitMs / 1000) + 5;
+        $needed = (int) ceil(($waitMs + $this->queues->lockWaitMs()) / 1000) + 5;
         $current = (int) ini_get('max_execution_time');
         if ($current !== 0 && $current < $needed) {
             @set_time_limit($needed);
         }
 
-        $subsKey = $this->subscribersKey($session, $direction);
-        $subs = $this->cache()->get($subsKey, []);
-        $isNew = ! isset($subs[$subscriberId]);
-        $subs[$subscriberId] = time();
-        $this->cache()->put($subsKey, $subs, self::TTL_SECONDS);
-
-        // A newly-arrived subscriber takes anything that was fanned out before
-        // it existed. `pull` so the SECOND subscriber does not get it too:
-        // redelivering an already-answered initialize is worse than dropping it.
-        if ($isNew) {
-            $held = $this->cache()->pull($this->pendingKey($session, $direction), []);
-            if ($held !== []) {
-                $qKey = $this->queueKey($session, $direction, $subscriberId);
-                $this->cache()->put(
-                    $qKey,
-                    array_merge($this->cache()->get($qKey, []), $held),
-                    self::TTL_SECONDS,
-                );
-            }
-        }
-
-        // A newly-arrived external (outbound) subscriber notifies the browser side,
-        // mirroring the SSE handler.
-        if ($isNew && $direction === 'outbound') {
-            $this->fanOut($session, 'inbound', json_encode([
-                'jsonrpc' => '2.0',
-                'method' => 'notifications/peer_joined',
-                'params' => ['subscriberId' => $subscriberId, 'ts' => time() * 1000],
-            ]));
-        }
-
-        $key = $this->queueKey($session, $direction, $subscriberId);
         $deadline = microtime(true) + ($waitMs / 1000);
+        $joined = false;
         $frames = [];
         do {
-            $frames = $this->cache()->pull($key, []);
-            if (! empty($frames) || microtime(true) >= $deadline || connection_aborted()) {
+            // A busy lock is not an error for a reader: nothing is lost, and the next
+            // round, or the next poll, tries again.
+            if (! $joined && ($isNew = $this->join($session, $direction, $subscriberId)) !== null) {
+                $joined = true;
+                // A newly-arrived external (outbound) subscriber notifies the browser side,
+                // mirroring the SSE handler.
+                if ($isNew && $direction === 'outbound'
+                    && ! $this->announce($session, 'notifications/peer_joined', $subscriberId, $this->queues->lockWaitMs())) {
+                    report(new RelayBusy("Could not announce that a peer joined session [{$session}]."));
+                }
+            }
+            if ($this->queues->hasFrames($session, $direction, $subscriberId)) {
+                $frames = $this->take($session, $direction, $subscriberId);
+            }
+            if ($frames !== [] || microtime(true) >= $deadline || connection_aborted()) {
                 break;
             }
             usleep(self::POLL_INTERVAL_MS * 1000);
         } while (true);
 
-        // Keep this subscriber fresh (fanOut() prunes ones it hasn't heard from).
-        $subs = $this->cache()->get($subsKey, []);
-        $subs[$subscriberId] = time();
-        $this->cache()->put($subsKey, $subs, self::TTL_SECONDS);
+        // Keep this subscriber fresh (a sender prunes ones it hasn't heard from). One that
+        // never got on the list joins on its next poll, which can still announce it.
+        if ($joined) {
+            $this->join($session, $direction, $subscriberId);
+        }
 
         return response()->json(['subscriber' => $subscriberId, 'frames' => $frames]);
     }
@@ -367,7 +342,7 @@ class AgentRelayController extends Controller
             'session' => ['required', 'string', 'regex:/^[A-Za-z0-9_-]{4,64}$/'],
             'token' => ['required', 'string', 'min:16', 'max:128'],
         ]);
-        $this->cache()->put($this->tokenKey($data['session']), hash('sha256', $data['token']), self::TTL_SECONDS);
+        $this->queues->store()->put($this->tokenKey($data['session']), hash('sha256', $data['token']), RelayQueues::TTL_SECONDS);
 
         return response()->json(['ok' => true]);
     }
@@ -378,53 +353,64 @@ class AgentRelayController extends Controller
         if (! $this->validateToken($session, (string) $request->query('token'))) {
             return response()->json(['error' => 'invalid_token'], 401);
         }
-        $this->cache()->forget($this->tokenKey($session));
+        $this->queues->store()->forget($this->tokenKey($session));
 
         return response()->json(['ok' => true]);
     }
 
-    private function fanOut(string $session, string $direction, string $payload): void
+    /** Whether the frame was accepted. False when the queues were busy; it can be sent again. */
+    private function send(string $session, string $direction, string $payload, ?int $waitMs = null): bool
     {
-        $subsKey = $this->subscribersKey($session, $direction);
-        $subs = $this->cache()->get($subsKey, []);
-        // Drop subscribers we haven't heard from in 60s — a crashed SSE stream or
-        // a browser that stopped long-polling — so their queues don't pile up.
-        // Active subscribers stay fresh: SSE refreshes on each 15s keepalive,
-        // long-poll on each ≤25s round-trip.
-        $now = time();
-        $subs = array_filter($subs, fn ($ts) => ($now - (int) $ts) < 60);
+        try {
+            $this->queues->send($session, $direction, $payload, $waitMs ?? $this->queues->lockWaitMs());
 
-        // Nobody is listening YET. Hold the frame for the first subscriber to
-        // arrive rather than discarding it: an external agent that posts
-        // `initialize` before the browser's receive leg has connected used to
-        // get a 200 for a frame that went nowhere, then wait for a reply that
-        // could never come. The caller sees a timeout, seconds later and in
-        // another process, with a success status on the write -- which is why
-        // this was first reported as a broken client.
-        if ($subs === []) {
-            $pendingKey = $this->pendingKey($session, $direction);
-            $pending = $this->cache()->get($pendingKey, []);
-            $pending[] = $payload;
-            // Bound it: a session that is shared and never joined must not grow
-            // without limit. Oldest frames go first -- a stale handshake is
-            // worth less than the call that follows it.
-            if (count($pending) > self::PENDING_CAP) {
-                $pending = array_slice($pending, -self::PENDING_CAP);
-            }
-            $this->cache()->put($pendingKey, $pending, self::TTL_SECONDS);
-            $this->cache()->put($subsKey, $subs, self::TTL_SECONDS);
-
-            return;
+            return true;
+        } catch (RelayBusy) {
+            return false;
         }
+    }
 
-        foreach (array_keys($subs) as $subscriberId) {
-            $key = $this->queueKey($session, $direction, $subscriberId);
-            $existing = $this->cache()->get($key, []);
-            $existing[] = $payload;
-            $this->cache()->put($key, $existing, self::TTL_SECONDS);
+    private function busy(): JsonResponse
+    {
+        return response()->json(['error' => 'relay_busy'], 503, ['Retry-After' => '1']);
+    }
+
+    /** Tell the browser side that an external subscriber came or went. */
+    private function announce(string $session, string $method, string $subscriberId, int $waitMs): bool
+    {
+        return $this->send($session, 'inbound', (string) json_encode([
+            'jsonrpc' => '2.0',
+            'method' => $method,
+            'params' => ['subscriberId' => $subscriberId, 'ts' => time() * 1000],
+        ]), $waitMs);
+    }
+
+    /** Whether the subscriber is new, or null when the queues were busy. */
+    private function join(string $session, string $direction, string $subscriberId): ?bool
+    {
+        try {
+            return $this->queues->join($session, $direction, $subscriberId, $this->readerWaitMs());
+        } catch (RelayBusy) {
+            return null;
         }
-        // Refresh subscribers TTL.
-        $this->cache()->put($subsKey, $subs, self::TTL_SECONDS);
+    }
+
+    /**
+     * @return list<string> Empty when the queues were busy; the frames are still there.
+     */
+    private function take(string $session, string $direction, string $subscriberId): array
+    {
+        try {
+            return $this->queues->take($session, $direction, $subscriberId, $this->readerWaitMs());
+        } catch (RelayBusy) {
+            return [];
+        }
+    }
+
+    /** A reader comes back every round, so it never waits longer than one. */
+    private function readerWaitMs(): int
+    {
+        return min(self::POLL_INTERVAL_MS, $this->queues->lockWaitMs());
     }
 
     private function validateToken(string $session, string $token): bool
@@ -432,7 +418,7 @@ class AgentRelayController extends Controller
         if ($session === '' || $token === '') {
             return false;
         }
-        $stored = $this->cache()->get($this->tokenKey($session));
+        $stored = $this->queues->store()->get($this->tokenKey($session));
         if ($stored === null) {
             return false;
         }
@@ -445,30 +431,28 @@ class AgentRelayController extends Controller
         return "wb-share:token:{$session}";
     }
 
-    private function cache(): Repository
-    {
-        return Cache::store(config('agent-relay.cache_store'));
-    }
-
     /**
-     * Frames fanned out while no subscriber was registered.
+     * Ask the connection before taking frames that would otherwise be written to nobody.
      *
-     * Per SESSION rather than per subscriber-at-send-time, which is the whole
-     * point: the subscriber it is for does not exist yet.
+     * PHP only learns that the client left when a write fails, so this writes a comment, which
+     * SSE clients ignore. Twice: over TCP the first write after a disconnect still succeeds,
+     * and it is the answer to that one that makes the next fail. Not a guarantee. A proxy that
+     * keeps its side open, or a client that vanished without closing, still looks connected.
      */
-    private function pendingKey(string $session, string $direction): string
+    private function clientIsGone(): bool
     {
-        return "wb-share:pending:{$session}:{$direction}";
-    }
+        foreach ([1, 2] as $attempt) {
+            if ($attempt === 2) {
+                usleep(self::PROBE_GAP_MS * 1000);
+            }
+            echo ": probe\n\n";
+            $this->flush();
+            if (connection_aborted()) {
+                return true;
+            }
+        }
 
-    private function subscribersKey(string $session, string $direction): string
-    {
-        return "wb-share:subs:{$session}:{$direction}";
-    }
-
-    private function queueKey(string $session, string $direction, string $subscriberId): string
-    {
-        return "wb-share:queue:{$session}:{$direction}:{$subscriberId}";
+        return false;
     }
 
     private function flush(): void

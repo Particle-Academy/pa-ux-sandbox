@@ -37,6 +37,14 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Fixed
 
+- The agent relay no longer loses or repeats frames when requests overlap. Every
+  change to a session's queues, held-back frames and subscriber list now happens
+  under a cache lock, a stream that fell off the list rejoins at its next
+  keepalive, and frames a closed stream never wrote go to the next reader. A
+  sender that cannot get the lock in time gets a `503 {"error":"relay_busy"}` with
+  `Retry-After` and should send the frame again. The wait and hold times are
+  `AGENT_RELAY_LOCK_WAIT_MS` and `AGENT_RELAY_LOCK_SECONDS`. The relay's cache
+  store must support locks, and several servers need a shared one such as Redis.
 - `readmes:build` refuses when a package in the lockfiles is not installed.
   After `composer install` alone it copied in every npm package's README and
   the artifact came out at more than twice its size.

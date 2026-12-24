@@ -1,8 +1,8 @@
 {
     "window_days": 60,
     "latest": {
-        "agent-flo": "0.1.0",
-        "agent-integrations": "0.71.0",
+        "agent-flo": "0.2.0",
+        "agent-integrations": "0.71.1",
         "change-council": "0.9.3",
         "charlotte": "0.4.0",
         "classroom": "0.10.0",
@@ -21,7 +21,7 @@
         "fancy-captcha-ui": "0.2.1",
         "fancy-catalog-js": "0.6.1",
         "fancy-catalog-py": "0.2.0",
-        "fancy-cf-relay": "0.3.0",
+        "fancy-cf-relay": "0.3.1",
         "fancy-chat-js": "0.3.1",
         "fancy-chat-php": "0.6.0",
         "fancy-chat-ui": "0.6.0",
@@ -31,7 +31,7 @@
         "fancy-code": "0.17.2",
         "fancy-compliance": "0.1.2",
         "fancy-compliance-ui": "0.4.0",
-        "fancy-conformance": "0.64.0",
+        "fancy-conformance": "0.65.0",
         "fancy-connector-core": "0.17.0",
         "fancy-cowork": "0.6.1",
         "fancy-cowork-js": "0.4.0",
@@ -68,9 +68,9 @@
         "fancy-grid": "0.4.1",
         "fancy-heuristics": "0.8.0",
         "fancy-heuristics-js": "0.4.0",
-        "fancy-http-errors": "0.2.0",
-        "fancy-http-guard": "0.2.0",
-        "fancy-http-guard-py": "0.2.0",
+        "fancy-http-errors": "0.3.0",
+        "fancy-http-guard": "0.3.0",
+        "fancy-http-guard-py": "0.3.0",
         "fancy-i18n": "0.1.0",
         "fancy-inertia": "0.16.0",
         "fancy-inertia-server": "0.3.0",
@@ -91,7 +91,7 @@
         "fancy-pwa": "0.2.0",
         "fancy-qr": "0.1.0",
         "fancy-query": "0.10.0",
-        "fancy-schema-php": "0.1.0",
+        "fancy-schema-php": "0.2.0",
         "fancy-screens": "0.7.2",
         "fancy-seo": "0.8.0",
         "fancy-seo-js": "0.1.0",
@@ -132,7 +132,7 @@
         "last-word-js": "0.19.0",
         "last-word-py": "0.14.0",
         "last-word-ui": "0.9.0",
-        "mcp-relay-client": "0.4.0",
+        "mcp-relay-client": "0.5.0",
         "prism": "0.156.2",
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
@@ -172,6 +172,70 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-http-guard-py",
+            "registry": "pypi",
+            "version": "0.3.0",
+            "published_at": "2026-12-24T13:34:43Z",
+            "first": false,
+            "summary": "bodyTooLargeMessage, a limit setting: your own words for the guard's 413 body_too_large answer, in place of the…"
+        },
+        {
+            "slug": "fancy-http-errors",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-24T13:34:24Z",
+            "first": false,
+            "summary": "A route's own 413 message is shown"
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.65.0",
+            "published_at": "2026-12-24T13:28:01Z",
+            "first": false,
+            "summary": "http/request-guards pins bodyTooLargeMessage, an app's own fixed message for the guard's 413 body_too_large answer, as…"
+        },
+        {
+            "slug": "fancy-http-guard",
+            "registry": "composer",
+            "version": "0.3.0",
+            "published_at": "2026-12-24T13:21:05Z",
+            "first": false,
+            "summary": "limits.bodyTooLargeMessage: your own words for the guard's 413 body_too_large answer, in place of the generated sentence"
+        },
+        {
+            "slug": "fancy-schema-php",
+            "registry": "composer",
+            "version": "0.2.0",
+            "published_at": "2026-12-24T13:12:59Z",
+            "first": false,
+            "summary": "anyOf, exclusiveMinimum and exclusiveMaximum"
+        },
+        {
+            "slug": "agent-integrations",
+            "registry": "npm",
+            "version": "0.71.1",
+            "published_at": "2026-12-24T12:59:55Z",
+            "first": false,
+            "summary": "An agent could keep running tools after sharing was stopped"
+        },
+        {
+            "slug": "fancy-cf-relay",
+            "registry": "npm",
+            "version": "0.3.1",
+            "published_at": "2026-12-24T12:55:35Z",
+            "first": false,
+            "summary": "A channel could go on receiving after stop()"
+        },
+        {
+            "slug": "mcp-relay-client",
+            "registry": "npm",
+            "version": "0.5.0",
+            "published_at": "2026-12-24T11:53:09Z",
+            "first": false,
+            "summary": "All five clients resend a frame the relay was too busy to take"
+        },
         {
             "slug": "agent-integrations",
             "registry": "npm",
@@ -219,6 +283,14 @@
             "published_at": "2026-12-24T08:22:59Z",
             "first": false,
             "summary": "The default terminal theme follows the kit tokens"
+        },
+        {
+            "slug": "agent-flo",
+            "registry": "composer",
+            "version": "0.2.0",
+            "published_at": "2026-12-24T06:43:42Z",
+            "first": false,
+            "summary": "Raised the lowest accepted particle-academy/prism to 0.156.2 and particle-academy/prism-harness to 0.26.11"
         },
         {
             "slug": "fancy-cms-ui",

@@ -160,6 +160,12 @@ class PackageRegistry
      * @var array<string, array{name: string, repo: string, registries: array<string,string>, why: string}>
      */
     public const PLANNED = [
+        'fancy-audit-log' => [
+            'name' => 'particle-academy/fancy-audit-log',
+            'repo' => 'Particle-Academy/fancy-audit-log',
+            'registries' => ['packagist' => 'particle-academy/fancy-audit-log'],
+            'why' => 'Append-only record of security and business events: which person or agent did what, when and to which tenant. The kit only had trails for one purpose each (hash-chained in fancy-sign, append-only consent records in fancy-compliance), so every app wrote its own table. Approved by the Fancy Dev Kit council 2026-12-24 (fancy-dev-kit-0003, 11 of 11). Laravel first; a Node twin follows once the contract has shared cases. NOT YET STARTED.',
+        ],
         // Language-parity ports, tiers 1 and 2: owner decided 2026-12-17
         // (q_71352981). Scoped the same day; every name answered 404 on its
         // registry, which says the exact name is free, not that it will be accepted.

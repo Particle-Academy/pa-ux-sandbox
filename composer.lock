@@ -3835,16 +3835,16 @@
         },
         {
             "name": "particle-academy/fancy-cms",
-            "version": "v0.10.0",
+            "version": "v0.10.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-cms.git",
-                "reference": "58cc17a190a1d3e337b0ef0a2a79ce3633e5eb74"
+                "reference": "da231c9689a8158272f25c642ab9927666e011f7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-cms/zipball/58cc17a190a1d3e337b0ef0a2a79ce3633e5eb74",
-                "reference": "58cc17a190a1d3e337b0ef0a2a79ce3633e5eb74",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-cms/zipball/da231c9689a8158272f25c642ab9927666e011f7",
+                "reference": "da231c9689a8158272f25c642ab9927666e011f7",
                 "shasum": ""
             },
             "require": {
@@ -3882,10 +3882,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Particle-Academy/fancy-cms/issues",
-                "source": "https://github.com/Particle-Academy/fancy-cms/tree/v0.10.0"
+                "source": "https://github.com/Particle-Academy/fancy-cms/tree/v0.10.1"
             },
-            "time": "2026-12-22T17:22:54+00:00",
-            "published-time": "2026-12-22T18:28:56+00:00"
+            "time": "2026-12-24T04:40:53+00:00",
+            "published-time": "2026-12-24T06:01:06+00:00"
         },
         {
             "name": "particle-academy/fancy-compliance",

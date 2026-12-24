@@ -26,8 +26,8 @@
         "fancy-chat-php": "0.6.0",
         "fancy-chat-ui": "0.6.0",
         "fancy-cli": "0.9.1",
-        "fancy-cms": "0.10.0",
-        "fancy-cms-ui": "0.15.0",
+        "fancy-cms": "0.10.1",
+        "fancy-cms-ui": "0.15.1",
         "fancy-code": "0.17.2",
         "fancy-compliance": "0.1.2",
         "fancy-compliance-ui": "0.4.0",
@@ -172,6 +172,22 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-cms-ui",
+            "registry": "npm",
+            "version": "0.15.1",
+            "published_at": "2026-12-24T06:07:10Z",
+            "first": false,
+            "summary": "A radius on an image node now rounds the picture"
+        },
+        {
+            "slug": "fancy-cms",
+            "registry": "composer",
+            "version": "0.10.1",
+            "published_at": "2026-12-24T04:40:53Z",
+            "first": false,
+            "summary": "A radius on an image node now rounds the picture"
+        },
         {
             "slug": "fancy-map",
             "registry": "npm",
@@ -6115,14 +6131,6 @@
             "published_at": "2026-10-25T21:46:34Z",
             "first": false,
             "summary": "Never run an approval-required tool while streaming on Azure"
-        },
-        {
-            "slug": "teachers-aid",
-            "registry": "composer",
-            "version": "0.3.0",
-            "published_at": "2026-10-25T03:48:39Z",
-            "first": false,
-            "summary": "Read tools"
         }
     ]
 }

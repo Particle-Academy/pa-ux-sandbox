@@ -258,7 +258,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T01:12:23Z",
             "features": [
                 "human-plus"
             ],
@@ -390,8 +390,8 @@
             "group": "surfaces",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.10.0",
-            "releasedAt": "2026-12-22T17:22:54Z",
+            "version": "0.10.1",
+            "releasedAt": null,
             "features": [
                 "human-plus",
                 "cms"
@@ -404,8 +404,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.15.0",
-            "releasedAt": "2026-12-22T18:36:04Z",
+            "version": "0.15.1",
+            "releasedAt": null,
             "features": [
                 "human-plus",
                 "cms"
@@ -1012,7 +1012,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.3.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T01:15:55Z",
             "features": [],
             "href": "/packages/fancy-map"
         },

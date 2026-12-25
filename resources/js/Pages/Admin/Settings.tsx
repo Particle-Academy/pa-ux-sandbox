@@ -3,7 +3,7 @@ import { Button, Callout, Card, Icon, Text, Textarea } from "@particle-academy/r
 import { adminLayout } from "./AdminLayout";
 import { PageHeader } from "./ui";
 
-function Settings({ trackerCode }: { trackerCode: string }) {
+function Settings({ trackerCode, pixelExample }: { trackerCode: string; pixelExample: string }) {
     const f = useForm({ tracker_code: trackerCode });
 
     const submit = (e: React.FormEvent) => {
@@ -35,7 +35,7 @@ function Settings({ trackerCode }: { trackerCode: string }) {
                                 autoResize
                                 minRows={4}
                                 spellCheck={false}
-                                placeholder={'<script src="https://unpkg.com/@particle-academy/fancy-pixel/dist/fancy-pixel.global.min.js" data-site="YOUR_KEY" data-style="badge" data-mode="floating" data-endpoint="https://your.site/heuristics"></script>'}
+                                placeholder={pixelExample}
                             />
                         </div>
 

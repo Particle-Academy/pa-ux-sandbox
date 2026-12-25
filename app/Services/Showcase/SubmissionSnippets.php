@@ -3,6 +3,7 @@
 namespace App\Services\Showcase;
 
 use App\Models\ShowcaseSubmission;
+use App\Support\PixelTag;
 
 /**
  * The copy-paste install artifacts a submission needs to pass verification —
@@ -20,7 +21,8 @@ class SubmissionSnippets
         $endpoint = secure_url('/heuristics');
 
         return sprintf(
-            '<script src="https://unpkg.com/@particle-academy/fancy-pixel/dist/fancy-pixel.global.min.js" data-site="%s" data-style="%s" data-mode="%s" data-endpoint="%s"></script>',
+            '<script %s data-site="%s" data-style="%s" data-mode="%s" data-endpoint="%s"></script>',
+            PixelTag::ATTRIBUTES,
             $submission->site_key,
             $submission->style,
             $submission->mode,

@@ -5,8 +5,12 @@ declare(strict_types=1);
 namespace App\Console\Commands;
 
 use App\Support\PackageRegistry;
+use App\Support\Packages\UnreleasedCode;
 use Illuminate\Console\Command;
+use Illuminate\Http\Client\Pool;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
+use Throwable;
 
 /**
  * Release status for every package in the kit, in one screen.
@@ -38,7 +42,7 @@ final class KitStatus extends Command
 {
     protected $signature = 'kit:status
         {--json : Machine-readable output}
-        {--only= : Filter to one state: published|ahead|unpublished|planned|unknown}';
+        {--only= : Filter to one state: published|ahead|unreleased|unpublished|planned|unknown}';
 
     protected $description = 'Release status for every kit package: published, unpublished updates, unpublished, or planned.';
 
@@ -46,15 +50,37 @@ final class KitStatus extends Command
 
     private const AHEAD = 'ahead';
 
+    /** The version is the published one, but main holds shipped code its tag does not. */
+    private const UNRELEASED = 'unreleased';
+
     private const UNPUBLISHED = 'unpublished';
 
     private const PLANNED = 'planned';
 
     private const UNKNOWN = 'unknown';
 
+    private const STATES = [self::PUBLISHED, self::AHEAD, self::UNRELEASED, self::UNPUBLISHED, self::PLANNED, self::UNKNOWN];
+
+    /** @var array<string, Response|Throwable> the registries' answers, by address */
+    private array $answers = [];
+
+    /** @var array<string, array{tag: string, files: int, since: string}> by checkout */
+    private array $waiting = [];
+
     public function handle(): int
     {
+        $only = $this->option('only');
+        if ($only !== null && ! in_array($only, self::STATES, true)) {
+            // It used to match nothing and print zeros, which reads as "nothing is waiting".
+            $this->error("Unknown state [{$only}]. Use one of: ".implode(', ', self::STATES).'.');
+
+            return self::INVALID;
+        }
+
         $rows = [];
+        $packages = PackageRegistry::everything();
+        $this->askRegistries($packages);
+        $this->waiting = UnreleasedCode::in(array_map($this->checkout(...), $packages));
 
         // BOTH lists, and HIDDEN ones INCLUDED -- `everything()` is the featured
         // set plus the companions before the visibility filter runs.
@@ -64,7 +90,7 @@ final class KitStatus extends Command
         // run. And reading the PUBLIC accessors would drop every hidden slug --
         // which is precisely how a built-but-unpublished package is marked, so
         // the command would go quiet about the exact state it exists to report.
-        foreach (PackageRegistry::everything() as $pkg) {
+        foreach ($packages as $pkg) {
             $rows[] = $this->inspect($pkg);
         }
 
@@ -81,7 +107,9 @@ final class KitStatus extends Command
 
         usort($rows, fn (array $a, array $b) => [$a['state'], $a['slug']] <=> [$b['state'], $b['slug']]);
 
-        if ($only = $this->option('only')) {
+        $failed = count(array_filter($rows, fn (array $r) => $r['state'] === self::UNKNOWN));
+
+        if ($only !== null) {
             $rows = array_values(array_filter($rows, fn (array $r) => $r['state'] === $only));
         }
 
@@ -96,10 +124,15 @@ final class KitStatus extends Command
         // is a check that did not happen.
         $needsAttention = array_filter(
             $rows,
-            fn (array $r) => in_array($r['state'], [self::AHEAD, self::UNKNOWN], true),
+            fn (array $r) => in_array($r['state'], [self::AHEAD, self::UNRELEASED], true),
         );
 
-        return $needsAttention === [] ? self::SUCCESS : self::FAILURE;
+        // Counted before the filter: a filtered list with a lookup missing is not a whole answer.
+        if ($failed > 0 && ! $this->option('json')) {
+            $this->warn("{$failed} registry lookups failed, so this is not the whole picture.");
+        }
+
+        return $needsAttention === [] && $failed === 0 ? self::SUCCESS : self::FAILURE;
     }
 
     /**
@@ -110,14 +143,16 @@ final class KitStatus extends Command
     {
         $slug = (string) $pkg['slug'];
         [$name, $published] = $this->publishedVersion($pkg);
-        $local = $this->localVersion($slug);
+        $dir = $this->checkout($pkg);
+        $local = $this->localVersion($dir);
+        $waiting = is_string($published) && $published !== self::UNKNOWN ? ($this->waiting[$dir] ?? null) : null;
 
         $state = match (true) {
             $name === null => self::UNPUBLISHED,   // nothing to publish to
             $published === self::UNKNOWN => self::UNKNOWN,
             $published === null => self::UNPUBLISHED,
-            $local === null => self::PUBLISHED,    // cannot compare; say so in the note
-            version_compare($local, $published, '>') => self::AHEAD,
+            $local !== null && version_compare($local, $published, '>') => self::AHEAD,
+            $waiting !== null => self::UNRELEASED,
             default => self::PUBLISHED,
         };
 
@@ -127,17 +162,19 @@ final class KitStatus extends Command
             'state' => $state,
             'published' => $published === self::UNKNOWN ? null : $published,
             'local' => $local,
-            'note' => $this->note($state, $local, $published),
+            'note' => $state === self::UNRELEASED
+                ? "{$waiting['files']} shipped files changed since {$waiting['tag']}, the oldest change on {$waiting['since']}"
+                : $this->note($state, $local, $published, is_dir($dir)),
         ];
     }
 
-    private function note(string $state, ?string $local, ?string $published): string
+    private function note(string $state, ?string $local, ?string $published, bool $checkedOut): string
     {
         return match ($state) {
             self::AHEAD => "local {$local} is ahead of published {$published} — tag and push",
             self::UNPUBLISHED => 'no release on any registry',
             self::UNKNOWN => 'registry lookup FAILED — this is not a pass',
-            self::PUBLISHED => $local === null
+            self::PUBLISHED => ! $checkedOut
                 ? 'published; local checkout absent so no ahead/behind comparison was made'
                 : 'up to date',
             default => '',
@@ -169,10 +206,23 @@ final class KitStatus extends Command
         return [null, null];
     }
 
-    /** The version in the local submodule checkout, if the envelope has one. */
-    private function localVersion(string $slug): ?string
+    /**
+     * The package's checkout beside this app. Named after its repository, which is
+     * not always its slug: `fancy-sign` lives in `fancy-sign-php`.
+     *
+     * @param  array<string,mixed>  $pkg
+     */
+    private function checkout(array $pkg): string
     {
-        foreach (["../{$slug}/package.json", "../{$slug}/composer.json"] as $path) {
+        $repo = base_path('../'.basename((string) ($pkg['repo'] ?? $pkg['slug'])));
+
+        return is_dir($repo) ? $repo : base_path('../'.$pkg['slug']);
+    }
+
+    /** The version in the local submodule checkout, if the envelope has one. */
+    private function localVersion(string $dir): ?string
+    {
+        foreach (["{$dir}/package.json", "{$dir}/composer.json"] as $path) {
             if (! is_file($path)) {
                 continue;
             }
@@ -183,7 +233,7 @@ final class KitStatus extends Command
         }
 
         // pyproject.toml has no JSON to read; a regex is enough for `version = "x"`.
-        $py = "../{$slug}/pyproject.toml";
+        $py = "{$dir}/pyproject.toml";
         if (is_file($py) && preg_match('/^version\s*=\s*"([^"]+)"/m', (string) file_get_contents($py), $m)) {
             return $m[1];
         }
@@ -191,10 +241,49 @@ final class KitStatus extends Command
         return null;
     }
 
+    /**
+     * Ask every registry at once, a dozen at a time. One by one took over four minutes.
+     *
+     * @param  list<array<string,mixed>>  $packages
+     */
+    private function askRegistries(array $packages): void
+    {
+        $urls = [];
+        foreach ($packages as $pkg) {
+            $urls[] = match (true) {
+                isset($pkg['npm']) => self::npmUrl($pkg['npm']),
+                isset($pkg['composer']) || isset($pkg['packagist']) => self::packagistUrl($pkg['composer'] ?? $pkg['packagist']),
+                isset($pkg['pypi']) => self::pypiUrl($pkg['pypi']),
+                default => null,
+            };
+        }
+        foreach (array_chunk(array_unique(array_filter($urls)), 12) as $chunk) {
+            $this->answers += Http::pool(fn (Pool $pool) => array_map(
+                fn (string $url) => $pool->as($url)->timeout(20)->get($url),
+                $chunk,
+            ));
+        }
+    }
+
+    private static function npmUrl(string $name): string
+    {
+        return 'https://registry.npmjs.org/'.str_replace('/', '%2F', $name);
+    }
+
+    private static function packagistUrl(string $name): string
+    {
+        return "https://repo.packagist.org/p2/{$name}.json";
+    }
+
+    private static function pypiUrl(string $name): string
+    {
+        return "https://pypi.org/pypi/{$name}/json";
+    }
+
     private function fromNpm(string $name): ?string
     {
         return $this->lookup(
-            'https://registry.npmjs.org/'.str_replace('/', '%2F', $name),
+            self::npmUrl($name),
             fn (array $body) => $body['dist-tags']['latest'] ?? null,
         );
     }
@@ -202,7 +291,7 @@ final class KitStatus extends Command
     private function fromPackagist(string $name): ?string
     {
         return $this->lookup(
-            "https://repo.packagist.org/p2/{$name}.json",
+            self::packagistUrl($name),
             fn (array $body) => $body['packages'][$name][0]['version'] ?? null,
         );
     }
@@ -210,7 +299,7 @@ final class KitStatus extends Command
     private function fromPyPI(string $name): ?string
     {
         return $this->lookup(
-            "https://pypi.org/pypi/{$name}/json",
+            self::pypiUrl($name),
             fn (array $body) => $body['info']['version'] ?? null,
         );
     }
@@ -222,7 +311,11 @@ final class KitStatus extends Command
     private function lookup(string $url, callable $pick): ?string
     {
         try {
-            $response = Http::timeout(20)->get($url);
+            $response = $this->answers[$url] ?? null;
+            if (! $response instanceof Response) {
+                // The pool gives back the exception when a request never got an answer. Try once more, alone.
+                $response = Http::timeout(20)->get($url);
+            }
 
             if ($response->status() === 404) {
                 return null;
@@ -234,7 +327,7 @@ final class KitStatus extends Command
             $version = $pick($response->json() ?? []);
 
             return is_string($version) ? ltrim($version, 'v') : null;
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return self::UNKNOWN;
         }
     }
@@ -245,6 +338,7 @@ final class KitStatus extends Command
         $label = [
             self::PUBLISHED => '<fg=green>PUBLISHED</>',
             self::AHEAD => '<fg=yellow;options=bold>UNPUBLISHED UPDATE</>',
+            self::UNRELEASED => '<fg=yellow;options=bold>UNRELEASED CODE</>',
             self::UNPUBLISHED => '<fg=red>UNPUBLISHED</>',
             self::PLANNED => '<fg=blue>PLANNED</>',
             self::UNKNOWN => '<fg=magenta;options=bold>UNKNOWN</>',
@@ -263,7 +357,7 @@ final class KitStatus extends Command
         }
 
         $this->newLine();
-        foreach ([self::PUBLISHED, self::AHEAD, self::UNPUBLISHED, self::PLANNED, self::UNKNOWN] as $state) {
+        foreach (self::STATES as $state) {
             $this->line(sprintf('  %-20s %d', $state, $counts[$state] ?? 0));
         }
         $this->newLine();

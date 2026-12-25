@@ -196,8 +196,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.7.1",
-            "releasedAt": "2026-11-28T17:50:03Z",
+            "version": "0.8.0",
+            "releasedAt": null,
             "features": [
                 "3d"
             ],
@@ -418,8 +418,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.17.2",
-            "releasedAt": "2026-11-17T04:46:39Z",
+            "version": "0.18.0",
+            "releasedAt": null,
             "features": [
                 "media"
             ],
@@ -431,8 +431,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.1.2",
-            "releasedAt": "2026-11-07T20:10:32Z",
+            "version": "0.1.3",
+            "releasedAt": null,
             "features": [
                 "compliance"
             ],
@@ -662,8 +662,8 @@
             "group": "surfaces",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.67.0",
-            "releasedAt": "2026-11-27T01:39:17Z",
+            "version": "0.67.1",
+            "releasedAt": null,
             "features": [
                 "flow"
             ],
@@ -789,7 +789,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.4.4",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T17:45:35Z",
             "features": [
                 "git"
             ],
@@ -866,8 +866,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.7.0",
-            "releasedAt": "2026-12-23T11:34:42Z",
+            "version": "0.7.1",
+            "releasedAt": null,
             "features": [
                 "ai",
                 "3d"
@@ -880,8 +880,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.1",
-            "releasedAt": "2026-11-04T21:22:11Z",
+            "version": "0.5.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-grid"
         },
@@ -1098,8 +1098,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.0",
-            "releasedAt": "2026-11-14T01:31:03Z",
+            "version": "0.4.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-motion"
         },
@@ -1307,8 +1307,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.14.0",
-            "releasedAt": "2026-11-14T01:06:02Z",
+            "version": "0.15.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-sheets"
         },
@@ -1319,7 +1319,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.7.4",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T17:33:30Z",
             "features": [
                 "documents"
             ],
@@ -1460,8 +1460,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.1.1",
-            "releasedAt": "2026-11-01T18:46:53Z",
+            "version": "0.2.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-whats-new"
         },
@@ -1880,7 +1880,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.6.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T17:42:53Z",
             "features": [],
             "href": "/packages/prism-human-plus"
         },
@@ -1891,7 +1891,7 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.3.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T18:45:47Z",
             "features": [],
             "href": "/packages/prism-human-plus-py"
         },
@@ -1902,7 +1902,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T18:40:22Z",
             "features": [],
             "href": "/packages/prism-human-plus-ts"
         },
@@ -2146,8 +2146,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.1",
-            "releasedAt": "2026-11-14T02:36:58Z",
+            "version": "0.4.0",
+            "releasedAt": null,
             "features": [
                 "ai"
             ],

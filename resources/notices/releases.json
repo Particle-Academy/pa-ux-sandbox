@@ -10,7 +10,7 @@
         "dark-slide-js": "0.20.3",
         "dark-slide-py": "0.15.3",
         "docs-mcp": "0.3.0",
-        "fancy-3d": "0.7.1",
+        "fancy-3d": "0.8.0",
         "fancy-3d-babylon": "0.5.1",
         "fancy-3d-three": "0.6.0",
         "fancy-app-update": "0.8.0",
@@ -28,8 +28,8 @@
         "fancy-cli": "0.9.1",
         "fancy-cms": "0.10.1",
         "fancy-cms-ui": "0.15.1",
-        "fancy-code": "0.17.2",
-        "fancy-compliance": "0.1.2",
+        "fancy-code": "0.18.0",
+        "fancy-compliance": "0.1.3",
         "fancy-compliance-ui": "0.4.0",
         "fancy-conformance": "0.69.0",
         "fancy-connector-core": "0.17.0",
@@ -48,7 +48,7 @@
         "fancy-flow": "0.85.1",
         "fancy-flow-mcp": "0.6.0",
         "fancy-flow-mcp-js": "0.2.0",
-        "fancy-flow-php": "0.67.0",
+        "fancy-flow-php": "0.67.1",
         "fancy-flow-py": "0.30.3",
         "fancy-formula": "0.2.0",
         "fancy-fun-lab-js": "0.1.1",
@@ -64,8 +64,8 @@
         "fancy-git-js": "0.4.1",
         "fancy-git-py": "0.1.0",
         "fancy-git-ui": "0.6.0",
-        "fancy-graph": "0.7.0",
-        "fancy-grid": "0.4.1",
+        "fancy-graph": "0.7.1",
+        "fancy-grid": "0.5.0",
         "fancy-hash-chain": "0.1.0",
         "fancy-heuristics": "0.9.0",
         "fancy-heuristics-js": "0.5.0",
@@ -83,7 +83,7 @@
         "fancy-mlm-js": "0.5.1",
         "fancy-mlm-py": "0.1.0",
         "fancy-mlm-ui": "0.5.0",
-        "fancy-motion": "0.3.0",
+        "fancy-motion": "0.4.0",
         "fancy-passkeys": "0.5.0",
         "fancy-passkeys-js": "0.4.0",
         "fancy-passkeys-py": "0.1.0",
@@ -100,7 +100,7 @@
         "fancy-service-token": "0.1.0",
         "fancy-service-token-js": "0.2.0",
         "fancy-service-token-py": "0.2.0",
-        "fancy-sheets": "0.14.0",
+        "fancy-sheets": "0.15.0",
         "fancy-sign": "0.7.4",
         "fancy-sign-ui": "0.9.0",
         "fancy-slides": "0.26.0",
@@ -112,7 +112,7 @@
         "fancy-trading-ui": "0.2.0",
         "fancy-tui": "0.11.0",
         "fancy-walkthrough": "0.4.1",
-        "fancy-whats-new": "0.1.1",
+        "fancy-whats-new": "0.2.0",
         "fancy-whiteboard": "0.6.0",
         "fancy-ws": "0.2.0",
         "fancy-x-files": "0.4.0",
@@ -171,9 +171,81 @@
         "prism-workspace-ts": "0.2.0",
         "react-fancy": "6.33.3",
         "teachers-aid": "0.3.0",
-        "teachers-aid-ui": "0.3.1"
+        "teachers-aid-ui": "0.4.0"
     },
     "releases": [
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.7.1",
+            "published_at": "2026-12-25T21:45:09Z",
+            "first": false,
+            "summary": "An invalid colour in a token gives the fallback, not black"
+        },
+        {
+            "slug": "fancy-3d",
+            "registry": "npm",
+            "version": "0.8.0",
+            "published_at": "2026-12-25T21:44:53Z",
+            "first": false,
+            "summary": "Scene palettes follow the kit tokens"
+        },
+        {
+            "slug": "fancy-motion",
+            "registry": "npm",
+            "version": "0.4.0",
+            "published_at": "2026-12-25T21:41:44Z",
+            "first": false,
+            "summary": "TimelineDock reads the kit-wide --fancy-* tokens"
+        },
+        {
+            "slug": "fancy-whats-new",
+            "registry": "npm",
+            "version": "0.2.0",
+            "published_at": "2026-12-25T21:41:30Z",
+            "first": false,
+            "summary": "Use Vitest, jsdom and a local React createRoot/act test harness; remove testing-library development dependencies…"
+        },
+        {
+            "slug": "fancy-code",
+            "registry": "npm",
+            "version": "0.18.0",
+            "published_at": "2026-12-25T21:41:27Z",
+            "first": false,
+            "summary": "Colours read the kit-wide --fancy-* tokens"
+        },
+        {
+            "slug": "teachers-aid-ui",
+            "registry": "npm",
+            "version": "0.4.0",
+            "published_at": "2026-12-25T21:40:37Z",
+            "first": false,
+            "summary": "Colours read the kit-wide --fancy-* tokens"
+        },
+        {
+            "slug": "fancy-grid",
+            "registry": "npm",
+            "version": "0.5.0",
+            "published_at": "2026-12-25T21:39:32Z",
+            "first": false,
+            "summary": "Colours read the kit-wide --fancy-* tokens"
+        },
+        {
+            "slug": "fancy-sheets",
+            "registry": "npm",
+            "version": "0.15.0",
+            "published_at": "2026-12-25T21:39:20Z",
+            "first": false,
+            "summary": "Colours read the kit-wide --fancy-* tokens"
+        },
+        {
+            "slug": "fancy-compliance",
+            "registry": "composer",
+            "version": "0.1.3",
+            "published_at": "2026-12-25T21:02:15Z",
+            "first": false,
+            "summary": "Somebody signed in on another guard could read and change a different person's consent"
+        },
         {
             "slug": "prism-human-plus-py",
             "registry": "pypi",
@@ -261,6 +333,14 @@
             "published_at": "2026-12-25T07:21:11Z",
             "first": true,
             "summary": "Dependency-free canonical JSON preserving the released signing byte format, including exact legacy integers; optional…"
+        },
+        {
+            "slug": "fancy-flow-php",
+            "registry": "composer",
+            "version": "0.67.1",
+            "published_at": "2026-12-25T06:30:11Z",
+            "first": false,
+            "summary": "fancy-conformance range moved to ^0.64.0 (dev-only; was 0.62)"
         },
         {
             "slug": "fancy-heuristics-py",

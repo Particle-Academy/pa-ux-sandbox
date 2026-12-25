@@ -3889,16 +3889,16 @@
         },
         {
             "name": "particle-academy/fancy-compliance",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-compliance.git",
-                "reference": "593a7b141d6beac23b09d5ddd4faee9f7be2cedf"
+                "reference": "b6ea1d46d0fbe8d2df05771b5fe13ad120bf4b0c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-compliance/zipball/593a7b141d6beac23b09d5ddd4faee9f7be2cedf",
-                "reference": "593a7b141d6beac23b09d5ddd4faee9f7be2cedf",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-compliance/zipball/b6ea1d46d0fbe8d2df05771b5fe13ad120bf4b0c",
+                "reference": "b6ea1d46d0fbe8d2df05771b5fe13ad120bf4b0c",
                 "shasum": ""
             },
             "require": {
@@ -3967,7 +3967,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-compliance/issues",
                 "source": "https://github.com/Particle-Academy/fancy-compliance"
             },
-            "time": "2026-11-07T20:10:32+00:00"
+            "time": "2026-12-25T21:02:15+00:00",
+            "published-time": "2026-12-25T21:36:02+00:00"
         },
         {
             "name": "particle-academy/fancy-expr",

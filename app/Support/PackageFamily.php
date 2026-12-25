@@ -559,6 +559,7 @@ final class PackageFamily
                 'capability' => 'Interaction analytics (EUO)',
                 'members' => [
                     ['language' => 'PHP', 'slug' => 'fancy-heuristics'],
+                    ['language' => 'Python', 'slug' => 'fancy-heuristics-py'],
                     ['language' => 'Node / TypeScript', 'slug' => 'fancy-heuristics-js'],
                 ],
             ]],

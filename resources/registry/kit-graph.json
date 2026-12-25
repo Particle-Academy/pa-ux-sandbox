@@ -458,7 +458,7 @@
             "ecosystem": "polyglot",
             "registry": "npm",
             "version": "0.68.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T20:39:48Z",
             "features": [],
             "href": "/packages/fancy-conformance"
         },
@@ -482,7 +482,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.6.2",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T20:09:16Z",
             "features": [],
             "href": "/packages/fancy-cowork"
         },
@@ -763,7 +763,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.3.3",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T20:09:52Z",
             "features": [
                 "git"
             ],
@@ -789,7 +789,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.4.3",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T20:09:57Z",
             "features": [
                 "git"
             ],
@@ -815,7 +815,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.3.4",
-            "releasedAt": null,
+            "releasedAt": "2026-12-24T20:10:02Z",
             "features": [
                 "git"
             ],
@@ -891,8 +891,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.8.0",
-            "releasedAt": "2026-11-19T18:30:11Z",
+            "version": "0.8.1",
+            "releasedAt": null,
             "features": [
                 "heuristics"
             ],
@@ -910,6 +910,19 @@
                 "heuristics"
             ],
             "href": "/packages/fancy-heuristics-js"
+        },
+        {
+            "id": "fancy-heuristics-py",
+            "label": "fancy-heuristics",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "releasedAt": null,
+            "features": [
+                "heuristics"
+            ],
+            "href": "/packages/fancy-heuristics-py"
         },
         {
             "id": "fancy-http-errors",
@@ -1022,8 +1035,8 @@
             "group": "commerce",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.6.0",
-            "releasedAt": "2026-11-20T08:32:20Z",
+            "version": "0.6.1",
+            "releasedAt": null,
             "features": [
                 "ecommerce"
             ],

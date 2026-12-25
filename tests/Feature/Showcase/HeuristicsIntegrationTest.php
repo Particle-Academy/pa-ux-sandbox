@@ -50,10 +50,23 @@ it('ingests a Fancy Pixel liveness beacon at the mounted endpoint', function () 
         'mode' => 'floating',
         'visible' => true,
         'path' => '/',
-        'ts' => 1717000000000,
+        'ts' => now()->getTimestampMs(),
     ]);
 
     $response->assertStatus(202);
 
     expect(HeuristicsPixelPing::query()->where('site_key', 'sitekey02')->count())->toBe(1);
+});
+
+it('refuses a pixel beacon whose clock is outside the accepted window', function () {
+    $this->postJson('/heuristics/pixel', [
+        'siteKey' => 'sitekey02',
+        'style' => 'badge',
+        'mode' => 'floating',
+        'visible' => true,
+        'path' => '/',
+        'ts' => 1717000000000,
+    ])->assertStatus(422)->assertJsonValidationErrors('ts');
+
+    expect(HeuristicsPixelPing::query()->count())->toBe(0);
 });

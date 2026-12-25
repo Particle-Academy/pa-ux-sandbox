@@ -270,7 +270,7 @@ final class FeatureSites
             'bridges' => [],
         ],
         // Interaction analytics as a capability (owner, 2026-11-16): the
-        // heuristics server and browser collector (one family, PHP + Node)
+        // heuristics servers and browser collector (one family, PHP, Python + Node)
         // and the pixel that embeds them on a site in one script tag.
         'heuristics' => [
             'course' => null,

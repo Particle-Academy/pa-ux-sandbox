@@ -193,12 +193,6 @@ class PackageRegistry
             'registries' => ['pypi' => 'fancy-git-bitbucket'],
             'why' => 'Bitbucket provider adapter for fancy-git-py, standard library only. Built 2026-12-22, not published yet.',
         ],
-        'fancy-heuristics-py' => [
-            'name' => 'fancy-heuristics',
-            'repo' => 'Particle-Academy/fancy-heuristics-py',
-            'registries' => ['pypi' => 'fancy-heuristics'],
-            'why' => 'Python server for EUO interaction analytics (collect endpoint wire v2, sessions, heatmaps, retention), the twin of the PHP fancy-heuristics. In-memory and stdlib sqlite3 stores; the wire v2 contract moves into fancy-conformance first, with PHP producing the expected outputs (owner, q_6bbcfaa6). NOT YET STARTED.',
-        ],
         'fancy-chat-py' => [
             'name' => 'fancy-chat',
             'repo' => 'Particle-Academy/fancy-chat-py',
@@ -488,6 +482,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'fancy-sign-ui' => ['group' => 'documents', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#7c3aed'],
         'fancy-qr' => ['group' => 'documents', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0f172a'],
         'fancy-heuristics' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#8b5cf6'],
+        'fancy-heuristics-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#8b5cf6'],
         'fancy-compliance' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0d9488'],
         'fancy-captcha' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#ea580c'],
         'fancy-service-token' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#475569'],
@@ -1618,6 +1613,14 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'npm' => '@particle-academy/fancy-heuristics-js',
                 'repo' => 'Particle-Academy/fancy-heuristics-js',
                 'language' => 'TypeScript',
+            ],
+            [
+                'slug' => 'fancy-heuristics-py',
+                'name' => 'fancy-heuristics',
+                'tagline' => 'Python server for Fancy Heuristics: takes events from the browser collector and gives sessions, focus heatmaps, pixel pings and retention, held to the same shared cases as the PHP server. In-memory and SQLite stores, and an ASGI app to mount in Starlette or FastAPI. Standard library only. Headless.',
+                'pypi' => 'fancy-heuristics',
+                'repo' => 'Particle-Academy/fancy-heuristics-py',
+                'language' => 'Python',
             ],
             [
                 'slug' => 'fancy-features-js',

@@ -144,7 +144,7 @@ export default function HeuristicsFeature({ feature, versions }: FeaturePageProp
             <HowItFits
                 members={feature.members}
                 bridges={feature.bridges}
-                intro="fancy-heuristics is the Laravel backend; fancy-heuristics-js is the browser collector, also usable on its own; fancy-pixel bundles that collector behind one script tag."
+                intro="fancy-heuristics is the Laravel backend; fancy-heuristics-py is the Python server for ASGI apps; fancy-heuristics-js is the browser collector, also usable on its own; fancy-pixel bundles that collector behind one script tag."
             />
             <InstallSteps members={feature.members} versions={versions} />
             <PackagesGrid members={feature.members} versions={versions} />

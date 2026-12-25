@@ -40,7 +40,7 @@ it('serves the Analytics & Heuristics page with the heuristics pair and the pixe
 
     expect($page['component'] ?? null)->toBe('Features/Heuristics/Index')
         ->and($page['props']['feature']['name'] ?? null)->toBe('Analytics & Heuristics')
-        ->and($slugs)->toBe(['fancy-heuristics', 'fancy-heuristics-js', 'fancy-pixel']);
+        ->and($slugs)->toBe(['fancy-heuristics', 'fancy-heuristics-py', 'fancy-heuristics-js', 'fancy-pixel']);
 });
 
 it('is in the Features menu, before Connectors, which stays last', function () {

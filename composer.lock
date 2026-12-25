@@ -4166,16 +4166,16 @@
         },
         {
             "name": "particle-academy/fancy-heuristics",
-            "version": "v0.8.0",
+            "version": "v0.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-heuristics.git",
-                "reference": "e50c93fe848b0191b0b752ee8803a682e76cd4d3"
+                "reference": "167cdfaab47093cb2f65f8ddffe3ae5d445f2dc2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-heuristics/zipball/e50c93fe848b0191b0b752ee8803a682e76cd4d3",
-                "reference": "e50c93fe848b0191b0b752ee8803a682e76cd4d3",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-heuristics/zipball/167cdfaab47093cb2f65f8ddffe3ae5d445f2dc2",
+                "reference": "167cdfaab47093cb2f65f8ddffe3ae5d445f2dc2",
                 "shasum": ""
             },
             "require": {
@@ -4236,21 +4236,21 @@
                 "issues": "https://github.com/Particle-Academy/fancy-heuristics/issues",
                 "source": "https://github.com/Particle-Academy/fancy-heuristics"
             },
-            "time": "2026-11-19T18:30:11+00:00",
-            "published-time": "2026-11-19T18:55:15+00:00"
+            "time": "2026-12-24T18:53:25+00:00",
+            "published-time": "2026-12-25T05:46:02+00:00"
         },
         {
             "name": "particle-academy/fancy-mlm",
-            "version": "v0.6.0",
+            "version": "v0.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-mlm-php.git",
-                "reference": "5154757c8f8168279d996c8965ecbe5185826035"
+                "reference": "d6121374c3cbc413d34177b356c6783c3c0bc423"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-mlm-php/zipball/5154757c8f8168279d996c8965ecbe5185826035",
-                "reference": "5154757c8f8168279d996c8965ecbe5185826035",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-mlm-php/zipball/d6121374c3cbc413d34177b356c6783c3c0bc423",
+                "reference": "d6121374c3cbc413d34177b356c6783c3c0bc423",
                 "shasum": ""
             },
             "require": {
@@ -4311,8 +4311,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-mlm-php/issues",
                 "source": "https://github.com/Particle-Academy/fancy-mlm-php"
             },
-            "time": "2026-11-20T08:32:20+00:00",
-            "published-time": "2026-11-20T08:46:43+00:00"
+            "time": "2026-12-21T21:28:09+00:00",
+            "published-time": "2026-12-25T05:46:26+00:00"
         },
         {
             "name": "particle-academy/fancy-qr",

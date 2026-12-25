@@ -6,6 +6,8 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- `fancy-heuristics-py` (PyPI `fancy-heuristics`) is listed in the Fancy Heuristics
+  family, and the MCP's `start_project` names it for Python.
 - `fancy-git-py` (PyPI `fancy-git-core`) is listed in the fancy-git family.
 - `fancy-inertia-server` (Python) is listed, now that it is on PyPI.
 - `fancy-inertia-server-js` (npm), `fancy-x-files-py` and `fancy-mlm-py` (PyPI) are

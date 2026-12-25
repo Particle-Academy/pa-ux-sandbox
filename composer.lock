@@ -3889,16 +3889,16 @@
         },
         {
             "name": "particle-academy/fancy-compliance",
-            "version": "v0.1.3",
+            "version": "v0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-compliance.git",
-                "reference": "b6ea1d46d0fbe8d2df05771b5fe13ad120bf4b0c"
+                "reference": "f40a3218d1a059681242292fbdf174dca2f0a331"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-compliance/zipball/b6ea1d46d0fbe8d2df05771b5fe13ad120bf4b0c",
-                "reference": "b6ea1d46d0fbe8d2df05771b5fe13ad120bf4b0c",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-compliance/zipball/f40a3218d1a059681242292fbdf174dca2f0a331",
+                "reference": "f40a3218d1a059681242292fbdf174dca2f0a331",
                 "shasum": ""
             },
             "require": {
@@ -3919,6 +3919,7 @@
                 "pestphp/pest": "^5.0"
             },
             "suggest": {
+                "ext-zip": "Lets a person download their data export as a ZIP with a manifest and attached files. Without it, exports are JSON only.",
                 "inertiajs/inertia-laravel": "Shares the current consent and the categories as an Inertia prop, so the UI renders without a fetch.",
                 "particle-academy/fancy-heuristics": "Can gate its collection on Consent::allows() once it adopts the ConsentGate contract."
             },
@@ -3926,7 +3927,9 @@
             "extra": {
                 "laravel": {
                     "aliases": {
-                        "Consent": "FancyCompliance\\Facades\\Consent"
+                        "Consent": "FancyCompliance\\Facades\\Consent",
+                        "Retention": "FancyCompliance\\Facades\\Retention",
+                        "DataRights": "FancyCompliance\\Facades\\DataRights"
                     },
                     "providers": [
                         "FancyCompliance\\ComplianceServiceProvider"
@@ -3967,8 +3970,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-compliance/issues",
                 "source": "https://github.com/Particle-Academy/fancy-compliance"
             },
-            "time": "2026-12-25T21:02:15+00:00",
-            "published-time": "2026-12-25T21:36:02+00:00"
+            "time": "2026-12-25T21:38:52+00:00",
+            "published-time": "2026-12-25T22:15:30+00:00"
         },
         {
             "name": "particle-academy/fancy-expr",

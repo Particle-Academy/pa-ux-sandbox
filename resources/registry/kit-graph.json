@@ -197,7 +197,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.8.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T21:44:53Z",
             "features": [
                 "3d"
             ],
@@ -419,7 +419,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.18.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T21:41:27Z",
             "features": [
                 "media"
             ],
@@ -431,7 +431,7 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.1.3",
+            "version": "0.2.0",
             "releasedAt": null,
             "features": [
                 "compliance"
@@ -444,8 +444,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.0",
-            "releasedAt": "2026-11-12T16:01:52Z",
+            "version": "0.5.0",
+            "releasedAt": null,
             "features": [
                 "compliance"
             ],
@@ -663,7 +663,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.67.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T06:30:11Z",
             "features": [
                 "flow"
             ],
@@ -867,7 +867,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.7.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T21:45:09Z",
             "features": [
                 "ai",
                 "3d"
@@ -881,7 +881,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T21:39:32Z",
             "features": [],
             "href": "/packages/fancy-grid"
         },
@@ -1099,7 +1099,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.4.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T21:41:44Z",
             "features": [],
             "href": "/packages/fancy-motion"
         },
@@ -1308,7 +1308,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.15.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T21:39:20Z",
             "features": [],
             "href": "/packages/fancy-sheets"
         },
@@ -1392,8 +1392,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.9.0",
-            "releasedAt": "2026-12-24T08:22:59Z",
+            "version": "0.9.1",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-term"
         },
@@ -1425,8 +1425,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.2.0",
-            "releasedAt": "2026-12-21T20:50:53Z",
+            "version": "0.2.1",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-trading-ui"
         },
@@ -1461,7 +1461,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T21:41:30Z",
             "features": [],
             "href": "/packages/fancy-whats-new"
         },
@@ -2147,7 +2147,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.4.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T21:40:37Z",
             "features": [
                 "ai"
             ],

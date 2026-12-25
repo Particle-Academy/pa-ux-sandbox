@@ -25,6 +25,9 @@ Schedule::command('showcase:auto-archive')->hourly();
 // HeuristicsSite flags without touching the listing.
 Schedule::command('heuristics:verify-pixels')->twiceDailyAt(4, 16, 30);
 
+// Delete analytics past the windows in config/heuristics.php (retention).
+Schedule::command('heuristics:prune')->dailyAt('03:50')->withoutOverlapping();
+
 // Public download counts (npm, Packagist, PyPI) for /packages, each package
 // page and the home page. A failed fetch keeps the last known counts.
 // MCP usage analytics (/admin/mcp): re-roll today + the lookback window into

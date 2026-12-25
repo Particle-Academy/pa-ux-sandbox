@@ -29,7 +29,13 @@ type Global = {
     sites: number; listed: number; pending: number; flagged: number; suspended: number;
     kids: number; events: number; sessions: number; users: number; proManual: number;
 };
+type Redaction = {
+    ranAt: string;
+    total: number;
+    rows: { site: string; field: string; form: string; rows: number; first: string; last: string }[];
+};
 type Props = {
+    redaction: Redaction | null;
     sites: Site[];
     pagination: { current: number; last: number; total: number; prevUrl: string | null; nextUrl: string | null };
     filter: string;
@@ -44,7 +50,7 @@ function ProBadge({ source }: { source: string | null }) {
     return <Badge color="emerald" size="sm">Pro · {source}</Badge>;
 }
 
-function Sites({ sites, pagination, filter, q, global }: Props) {
+function Sites({ redaction, sites, pagination, filter, q, global }: Props) {
     const [search, setSearch] = useState(q);
     const [selected, setSelected] = useState<number[]>([]);
 
@@ -167,6 +173,39 @@ function Sites({ sites, pagination, filter, q, global }: Props) {
                         <Button href={pagination.nextUrl ?? "#"} variant="ghost" size="sm" disabled={!pagination.nextUrl}>Next →</Button>
                     </div>
                 </div>
+            )}
+
+            {redaction && (
+                <Card className="mt-6" data-redaction-report>
+                    <Card.Header>
+                        Addresses cleaned on {redaction.ranAt.slice(0, 10)}: {redaction.total.toLocaleString()} stored values
+                    </Card.Header>
+                    {redaction.rows.length === 0 ? (
+                        <EmptyRow>No stored address held a secret-looking part.</EmptyRow>
+                    ) : (
+                        <Table>
+                            <Table.Head>
+                                <Table.Row>
+                                    {["Site", "Field", "Cleaned form", "Rows", "First", "Last"].map((h) => (
+                                        <Table.Cell key={h} header>{h}</Table.Cell>
+                                    ))}
+                                </Table.Row>
+                            </Table.Head>
+                            <Table.Body>
+                                {redaction.rows.map((r) => (
+                                    <Table.Row key={`${r.site} ${r.field} ${r.form}`}>
+                                        <Table.Cell>{r.site}</Table.Cell>
+                                        <Table.Cell>{r.field}</Table.Cell>
+                                        <Table.Cell>{r.form}</Table.Cell>
+                                        <Table.Cell>{r.rows.toLocaleString()}</Table.Cell>
+                                        <Table.Cell>{r.first}</Table.Cell>
+                                        <Table.Cell>{r.last}</Table.Cell>
+                                    </Table.Row>
+                                ))}
+                            </Table.Body>
+                        </Table>
+                    )}
+                </Card>
             )}
         </>
     );

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Jobs\ScanShowcaseSubmission;
+use App\Models\Setting;
 use App\Models\ShowcaseSubmission;
 use App\Models\SitePageShot;
 use App\Models\User;
@@ -33,6 +34,27 @@ use Inertia\Response;
 class AdminSitesController extends Controller
 {
     public function __construct(private readonly Entitlements $entitlements) {}
+
+    /**
+     * What the one-time clean-up of stored addresses found (migration
+     * 2026_12_25_000001), with each site key shown as its address.
+     *
+     * @return array{ranAt: string, total: int, rows: list<array<string, mixed>>}|null
+     */
+    private function redactionReport(): ?array
+    {
+        $report = json_decode((string) Setting::get('heuristics_redaction_report', 'null'), true);
+        if (! is_array($report)) {
+            return null;
+        }
+
+        $urls = HeuristicsSite::query()->pluck('url', 'site_key');
+        foreach ($report['rows'] as $i => $row) {
+            $report['rows'][$i]['site'] = $urls[$row['site']] ?? $row['site'];
+        }
+
+        return $report;
+    }
 
     public function index(Request $request): Response
     {
@@ -67,6 +89,7 @@ class AdminSitesController extends Controller
         $proByUser = $this->proSourcesFor(collect($page->items())->pluck('user')->filter());
 
         return Inertia::render('Admin/Sites', [
+            'redaction' => $this->redactionReport(),
             'sites' => collect($page->items())->map(fn (ShowcaseSubmission $s) => $this->rowFor($s, $stats, $proByUser))->all(),
             'pagination' => [
                 'current' => $page->currentPage(),

@@ -31,7 +31,7 @@
         "fancy-code": "0.17.2",
         "fancy-compliance": "0.1.2",
         "fancy-compliance-ui": "0.4.0",
-        "fancy-conformance": "0.68.0",
+        "fancy-conformance": "0.69.0",
         "fancy-connector-core": "0.17.0",
         "fancy-cowork": "0.6.2",
         "fancy-cowork-js": "0.4.0",
@@ -173,6 +173,14 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.69.0",
+            "published_at": "2026-12-25T11:39:35Z",
+            "first": false,
+            "summary": "Ten language-neutral canonical JSON and SHA-256 vectors, independently calculated with Python's stdlib from the…"
+        },
         {
             "slug": "fancy-pixel",
             "registry": "npm",
@@ -6156,70 +6164,6 @@
             "published_at": "2026-10-26T17:31:30Z",
             "first": false,
             "summary": "Structured theme.font.<role> references with a synchronous host fontResolver, manifest-derived families, same-origin…"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.64.0",
-            "published_at": "2026-10-26T13:52:25Z",
-            "first": false,
-            "summary": "ReorderableGrid: cells reordered in place, row-major, by pointer or keyboard"
-        },
-        {
-            "slug": "last-word-js",
-            "registry": "npm",
-            "version": "0.10.1",
-            "published_at": "2026-10-26T13:02:59Z",
-            "first": false,
-            "summary": "Harden public unzipSync(), DOCX/ODT readers and template reads against ZIP bombs, duplicate/unsafe names, CRC/size…"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.63.0",
-            "published_at": "2026-10-26T13:02:22Z",
-            "first": false,
-            "summary": "Editor.Toolbar toolbarExtra — a host slot inside the default toolbar"
-        },
-        {
-            "slug": "dark-slide-js",
-            "registry": "npm",
-            "version": "0.19.1",
-            "published_at": "2026-10-26T13:00:42Z",
-            "first": false,
-            "summary": "Harden public unzipSync() and PPTX reads against ZIP bombs, duplicate/unsafe member names, CRC/size mismatch…"
-        },
-        {
-            "slug": "last-word",
-            "registry": "composer",
-            "version": "0.10.1",
-            "published_at": "2026-10-26T12:58:24Z",
-            "first": false,
-            "summary": "Bound document and template file reads before allocation"
-        },
-        {
-            "slug": "dark-slide",
-            "registry": "composer",
-            "version": "0.21.1",
-            "published_at": "2026-10-26T12:57:48Z",
-            "first": false,
-            "summary": "Bound PPTX archive and file reads before allocation and reject excessive expansion, duplicate or unsafe member names…"
-        },
-        {
-            "slug": "holy-sheet-js",
-            "registry": "npm",
-            "version": "2.10.2",
-            "published_at": "2026-10-26T12:16:12Z",
-            "first": false,
-            "summary": "Route XLSX/ODS and public unzipSync reads through bounded ZIP validation: coherent local/central records, safe unique…"
-        },
-        {
-            "slug": "holy-sheet",
-            "registry": "composer",
-            "version": "2.9.2",
-            "published_at": "2026-10-26T12:13:17Z",
-            "first": false,
-            "summary": "Validate XLSX/ODS ZIP records, member names, duplicates, CRC and declared and actual sizes before parsing"
         }
     ]
 }

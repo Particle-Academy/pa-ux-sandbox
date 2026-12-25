@@ -457,8 +457,8 @@
             "group": "tooling",
             "ecosystem": "polyglot",
             "registry": "npm",
-            "version": "0.68.0",
-            "releasedAt": "2026-12-24T20:39:48Z",
+            "version": "0.69.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-conformance"
         },
@@ -905,7 +905,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T10:55:02Z",
             "features": [
                 "heuristics"
             ],
@@ -1151,7 +1151,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.7.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T11:05:02Z",
             "features": [
                 "human-plus",
                 "heuristics"

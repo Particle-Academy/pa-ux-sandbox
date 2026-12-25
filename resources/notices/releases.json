@@ -268,7 +268,7 @@
             "version": "0.2.0",
             "published_at": "2026-12-25T21:38:52Z",
             "first": false,
-            "summary": "Run php artisan migrate"
+            "summary": "Consent history"
         },
         {
             "slug": "fancy-compliance",
@@ -1484,7 +1484,7 @@
             "version": "0.4.0",
             "published_at": "2026-11-28T07:48:33Z",
             "first": false,
-            "summary": "To keep 0.3.0's galaxy per node type, ask for it"
+            "summary": "Lenses, as JSON, through a new cosmos prop"
         },
         {
             "slug": "fancy-3d-babylon",

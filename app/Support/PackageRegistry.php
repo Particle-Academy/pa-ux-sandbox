@@ -164,7 +164,7 @@ class PackageRegistry
             'name' => 'particle-academy/fancy-audit-log',
             'repo' => 'Particle-Academy/fancy-audit-log',
             'registries' => ['packagist' => 'particle-academy/fancy-audit-log'],
-            'why' => 'Append-only record of security and business events: which person or agent did what, when and to which tenant. The kit only had trails for one purpose each (hash-chained in fancy-sign, append-only consent records in fancy-compliance), so every app wrote its own table. Approved by the Fancy Dev Kit council 2026-12-24 (fancy-dev-kit-0003, 11 of 11). Laravel first; a Node twin follows once the contract has shared cases. NOT YET STARTED.',
+            'why' => 'Append-only record of security and business events: which person or agent did what, when and to which tenant. The kit only had trails for one purpose each (hash-chained in fancy-sign, append-only consent records in fancy-compliance), so every app wrote its own table. Approved by the Fancy Dev Kit council 2026-12-24 (fancy-dev-kit-0003, 11 of 11). Laravel first; a Node twin follows once the contract has shared cases. 0.1.0 is built and awaits its lab run and first Packagist submission.',
         ],
         // Language-parity ports, tiers 1 and 2: owner decided 2026-12-17
         // (q_71352981). Scoped the same day; every name answered 404 on its
@@ -880,7 +880,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
             [
                 'slug' => 'fancy-compliance',
                 'name' => 'particle-academy/fancy-compliance',
-                'tagline' => 'Consent for Laravel: host-defined categories, an append-only consent ledger per user and per guest (no IP address, no user agent), withdrawal, re-consent on a new policy version, and a server gate other packages check before they collect. Headless; pairs with @particle-academy/fancy-compliance-ui.',
+                'tagline' => 'Consent for Laravel: host-defined categories, an append-only consent ledger per user and per guest (no IP address, no user agent), withdrawal, re-consent on a new policy version, a server gate other packages check before they collect, a consent history, and self-service data export and staged account deletion that stay off until the app switches them on. Headless; pairs with @particle-academy/fancy-compliance-ui.',
                 'composer' => 'particle-academy/fancy-compliance',
                 'repo' => 'Particle-Academy/fancy-compliance',
                 'packagist' => 'particle-academy/fancy-compliance',
@@ -2743,7 +2743,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         return [
             'slug' => 'fancy-compliance-ui',
             'name' => 'fancy-compliance-ui',
-            'tagline' => 'A consent banner, a preferences dialog and script gating for React, built from react-fancy. Reject is exactly as easy as accept, nothing is pre-ticked, withdrawal is one click from the footer, and a script that already ran is never claimed to be stopped. AAA, RTL, every string a translation key. Pairs with particle-academy/fancy-compliance.',
+            'tagline' => 'A consent banner, a preferences dialog, script gating, and consent history, data export and account deletion panels for React, built from react-fancy. Reject is exactly as easy as accept, nothing is pre-ticked, withdrawal is one click from the footer, and a script that already ran is never claimed to be stopped. AAA, RTL, every string a translation key. Pairs with particle-academy/fancy-compliance.',
             'npm' => '@particle-academy/fancy-compliance-ui',
             'repo' => 'Particle-Academy/fancy-compliance-ui',
             'language' => 'TypeScript',

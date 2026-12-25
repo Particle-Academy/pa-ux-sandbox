@@ -160,6 +160,26 @@ it('prefers a real entry to the preamble and the odd subsection', function () {
         ->toBe('Agent::layout computes the page count without a browser');
 });
 
+it('prefers a standard entry to upgrade steps listed before the first heading', function () {
+    $section = <<<'MD'
+    ## [1.2.3] - 2026-11-01
+
+    **Upgrading from 1.1.** Your code keeps working. What to do:
+
+    1. Run `php artisan migrate`. It adds three tables.
+    2. Set the new key.
+
+    ### Added
+
+    - **Consent history.** A person can read every decision they made.
+    MD;
+
+    expect(ChangelogSummary::forVersion(str_replace("\n    ", "\n", $section), '1.2.3'))->toBe('Consent history')
+        // With no standard entry, the bullets above the first heading still count.
+        ->and(ChangelogSummary::forVersion("## [1.2.3]\n\n- The change itself.\n\n### Upgrade\n\n- Run the migration.\n", '1.2.3'))
+        ->toBe('The change itself');
+});
+
 it('skips consumer notes that are bullets', function () {
     expect(ChangelogSummary::forVersion("## [1.2.3]\n\n- **Nothing to do.** Additive.\n- **The real one.**\n", '1.2.3'))
         ->toBe('The real one');

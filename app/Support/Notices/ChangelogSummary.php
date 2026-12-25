@@ -14,9 +14,11 @@ namespace App\Support\Notices;
  *
  * ## Which entry
  *
- *  1. The first bullet under a Keep a Changelog heading (or under no heading).
- *  2. Otherwise the first bullet anywhere in the section (`### Upgrade`).
- *  3. Otherwise the first paragraph.
+ *  1. The first bullet under a Keep a Changelog heading.
+ *  2. Otherwise the first bullet under no heading. Above the headings a list is
+ *     often the upgrade steps, so it never beats a standard entry.
+ *  3. Otherwise the first bullet anywhere in the section (`### Upgrade`).
+ *  4. Otherwise the first paragraph.
  *
  * Consumer notes ("What you must do: nothing.") open many sections and say
  * nothing about what changed, so they are skipped wherever they appear.
@@ -73,11 +75,12 @@ final class ChangelogSummary
         $blocks = self::blocks($section);
 
         $standard = array_filter($blocks, fn (array $b): bool => $b['bullet']
-            && ($b['under'] === null || preg_match(self::STANDARD_SUBSECTION, $b['under']) === 1));
+            && $b['under'] !== null && preg_match(self::STANDARD_SUBSECTION, $b['under']) === 1);
+        $unheaded = array_filter($blocks, fn (array $b): bool => $b['bullet'] && $b['under'] === null);
         $otherBullets = array_filter($blocks, fn (array $b): bool => $b['bullet']);
         $prose = array_filter($blocks, fn (array $b): bool => ! $b['bullet']);
 
-        foreach ([$standard, $otherBullets, $prose] as $candidates) {
+        foreach ([$standard, $unheaded, $otherBullets, $prose] as $candidates) {
             foreach ($candidates as $block) {
                 $summary = self::summarize($block['text']);
 

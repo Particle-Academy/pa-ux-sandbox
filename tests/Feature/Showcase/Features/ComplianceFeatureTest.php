@@ -104,6 +104,13 @@ it('promotes each shipped capability the owner listed', function () {
     expect($sources['AgentFenceDemo.tsx'])->toContain('createDomNavigationAgent', '.click(FENCE_ACCEPT_HANDLE)');
 });
 
+it('describes data export and staged deletion, and that both start switched off', function () {
+    // Until fancy-compliance 0.2.0 the page said export and erasure were not in the package.
+    expect(complianceSources()['Index.tsx'])
+        ->toContain('Consent history', 'Data export', 'Staged account deletion', 'subject resolver')
+        ->not->toContain('covers consent only');
+});
+
 it('imports only packages the showcase installs', function () {
     $dependencies = array_keys(json_decode((string) file_get_contents(base_path('package.json')), true)['dependencies'] ?? []);
     preg_match_all('#from\s*"(@particle-academy/[a-z0-9-]+)#', implode("\n", complianceSources()), $imports);

@@ -91,6 +91,21 @@ export default function ComplianceFeature({ feature, versions }: FeaturePageProp
                         title: "Styled to your app",
                         body: "Three variants (bar, card, corner) and logical positions that follow RTL. The banner reads react-fancy's theme tokens, and classNames styles each part, with one action key for all three buttons so none can be made easier than another.",
                     },
+                    {
+                        icon: "history",
+                        title: "Consent history",
+                        body: "A person can read every decision they made, newest first: what was granted and refused, when, and under which policy version. ConsentHistory renders it, and the entries never carry the subject key or the guest hash.",
+                    },
+                    {
+                        icon: "download",
+                        title: "Data export",
+                        body: "A signed-in person can request their data as JSON or ZIP. Each part of your app registers what it holds. The file is encrypted at rest and expires, and a download needs both the signed-in person and a single-use token.",
+                    },
+                    {
+                        icon: "user-x",
+                        title: "Staged account deletion",
+                        body: "A deletion request waits out a grace period, 30 days by default, and can be cancelled until then. Each part of your app says what it deletes, anonymises or keeps and why, and every step is recorded under a pseudonym.",
+                    },
                 ]}
             />
 
@@ -132,8 +147,10 @@ export default function ComplianceFeature({ feature, versions }: FeaturePageProp
                             What these packages do not do
                         </Heading>
                         <Text as="p" size="sm" color="muted">
-                            fancy-compliance covers consent only: GDPR data export and erasure are not in it. It does not block a
-                            script you inject outside it, and rate limits and geo rules stay yours.
+                            Consent history, data export and account deletion serve nothing until you register a subject resolver,
+                            and they reach only the data your app registers: not backups, logs or services you send data to. They
+                            are mechanisms, not legal advice. fancy-compliance does not block a script you inject outside it, and
+                            rate limits and geo rules stay yours.
                         </Text>
                     </Card.Body>
                 </Card>

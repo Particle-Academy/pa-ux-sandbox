@@ -788,8 +788,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.4.3",
-            "releasedAt": "2026-12-24T20:09:57Z",
+            "version": "0.4.4",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -892,7 +892,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.1.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T07:21:11Z",
             "features": [],
             "href": "/packages/fancy-hash-chain"
         },
@@ -929,7 +929,7 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.2.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T17:24:05Z",
             "features": [
                 "heuristics"
             ],
@@ -1318,8 +1318,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.7.3",
-            "releasedAt": "2026-12-24T16:49:36Z",
+            "version": "0.7.4",
+            "releasedAt": null,
             "features": [
                 "documents"
             ],
@@ -1879,8 +1879,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.6.0",
-            "releasedAt": "2026-11-06T19:55:47Z",
+            "version": "0.6.1",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/prism-human-plus"
         },
@@ -1890,8 +1890,8 @@
             "group": "platform",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.3.0",
-            "releasedAt": "2026-11-06T20:06:25Z",
+            "version": "0.3.1",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/prism-human-plus-py"
         },
@@ -1901,8 +1901,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.5.0",
-            "releasedAt": "2026-11-06T20:03:14Z",
+            "version": "0.5.1",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/prism-human-plus-ts"
         },
@@ -3144,6 +3144,11 @@
             "source": "fancy-sign",
             "target": "fancy-conformance",
             "kind": "dev"
+        },
+        {
+            "source": "fancy-sign",
+            "target": "fancy-hash-chain",
+            "kind": "runtime"
         },
         {
             "source": "fancy-sign",

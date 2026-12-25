@@ -58,7 +58,7 @@
         "fancy-git-bitbucket-js": "0.3.2",
         "fancy-git-bitbucket-php": "0.3.3",
         "fancy-git-github-js": "0.4.2",
-        "fancy-git-github-php": "0.4.3",
+        "fancy-git-github-php": "0.4.4",
         "fancy-git-gitlab-js": "0.3.4",
         "fancy-git-gitlab-php": "0.3.4",
         "fancy-git-js": "0.4.1",
@@ -101,7 +101,7 @@
         "fancy-service-token-js": "0.2.0",
         "fancy-service-token-py": "0.2.0",
         "fancy-sheets": "0.14.0",
-        "fancy-sign": "0.7.3",
+        "fancy-sign": "0.7.4",
         "fancy-sign-ui": "0.9.0",
         "fancy-slides": "0.26.0",
         "fancy-template": "0.5.0",
@@ -147,9 +147,9 @@
         "prism-harness": "0.26.11",
         "prism-harness-py": "0.5.4",
         "prism-harness-ts": "0.11.3",
-        "prism-human-plus": "0.6.0",
-        "prism-human-plus-py": "0.3.0",
-        "prism-human-plus-ts": "0.5.0",
+        "prism-human-plus": "0.6.1",
+        "prism-human-plus-py": "0.3.1",
+        "prism-human-plus-ts": "0.5.1",
         "prism-mcp": "0.3.1",
         "prism-mcp-py": "0.3.1",
         "prism-mcp-server-py": "0.2.1",
@@ -174,6 +174,46 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "prism-human-plus-py",
+            "registry": "pypi",
+            "version": "0.3.1",
+            "published_at": "2026-12-25T18:45:47Z",
+            "first": false,
+            "summary": "Behaviour change: a tool is reserved for the human also when confirm, reject, accept, approve or deny is a word of its…"
+        },
+        {
+            "slug": "prism-human-plus-ts",
+            "registry": "npm",
+            "version": "0.5.1",
+            "published_at": "2026-12-25T18:40:22Z",
+            "first": false,
+            "summary": "Behaviour change: a tool is reserved for the human also when confirm, reject, accept, approve or deny is a word of its…"
+        },
+        {
+            "slug": "fancy-git-github-php",
+            "registry": "composer",
+            "version": "0.4.4",
+            "published_at": "2026-12-25T17:45:35Z",
+            "first": false,
+            "summary": "knplabs/github-api's minimum is now 3.17.0"
+        },
+        {
+            "slug": "prism-human-plus",
+            "registry": "composer",
+            "version": "0.6.1",
+            "published_at": "2026-12-25T17:42:53Z",
+            "first": false,
+            "summary": "Behaviour change: a tool is reserved for the human also when confirm, reject, accept, approve or deny is a word of its…"
+        },
+        {
+            "slug": "fancy-sign",
+            "registry": "composer",
+            "version": "0.7.4",
+            "published_at": "2026-12-25T17:33:30Z",
+            "first": false,
+            "summary": "Delegate canonical JSON and the sequence/link/hash verification walk to particle-academy/fancy-hash-chain (>=0.1.0 <2.0)"
+        },
         {
             "slug": "fancy-heuristics-py",
             "registry": "pypi",
@@ -6157,14 +6197,6 @@
             "published_at": "2026-10-26T23:41:15Z",
             "first": false,
             "summary": "Codex without native tools: nativeTools 'none' (opt-in, measured)"
-        },
-        {
-            "slug": "fancy-cms-ui",
-            "registry": "npm",
-            "version": "0.13.0",
-            "published_at": "2026-10-26T17:38:21Z",
-            "first": false,
-            "summary": "Structured theme.font.<role> references with a synchronous host fontResolver, manifest-derived families, same-origin…"
         }
     ]
 }

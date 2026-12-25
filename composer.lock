@@ -4028,16 +4028,16 @@
         },
         {
             "name": "particle-academy/fancy-flow-php",
-            "version": "v0.67.0",
+            "version": "v0.67.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-flow-php.git",
-                "reference": "8587a7ec92697bbd8a02e280b8ee4b3999788e8e"
+                "reference": "3dc8adcd71c7b489e8d67c9c7e7520ac368bd6b2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-flow-php/zipball/8587a7ec92697bbd8a02e280b8ee4b3999788e8e",
-                "reference": "8587a7ec92697bbd8a02e280b8ee4b3999788e8e",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-flow-php/zipball/3dc8adcd71c7b489e8d67c9c7e7520ac368bd6b2",
+                "reference": "3dc8adcd71c7b489e8d67c9c7e7520ac368bd6b2",
                 "shasum": ""
             },
             "require": {
@@ -4048,9 +4048,9 @@
                 "laravel/framework": "<13.0"
             },
             "require-dev": {
-                "laravel/ai": "^0.9",
+                "laravel/ai": "^1.2.4",
                 "laravel/framework": "^13.0",
-                "particle-academy/fancy-conformance": "0.62",
+                "particle-academy/fancy-conformance": "^0.64.0",
                 "particle-academy/prism": ">=0.114 <1.0",
                 "pestphp/pest": "^5.0"
             },
@@ -4102,8 +4102,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-flow-php/issues",
                 "source": "https://github.com/Particle-Academy/fancy-flow-php"
             },
-            "time": "2026-11-27T01:39:17+00:00",
-            "published-time": "2026-11-27T18:22:17+00:00"
+            "time": "2026-12-25T06:30:11+00:00",
+            "published-time": "2026-12-25T19:49:57+00:00"
         },
         {
             "name": "particle-academy/fancy-formula",

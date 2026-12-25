@@ -160,12 +160,6 @@ class PackageRegistry
      * @var array<string, array{name: string, repo: string, registries: array<string,string>, why: string}>
      */
     public const PLANNED = [
-        'fancy-hash-chain' => [
-            'name' => 'particle-academy/fancy-hash-chain',
-            'repo' => 'Particle-Academy/fancy-hash-chain',
-            'registries' => ['packagist' => 'particle-academy/fancy-hash-chain'],
-            'why' => 'The canonical JSON and hash chain that fancy-sign already uses, moved into one plain PHP package so fancy-audit-log can share it without installing signing routes, tables, a PDF package or ext-sodium. No framework code, no dependencies. Evidence stored by fancy-sign 0.7.1 must verify unchanged, or the move does not ship. Approved by the Fancy Dev Kit council 2026-12-25 (fancy-dev-kit-0005, 11 of 11). NOT YET STARTED.',
-        ],
         'fancy-audit-log' => [
             'name' => 'particle-academy/fancy-audit-log',
             'repo' => 'Particle-Academy/fancy-audit-log',
@@ -480,6 +474,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         // rendered by fine-print. Owner, 2026-11-13: signing is a Documents feature.
         'fancy-sign' => ['group' => 'documents', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#7c3aed'],
         'fancy-sign-ui' => ['group' => 'documents', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#7c3aed'],
+        'fancy-hash-chain' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#475569'],
         'fancy-qr' => ['group' => 'documents', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0f172a'],
         'fancy-heuristics' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#8b5cf6'],
         'fancy-heuristics-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#8b5cf6'],
@@ -810,6 +805,15 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'repo' => 'Particle-Academy/fancy-sign-ui',
                 'language' => 'TypeScript',
                 'pairs' => ['fancy-sign'],
+            ],
+            [
+                'slug' => 'fancy-hash-chain',
+                'name' => 'particle-academy/fancy-hash-chain',
+                'tagline' => 'Tamper-evident record chains for PHP: one byte-exact JSON form, a SHA-256 hash that links each record to the one before it, and a streaming check that names the first record that was changed, removed or put out of order. Two classes, no framework and no dependencies. Your app keeps the storage and decides which fields are hashed. It checks the records you give it, so keep the last hash somewhere else to notice missing newest records.',
+                'composer' => 'particle-academy/fancy-hash-chain',
+                'repo' => 'Particle-Academy/fancy-hash-chain',
+                'packagist' => 'particle-academy/fancy-hash-chain',
+                'language' => 'PHP',
             ],
             [
                 'slug' => 'fancy-qr',

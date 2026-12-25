@@ -1,5 +1,5 @@
 {
-    "count": 428,
+    "count": 429,
     "items": [
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
@@ -6115,6 +6115,17 @@
             "title": "@particle-academy/fancy-grid",
             "description": "Data grid for Human+ UX -- TanStack Table (and optionally TanStack Virtual) under a controlled, JSON-serializable, agent-bridgeable Fancy surface. State is JSON and every element carries a stable handle, so an agent reads and writes the grid through the same surface a person sees rather than through the DOM. The engines stay PEERS: the grid never bundles them, so you pin the TanStack version.",
             "package": "fancy-grid",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-hash-chain",
+            "type": "registry:ui",
+            "title": "particle-academy/fancy-hash-chain",
+            "description": "Tamper-evident record chains for PHP: one byte-exact JSON form, a SHA-256 hash that links each record to the one before it, and a streaming check that names the first record that was changed, removed or put out of order. Two classes, no framework and no dependencies. Your app keeps the storage and decides which fields are hashed. It checks the records you give it, so keep the last hash somewhere else to notice missing newest records.",
+            "package": "fancy-hash-chain",
             "dependencies": [],
             "registryDependencies": [],
             "files": []

@@ -503,6 +503,20 @@ final class PackageFamily
             ],
         ],
         [
+            'slug' => 'fancy-hash-chain',
+            'name' => 'Fancy Hash Chain',
+            'tagline' => 'Tamper-evident record chains: byte-exact JSON, linked SHA-256 hashes and a check that names the first broken record.',
+            'group' => 'platform',
+            'kind' => 'headless',
+            'sections' => [[
+                'label' => 'Canonical JSON and chain',
+                'capability' => 'Tamper-evident hash chains over canonical JSON',
+                'members' => [
+                    ['language' => 'PHP', 'slug' => 'fancy-hash-chain'],
+                ],
+            ]],
+        ],
+        [
             'slug' => 'fancy-qr',
             'name' => 'Fancy QR',
             'tagline' => 'QR codes on the server as SVG and PNG, zero dependencies, drawing the same symbol as react-fancy\'s QrCode for the same input.',

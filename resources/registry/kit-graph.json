@@ -458,7 +458,7 @@
             "ecosystem": "polyglot",
             "registry": "npm",
             "version": "0.69.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T11:39:35Z",
             "features": [],
             "href": "/packages/fancy-conformance"
         },
@@ -886,6 +886,17 @@
             "href": "/packages/fancy-grid"
         },
         {
+            "id": "fancy-hash-chain",
+            "label": "particle-academy/fancy-hash-chain",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.1.0",
+            "releasedAt": null,
+            "features": [],
+            "href": "/packages/fancy-hash-chain"
+        },
+        {
             "id": "fancy-heuristics",
             "label": "particle-academy/fancy-heuristics",
             "group": "platform",
@@ -917,8 +928,8 @@
             "group": "platform",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.1.0",
-            "releasedAt": "2026-12-25T05:23:10Z",
+            "version": "0.2.0",
+            "releasedAt": null,
             "features": [
                 "heuristics"
             ],
@@ -2973,6 +2984,11 @@
             "source": "fancy-grid",
             "target": "react-fancy",
             "kind": "peer"
+        },
+        {
+            "source": "fancy-hash-chain",
+            "target": "fancy-conformance",
+            "kind": "dev"
         },
         {
             "source": "fancy-heuristics-js",

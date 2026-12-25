@@ -66,9 +66,10 @@
         "fancy-git-ui": "0.6.0",
         "fancy-graph": "0.7.0",
         "fancy-grid": "0.4.1",
+        "fancy-hash-chain": "0.1.0",
         "fancy-heuristics": "0.9.0",
         "fancy-heuristics-js": "0.5.0",
-        "fancy-heuristics-py": "0.1.0",
+        "fancy-heuristics-py": "0.2.0",
         "fancy-http-errors": "0.3.0",
         "fancy-http-guard": "0.3.0",
         "fancy-http-guard-py": "0.3.0",
@@ -174,6 +175,14 @@
     },
     "releases": [
         {
+            "slug": "fancy-heuristics-py",
+            "registry": "pypi",
+            "version": "0.2.0",
+            "published_at": "2026-12-25T17:24:05Z",
+            "first": false,
+            "summary": "BREAKING: address redaction defaults to on"
+        },
+        {
             "slug": "fancy-conformance",
             "registry": "npm",
             "version": "0.69.0",
@@ -204,6 +213,14 @@
             "published_at": "2026-12-25T08:27:40Z",
             "first": false,
             "summary": "Secrets in page addresses are no longer stored"
+        },
+        {
+            "slug": "fancy-hash-chain",
+            "registry": "composer",
+            "version": "0.1.0",
+            "published_at": "2026-12-25T07:21:11Z",
+            "first": true,
+            "summary": "Dependency-free canonical JSON preserving the released signing byte format, including exact legacy integers; optional…"
         },
         {
             "slug": "fancy-heuristics-py",
@@ -6146,22 +6163,6 @@
             "registry": "npm",
             "version": "0.13.0",
             "published_at": "2026-10-26T17:38:21Z",
-            "first": false,
-            "summary": "Structured theme.font.<role> references with a synchronous host fontResolver, manifest-derived families, same-origin…"
-        },
-        {
-            "slug": "prism-browser",
-            "registry": "composer",
-            "version": "0.4.0",
-            "published_at": "2026-10-26T17:31:50Z",
-            "first": false,
-            "summary": "Refuse a page capture rendered in a fallback font"
-        },
-        {
-            "slug": "fancy-cms",
-            "registry": "composer",
-            "version": "0.8.0",
-            "published_at": "2026-10-26T17:31:30Z",
             "first": false,
             "summary": "Structured theme.font.<role> references with a synchronous host fontResolver, manifest-derived families, same-origin…"
         }

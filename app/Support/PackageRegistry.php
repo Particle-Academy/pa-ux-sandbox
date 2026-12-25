@@ -160,6 +160,12 @@ class PackageRegistry
      * @var array<string, array{name: string, repo: string, registries: array<string,string>, why: string}>
      */
     public const PLANNED = [
+        'fancy-hash-chain' => [
+            'name' => 'particle-academy/fancy-hash-chain',
+            'repo' => 'Particle-Academy/fancy-hash-chain',
+            'registries' => ['packagist' => 'particle-academy/fancy-hash-chain'],
+            'why' => 'The canonical JSON and hash chain that fancy-sign already uses, moved into one plain PHP package so fancy-audit-log can share it without installing signing routes, tables, a PDF package or ext-sodium. No framework code, no dependencies. Evidence stored by fancy-sign 0.7.1 must verify unchanged, or the move does not ship. Approved by the Fancy Dev Kit council 2026-12-25 (fancy-dev-kit-0005, 11 of 11). NOT YET STARTED.',
+        ],
         'fancy-audit-log' => [
             'name' => 'particle-academy/fancy-audit-log',
             'repo' => 'Particle-Academy/fancy-audit-log',

@@ -4,6 +4,7 @@ use App\Models\ShowcaseSubmission;
 use App\Models\User;
 use FancyHeuristics\Models\HeuristicsEvent;
 use FancyHeuristics\Models\HeuristicsPixelPing;
+use FancyHeuristics\Models\HeuristicsSession;
 use FancyHeuristics\Models\HeuristicsSite;
 use Tests\TestCase;
 
@@ -69,4 +70,32 @@ it('refuses a pixel beacon whose clock is outside the accepted window', function
     ])->assertStatus(422)->assertJsonValidationErrors('ts');
 
     expect(HeuristicsPixelPing::query()->count())->toBe(0);
+});
+
+it('stores no secret from a page address another site sends', function () {
+    $token = str_repeat('9f2c4e7a', 8);
+
+    $this->postJson('/heuristics/pixel', [
+        'siteKey' => 'sitekey03',
+        'style' => 'badge',
+        'mode' => 'floating',
+        'visible' => true,
+        'path' => '/reset-password/'.$token,
+    ])->assertStatus(202);
+
+    $this->postJson('/heuristics/collect', [
+        'siteKey' => 'sitekey03',
+        'sessionId' => 'visit-1',
+        'events' => [['kind' => 'pageview', 'path' => '/invites/accept/'.$token]],
+        'context' => ['referrer' => 'https://app.example.com/reset-password/'.$token.'?email=someone%40example.com'],
+    ])->assertStatus(202);
+
+    $stored = json_encode([
+        HeuristicsPixelPing::query()->get()->toArray(),
+        HeuristicsEvent::query()->get()->toArray(),
+        HeuristicsSession::query()->get()->toArray(),
+    ]);
+
+    expect($stored)->not->toContain($token)->not->toContain('someone')
+        ->and(HeuristicsPixelPing::query()->sole()->path)->toBe('/reset-password/:token');
 });

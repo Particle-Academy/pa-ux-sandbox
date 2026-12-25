@@ -4,6 +4,11 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Security
+
+- The site no longer stores secrets from page addresses that Fancy Pixel sends, such as
+  `/reset-password/{token}`: fancy-heuristics 0.9.0 replaces them before anything is written.
+
 ### Added
 
 - `fancy-heuristics-py` (PyPI `fancy-heuristics`) is listed in the Fancy Heuristics

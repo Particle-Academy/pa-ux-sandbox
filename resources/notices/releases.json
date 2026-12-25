@@ -66,7 +66,7 @@
         "fancy-git-ui": "0.6.0",
         "fancy-graph": "0.7.0",
         "fancy-grid": "0.4.1",
-        "fancy-heuristics": "0.8.1",
+        "fancy-heuristics": "0.9.0",
         "fancy-heuristics-js": "0.4.0",
         "fancy-heuristics-py": "0.1.0",
         "fancy-http-errors": "0.3.0",
@@ -173,6 +173,14 @@
         "teachers-aid-ui": "0.3.1"
     },
     "releases": [
+        {
+            "slug": "fancy-heuristics",
+            "registry": "composer",
+            "version": "0.9.0",
+            "published_at": "2026-12-25T08:27:40Z",
+            "first": false,
+            "summary": "Secrets in page addresses are no longer stored"
+        },
         {
             "slug": "fancy-heuristics-py",
             "registry": "pypi",
@@ -6228,14 +6236,6 @@
             "published_at": "2026-10-26T09:15:13Z",
             "first": false,
             "summary": "A full-screen surface now covers the viewport even when an ancestor has a transform, filter, perspective or contain…"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.61.0",
-            "published_at": "2026-10-26T08:14:41Z",
-            "first": false,
-            "summary": "Editor can go full screen"
         }
     ]
 }

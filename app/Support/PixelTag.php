@@ -14,9 +14,9 @@ namespace App\Support;
  */
 final class PixelTag
 {
-    public const VERSION = '0.6.0';
+    public const VERSION = '0.7.0';
 
-    public const INTEGRITY = 'sha384-J/ht3ksmggpi+Im37Ahntu4vdcWaglAeLki8onoJjs6WgcI7XUBFYQSXaC2b6hyC';
+    public const INTEGRITY = 'sha384-c+AnpcKY7MD12IFjPixecL0+zO7HE8+YgBZwMff76m4VlO8FSXWk/ixsY5oTpzYZ';
 
     public const SRC = 'https://unpkg.com/@particle-academy/fancy-pixel@'.self::VERSION.'/dist/fancy-pixel.global.min.js';
 

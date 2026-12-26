@@ -44,6 +44,7 @@ it('folds related packages into one family card on /packages', function () {
             foreach ([
                 'fancy-git-js', 'fancy-git-ui', 'fancy-git-github-php', 'fancy-git-github-js',
                 'fancy-git-gitlab-php', 'fancy-git-gitlab-js', 'fancy-git-bitbucket-php', 'fancy-git-bitbucket-js',
+                'fancy-git-github-py', 'fancy-git-gitlab-py', 'fancy-git-bitbucket-py',
                 'fancy-flow-php', 'fancy-mlm-js', 'fancy-mlm-ui', 'fancy-x-files-js', 'fancy-x-files-ui',
                 'fancy-3d-babylon', 'fancy-3d-three', 'fancy-term-host', 'fancy-cms-ui',
                 'holy-sheet-js', 'dark-slide-js', 'last-word-js', 'fancy-catalog-js', 'fancy-features-js',
@@ -54,7 +55,7 @@ it('folds related packages into one family card on /packages', function () {
 
             $git = $pkgs->firstWhere('slug', 'fancy-git');
             expect($git['family'])->toBeTrue();
-            expect($git['member_count'])->toBe(10);
+            expect($git['member_count'])->toBe(13);
             expect($git['languages'])->toContain('PHP')->toContain('Python')->toContain('Node / TypeScript')->toContain('React');
 
             // A UI-headlined family lands in Surfaces and keeps its preview tile.

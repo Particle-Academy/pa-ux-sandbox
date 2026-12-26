@@ -252,6 +252,17 @@
             "href": "/packages/fancy-artboard"
         },
         {
+            "id": "fancy-audio",
+            "label": "fancy-audio",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.1.0",
+            "releasedAt": null,
+            "features": [],
+            "href": "/packages/fancy-audio"
+        },
+        {
             "id": "fancy-audit-log",
             "label": "particle-academy/fancy-audit-log",
             "group": "platform",
@@ -372,6 +383,17 @@
             "releasedAt": "2026-12-23T09:25:46Z",
             "features": [],
             "href": "/packages/fancy-chat-php"
+        },
+        {
+            "id": "fancy-chat-py",
+            "label": "fancy-chat-core",
+            "group": "platform",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "releasedAt": "2026-12-26T19:19:19Z",
+            "features": [],
+            "href": "/packages/fancy-chat-py"
         },
         {
             "id": "fancy-chat-ui",
@@ -783,6 +805,19 @@
             "href": "/packages/fancy-git-bitbucket-php"
         },
         {
+            "id": "fancy-git-bitbucket-py",
+            "label": "fancy-git-bitbucket",
+            "group": "tooling",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "releasedAt": null,
+            "features": [
+                "git"
+            ],
+            "href": "/packages/fancy-git-bitbucket-py"
+        },
+        {
             "id": "fancy-git-github-js",
             "label": "@particle-academy/fancy-git-github",
             "group": "tooling",
@@ -809,6 +844,19 @@
             "href": "/packages/fancy-git-github-php"
         },
         {
+            "id": "fancy-git-github-py",
+            "label": "fancy-git-github",
+            "group": "tooling",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "releasedAt": null,
+            "features": [
+                "git"
+            ],
+            "href": "/packages/fancy-git-github-py"
+        },
+        {
             "id": "fancy-git-gitlab-js",
             "label": "@particle-academy/fancy-git-gitlab",
             "group": "tooling",
@@ -833,6 +881,19 @@
                 "git"
             ],
             "href": "/packages/fancy-git-gitlab-php"
+        },
+        {
+            "id": "fancy-git-gitlab-py",
+            "label": "fancy-git-gitlab",
+            "group": "tooling",
+            "ecosystem": "py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "releasedAt": null,
+            "features": [
+                "git"
+            ],
+            "href": "/packages/fancy-git-gitlab-py"
         },
         {
             "id": "fancy-git-js",
@@ -1450,7 +1511,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.12.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-26T17:35:06Z",
             "features": [
                 "tui"
             ],
@@ -1695,8 +1756,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.23.0",
-            "releasedAt": "2026-12-23T11:56:46Z",
+            "version": "0.23.1",
+            "releasedAt": null,
             "features": [
                 "documents"
             ],
@@ -1747,8 +1808,8 @@
             "group": "tooling",
             "ecosystem": "polyglot",
             "registry": "npm",
-            "version": "0.5.0",
-            "releasedAt": "2026-12-24T11:53:09Z",
+            "version": "0.5.1",
+            "releasedAt": null,
             "features": [
                 "human-plus"
             ],
@@ -2135,7 +2196,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "6.34.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-26T17:43:10Z",
             "features": [
                 "media",
                 "accessibility"
@@ -2914,6 +2975,11 @@
             "kind": "runtime"
         },
         {
+            "source": "fancy-git-bitbucket-py",
+            "target": "fancy-git-py",
+            "kind": "runtime"
+        },
+        {
             "source": "fancy-git-github-js",
             "target": "fancy-git-js",
             "kind": "dev"
@@ -2929,6 +2995,11 @@
             "kind": "runtime"
         },
         {
+            "source": "fancy-git-github-py",
+            "target": "fancy-git-py",
+            "kind": "runtime"
+        },
+        {
             "source": "fancy-git-gitlab-js",
             "target": "fancy-git-js",
             "kind": "dev"
@@ -2941,6 +3012,11 @@
         {
             "source": "fancy-git-gitlab-php",
             "target": "fancy-git",
+            "kind": "runtime"
+        },
+        {
+            "source": "fancy-git-gitlab-py",
+            "target": "fancy-git-py",
             "kind": "runtime"
         },
         {

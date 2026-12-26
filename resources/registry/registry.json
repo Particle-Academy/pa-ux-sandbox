@@ -1,5 +1,5 @@
 {
-    "count": 430,
+    "count": 435,
     "items": [
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
@@ -5559,6 +5559,17 @@
         },
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-audio",
+            "type": "registry:ui",
+            "title": "fancy-audio",
+            "description": "Live audio input and analysis for the browser: microphone, file, media element, tab and stream sources, with spectrum, loudness, onsets, tempo and chroma as signals you read each frame. Includes a modulation layer and a React hook.",
+            "package": "fancy-audio",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
             "name": "fancy-audit-log",
             "type": "registry:ui",
             "title": "particle-academy/fancy-audit-log",
@@ -5663,6 +5674,17 @@
             "title": "particle-academy/fancy-chat-php",
             "description": "Agent chat for Laravel, built on Prism Harness: every turn runs on a Harness session (streamed approvals, host-resolved attachments) and is served as an append-only thread log with an atomic, gapless seq, over SSE with a long-poll fallback and resumable replay. The turn machine, staged writes, typed approvals and decision endpoints that accept human actors only. Optional knowledge explorer on prism-graph. Speaks the @particle-academy/fancy-chat-js contract, held to it by shared fixtures; pairs with @particle-academy/fancy-chat-ui.",
             "package": "fancy-chat-php",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-chat-py",
+            "type": "registry:ui",
+            "title": "fancy-chat-core",
+            "description": "The agent chat server in Python: durable threads, streamed turns that resume after a dropped connection, and approvals only a person can give, denied by default. Speaks the same wire contract as fancy-chat-php, so fancy-chat-ui works against it unchanged. You bring the agent. In-memory and SQLite stores, and an ASGI app to mount in Starlette or FastAPI. Standard library only. Install fancy-chat-core; import fancy_chat.",
+            "package": "fancy-chat-py",
             "dependencies": [],
             "registryDependencies": [],
             "files": []
@@ -6044,6 +6066,17 @@
         },
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-git-bitbucket-py",
+            "type": "registry:ui",
+            "title": "fancy-git-bitbucket",
+            "description": "Bitbucket Cloud adapter for fancy-git-core. Python, standard library only.",
+            "package": "fancy-git-bitbucket-py",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
             "name": "fancy-git-github-js",
             "type": "registry:ui",
             "title": "@particle-academy/fancy-git-github",
@@ -6066,6 +6099,17 @@
         },
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-git-github-py",
+            "type": "registry:ui",
+            "title": "fancy-git-github",
+            "description": "GitHub.com and GitHub Enterprise adapter for fancy-git-core. Python, standard library only.",
+            "package": "fancy-git-github-py",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
             "name": "fancy-git-gitlab-js",
             "type": "registry:ui",
             "title": "@particle-academy/fancy-git-gitlab",
@@ -6082,6 +6126,17 @@
             "title": "particle-academy/fancy-git-gitlab",
             "description": "GitLab.com and Self-Managed adapter for particle-academy/fancy-git.",
             "package": "fancy-git-gitlab-php",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-git-gitlab-py",
+            "type": "registry:ui",
+            "title": "fancy-git-gitlab",
+            "description": "GitLab.com and Self-Managed adapter for fancy-git-core. Python, standard library only.",
+            "package": "fancy-git-gitlab-py",
             "dependencies": [],
             "registryDependencies": [],
             "files": []

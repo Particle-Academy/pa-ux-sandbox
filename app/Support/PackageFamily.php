@@ -103,6 +103,7 @@ final class PackageFamily
                     'capability' => 'GitHub.com / GitHub Enterprise provider adapter',
                     'members' => [
                         ['language' => 'PHP', 'slug' => 'fancy-git-github-php'],
+                        ['language' => 'Python', 'slug' => 'fancy-git-github-py'],
                         ['language' => 'Node / TypeScript', 'slug' => 'fancy-git-github-js'],
                     ],
                 ],
@@ -111,6 +112,7 @@ final class PackageFamily
                     'capability' => 'GitLab.com / Self-Managed provider adapter',
                     'members' => [
                         ['language' => 'PHP', 'slug' => 'fancy-git-gitlab-php'],
+                        ['language' => 'Python', 'slug' => 'fancy-git-gitlab-py'],
                         ['language' => 'Node / TypeScript', 'slug' => 'fancy-git-gitlab-js'],
                     ],
                 ],
@@ -119,6 +121,7 @@ final class PackageFamily
                     'capability' => 'Bitbucket Cloud provider adapter',
                     'members' => [
                         ['language' => 'PHP', 'slug' => 'fancy-git-bitbucket-php'],
+                        ['language' => 'Python', 'slug' => 'fancy-git-bitbucket-py'],
                         ['language' => 'Node / TypeScript', 'slug' => 'fancy-git-bitbucket-js'],
                     ],
                 ],
@@ -214,7 +217,10 @@ final class PackageFamily
                 [
                     'label' => 'Server',
                     'capability' => 'Agent chat threads on Prism Harness (SSE + long-poll, resumable replay, HITL decisions)',
-                    'members' => [['language' => 'PHP', 'slug' => 'fancy-chat-php']],
+                    'members' => [
+                        ['language' => 'PHP', 'slug' => 'fancy-chat-php'],
+                        ['language' => 'Python', 'slug' => 'fancy-chat-py'],
+                    ],
                 ],
                 [
                     'label' => 'Wire contract',

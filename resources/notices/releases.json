@@ -15,6 +15,7 @@
         "fancy-3d-three": "0.6.0",
         "fancy-app-update": "0.8.0",
         "fancy-artboard": "0.6.0",
+        "fancy-audio": "0.1.0",
         "fancy-audit-log": "0.1.0",
         "fancy-auto-common": "0.2.1",
         "fancy-brand-icons": "0.4.0",
@@ -25,6 +26,7 @@
         "fancy-cf-relay": "0.3.1",
         "fancy-chat-js": "0.3.1",
         "fancy-chat-php": "0.6.0",
+        "fancy-chat-py": "0.1.0",
         "fancy-chat-ui": "0.6.0",
         "fancy-cli": "0.9.1",
         "fancy-cms": "0.11.0",
@@ -58,10 +60,13 @@
         "fancy-git": "0.5.1",
         "fancy-git-bitbucket-js": "0.4.0",
         "fancy-git-bitbucket-php": "0.4.0",
+        "fancy-git-bitbucket-py": "0.1.0",
         "fancy-git-github-js": "0.5.0",
         "fancy-git-github-php": "0.5.0",
+        "fancy-git-github-py": "0.1.0",
         "fancy-git-gitlab-js": "0.3.5",
         "fancy-git-gitlab-php": "0.4.0",
+        "fancy-git-gitlab-py": "0.1.0",
         "fancy-git-js": "0.4.1",
         "fancy-git-py": "0.1.0",
         "fancy-git-ui": "0.7.0",
@@ -131,11 +136,11 @@
         "laravel-fms": "0.12.0",
         "laravel-fun-lab": "0.9.0",
         "laravel-jobs": "0.6.0",
-        "last-word": "0.23.0",
+        "last-word": "0.23.1",
         "last-word-js": "0.19.0",
         "last-word-py": "0.14.0",
         "last-word-ui": "0.9.0",
-        "mcp-relay-client": "0.5.0",
+        "mcp-relay-client": "0.5.1",
         "prism": "0.156.2",
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
@@ -176,6 +181,54 @@
     },
     "releases": [
         {
+            "slug": "fancy-audio",
+            "registry": "npm",
+            "version": "0.1.0",
+            "published_at": "2026-12-26T22:10:10Z",
+            "first": true,
+            "summary": "AudioInput: microphone, file, media element, tab audio and stream URL behind one interface, with an explicit state for…"
+        },
+        {
+            "slug": "fancy-git-bitbucket-py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "published_at": "2026-12-26T22:03:03Z",
+            "first": true,
+            "summary": "BitbucketProvider: fancy-git's GitProvider for Bitbucket Cloud: identify, repository, list_reviews, get_review…"
+        },
+        {
+            "slug": "fancy-git-gitlab-py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "published_at": "2026-12-26T22:02:33Z",
+            "first": true,
+            "summary": "GitLabProvider: fancy-git's GitProvider for GitLab.com and Self-Managed: identify, repository, list_reviews…"
+        },
+        {
+            "slug": "fancy-git-github-py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "published_at": "2026-12-26T22:02:02Z",
+            "first": true,
+            "summary": "GitHubProvider: fancy-git's GitProvider and IssueProvider for github.com and GitHub Enterprise: identify, repository…"
+        },
+        {
+            "slug": "mcp-relay-client",
+            "registry": "npm",
+            "version": "0.5.1",
+            "published_at": "2026-12-26T19:52:38Z",
+            "first": false,
+            "summary": "All five clients read the session and token from the link's #fragment"
+        },
+        {
+            "slug": "fancy-chat-py",
+            "registry": "pypi",
+            "version": "0.1.0",
+            "published_at": "2026-12-26T19:19:19Z",
+            "first": true,
+            "summary": "Chat: the server: sending, queueing, streaming, resuming, approvals, questions, staged writes, undo, cancelling…"
+        },
+        {
             "slug": "react-fancy",
             "registry": "npm",
             "version": "6.34.1",
@@ -190,6 +243,14 @@
             "published_at": "2026-12-26T17:35:06Z",
             "first": false,
             "summary": "A component whose id your app already registered as a surface no longer crashes on mount"
+        },
+        {
+            "slug": "last-word",
+            "registry": "composer",
+            "version": "0.23.1",
+            "published_at": "2026-12-26T16:51:40Z",
+            "first": false,
+            "summary": "describe() counts blocks and words on the same view"
         },
         {
             "slug": "fancy-formula",
@@ -6318,126 +6379,6 @@
             "published_at": "2026-10-27T22:23:02Z",
             "first": false,
             "summary": "Markdown text now honours CommonMark backslash escapes"
-        },
-        {
-            "slug": "holy-sheet-py",
-            "registry": "pypi",
-            "version": "0.10.1",
-            "published_at": "2026-10-27T22:21:27Z",
-            "first": false,
-            "summary": "An explicit {\"value\": <string>} cell is now written as a string, exactly as given"
-        },
-        {
-            "slug": "dark-slide-js",
-            "registry": "npm",
-            "version": "0.20.1",
-            "published_at": "2026-10-27T22:19:54Z",
-            "first": false,
-            "summary": "Markdown text now honours CommonMark backslash escapes"
-        },
-        {
-            "slug": "holy-sheet-js",
-            "registry": "npm",
-            "version": "2.11.1",
-            "published_at": "2026-10-27T22:15:21Z",
-            "first": false,
-            "summary": "An explicit {value: <string>} cell is now written as a string, exactly as given"
-        },
-        {
-            "slug": "dark-slide",
-            "registry": "composer",
-            "version": "0.22.1",
-            "published_at": "2026-10-27T22:08:05Z",
-            "first": false,
-            "summary": "Markdown text now honours CommonMark backslash escapes"
-        },
-        {
-            "slug": "holy-sheet",
-            "registry": "composer",
-            "version": "2.11.0",
-            "published_at": "2026-10-27T22:07:51Z",
-            "first": false,
-            "summary": "Document exchange (portable content, fancyContent: 1)"
-        },
-        {
-            "slug": "prism-harness-py",
-            "registry": "pypi",
-            "version": "0.3.0",
-            "published_at": "2026-10-27T22:06:27Z",
-            "first": false,
-            "summary": "A failed model step is terminal"
-        },
-        {
-            "slug": "prism-harness-ts",
-            "registry": "npm",
-            "version": "0.8.0",
-            "published_at": "2026-10-27T22:04:39Z",
-            "first": false,
-            "summary": "A failed model step is terminal"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.18.0",
-            "published_at": "2026-10-27T21:56:27Z",
-            "first": false,
-            "summary": "A failed provider step is terminal"
-        },
-        {
-            "slug": "agent-integrations",
-            "registry": "npm",
-            "version": "0.50.0",
-            "published_at": "2026-10-27T21:46:44Z",
-            "first": false,
-            "summary": "agent_undo / agent_redo reported success before an async host had committed"
-        },
-        {
-            "slug": "fine-print",
-            "registry": "composer",
-            "version": "0.5.0",
-            "published_at": "2026-10-27T21:45:30Z",
-            "first": false,
-            "summary": "Agent::fromPortable($content): portable content to fine-print blocks, {ok, blocks, report}"
-        },
-        {
-            "slug": "agent-integrations",
-            "registry": "npm",
-            "version": "0.49.0",
-            "published_at": "2026-10-27T21:33:31Z",
-            "first": false,
-            "summary": "Screens bridge acknowledges host commits"
-        },
-        {
-            "slug": "fancy-conformance",
-            "registry": "npm",
-            "version": "0.37.0",
-            "published_at": "2026-10-27T21:18:43Z",
-            "first": false,
-            "summary": "suites/exchange/SPEC.md: the normative text for portable content (fancyContent: 1)"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.33.2",
-            "published_at": "2026-10-27T20:34:47Z",
-            "first": false,
-            "summary": "Host mode reuses the user's existing subscription; credential privacy hardening"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.69.0",
-            "published_at": "2026-10-27T18:40:32Z",
-            "first": false,
-            "summary": "PromptInput's focus() and setDraft(draft, { focus: true }) no longer scroll the page"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.33.1",
-            "published_at": "2026-10-27T18:28:16Z",
-            "first": false,
-            "summary": "Name the cause when the private configuration directory cannot be created"
         }
     ]
 }

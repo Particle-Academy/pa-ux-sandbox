@@ -34,6 +34,10 @@ function catalogDriftRepairs(): array
         'prism-mcp-server-py' => [['pypi' => 'prism-ai-mcp-server'], 'py', 'prism-mcp-server-ts'],
         // PyPI refuses `fancy-git`, so the distribution is `fancy-git-core`.
         'fancy-git-py' => [['pypi' => 'fancy-git-core'], 'py', 'fancy-git'],
+        'fancy-git-github-py' => [['pypi' => 'fancy-git-github'], 'py', 'fancy-git-github-php'],
+        'fancy-git-gitlab-py' => [['pypi' => 'fancy-git-gitlab'], 'py', 'fancy-git-gitlab-php'],
+        'fancy-git-bitbucket-py' => [['pypi' => 'fancy-git-bitbucket'], 'py', 'fancy-git-bitbucket-php'],
+        'fancy-audio' => [['npm' => '@particle-academy/fancy-audio'], 'ts', null],
         'prism-human-plus-py' => [['pypi' => 'prism-ai-human-plus'], 'py', 'prism-human-plus-ts'],
         'prism-mcp-py' => [['pypi' => 'prism-ai-mcp'], 'py', 'prism-mcp-ts'],
         'prism-opentelemetry-py' => [['pypi' => 'prism-ai-opentelemetry'], 'py', 'prism-opentelemetry-ts'],
@@ -48,6 +52,7 @@ function catalogDriftRepairs(): array
         'fancy-mlm-py' => [['pypi' => 'fancy-mlm'], 'py', 'fancy-mlm'],
         'fancy-passkeys-py' => [['pypi' => 'fancy-passkeys'], 'py', 'fancy-passkeys'],
         'fancy-cowork-py' => [['pypi' => 'fancy-cowork'], 'py', 'fancy-cowork'],
+        'fancy-chat-py' => [['pypi' => 'fancy-chat-core'], 'py', 'fancy-chat-php'],
         'fancy-heuristics-py' => [['pypi' => 'fancy-heuristics'], 'py', 'fancy-heuristics'],
         'fancy-template' => [['npm' => '@particle-academy/fancy-template', 'composer' => 'particle-academy/fancy-template', 'pypi' => 'fancy-template'], 'polyglot', null],
         'change-council' => [['composer' => 'particle-academy/change-council', 'packagist' => 'particle-academy/change-council'], 'php', null],

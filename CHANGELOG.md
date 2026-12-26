@@ -11,6 +11,11 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- `fancy-audio` is listed. The Python Git adapters `fancy-git-github`, `fancy-git-gitlab`
+  and `fancy-git-bitbucket` are listed in the Fancy Git family, and the MCP's
+  `start_project` names them and `fancy-passkeys` for Python.
+- `fancy-chat-py` (PyPI `fancy-chat-core`) is listed in the Fancy Chat family, and the
+  MCP's `start_project` names it for Python.
 - `fancy-heuristics-py` (PyPI `fancy-heuristics`) is listed in the Fancy Heuristics
   family, and the MCP's `start_project` names it for Python.
 - `fancy-git-py` (PyPI `fancy-git-core`) is listed in the fancy-git family.

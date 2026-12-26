@@ -160,39 +160,9 @@ class PackageRegistry
      * @var array<string, array{name: string, repo: string, registries: array<string,string>, why: string}>
      */
     public const PLANNED = [
-        'fancy-audio' => [
-            'name' => '@particle-academy/fancy-audio',
-            'repo' => 'Particle-Academy/fancy-audio',
-            'registries' => ['npm' => '@particle-academy/fancy-audio'],
-            'why' => 'Live audio input and analysis for the browser: microphone, file, media element, tab and stream sources; spectrum, loudness, onsets, tempo and chroma as signals read each frame; a small modulation layer, a React hook and an MCP bridge that can never start a capture. The kit could play audio but nothing in it could listen to or measure it. Approved by the Fancy Dev Kit council 2026-12-26 (fancy-dev-kit-0007, 11 of 11). Core and analysis first.',
-        ],
         // Language-parity ports, tiers 1 and 2: owner decided 2026-12-17
         // (q_71352981). Scoped the same day; every name answered 404 on its
         // registry, which says the exact name is free, not that it will be accepted.
-        'fancy-git-github-py' => [
-            'name' => 'fancy-git-github',
-            'repo' => 'Particle-Academy/fancy-git-github-py',
-            'registries' => ['pypi' => 'fancy-git-github'],
-            'why' => 'GitHub provider adapter for fancy-git-py, standard library only, like the JS adapter. Built 2026-12-22, not published yet.',
-        ],
-        'fancy-git-gitlab-py' => [
-            'name' => 'fancy-git-gitlab',
-            'repo' => 'Particle-Academy/fancy-git-gitlab-py',
-            'registries' => ['pypi' => 'fancy-git-gitlab'],
-            'why' => 'GitLab provider adapter for fancy-git-py, standard library only. Built 2026-12-22, not published yet.',
-        ],
-        'fancy-git-bitbucket-py' => [
-            'name' => 'fancy-git-bitbucket',
-            'repo' => 'Particle-Academy/fancy-git-bitbucket-py',
-            'registries' => ['pypi' => 'fancy-git-bitbucket'],
-            'why' => 'Bitbucket provider adapter for fancy-git-py, standard library only. Built 2026-12-22, not published yet.',
-        ],
-        'fancy-chat-py' => [
-            'name' => 'fancy-chat-core',
-            'repo' => 'Particle-Academy/fancy-chat-py',
-            'registries' => ['pypi' => 'fancy-chat-core'],
-            'why' => 'Python twin of fancy-chat-js / fancy-chat-php: the chat-v1 wire contract (225 shared fixtures) and an AgentBackend interface first; the Prism-harness backend becomes an optional extra once Prism confirms the Python harness covers what chat-php uses (owner, q_6bbcfaa6). Built 2026-12-26, not published yet. PyPI refuses fancy-chat because fancychat exists; the import stays fancy_chat.',
-        ],
         'charlotte-js' => [
             'name' => '@particle-academy/charlotte',
             'repo' => 'Particle-Academy/charlotte-js',
@@ -398,6 +368,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'fancy-slides' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#f43f5e'],
         'fancy-code' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#a78bfa'],
         'fancy-term' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#22c55e'],
+        'fancy-audio' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#14b8a6'],
         'fancy-tui' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#a78bfa'],
         'fancy-diff' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#eab308'],
         'fancy-pixel' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#f97316'],
@@ -510,10 +481,13 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         // Git provider adapters — a PHP + Node mirror per host (brand accents).
         'fancy-git-github-php' => ['group' => 'tooling', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#6e5494'],
         'fancy-git-github-js' => ['group' => 'tooling', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#6e5494'],
+        'fancy-git-github-py' => ['group' => 'tooling', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#6e5494'],
         'fancy-git-gitlab-php' => ['group' => 'tooling', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#fc6d26'],
         'fancy-git-gitlab-js' => ['group' => 'tooling', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#fc6d26'],
+        'fancy-git-gitlab-py' => ['group' => 'tooling', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#fc6d26'],
         'fancy-git-bitbucket-php' => ['group' => 'tooling', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0052cc'],
         'fancy-git-bitbucket-js' => ['group' => 'tooling', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#0052cc'],
+        'fancy-git-bitbucket-py' => ['group' => 'tooling', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#0052cc'],
         // Passkeys (WebAuthn) — a PHP + Node backend mirror plus a React UI.
         'fancy-passkeys' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0891b2'],
         'fancy-passkeys-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#0891b2'],
@@ -526,6 +500,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         // isomorphic wire contract it speaks, and the React surfaces.
         'fancy-chat-php' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#c026d3'],
         'fancy-chat-js' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#c026d3'],
+        'fancy-chat-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#c026d3'],
         'fancy-chat-ui' => ['group' => 'platform', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#c026d3'],
         // Education — courses, certification, and the authoring agent. A META
         // entry is not optional: a slug missing from here falls through to the
@@ -1069,6 +1044,15 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'pairs' => ['fancy-chat-php', 'fancy-chat-ui'],
             ],
             [
+                'slug' => 'fancy-chat-py',
+                'name' => 'fancy-chat-core',
+                'tagline' => 'The agent chat server in Python: durable threads, streamed turns that resume after a dropped connection, and approvals only a person can give, denied by default. Speaks the same wire contract as fancy-chat-php, so fancy-chat-ui works against it unchanged. You bring the agent. In-memory and SQLite stores, and an ASGI app to mount in Starlette or FastAPI. Standard library only. Install fancy-chat-core; import fancy_chat.',
+                'pypi' => 'fancy-chat-core',
+                'repo' => 'Particle-Academy/fancy-chat-py',
+                'language' => 'Python',
+                'pairs' => ['fancy-chat-php', 'fancy-chat-js', 'fancy-chat-ui'],
+            ],
+            [
                 'slug' => 'fancy-chat-ui',
                 'name' => '@particle-academy/fancy-chat-ui',
                 'tagline' => 'React agent chat surfaces on Prism, built from react-fancy: useAgentThread (resumable SSE with a long-poll fallback over the fancy-chat-js thread log), AgentThread, AgentComposer with attachments, activity rows, and the human-in-the-loop set (ApprovalCard, QuestionForm). Controlled, with stable data-fancy-chat-* handles; decisions stay with the human. Optional charts on fancy-echarts and a knowledge explorer on prism-graph. Pairs with particle-academy/fancy-chat-php.',
@@ -1104,6 +1088,14 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'repo' => 'Particle-Academy/fancy-git-py',
                 'language' => 'Python',
             ],
+            [
+                'slug' => 'fancy-audio',
+                'name' => 'fancy-audio',
+                'tagline' => 'Live audio input and analysis for the browser: microphone, file, media element, tab and stream sources, with spectrum, loudness, onsets, tempo and chroma as signals you read each frame. Includes a modulation layer and a React hook.',
+                'npm' => '@particle-academy/fancy-audio',
+                'repo' => 'Particle-Academy/fancy-audio',
+                'language' => 'TypeScript',
+            ],
             // Git provider adapters — one PHP + Node mirror per host, plugged
             // into the fancy-git engine's normalized provider contract.
             [
@@ -1124,6 +1116,14 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'language' => 'TypeScript',
             ],
             [
+                'slug' => 'fancy-git-github-py',
+                'name' => 'fancy-git-github',
+                'tagline' => 'GitHub.com and GitHub Enterprise adapter for fancy-git-core. Python, standard library only.',
+                'pypi' => 'fancy-git-github',
+                'repo' => 'Particle-Academy/fancy-git-github-py',
+                'language' => 'Python',
+            ],
+            [
                 'slug' => 'fancy-git-gitlab-php',
                 'name' => 'particle-academy/fancy-git-gitlab',
                 'tagline' => 'GitLab.com and Self-Managed adapter for particle-academy/fancy-git.',
@@ -1141,6 +1141,14 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'language' => 'TypeScript',
             ],
             [
+                'slug' => 'fancy-git-gitlab-py',
+                'name' => 'fancy-git-gitlab',
+                'tagline' => 'GitLab.com and Self-Managed adapter for fancy-git-core. Python, standard library only.',
+                'pypi' => 'fancy-git-gitlab',
+                'repo' => 'Particle-Academy/fancy-git-gitlab-py',
+                'language' => 'Python',
+            ],
+            [
                 'slug' => 'fancy-git-bitbucket-php',
                 'name' => 'particle-academy/fancy-git-bitbucket',
                 'tagline' => 'Bitbucket Cloud adapter for particle-academy/fancy-git.',
@@ -1156,6 +1164,14 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'npm' => '@particle-academy/fancy-git-bitbucket',
                 'repo' => 'Particle-Academy/fancy-git-bitbucket-js',
                 'language' => 'TypeScript',
+            ],
+            [
+                'slug' => 'fancy-git-bitbucket-py',
+                'name' => 'fancy-git-bitbucket',
+                'tagline' => 'Bitbucket Cloud adapter for fancy-git-core. Python, standard library only.',
+                'pypi' => 'fancy-git-bitbucket',
+                'repo' => 'Particle-Academy/fancy-git-bitbucket-py',
+                'language' => 'Python',
             ],
             [
                 'slug' => 'fancy-flow-php',

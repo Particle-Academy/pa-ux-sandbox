@@ -1186,7 +1186,7 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-pwa"

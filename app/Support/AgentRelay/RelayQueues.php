@@ -54,7 +54,7 @@ class RelayQueues
 
         if (! $store->getStore() instanceof LockProvider) {
             throw new LogicException(sprintf(
-                'The agent relay needs a cache store with atomic locks, and [%s] has none. Set AGENT_RELAY_CACHE_STORE to a file, redis, database or memcached store.',
+                'The agent relay needs a cache store with atomic locks, and [%s] has none. Set AGENT_RELAY_CACHE_STORE to a redis, database or memcached store. A file store works too, except on Windows with several PHP workers, where its locks fail.',
                 $name ?? config('cache.default'),
             ));
         }

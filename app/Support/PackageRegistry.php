@@ -188,10 +188,10 @@ class PackageRegistry
             'why' => 'Bitbucket provider adapter for fancy-git-py, standard library only. Built 2026-12-22, not published yet.',
         ],
         'fancy-chat-py' => [
-            'name' => 'fancy-chat',
+            'name' => 'fancy-chat-core',
             'repo' => 'Particle-Academy/fancy-chat-py',
-            'registries' => ['pypi' => 'fancy-chat'],
-            'why' => 'Python twin of fancy-chat-js / fancy-chat-php: the chat-v1 wire contract (225 shared fixtures) and an AgentBackend interface first; the Prism-harness backend becomes an optional extra once Prism confirms the Python harness covers what chat-php uses (owner, q_6bbcfaa6). NOT YET STARTED.',
+            'registries' => ['pypi' => 'fancy-chat-core'],
+            'why' => 'Python twin of fancy-chat-js / fancy-chat-php: the chat-v1 wire contract (225 shared fixtures) and an AgentBackend interface first; the Prism-harness backend becomes an optional extra once Prism confirms the Python harness covers what chat-php uses (owner, q_6bbcfaa6). Built 2026-12-26, not published yet. PyPI refuses fancy-chat because fancychat exists; the import stays fancy_chat.',
         ],
         'charlotte-js' => [
             'name' => '@particle-academy/charlotte',

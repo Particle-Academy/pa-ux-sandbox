@@ -111,7 +111,7 @@
         "fancy-term-host": "0.13.1",
         "fancy-trading-js": "0.2.1",
         "fancy-trading-ui": "0.4.0",
-        "fancy-tui": "0.12.0",
+        "fancy-tui": "0.12.1",
         "fancy-walkthrough": "0.6.0",
         "fancy-whats-new": "0.2.0",
         "fancy-whiteboard": "0.6.0",
@@ -170,11 +170,27 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.34.0",
+        "react-fancy": "6.34.1",
         "teachers-aid": "0.3.0",
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.34.1",
+            "published_at": "2026-12-26T17:43:10Z",
+            "first": false,
+            "summary": "ReasonTag sources, NotificationInbox items and IndexList items check their links"
+        },
+        {
+            "slug": "fancy-tui",
+            "registry": "npm",
+            "version": "0.12.1",
+            "published_at": "2026-12-26T17:35:06Z",
+            "first": false,
+            "summary": "A component whose id your app already registered as a surface no longer crashes on mount"
+        },
         {
             "slug": "fancy-formula",
             "registry": "npm",
@@ -6422,62 +6438,6 @@
             "published_at": "2026-10-27T18:28:16Z",
             "first": false,
             "summary": "Name the cause when the private configuration directory cannot be created"
-        },
-        {
-            "slug": "prism-human-plus",
-            "registry": "composer",
-            "version": "0.5.1",
-            "published_at": "2026-10-27T17:29:06Z",
-            "first": false,
-            "summary": "Declare the runtime dependencies Human+ already used"
-        },
-        {
-            "slug": "prism-browser",
-            "registry": "composer",
-            "version": "0.4.1",
-            "published_at": "2026-10-27T17:24:48Z",
-            "first": false,
-            "summary": "Declare the runtime dependencies Browser already used"
-        },
-        {
-            "slug": "change-council",
-            "registry": "composer",
-            "version": "0.1.0",
-            "published_at": "2026-10-27T17:04:15Z",
-            "first": true,
-            "summary": "The detector"
-        },
-        {
-            "slug": "fancy-template",
-            "registry": "npm",
-            "version": "0.2.0",
-            "published_at": "2026-10-27T16:59:08Z",
-            "first": true,
-            "summary": "The $value splice"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.33.0",
-            "published_at": "2026-10-27T16:45:26Z",
-            "first": false,
-            "summary": "Claude restricted to the app's own MCP tools, including under Windows AppContainer (LOCAL)"
-        },
-        {
-            "slug": "fancy-conformance",
-            "registry": "npm",
-            "version": "0.36.0",
-            "published_at": "2026-10-27T16:30:13Z",
-            "first": false,
-            "summary": "template/*: the $value splice, 23 rows"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.68.0",
-            "published_at": "2026-10-27T14:07:43Z",
-            "first": false,
-            "summary": "Editor forwards copyButtons, clipboardWriter and onCopy to the ContentRenderer its view mode renders through"
         }
     ]
 }

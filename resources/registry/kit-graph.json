@@ -702,7 +702,7 @@
             "ecosystem": "polyglot",
             "registry": "npm",
             "version": "0.3.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-26T13:45:28Z",
             "features": [
                 "documents"
             ],
@@ -1449,8 +1449,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.12.0",
-            "releasedAt": "2026-12-26T10:47:51Z",
+            "version": "0.12.1",
+            "releasedAt": null,
             "features": [
                 "tui"
             ],
@@ -2134,8 +2134,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "6.34.0",
-            "releasedAt": "2026-12-26T09:16:33Z",
+            "version": "6.34.1",
+            "releasedAt": null,
             "features": [
                 "media",
                 "accessibility"

@@ -44,8 +44,11 @@ use Throwable;
  * A repo that is not in this envelope (the prism-* family lives in another
  * estate, and this workspace never reads another workspace's files) has its
  * CHANGELOG.md fetched from its public GitHub repo at the release tag instead,
- * using the registry's `repo`. A repo on disk is always read from disk first. A
+ * using the registry's `repo`. A repo on disk is always read from disk first, and
+ * asked for the same way when its changelog has no section for the version. A
  * failed fetch is a reason, never a failed build. `--no-remote` turns it off.
+ *
+ * A summary the artifact already has is never replaced with null.
  *
  * A registry that does not answer FAILS the command and writes nothing. A
  * partial artifact would read as "no releases" for every package it missed.
@@ -69,6 +72,9 @@ final class BuildNotices extends Command
     private const FROM_CHANGELOG_AT_TAG = 'changelog at tag';
 
     private const FROM_RELEASE = 'release notes';
+
+    /** Kept from the artifact this build replaces. */
+    private const FROM_PREVIOUS = 'previous artifact';
 
     /** How long the cache keeps a summary, and a definite miss (a 404 can become a release). */
     private const CACHE_HIT_DAYS = 30;
@@ -218,6 +224,11 @@ final class BuildNotices extends Command
         usort($releases, fn (array $a, array $b): int => [$b['published_at'], $a['slug']] <=> [$a['published_at'], $b['slug']]);
 
         $path = $this->option('output') ?: resource_path('notices/releases.json');
+        [$releases, $kept] = $this->keepKnownSummaries($releases, $path);
+        if ($kept > 0) {
+            $sources[self::FROM_PREVIOUS] = $kept;
+        }
+
         File::ensureDirectoryExists(dirname($path));
         File::put($path, json_encode([
             'window_days' => self::WINDOW_DAYS,
@@ -234,29 +245,76 @@ final class BuildNotices extends Command
     }
 
     /**
+     * A release this build found no summary for keeps the one the artifact being
+     * replaced already has: a published release's notes do not go away, so a null
+     * here means a source did not answer. The old text must still pass today's
+     * rules, as a cached one must.
+     *
+     * @param  list<array<string, mixed>>  $releases
+     * @return array{0: list<array<string, mixed>>, 1: int} [releases, how many kept theirs]
+     */
+    private function keepKnownSummaries(array $releases, string $path): array
+    {
+        $previous = is_file($path) ? json_decode((string) file_get_contents($path), true) : null;
+        $rows = is_array($previous) && is_array($previous['releases'] ?? null) ? $previous['releases'] : [];
+
+        $known = [];
+        foreach ($rows as $row) {
+            if (is_array($row) && is_string($row['slug'] ?? null) && is_string($row['version'] ?? null)
+                && is_string($row['summary'] ?? null) && $this->usable($row['summary'], $row['version'])) {
+                $known["{$row['slug']}@{$row['version']}"] = $row['summary'];
+            }
+        }
+
+        $kept = 0;
+        foreach ($releases as $i => $release) {
+            $summary = $known["{$release['slug']}@{$release['version']}"] ?? null;
+            if ($release['summary'] === null && $summary !== null) {
+                $releases[$i]['summary'] = $summary;
+                $kept++;
+            }
+        }
+
+        return [$releases, $kept];
+    }
+
+    /** Whether a summary written by an earlier build would still be written today. */
+    private function usable(string $summary, string $version): bool
+    {
+        return mb_strlen($summary) <= ChangelogSummary::MAX_LENGTH
+            && ! ChangelogSummary::isReleaseTitle($summary, $version)
+            && ChangelogSummary::forLine($summary) !== null;
+    }
+
+    /**
      * The release's summary, or null and why there is none.
      *
-     * Sources, in order: the repo on disk; for a repo that is not, its
-     * CHANGELOG.md at the release tag; then the first line of the GitHub Release
-     * at that tag. The third element names the source a summary came from.
+     * Sources, in order: the repo on disk; for a repo that is not, or whose
+     * changelog has no section for the version, its CHANGELOG.md at the release
+     * tag; then the first line of the GitHub Release at that tag. The third element names the source a summary came from.
      *
      * @return array{0: ?string, 1: ?string, 2: ?string} [summary, why it is missing, source]
      */
     private function summary(?string $repoDir, mixed $repo, string $version): array
     {
+        $local = 'no repo on disk';
         if ($repoDir !== null) {
             $path = "{$repoDir}/CHANGELOG.md";
-            if (! is_file($path)) {
-                return [null, 'no CHANGELOG.md', null];
+            $markdown = is_file($path) ? (string) file_get_contents($path) : null;
+
+            [$summary, $local] = $markdown !== null ? $this->fromChangelog($markdown, $version) : [null, 'no CHANGELOG.md'];
+            if ($summary !== null) {
+                return [$summary, null, 'local changelog'];
             }
-
-            [$summary, $why] = $this->fromChangelog((string) file_get_contents($path), $version);
-
-            return [$summary, $why, $summary !== null ? 'local changelog' : null];
+            // A section that is there and says nothing usable is an answer. A
+            // missing one is not: the checkout may be behind the release.
+            if ($markdown !== null && ChangelogSummary::hasSection($markdown, $version)) {
+                return [null, $local, null];
+            }
         }
 
         if ($this->option('no-remote') || ! is_string($repo) || preg_match(self::REPO_SLUG, $repo) !== 1 || str_contains($repo, '..')) {
-            return [null, 'no repo on disk', null];
+            return [null, $local, null];
         }
 
         $key = "{$repo}@{$version}";
@@ -452,9 +510,7 @@ final class BuildNotices extends Command
         $version = substr($key, (int) strrpos($key, '@') + 1);
         $summary = $entry['summary'] ?? null;
         if (is_string($summary) && in_array($entry['source'] ?? null, [self::FROM_CHANGELOG_AT_TAG, self::FROM_RELEASE], true)
-            && mb_strlen($summary) <= ChangelogSummary::MAX_LENGTH
-            && ! ChangelogSummary::isReleaseTitle($summary, $version)
-            && ChangelogSummary::forLine($summary) !== null
+            && $this->usable($summary, $version)
             && $at->greaterThan(CarbonImmutable::now()->subDays(self::CACHE_HIT_DAYS))) {
             return [$summary, null, $entry['source']];
         }

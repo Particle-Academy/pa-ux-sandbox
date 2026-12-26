@@ -213,6 +213,7 @@ function whatsNewBuildRemote(object $test, array $repos, array $options = [], st
         '--repos' => whatsNewRepos($repos),
         ...$options,
     ]);
+    $out = $options['--output'] ?? $out;
     $output = Artisan::output();
 
     expect($code)->toBe(0, $output);
@@ -238,7 +239,7 @@ it('fetches a changelog that is not on disk from its repo at the release tag', f
         ),
     ]));
 
-    [$summaries, $output] = whatsNewBuildRemote($this, ['react-fancy' => '']);
+    [$summaries, $output] = whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"]);
 
     expect($summaries['prism-ts'])->toBe('Remote entry for the tag')
         ->and(whatsNewGitHubUrls())->toBe(['https://raw.githubusercontent.com/Particle-Academy/prism-ts/v0.8.0/CHANGELOG.md'])
@@ -252,7 +253,7 @@ it('tries the bare version when the v-prefixed tag does not exist', function () 
         'raw.githubusercontent.com/Particle-Academy/prism-ts/0.8.0/CHANGELOG.md' => Http::response("## 0.8.0\n\n- **Bare tag entry.**\n"),
     ]));
 
-    expect(whatsNewBuildRemote($this, ['react-fancy' => ''])[0]['prism-ts'])->toBe('Bare tag entry');
+    expect(whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"])[0]['prism-ts'])->toBe('Bare tag entry');
 });
 
 it('falls back to the first line of the GitHub Release at the tag', function () {
@@ -277,7 +278,7 @@ it('falls back to the release when the changelog at the tag has no section for i
         'api.github.com/*' => Http::response(whatsNewGitHubRelease('From the release.')),
     ]));
 
-    expect(whatsNewBuildRemote($this, ['react-fancy' => ''])[0]['prism-ts'])->toBe('From the release');
+    expect(whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"])[0]['prism-ts'])->toBe('From the release');
 });
 
 it('strips the version an older release line opens with', function (string $line, ?string $summary) {
@@ -287,7 +288,7 @@ it('strips the version an older release line opens with', function (string $line
         'api.github.com/*' => Http::response(whatsNewGitHubRelease($line)),
     ]));
 
-    expect(whatsNewBuildRemote($this, ['react-fancy' => ''])[0]['prism-ts'])->toBe($summary);
+    expect(whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"])[0]['prism-ts'])->toBe($summary);
 })->with([
     'v-prefixed' => ['v0.8.0 - Streams tool calls', 'Streams tool calls'],
     'bare, em dash' => ['0.8.0 — Streams tool calls', 'Streams tool calls'],
@@ -312,7 +313,7 @@ it('records why a release gave nothing, and invents nothing', function (array $f
     Http::preventStrayRequests();
     Http::fake(whatsNewRemote($fakes));
 
-    [$summaries, $output] = whatsNewBuildRemote($this, ['react-fancy' => '']);
+    [$summaries, $output] = whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"]);
 
     expect($summaries['prism-ts'])->toBeNull()
         ->and($output)->toContain("{$why} (1): prism-ts@0.8.0");
@@ -328,7 +329,7 @@ it('records a server error as a failed fetch, rather than trying another tag', f
     Http::preventStrayRequests();
     Http::fake(whatsNewRemote(['*github*' => Http::response('busy', 503)]));
 
-    expect(whatsNewBuildRemote($this, ['react-fancy' => ''])[0]['prism-ts'])->toBeNull()
+    expect(whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"])[0]['prism-ts'])->toBeNull()
         ->and(whatsNewGitHubUrls())->toBe([
             'https://raw.githubusercontent.com/Particle-Academy/prism-ts/v0.8.0/CHANGELOG.md',
             'https://api.github.com/repos/Particle-Academy/prism-ts/releases/tags/v0.8.0',
@@ -342,7 +343,7 @@ it('stops asking GitHub for the rest of the build once it is rate limited', func
         'api.github.com/*' => Http::response(['message' => 'API rate limit exceeded'], $status, $headers),
     ]));
 
-    [$summaries, $output] = whatsNewBuildRemote($this, ['react-fancy' => ''], [], 'react-fancy,prism-ts,prism-workspace-ts');
+    [$summaries, $output] = whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"], [], 'react-fancy,prism-ts,prism-workspace-ts');
 
     expect($summaries['prism-ts'])->toBeNull()
         ->and($summaries['prism-workspace-ts'])->toBeNull()
@@ -365,7 +366,7 @@ it('treats a 403 that is not a rate limit as a failed fetch', function () {
         'api.github.com/*' => Http::response(['message' => 'Forbidden'], 403, ['X-RateLimit-Remaining' => '4999']),
     ]));
 
-    [, $output] = whatsNewBuildRemote($this, ['react-fancy' => ''], [], 'react-fancy,prism-ts,prism-workspace-ts');
+    [, $output] = whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"], [], 'react-fancy,prism-ts,prism-workspace-ts');
 
     expect($output)->toContain('changelog not found at tag; release fetch failed (2)')
         ->and(whatsNewGitHubUrls())->toHaveCount(6);   // three each: not stopped
@@ -379,7 +380,7 @@ it('sends GITHUB_TOKEN to the API when there is one, and never prints it', funct
         'api.github.com/*' => Http::response(['message' => 'Bad credentials'], 401),
     ]));
 
-    [, $output] = whatsNewBuildRemote($this, ['react-fancy' => '']);
+    [, $output] = whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"]);
 
     Http::assertSent(fn ($request) => str_contains($request->url(), 'api.github.com')
         && $request->header('Authorization') === ['Bearer ghp_secret_test_token']);
@@ -398,7 +399,7 @@ it('caps a fetched changelog before parsing it', function () {
     ]));
 
     expect(strlen($padding))->toBeGreaterThan(ChangelogSummary::MAX_CHANGELOG_BYTES)
-        ->and(whatsNewBuildRemote($this, ['react-fancy' => ''])[0]['prism-ts'])->toBeNull();
+        ->and(whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"])[0]['prism-ts'])->toBeNull();
 });
 
 it('still reads a section inside the cap of an oversized changelog', function () {
@@ -409,7 +410,7 @@ it('still reads a section inside the cap of an oversized changelog', function ()
         'raw.githubusercontent.com/*' => Http::response("# Changelog\n\n## [0.8.0]\n\n- **Near the top.**\n\n## [0.1.0]\n\n{$padding}"),
     ]));
 
-    expect(whatsNewBuildRemote($this, ['react-fancy' => ''])[0]['prism-ts'])->toBe('Near the top');
+    expect(whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"])[0]['prism-ts'])->toBe('Near the top');
 });
 
 it('caps a fetched release before parsing it', function () {
@@ -420,7 +421,7 @@ it('caps a fetched release before parsing it', function () {
         'api.github.com/*' => Http::response(whatsNewGitHubRelease("A fine line\n".str_repeat('x', ChangelogSummary::MAX_CHANGELOG_BYTES))),
     ]));
 
-    [$summaries, $output] = whatsNewBuildRemote($this, ['react-fancy' => '']);
+    [$summaries, $output] = whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"]);
 
     expect($summaries['prism-ts'])->toBeNull()
         ->and($output)->toContain('release fetch failed');
@@ -434,7 +435,7 @@ it('fetches each repo and tag once per build', function () {
         'raw.githubusercontent.com/*' => Http::response("## [0.8.0]\n\n- **Entry.**\n"),
     ]);
 
-    [$summaries] = whatsNewBuildRemote($this, ['react-fancy' => ''], [], 'react-fancy,prism-ts,prism-workspace-ts');
+    [$summaries] = whatsNewBuildRemote($this, ['react-fancy' => "## [0.8.0]\n\n- **On disk.**\n"], [], 'react-fancy,prism-ts,prism-workspace-ts');
 
     expect($summaries['prism-ts'])->toBe('Entry')
         ->and($summaries['prism-workspace-ts'])->toBe('Entry');
@@ -452,10 +453,10 @@ it('keeps what it fetched for the next build, but not a failure', function () {
     ]));
 
     $only = 'react-fancy,prism-ts,prism-workspace-ts';
-    whatsNewBuildRemote($this, ['react-fancy' => ''], [], $only);
+    whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"], [], $only);
     $first = count(whatsNewGitHubUrls());
 
-    [$summaries, $output] = whatsNewBuildRemote($this, ['react-fancy' => ''], [], $only);
+    [$summaries, $output] = whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"], [], $only);
 
     // The second build asks again only for the one that failed.
     expect(count(whatsNewGitHubUrls()) - $first)->toBe(2)
@@ -474,7 +475,7 @@ it('re-checks a cached summary against the rules it would be written by today', 
         'api.github.com/*' => Http::response(whatsNewGitHubRelease("@particle-academy/prism 0.8.0\n\nThe real line.")),
     ]));
 
-    expect(whatsNewBuildRemote($this, ['react-fancy' => ''])[0]['prism-ts'])->toBe('The real line');
+    expect(whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"])[0]['prism-ts'])->toBe('The real line');
 });
 
 it('re-checks a cached consumer note the same way', function () {
@@ -487,7 +488,7 @@ it('re-checks a cached consumer note the same way', function () {
         'api.github.com/*' => Http::response(whatsNewGitHubRelease("No breaking changes.\n\nThe real line.")),
     ]));
 
-    expect(whatsNewBuildRemote($this, ['react-fancy' => ''])[0]['prism-ts'])->toBe('The real line');
+    expect(whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"])[0]['prism-ts'])->toBe('The real line');
 });
 
 it('does not trust a cached miss from older rules', function () {
@@ -500,7 +501,7 @@ it('does not trust a cached miss from older rules', function () {
         'api.github.com/*' => Http::response(whatsNewGitHubRelease("# 0.8.0\n\nNow found.")),
     ]));
 
-    expect(whatsNewBuildRemote($this, ['react-fancy' => ''])[0]['prism-ts'])->toBe('Now found');
+    expect(whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"])[0]['prism-ts'])->toBe('Now found');
 });
 
 it('ignores a cache entry that is not a summary it could have written', function () {
@@ -510,7 +511,7 @@ it('ignores a cache entry that is not a summary it could have written', function
     Http::preventStrayRequests();
     Http::fake(whatsNewRemote(['*github*' => Http::response("## [0.8.0]\n\n- **Fetched.**\n")]));
 
-    expect(whatsNewBuildRemote($this, ['react-fancy' => ''])[0]['prism-ts'])->toBe('Fetched');
+    expect(whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"])[0]['prism-ts'])->toBe('Fetched');
 });
 
 it('reads a repo on disk and never fetches it', function () {
@@ -526,11 +527,54 @@ it('reads a repo on disk and never fetches it', function () {
     Http::assertNotSent(fn ($request) => str_contains($request->url(), 'Particle-Academy/react-fancy'));
 });
 
+it('asks GitHub when the repo on disk has nothing for the version', function (?string $changelog) {
+    Http::preventStrayRequests();
+    Http::fake(whatsNewRemote([
+        'raw.githubusercontent.com/Particle-Academy/react-fancy/*' => Http::response('Not Found', 404),
+        'api.github.com/repos/Particle-Academy/react-fancy/releases/tags/v1.0.0' => Http::response(whatsNewGitHubRelease('Notes from the release.')),
+    ]));
+
+    expect(whatsNewBuildRemote($this, ['react-fancy' => $changelog], only: 'react-fancy')[0]['react-fancy'])->toStartWith('Notes from the release');
+})->with([
+    'no changelog' => [null],
+    'no section for the version' => ["## [0.9.0]\n\n- **Older.**\n"],
+]);
+
+it('never replaces a summary the artifact already has with null', function (int $status) {
+    Http::preventStrayRequests();
+    Http::fake(whatsNewRemote(['*github*' => Http::response('no', $status)]));
+
+    $out = storage_path('framework/testing/releases-'.uniqid().'.json');
+    $row = fn (string $slug, string $version, string $summary): array => compact('slug', 'version', 'summary');
+    File::put($out, json_encode(['releases' => [
+        $row('prism-ts', '0.8.0', 'Known before'),
+        $row('react-fancy', '1.0.0', 'Older text for a release on disk'),
+        $row('prism-ts', '0.7.0', 'Another version'),
+    ]]));
+
+    [$summaries, $output] = whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"], ['--output' => $out]);
+
+    expect($summaries)->toEqualCanonicalizing(['prism-ts' => 'Known before', 'react-fancy' => 'On disk'])
+        ->and($output)->toContain('previous artifact 1')
+        // The reason is still reported: a kept summary is not a fetched one.
+        ->and($output)->toContain('prism-ts@0.8.0');
+})->with(['rate limited' => 429, 'server error' => 500, 'not found' => 404]);
+
+it('does not keep a previous summary that breaks the rules of today', function () {
+    Http::preventStrayRequests();
+    Http::fake(whatsNewRemote(['*github*' => Http::response('no', 500)]));
+
+    $out = storage_path('framework/testing/releases-'.uniqid().'.json');
+    File::put($out, json_encode(['releases' => [['slug' => 'prism-ts', 'version' => '0.8.0', 'summary' => str_repeat('long ', 200)]]]));
+
+    expect(whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"], ['--output' => $out])[0]['prism-ts'])->toBeNull();
+});
+
 it('fetches nothing with --no-remote', function () {
     Http::preventStrayRequests();
     Http::fake(whatsNewRemote());
 
-    [, $output] = whatsNewBuildRemote($this, ['react-fancy' => ''], ['--no-remote' => true]);
+    [, $output] = whatsNewBuildRemote($this, ['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"], ['--no-remote' => true]);
 
     expect($output)->toContain('no repo on disk (1): prism-ts@0.8.0')
         ->and(whatsNewGitHubUrls())->toBe([])
@@ -716,7 +760,7 @@ it('fails rather than writing a partial artifact when a registry does not answer
 
     $out = storage_path('framework/testing/releases-'.uniqid().'.json');
 
-    $this->artisan('notices:build', ['--output' => $out, '--only' => 'react-fancy', '--repos' => whatsNewRepos(['react-fancy' => ''])])->assertFailed();
+    $this->artisan('notices:build', ['--output' => $out, '--only' => 'react-fancy', '--repos' => whatsNewRepos(['react-fancy' => "## [1.0.0]\n\n- **On disk.**\n"])])->assertFailed();
 
     expect(is_file($out))->toBeFalse();
 });

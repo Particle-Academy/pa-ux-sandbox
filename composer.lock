@@ -4111,16 +4111,16 @@
         },
         {
             "name": "particle-academy/fancy-formula",
-            "version": "v0.2.0",
+            "version": "v0.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-formula.git",
-                "reference": "eb2b9fcce3d2d17ab663522e436493d751bedaa3"
+                "reference": "f6ecbaa1c2184246a411712737532d005a633f29"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-formula/zipball/eb2b9fcce3d2d17ab663522e436493d751bedaa3",
-                "reference": "eb2b9fcce3d2d17ab663522e436493d751bedaa3",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-formula/zipball/f6ecbaa1c2184246a411712737532d005a633f29",
+                "reference": "f6ecbaa1c2184246a411712737532d005a633f29",
                 "shasum": ""
             },
             "require": {
@@ -4128,7 +4128,7 @@
             },
             "require-dev": {
                 "laravel/pint": "^1.26",
-                "particle-academy/fancy-conformance": "^0.64.0",
+                "particle-academy/fancy-conformance": "^0.71.0",
                 "particle-academy/holy-sheet": "^2.11.3",
                 "pestphp/pest": "^3.0|^4.0"
             },
@@ -4165,21 +4165,21 @@
                 "issues": "https://github.com/Particle-Academy/fancy-formula/issues",
                 "source": "https://github.com/Particle-Academy/fancy-formula"
             },
-            "time": "2026-12-21T22:33:58+00:00",
-            "published-time": "2026-12-23T16:12:51+00:00"
+            "time": "2026-12-26T13:34:54+00:00",
+            "published-time": "2026-12-26T13:42:29+00:00"
         },
         {
             "name": "particle-academy/fancy-heuristics",
-            "version": "v0.9.0",
+            "version": "v0.9.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-heuristics.git",
-                "reference": "f6a492ca36a473905c9760cb22b16870478faee4"
+                "reference": "8cfd6aafd0d7a7c8063768df58a8cf2728265bd1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-heuristics/zipball/f6a492ca36a473905c9760cb22b16870478faee4",
-                "reference": "f6a492ca36a473905c9760cb22b16870478faee4",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-heuristics/zipball/8cfd6aafd0d7a7c8063768df58a8cf2728265bd1",
+                "reference": "8cfd6aafd0d7a7c8063768df58a8cf2728265bd1",
                 "shasum": ""
             },
             "require": {
@@ -4196,6 +4196,7 @@
             },
             "require-dev": {
                 "laravel/pint": "^1.26",
+                "particle-academy/fancy-conformance": "^0.70.0",
                 "pestphp/pest": "^5.0"
             },
             "type": "library",
@@ -4240,8 +4241,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-heuristics/issues",
                 "source": "https://github.com/Particle-Academy/fancy-heuristics"
             },
-            "time": "2026-12-25T08:27:40+00:00",
-            "published-time": "2026-12-25T08:38:44+00:00"
+            "time": "2026-12-26T12:25:19+00:00",
+            "published-time": "2026-12-26T13:19:32+00:00"
         },
         {
             "name": "particle-academy/fancy-mlm",

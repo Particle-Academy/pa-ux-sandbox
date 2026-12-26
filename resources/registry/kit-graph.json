@@ -135,8 +135,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.11.0",
-            "releasedAt": "2026-12-26T08:47:18Z",
+            "version": "0.12.0",
+            "releasedAt": "2026-12-26T13:15:53Z",
             "features": [],
             "href": "/packages/classroom"
         },
@@ -470,8 +470,8 @@
             "group": "tooling",
             "ecosystem": "polyglot",
             "registry": "npm",
-            "version": "0.70.0",
-            "releasedAt": "2026-12-26T08:49:57Z",
+            "version": "0.71.0",
+            "releasedAt": "2026-12-26T12:52:42Z",
             "features": [],
             "href": "/packages/fancy-conformance"
         },
@@ -540,8 +540,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.8.0",
-            "releasedAt": "2026-12-26T08:48:43Z",
+            "version": "0.9.0",
+            "releasedAt": "2026-12-26T13:15:12Z",
             "features": [
                 "human-plus",
                 "ai"
@@ -701,8 +701,8 @@
             "group": "documents",
             "ecosystem": "polyglot",
             "registry": "npm",
-            "version": "0.2.0",
-            "releasedAt": "2026-12-23T16:15:21Z",
+            "version": "0.3.0",
+            "releasedAt": null,
             "features": [
                 "documents"
             ],
@@ -762,8 +762,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.2",
-            "releasedAt": "2026-12-23T20:45:09Z",
+            "version": "0.4.0",
+            "releasedAt": "2026-12-26T13:18:07Z",
             "features": [
                 "git"
             ],
@@ -775,8 +775,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.3.3",
-            "releasedAt": "2026-12-24T20:09:52Z",
+            "version": "0.4.0",
+            "releasedAt": "2026-12-26T12:45:29Z",
             "features": [
                 "git"
             ],
@@ -788,8 +788,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.2",
-            "releasedAt": "2026-12-23T20:42:11Z",
+            "version": "0.5.0",
+            "releasedAt": "2026-12-26T13:16:42Z",
             "features": [
                 "git"
             ],
@@ -801,8 +801,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.4.4",
-            "releasedAt": "2026-12-25T17:45:35Z",
+            "version": "0.5.0",
+            "releasedAt": "2026-12-26T12:45:27Z",
             "features": [
                 "git"
             ],
@@ -814,8 +814,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.4",
-            "releasedAt": "2026-12-23T20:43:28Z",
+            "version": "0.3.5",
+            "releasedAt": "2026-12-26T13:20:06Z",
             "features": [
                 "git"
             ],
@@ -827,8 +827,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.3.4",
-            "releasedAt": "2026-12-24T20:10:02Z",
+            "version": "0.4.0",
+            "releasedAt": "2026-12-26T12:45:28Z",
             "features": [
                 "git"
             ],
@@ -915,8 +915,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.9.0",
-            "releasedAt": "2026-12-25T08:27:40Z",
+            "version": "0.9.1",
+            "releasedAt": "2026-12-26T12:25:19Z",
             "features": [
                 "heuristics"
             ],
@@ -1245,8 +1245,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.7.2",
-            "releasedAt": "2026-12-23T14:40:34Z",
+            "version": "0.7.3",
+            "releasedAt": "2026-12-26T12:57:48Z",
             "features": [
                 "human-plus",
                 "ai"
@@ -1392,8 +1392,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.0",
-            "releasedAt": "2026-12-26T08:50:26Z",
+            "version": "0.4.0",
+            "releasedAt": "2026-12-26T12:59:55Z",
             "features": [
                 "documents"
             ],
@@ -1438,8 +1438,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.0",
-            "releasedAt": "2026-12-26T08:50:09Z",
+            "version": "0.4.0",
+            "releasedAt": "2026-12-26T13:16:28Z",
             "features": [],
             "href": "/packages/fancy-trading-ui"
         },
@@ -1450,7 +1450,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.12.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-26T10:47:51Z",
             "features": [
                 "tui"
             ],
@@ -2159,8 +2159,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.0",
-            "releasedAt": "2026-12-25T21:40:37Z",
+            "version": "0.5.0",
+            "releasedAt": "2026-12-26T13:14:29Z",
             "features": [
                 "ai"
             ],
@@ -3015,6 +3015,11 @@
         },
         {
             "source": "fancy-hash-chain",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-heuristics",
             "target": "fancy-conformance",
             "kind": "dev"
         },

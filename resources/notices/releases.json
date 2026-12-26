@@ -5,7 +5,7 @@
         "agent-integrations": "0.71.1",
         "change-council": "0.9.3",
         "charlotte": "0.4.0",
-        "classroom": "0.11.0",
+        "classroom": "0.12.0",
         "dark-slide": "0.23.0",
         "dark-slide-js": "0.20.3",
         "dark-slide-py": "0.15.3",
@@ -32,13 +32,13 @@
         "fancy-code": "0.18.0",
         "fancy-compliance": "0.2.0",
         "fancy-compliance-ui": "0.5.0",
-        "fancy-conformance": "0.70.0",
+        "fancy-conformance": "0.71.0",
         "fancy-connector-core": "0.17.0",
         "fancy-cowork": "0.6.2",
         "fancy-cowork-js": "0.4.0",
         "fancy-cowork-py": "0.1.0",
         "fancy-devtools": "0.2.0",
-        "fancy-diff": "0.8.0",
+        "fancy-diff": "0.9.0",
         "fancy-doc-commons": "0.4.0",
         "fancy-docs": "0.6.0",
         "fancy-echarts": "6.4.0",
@@ -51,24 +51,24 @@
         "fancy-flow-mcp-js": "0.2.1",
         "fancy-flow-php": "0.67.1",
         "fancy-flow-py": "0.30.4",
-        "fancy-formula": "0.2.0",
+        "fancy-formula": "0.3.0",
         "fancy-fun-lab-js": "0.1.1",
         "fancy-fun-lab-py": "0.1.1",
         "fancy-fun-lab-ui": "0.3.0",
         "fancy-git": "0.5.1",
-        "fancy-git-bitbucket-js": "0.3.2",
-        "fancy-git-bitbucket-php": "0.3.3",
-        "fancy-git-github-js": "0.4.2",
-        "fancy-git-github-php": "0.4.4",
-        "fancy-git-gitlab-js": "0.3.4",
-        "fancy-git-gitlab-php": "0.3.4",
+        "fancy-git-bitbucket-js": "0.4.0",
+        "fancy-git-bitbucket-php": "0.4.0",
+        "fancy-git-github-js": "0.5.0",
+        "fancy-git-github-php": "0.5.0",
+        "fancy-git-gitlab-js": "0.3.5",
+        "fancy-git-gitlab-php": "0.4.0",
         "fancy-git-js": "0.4.1",
         "fancy-git-py": "0.1.0",
         "fancy-git-ui": "0.7.0",
         "fancy-graph": "0.7.1",
         "fancy-grid": "0.5.0",
         "fancy-hash-chain": "0.1.0",
-        "fancy-heuristics": "0.9.0",
+        "fancy-heuristics": "0.9.1",
         "fancy-heuristics-js": "0.5.0",
         "fancy-heuristics-py": "0.2.0",
         "fancy-http-errors": "0.3.0",
@@ -95,7 +95,7 @@
         "fancy-qr": "0.1.0",
         "fancy-query": "0.10.0",
         "fancy-schema-php": "0.3.0",
-        "fancy-screens": "0.7.2",
+        "fancy-screens": "0.7.3",
         "fancy-seo": "0.8.0",
         "fancy-seo-js": "0.1.0",
         "fancy-service-token": "0.1.0",
@@ -106,11 +106,11 @@
         "fancy-sign-ui": "0.9.0",
         "fancy-slides": "0.27.0",
         "fancy-template": "0.5.0",
-        "fancy-template-ui": "0.3.0",
+        "fancy-template-ui": "0.4.0",
         "fancy-term": "0.10.0",
         "fancy-term-host": "0.13.1",
         "fancy-trading-js": "0.2.1",
-        "fancy-trading-ui": "0.3.0",
+        "fancy-trading-ui": "0.4.0",
         "fancy-tui": "0.12.0",
         "fancy-walkthrough": "0.6.0",
         "fancy-whats-new": "0.2.0",
@@ -172,9 +172,129 @@
         "prism-workspace-ts": "0.2.0",
         "react-fancy": "6.34.0",
         "teachers-aid": "0.3.0",
-        "teachers-aid-ui": "0.4.0"
+        "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "fancy-formula",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-26T13:45:28Z",
+            "first": false,
+            "summary": "Both languages implement DAYS, DATEDIF, DATEVALUE, WEEKDAY, NETWORKDAYS and WORKDAY"
+        },
+        {
+            "slug": "fancy-git-gitlab-js",
+            "registry": "npm",
+            "version": "0.3.5",
+            "published_at": "2026-12-26T13:20:06Z",
+            "first": false,
+            "summary": "limit is the default when it is not a number"
+        },
+        {
+            "slug": "fancy-git-bitbucket-js",
+            "registry": "npm",
+            "version": "0.4.0",
+            "published_at": "2026-12-26T13:18:07Z",
+            "first": false,
+            "summary": "A base URL must use https"
+        },
+        {
+            "slug": "fancy-git-github-js",
+            "registry": "npm",
+            "version": "0.5.0",
+            "published_at": "2026-12-26T13:16:42Z",
+            "first": false,
+            "summary": "A base URL must use https"
+        },
+        {
+            "slug": "fancy-trading-ui",
+            "registry": "npm",
+            "version": "0.4.0",
+            "published_at": "2026-12-26T13:16:28Z",
+            "first": false,
+            "summary": "BREAKING: requires react-fancy 6.34.0 or newer"
+        },
+        {
+            "slug": "classroom",
+            "registry": "npm",
+            "version": "0.12.0",
+            "published_at": "2026-12-26T13:15:53Z",
+            "first": false,
+            "summary": "BREAKING: requires react-fancy 6.34.0 or newer"
+        },
+        {
+            "slug": "fancy-diff",
+            "registry": "npm",
+            "version": "0.9.0",
+            "published_at": "2026-12-26T13:15:12Z",
+            "first": false,
+            "summary": "BREAKING: requires react-fancy 6.34.0 or newer"
+        },
+        {
+            "slug": "teachers-aid-ui",
+            "registry": "npm",
+            "version": "0.5.0",
+            "published_at": "2026-12-26T13:14:29Z",
+            "first": false,
+            "summary": "BREAKING: requires react-fancy 6.34.0 or newer"
+        },
+        {
+            "slug": "fancy-template-ui",
+            "registry": "npm",
+            "version": "0.4.0",
+            "published_at": "2026-12-26T12:59:55Z",
+            "first": false,
+            "summary": "BREAKING: requires react-fancy 6.34.0 or newer"
+        },
+        {
+            "slug": "fancy-screens",
+            "registry": "npm",
+            "version": "0.7.3",
+            "published_at": "2026-12-26T12:57:48Z",
+            "first": false,
+            "summary": "The active FauxClientScreenThumbnail ring follows the theme's --fancy-accent"
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.71.0",
+            "published_at": "2026-12-26T12:52:42Z",
+            "first": false,
+            "summary": "heuristics/heatmap row 0008: cells come back sorted by row, then column, whatever order the samples arrived in"
+        },
+        {
+            "slug": "fancy-git-bitbucket-php",
+            "registry": "composer",
+            "version": "0.4.0",
+            "published_at": "2026-12-26T12:45:29Z",
+            "first": false,
+            "summary": "A base URL must use https"
+        },
+        {
+            "slug": "fancy-git-gitlab-php",
+            "registry": "composer",
+            "version": "0.4.0",
+            "published_at": "2026-12-26T12:45:28Z",
+            "first": false,
+            "summary": "An API path ending in a newline is refused"
+        },
+        {
+            "slug": "fancy-git-github-php",
+            "registry": "composer",
+            "version": "0.5.0",
+            "published_at": "2026-12-26T12:45:27Z",
+            "first": false,
+            "summary": "A base URL must use https"
+        },
+        {
+            "slug": "fancy-heuristics",
+            "registry": "composer",
+            "version": "0.9.1",
+            "published_at": "2026-12-26T12:25:19Z",
+            "first": false,
+            "summary": "Tests: this package now runs the seven server tables of fancy-conformance 0.70.0 (dev-only), 161 rows, the same ones…"
+        },
         {
             "slug": "fancy-tui",
             "registry": "npm",
@@ -6358,22 +6478,6 @@
             "published_at": "2026-10-27T14:07:43Z",
             "first": false,
             "summary": "Editor forwards copyButtons, clipboardWriter and onCopy to the ContentRenderer its view mode renders through"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.67.0",
-            "published_at": "2026-10-27T12:40:31Z",
-            "first": false,
-            "summary": "ContentRenderer: copy buttons, markdown-body tags, streaming, and a clipboard writer"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.66.0",
-            "published_at": "2026-10-27T12:15:00Z",
-            "first": false,
-            "summary": "PromptInput: text paste pills take an optional label"
         }
     ]
 }

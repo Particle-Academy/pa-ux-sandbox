@@ -36,7 +36,7 @@
         "fancy-cowork": "0.6.2",
         "fancy-cowork-js": "0.4.0",
         "fancy-cowork-py": "0.1.0",
-        "fancy-devtools": "0.1.1",
+        "fancy-devtools": "0.2.0",
         "fancy-diff": "0.7.0",
         "fancy-doc-commons": "0.4.0",
         "fancy-docs": "0.6.0",
@@ -111,7 +111,7 @@
         "fancy-trading-js": "0.2.1",
         "fancy-trading-ui": "0.2.1",
         "fancy-tui": "0.11.0",
-        "fancy-walkthrough": "0.4.1",
+        "fancy-walkthrough": "0.5.0",
         "fancy-whats-new": "0.2.0",
         "fancy-whiteboard": "0.6.0",
         "fancy-ws": "0.2.0",
@@ -119,7 +119,7 @@
         "fancy-x-files-js": "0.3.0",
         "fancy-x-files-py": "0.1.0",
         "fancy-x-files-ui": "0.3.0",
-        "fine-print": "0.8.0",
+        "fine-print": "0.9.0",
         "fine-print-py": "0.1.0",
         "holy-sheet": "2.15.1",
         "holy-sheet-js": "2.15.0",
@@ -174,6 +174,22 @@
         "teachers-aid-ui": "0.4.0"
     },
     "releases": [
+        {
+            "slug": "fancy-walkthrough",
+            "registry": "npm",
+            "version": "0.5.0",
+            "published_at": "2026-12-26T00:58:26Z",
+            "first": false,
+            "summary": "Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged"
+        },
+        {
+            "slug": "fancy-devtools",
+            "registry": "npm",
+            "version": "0.2.0",
+            "published_at": "2026-12-26T00:34:44Z",
+            "first": false,
+            "summary": "The panel reads the kit-wide --fancy-* tokens"
+        },
         {
             "slug": "fancy-compliance-ui",
             "registry": "npm",
@@ -2077,6 +2093,14 @@
             "published_at": "2026-11-22T02:55:26Z",
             "first": false,
             "summary": "Fail-safe: a document with tracked changes no longer draws deleted text as live text"
+        },
+        {
+            "slug": "fine-print",
+            "registry": "composer",
+            "version": "0.9.0",
+            "published_at": "2026-11-22T02:24:40Z",
+            "first": false,
+            "summary": "Docs: AGENTS.md gains \"Letterhead on a PDF\", the supported way to put a .docx letterhead on a PDF…"
         },
         {
             "slug": "fancy-conformance",
@@ -6293,22 +6317,6 @@
             "published_at": "2026-10-27T01:34:15Z",
             "first": false,
             "summary": "Codex resume: skip or label the history replay"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.30.0",
-            "published_at": "2026-10-27T00:58:56Z",
-            "first": false,
-            "summary": "Claude permission prompts fail closed, including inside Electron hosts"
-        },
-        {
-            "slug": "prism-acp-ts",
-            "registry": "npm",
-            "version": "0.29.0",
-            "published_at": "2026-10-26T23:41:15Z",
-            "first": false,
-            "summary": "Codex without native tools: nativeTools 'none' (opt-in, measured)"
         }
     ]
 }

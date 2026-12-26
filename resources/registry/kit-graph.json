@@ -432,7 +432,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.2.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T21:38:52Z",
             "features": [
                 "compliance"
             ],
@@ -445,7 +445,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T22:19:18Z",
             "features": [
                 "compliance"
             ],
@@ -514,8 +514,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.1.1",
-            "releasedAt": "2026-11-01T19:01:04Z",
+            "version": "0.2.0",
+            "releasedAt": "2026-12-26T00:34:44Z",
             "features": [
                 "human-plus"
             ],
@@ -1393,7 +1393,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.9.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T22:17:59Z",
             "features": [],
             "href": "/packages/fancy-term"
         },
@@ -1426,7 +1426,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-25T22:17:59Z",
             "features": [],
             "href": "/packages/fancy-trading-ui"
         },
@@ -1449,8 +1449,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.1",
-            "releasedAt": "2026-11-01T19:12:47Z",
+            "version": "0.5.0",
+            "releasedAt": "2026-12-26T00:58:26Z",
             "features": [],
             "href": "/packages/fancy-walkthrough"
         },
@@ -1545,8 +1545,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.8.0",
-            "releasedAt": "2026-11-17T22:59:14Z",
+            "version": "0.9.0",
+            "releasedAt": "2026-11-22T02:24:40Z",
             "features": [
                 "documents"
             ],
@@ -3353,6 +3353,11 @@
         {
             "source": "fine-print",
             "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fine-print",
+            "target": "last-word",
             "kind": "dev"
         },
         {

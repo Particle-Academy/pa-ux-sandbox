@@ -4585,16 +4585,16 @@
         },
         {
             "name": "particle-academy/fine-print",
-            "version": "v0.8.0",
+            "version": "v0.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fine-print.git",
-                "reference": "00368d1b2ca0f09a064c6a8eea9cd576b1bb1d4c"
+                "reference": "daad31cfe56c01c796fea417162edd1fd88e94df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fine-print/zipball/00368d1b2ca0f09a064c6a8eea9cd576b1bb1d4c",
-                "reference": "00368d1b2ca0f09a064c6a8eea9cd576b1bb1d4c",
+                "url": "https://api.github.com/repos/Particle-Academy/fine-print/zipball/daad31cfe56c01c796fea417162edd1fd88e94df",
+                "reference": "daad31cfe56c01c796fea417162edd1fd88e94df",
                 "shasum": ""
             },
             "require": {
@@ -4604,17 +4604,22 @@
                 "ext-zlib": "*",
                 "php": "^8.4"
             },
+            "conflict": {
+                "illuminate/support": "<13.0",
+                "laravel/framework": "<13.0"
+            },
             "require-dev": {
                 "illuminate/cache": "^13.0",
                 "illuminate/events": "^13.0",
                 "illuminate/http": "^13.0",
                 "illuminate/routing": "^13.0",
                 "particle-academy/fancy-conformance": "0.47.0",
+                "particle-academy/last-word": "^0.21",
                 "pestphp/pest": "^3.0|^4.0"
             },
             "suggest": {
-                "illuminate/cache": "Only needed for the optional Laravel page-image helper; core reading, writing and rendering need no framework.",
-                "illuminate/routing": "Only needed for the optional Laravel page-image route helper (Laravel 13)."
+                "illuminate/cache": "^13.0. Only needed for the optional Laravel page-image helper; core reading, writing and rendering need no framework.",
+                "illuminate/routing": "^13.0. Only needed for the optional Laravel page-image route helper."
             },
             "type": "library",
             "autoload": {
@@ -4650,8 +4655,8 @@
                 "issues": "https://github.com/Particle-Academy/fine-print/issues",
                 "source": "https://github.com/Particle-Academy/fine-print"
             },
-            "time": "2026-11-17T22:59:14+00:00",
-            "published-time": "2026-11-17T23:38:15+00:00"
+            "time": "2026-11-22T02:24:40+00:00",
+            "published-time": "2026-12-26T00:53:13+00:00"
         },
         {
             "name": "particle-academy/holy-sheet",

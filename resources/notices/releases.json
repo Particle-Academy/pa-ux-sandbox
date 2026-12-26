@@ -2,7 +2,7 @@
     "window_days": 60,
     "latest": {
         "agent-flo": "0.2.0",
-        "agent-integrations": "0.71.1",
+        "agent-integrations": "0.72.0",
         "change-council": "0.9.3",
         "charlotte": "0.4.0",
         "classroom": "0.12.0",
@@ -34,7 +34,7 @@
         "fancy-code": "0.18.0",
         "fancy-compliance": "0.2.0",
         "fancy-compliance-ui": "0.5.0",
-        "fancy-conformance": "0.71.0",
+        "fancy-conformance": "0.72.0",
         "fancy-connector-core": "0.17.0",
         "fancy-cowork": "0.6.2",
         "fancy-cowork-js": "0.4.0",
@@ -180,6 +180,22 @@
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.72.0",
+            "published_at": "2026-12-26T23:04:08Z",
+            "first": false,
+            "summary": "Five flow/graph-runs rows for object routing, a deterministic injected decision and subflows without an input mapping…"
+        },
+        {
+            "slug": "agent-integrations",
+            "registry": "npm",
+            "version": "0.72.0",
+            "published_at": "2026-12-26T22:56:00Z",
+            "first": false,
+            "summary": "registerAudioBridge (/bridges/audio) for @particle-academy/fancy-audio: list, read and summarise signals, read the…"
+        },
         {
             "slug": "fancy-audio",
             "registry": "npm",
@@ -6339,46 +6355,6 @@
             "published_at": "2026-10-28T01:57:18Z",
             "first": false,
             "summary": "ChatThread and ChatMessage"
-        },
-        {
-            "slug": "agent-integrations",
-            "registry": "npm",
-            "version": "0.51.0",
-            "published_at": "2026-10-27T23:19:20Z",
-            "first": false,
-            "summary": "BREAKING: registerTool refuses a tool name already held by a different registrant"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.70.1",
-            "published_at": "2026-10-27T23:05:36Z",
-            "first": false,
-            "summary": "An acknowledged send no longer clears a newer draft that happens to read the same"
-        },
-        {
-            "slug": "fancy-heuristics",
-            "registry": "composer",
-            "version": "0.5.0",
-            "published_at": "2026-10-27T22:52:42Z",
-            "first": false,
-            "summary": "Pixel verification could be pointed at your internal network (SSRF)"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.70.0",
-            "published_at": "2026-10-27T22:23:38Z",
-            "first": false,
-            "summary": "Acknowledged send for Composer and PromptInput"
-        },
-        {
-            "slug": "dark-slide-py",
-            "registry": "pypi",
-            "version": "0.15.1",
-            "published_at": "2026-10-27T22:23:02Z",
-            "first": false,
-            "summary": "Markdown text now honours CommonMark backslash escapes"
         }
     ]
 }

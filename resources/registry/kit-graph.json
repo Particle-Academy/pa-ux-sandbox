@@ -85,8 +85,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.71.1",
-            "releasedAt": "2026-12-24T12:59:55Z",
+            "version": "0.72.0",
+            "releasedAt": "2026-12-26T22:56:00Z",
             "features": [
                 "human-plus",
                 "ai"
@@ -258,7 +258,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.1.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-26T22:10:10Z",
             "features": [],
             "href": "/packages/fancy-audio"
         },
@@ -492,8 +492,8 @@
             "group": "tooling",
             "ecosystem": "polyglot",
             "registry": "npm",
-            "version": "0.71.0",
-            "releasedAt": "2026-12-26T12:52:42Z",
+            "version": "0.72.0",
+            "releasedAt": "2026-12-26T23:04:08Z",
             "features": [],
             "href": "/packages/fancy-conformance"
         },
@@ -811,7 +811,7 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.1.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-26T22:03:03Z",
             "features": [
                 "git"
             ],
@@ -850,7 +850,7 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.1.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-26T22:02:02Z",
             "features": [
                 "git"
             ],
@@ -889,7 +889,7 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.1.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-26T22:02:33Z",
             "features": [
                 "git"
             ],
@@ -1757,7 +1757,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.23.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-26T16:51:40Z",
             "features": [
                 "documents"
             ],
@@ -1809,7 +1809,7 @@
             "ecosystem": "polyglot",
             "registry": "npm",
             "version": "0.5.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-26T19:52:38Z",
             "features": [
                 "human-plus"
             ],

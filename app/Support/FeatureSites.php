@@ -90,6 +90,7 @@ final class FeatureSites
                 ['name' => 'registerGraphBridge', 'import' => '@particle-academy/agent-integrations/bridges/graph', 'tools' => 'graph_*'],
                 ['name' => 'registerMapBridge', 'import' => '@particle-academy/agent-integrations/bridges/map', 'tools' => 'map_*'],
                 ['name' => 'registerFilesBridge', 'import' => '@particle-academy/agent-integrations/bridges/files', 'tools' => 'files_*'],
+                ['name' => 'registerAudioBridge', 'import' => '@particle-academy/agent-integrations/bridges/audio', 'tools' => 'audio_*'],
                 ['name' => 'registerTerminalBridge', 'import' => '@particle-academy/agent-integrations/bridges/terminal', 'tools' => 'terminal_*'],
                 ['name' => 'registerTuiBridge', 'import' => '@particle-academy/agent-integrations/bridges/tui', 'tools' => 'tui_* / human_plus_events_*'],
                 ['name' => 'registerGitBridge', 'import' => '@particle-academy/agent-integrations/bridges/git', 'tools' => 'git_*'],

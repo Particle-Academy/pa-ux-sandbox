@@ -32,7 +32,7 @@ class McpRequestFactory extends Factory
             'http_status' => 200,
             'client_name' => null,
             'client_version' => null,
-            'protocol_version' => '2025-06-18',
+            'protocol_version' => '2025-11-25',
             'ua_family' => 'claude-code',
             'ip_hash' => hash('sha256', Str::random(16)),
             'created_at' => now(),

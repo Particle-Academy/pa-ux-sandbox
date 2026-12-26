@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f62de22c413ed4eb09a14b292a3b52fd",
+    "content-hash": "929db60a7c8f0d2ddaa8885a3c9af12a",
     "packages": [
         {
             "name": "brick/math",
@@ -3835,16 +3835,16 @@
         },
         {
             "name": "particle-academy/fancy-cms",
-            "version": "v0.10.1",
+            "version": "v0.11.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-cms.git",
-                "reference": "da231c9689a8158272f25c642ab9927666e011f7"
+                "reference": "b1fd9b231c1c44c3434155258b1bc9005e08e337"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-cms/zipball/da231c9689a8158272f25c642ab9927666e011f7",
-                "reference": "da231c9689a8158272f25c642ab9927666e011f7",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-cms/zipball/b1fd9b231c1c44c3434155258b1bc9005e08e337",
+                "reference": "b1fd9b231c1c44c3434155258b1bc9005e08e337",
                 "shasum": ""
             },
             "require": {
@@ -3882,10 +3882,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Particle-Academy/fancy-cms/issues",
-                "source": "https://github.com/Particle-Academy/fancy-cms/tree/v0.10.1"
+                "source": "https://github.com/Particle-Academy/fancy-cms/tree/v0.11.0"
             },
-            "time": "2026-12-24T04:40:53+00:00",
-            "published-time": "2026-12-24T06:01:06+00:00"
+            "time": "2026-12-26T07:36:03+00:00",
+            "published-time": "2026-12-26T09:30:38+00:00"
         },
         {
             "name": "particle-academy/fancy-compliance",
@@ -4740,16 +4740,16 @@
         },
         {
             "name": "particle-academy/laravel-catalog",
-            "version": "v0.13.0",
+            "version": "v0.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/laravel-catalog.git",
-                "reference": "ec3fb2245976fdadd78d99bfd11146135343b32b"
+                "reference": "ade8965b1b112940ba05cbc314f51dd371527c99"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/laravel-catalog/zipball/ec3fb2245976fdadd78d99bfd11146135343b32b",
-                "reference": "ec3fb2245976fdadd78d99bfd11146135343b32b",
+                "url": "https://api.github.com/repos/Particle-Academy/laravel-catalog/zipball/ade8965b1b112940ba05cbc314f51dd371527c99",
+                "reference": "ade8965b1b112940ba05cbc314f51dd371527c99",
                 "shasum": ""
             },
             "require": {
@@ -4760,9 +4760,8 @@
                 "stripe/stripe-php": "^13.0|^16.0|^17.0"
             },
             "require-dev": {
-                "orchestra/testbench": "^9.0|^10.0|^11.0",
-                "pestphp/pest": "^3.0|^4.0",
-                "pestphp/pest-plugin-laravel": "^3.0|^4.0"
+                "particle-academy/fancy-conformance": "^0.70.0",
+                "pestphp/pest": "^5.0"
             },
             "type": "library",
             "extra": {
@@ -4784,9 +4783,10 @@
             "description": "Laravel package for managing Stripe catalog (Products, Prices) via a facade API",
             "support": {
                 "issues": "https://github.com/Particle-Academy/laravel-catalog/issues",
-                "source": "https://github.com/Particle-Academy/laravel-catalog/tree/v0.13.0"
+                "source": "https://github.com/Particle-Academy/laravel-catalog/tree/v0.14.0"
             },
-            "time": "2026-08-19T06:59:02+00:00"
+            "time": "2026-12-26T10:07:24+00:00",
+            "published-time": "2026-12-26T10:11:20+00:00"
         },
         {
             "name": "particle-academy/laravel-courses",

@@ -97,7 +97,7 @@ class McpStatsDemoSeeder extends Seeder
             'session_id' => $id,
             'client_name' => $client,
             'client_version' => $version,
-            'protocol_version' => '2025-06-18',
+            'protocol_version' => '2025-11-25',
             'ua_family' => $client === 'vscode' ? 'node' : $client,
             'ip_hash' => $ip,
             'request_count' => 0,
@@ -111,7 +111,7 @@ class McpStatsDemoSeeder extends Seeder
             'session_id' => $id,
             'client_name' => $client,
             'client_version' => $version,
-            'protocol_version' => '2025-06-18',
+            'protocol_version' => '2025-11-25',
             'ua_family' => $client === 'vscode' ? 'node' : $client,
             'ip_hash' => $ip,
         ] + self::PLACES[mt_rand(0, count(self::PLACES) - 1)];

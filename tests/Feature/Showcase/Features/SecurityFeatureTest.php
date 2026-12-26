@@ -51,6 +51,8 @@ it('serves the Security page with passkeys, captcha and security.txt, from the r
             'fancy-service-token', 'fancy-service-token-js', 'fancy-service-token-py',
             // ...and all three CC-fancy-0031 legs, on Packagist, PyPI and npm.
             'fancy-http-guard', 'fancy-http-guard-py', 'fancy-http-errors',
+            // ...and the audit log, on Packagist since 2026-12-26.
+            'fancy-audit-log',
         ])
         ->and(collect($page['props']['feature']['bridges'])->pluck('name')->all())->toBe(['registerPasskeyBridge']);
 });

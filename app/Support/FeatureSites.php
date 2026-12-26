@@ -284,8 +284,8 @@ final class FeatureSites
         ],
         // Every security-shaped capability in the kit, across packages. Only
         // published packages are members. The service tokens and request guards
-        // (CC-fancy-0030, CC-fancy-0031) are listed through `whenPublished`,
-        // and all six are published. Signing belongs under Documents, not here.
+        // (CC-fancy-0030, CC-fancy-0031) and the audit log are listed through
+        // `whenPublished`, and all are published. Signing belongs under Documents, not here.
         'security' => [
             'course' => null,
             'name' => 'Security',
@@ -294,7 +294,7 @@ final class FeatureSites
             'component' => 'Features/Security/Index',
             'theme' => ['accent' => '#dc2626', 'accentDark' => '#f87171', 'surface' => '#fef2f2', 'surfaceDark' => '#1c0808', 'font' => 'mono'],
             'members' => ['family:fancy-passkeys', 'family:fancy-captcha', 'family:fancy-x-files'],
-            'whenPublished' => ['fancy-service-token', 'fancy-service-token-js', 'fancy-service-token-py', 'fancy-http-guard', 'fancy-http-guard-py', 'fancy-http-errors'],
+            'whenPublished' => ['fancy-service-token', 'fancy-service-token-js', 'fancy-service-token-py', 'fancy-http-guard', 'fancy-http-guard-py', 'fancy-http-errors', 'fancy-audit-log'],
             'bridges' => [
                 ['name' => 'registerPasskeyBridge', 'import' => '@particle-academy/agent-integrations/bridges/passkeys', 'tools' => 'passkey_*'],
             ],

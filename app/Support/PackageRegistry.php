@@ -160,11 +160,11 @@ class PackageRegistry
      * @var array<string, array{name: string, repo: string, registries: array<string,string>, why: string}>
      */
     public const PLANNED = [
-        'fancy-audit-log' => [
-            'name' => 'particle-academy/fancy-audit-log',
-            'repo' => 'Particle-Academy/fancy-audit-log',
-            'registries' => ['packagist' => 'particle-academy/fancy-audit-log'],
-            'why' => 'Append-only record of security and business events: which person or agent did what, when and to which tenant. The kit only had trails for one purpose each (hash-chained in fancy-sign, append-only consent records in fancy-compliance), so every app wrote its own table. Approved by the Fancy Dev Kit council 2026-12-24 (fancy-dev-kit-0003, 11 of 11). Laravel first; a Node twin follows once the contract has shared cases. 0.1.0 is built and awaits its lab run and first Packagist submission.',
+        'fancy-audio' => [
+            'name' => '@particle-academy/fancy-audio',
+            'repo' => 'Particle-Academy/fancy-audio',
+            'registries' => ['npm' => '@particle-academy/fancy-audio'],
+            'why' => 'Live audio input and analysis for the browser: microphone, file, media element, tab and stream sources; spectrum, loudness, onsets, tempo and chroma as signals read each frame; a small modulation layer, a React hook and an MCP bridge that can never start a capture. The kit could play audio but nothing in it could listen to or measure it. Approved by the Fancy Dev Kit council 2026-12-26 (fancy-dev-kit-0007, 11 of 11). Core and analysis first.',
         ],
         // Language-parity ports, tiers 1 and 2: owner decided 2026-12-17
         // (q_71352981). Scoped the same day; every name answered 404 on its
@@ -475,6 +475,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'fancy-sign' => ['group' => 'documents', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#7c3aed'],
         'fancy-sign-ui' => ['group' => 'documents', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#7c3aed'],
         'fancy-hash-chain' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#475569'],
+        'fancy-audit-log' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#475569'],
         'fancy-qr' => ['group' => 'documents', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#0f172a'],
         'fancy-heuristics' => ['group' => 'platform', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#8b5cf6'],
         'fancy-heuristics-py' => ['group' => 'platform', 'ecosystem' => 'py', 'kind' => 'headless', 'accent' => '#8b5cf6'],
@@ -813,6 +814,15 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'composer' => 'particle-academy/fancy-hash-chain',
                 'repo' => 'Particle-Academy/fancy-hash-chain',
                 'packagist' => 'particle-academy/fancy-hash-chain',
+                'language' => 'PHP',
+            ],
+            [
+                'slug' => 'fancy-audit-log',
+                'name' => 'particle-academy/fancy-audit-log',
+                'tagline' => 'An append-only audit log for Laravel: who did what, to what, for which tenant, and whether it worked. One hash chain per tenant with scheduled verification, personal values that can be erased without breaking the chain, redaction, agents named with the person they act for, and reads refused until the app says who may read.',
+                'composer' => 'particle-academy/fancy-audit-log',
+                'repo' => 'Particle-Academy/fancy-audit-log',
+                'packagist' => 'particle-academy/fancy-audit-log',
                 'language' => 'PHP',
             ],
             [

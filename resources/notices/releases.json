@@ -5,55 +5,56 @@
         "agent-integrations": "0.71.1",
         "change-council": "0.9.3",
         "charlotte": "0.4.0",
-        "classroom": "0.10.0",
+        "classroom": "0.11.0",
         "dark-slide": "0.23.0",
         "dark-slide-js": "0.20.3",
         "dark-slide-py": "0.15.3",
         "docs-mcp": "0.3.0",
-        "fancy-3d": "0.8.0",
+        "fancy-3d": "0.9.0",
         "fancy-3d-babylon": "0.5.1",
         "fancy-3d-three": "0.6.0",
         "fancy-app-update": "0.8.0",
-        "fancy-artboard": "0.5.2",
+        "fancy-artboard": "0.6.0",
+        "fancy-audit-log": "0.1.0",
         "fancy-auto-common": "0.2.1",
         "fancy-brand-icons": "0.4.0",
         "fancy-captcha": "0.1.0",
         "fancy-captcha-ui": "0.2.1",
-        "fancy-catalog-js": "0.6.1",
-        "fancy-catalog-py": "0.2.0",
+        "fancy-catalog-js": "0.7.0",
+        "fancy-catalog-py": "0.2.1",
         "fancy-cf-relay": "0.3.1",
         "fancy-chat-js": "0.3.1",
         "fancy-chat-php": "0.6.0",
         "fancy-chat-ui": "0.6.0",
         "fancy-cli": "0.9.1",
-        "fancy-cms": "0.10.1",
-        "fancy-cms-ui": "0.15.1",
+        "fancy-cms": "0.11.0",
+        "fancy-cms-ui": "0.16.0",
         "fancy-code": "0.18.0",
         "fancy-compliance": "0.2.0",
         "fancy-compliance-ui": "0.5.0",
-        "fancy-conformance": "0.69.0",
+        "fancy-conformance": "0.70.0",
         "fancy-connector-core": "0.17.0",
         "fancy-cowork": "0.6.2",
         "fancy-cowork-js": "0.4.0",
         "fancy-cowork-py": "0.1.0",
         "fancy-devtools": "0.2.0",
-        "fancy-diff": "0.7.0",
+        "fancy-diff": "0.8.0",
         "fancy-doc-commons": "0.4.0",
         "fancy-docs": "0.6.0",
         "fancy-echarts": "6.4.0",
         "fancy-expr": "0.2.0",
         "fancy-features-js": "0.5.0",
-        "fancy-features-py": "0.2.0",
+        "fancy-features-py": "0.2.1",
         "fancy-file-commons": "0.5.0",
-        "fancy-flow": "0.85.1",
-        "fancy-flow-mcp": "0.6.0",
-        "fancy-flow-mcp-js": "0.2.0",
+        "fancy-flow": "0.86.0",
+        "fancy-flow-mcp": "0.7.0",
+        "fancy-flow-mcp-js": "0.2.1",
         "fancy-flow-php": "0.67.1",
-        "fancy-flow-py": "0.30.3",
+        "fancy-flow-py": "0.30.4",
         "fancy-formula": "0.2.0",
         "fancy-fun-lab-js": "0.1.1",
         "fancy-fun-lab-py": "0.1.1",
-        "fancy-fun-lab-ui": "0.2.0",
+        "fancy-fun-lab-ui": "0.3.0",
         "fancy-git": "0.5.1",
         "fancy-git-bitbucket-js": "0.3.2",
         "fancy-git-bitbucket-php": "0.3.3",
@@ -63,7 +64,7 @@
         "fancy-git-gitlab-php": "0.3.4",
         "fancy-git-js": "0.4.1",
         "fancy-git-py": "0.1.0",
-        "fancy-git-ui": "0.6.0",
+        "fancy-git-ui": "0.7.0",
         "fancy-graph": "0.7.1",
         "fancy-grid": "0.5.0",
         "fancy-hash-chain": "0.1.0",
@@ -72,7 +73,7 @@
         "fancy-heuristics-py": "0.2.0",
         "fancy-http-errors": "0.3.0",
         "fancy-http-guard": "0.3.0",
-        "fancy-http-guard-py": "0.3.0",
+        "fancy-http-guard-py": "0.4.0",
         "fancy-i18n": "0.1.0",
         "fancy-inertia": "0.16.0",
         "fancy-inertia-server": "0.3.0",
@@ -103,15 +104,15 @@
         "fancy-sheets": "0.15.0",
         "fancy-sign": "0.7.4",
         "fancy-sign-ui": "0.9.0",
-        "fancy-slides": "0.26.0",
+        "fancy-slides": "0.27.0",
         "fancy-template": "0.5.0",
-        "fancy-template-ui": "0.2.0",
-        "fancy-term": "0.9.1",
+        "fancy-template-ui": "0.3.0",
+        "fancy-term": "0.10.0",
         "fancy-term-host": "0.13.1",
         "fancy-trading-js": "0.2.1",
-        "fancy-trading-ui": "0.2.1",
-        "fancy-tui": "0.11.0",
-        "fancy-walkthrough": "0.5.0",
+        "fancy-trading-ui": "0.3.0",
+        "fancy-tui": "0.12.0",
+        "fancy-walkthrough": "0.6.0",
         "fancy-whats-new": "0.2.0",
         "fancy-whiteboard": "0.6.0",
         "fancy-ws": "0.2.0",
@@ -125,7 +126,7 @@
         "holy-sheet-js": "2.15.0",
         "holy-sheet-py": "0.14.1",
         "job-board": "0.8.0",
-        "laravel-catalog": "0.13.0",
+        "laravel-catalog": "0.14.0",
         "laravel-courses": "0.5.0",
         "laravel-fms": "0.12.0",
         "laravel-fun-lab": "0.9.0",
@@ -169,11 +170,219 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.33.3",
+        "react-fancy": "6.34.0",
         "teachers-aid": "0.3.0",
         "teachers-aid-ui": "0.4.0"
     },
     "releases": [
+        {
+            "slug": "fancy-tui",
+            "registry": "npm",
+            "version": "0.12.0",
+            "published_at": "2026-12-26T10:47:51Z",
+            "first": false,
+            "summary": "Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged"
+        },
+        {
+            "slug": "fancy-flow-mcp-js",
+            "registry": "npm",
+            "version": "0.2.1",
+            "published_at": "2026-12-26T10:15:58Z",
+            "first": false,
+            "summary": "CI: the lab-certificate gate verifies against the lab's rotated key list"
+        },
+        {
+            "slug": "fancy-catalog-js",
+            "registry": "npm",
+            "version": "0.7.0",
+            "published_at": "2026-12-26T10:14:37Z",
+            "first": false,
+            "summary": "Exact money conversion: toMinorUnits(\"19.99\", 2) is 1999, formatMinorUnits(1999, 2) is \"19.99\", lineTotal(unitAmount…"
+        },
+        {
+            "slug": "fancy-catalog-py",
+            "registry": "pypi",
+            "version": "0.2.1",
+            "published_at": "2026-12-26T10:12:47Z",
+            "first": false,
+            "summary": "Tests: the fancy-conformance pin moved from 0.64.0 to 0.70.0 (dev-only)"
+        },
+        {
+            "slug": "fancy-features-py",
+            "registry": "pypi",
+            "version": "0.2.1",
+            "published_at": "2026-12-26T10:12:43Z",
+            "first": false,
+            "summary": "Tests: the fancy-conformance pin moved from 0.64.0 to 0.70.0 (dev-only)"
+        },
+        {
+            "slug": "laravel-catalog",
+            "registry": "composer",
+            "version": "0.14.0",
+            "published_at": "2026-12-26T10:07:24Z",
+            "first": false,
+            "summary": "Exact money conversion"
+        },
+        {
+            "slug": "fancy-3d",
+            "registry": "npm",
+            "version": "0.9.0",
+            "published_at": "2026-12-26T09:41:16Z",
+            "first": false,
+            "summary": "Screens, edge markers and the accent read the kit's --fancy-* tokens"
+        },
+        {
+            "slug": "fancy-cms-ui",
+            "registry": "npm",
+            "version": "0.16.0",
+            "published_at": "2026-12-26T09:36:56Z",
+            "first": false,
+            "summary": "The base stylesheet's last fixed colours can be overridden"
+        },
+        {
+            "slug": "fancy-http-guard-py",
+            "registry": "pypi",
+            "version": "0.4.0",
+            "published_at": "2026-12-26T09:34:20Z",
+            "first": false,
+            "summary": "normalise(status, headers, body) and normalise_response(response): any error response your app received, as one safe…"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.34.0",
+            "published_at": "2026-12-26T09:16:33Z",
+            "first": false,
+            "summary": "A Badge with no color follows the theme"
+        },
+        {
+            "slug": "fancy-slides",
+            "registry": "npm",
+            "version": "0.27.0",
+            "published_at": "2026-12-26T08:50:29Z",
+            "first": false,
+            "summary": "The toolbar's theme-name badge reads the kit's tokens"
+        },
+        {
+            "slug": "fancy-template-ui",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-26T08:50:26Z",
+            "first": false,
+            "summary": "The \"Read-only\" badge and the notice for a block kept as written read the kit's --fancy-* tokens"
+        },
+        {
+            "slug": "fancy-walkthrough",
+            "registry": "npm",
+            "version": "0.6.0",
+            "published_at": "2026-12-26T08:50:23Z",
+            "first": false,
+            "summary": "The Next button reads the kit's accent scale"
+        },
+        {
+            "slug": "fancy-trading-ui",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-26T08:50:09Z",
+            "first": false,
+            "summary": "The neutral badges and the \"not shown\" notice read the kit's --fancy-* tokens"
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.70.0",
+            "published_at": "2026-12-26T08:49:57Z",
+            "first": false,
+            "summary": "mlm/compensation (50 rows), mlm/referral-attribution (52) and mlm/sponsor-correction (23): how a referral or…"
+        },
+        {
+            "slug": "fancy-artboard",
+            "registry": "npm",
+            "version": "0.6.0",
+            "published_at": "2026-12-26T08:49:30Z",
+            "first": false,
+            "summary": "The accent reads the kit's --fancy-p-accent-500"
+        },
+        {
+            "slug": "fancy-term",
+            "registry": "npm",
+            "version": "0.10.0",
+            "published_at": "2026-12-26T08:49:12Z",
+            "first": false,
+            "summary": "The shell switcher and the context menu's hover and disabled colours read the kit's --fancy-* tokens"
+        },
+        {
+            "slug": "fancy-fun-lab-ui",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-26T08:48:55Z",
+            "first": false,
+            "summary": "Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged"
+        },
+        {
+            "slug": "fancy-diff",
+            "registry": "npm",
+            "version": "0.8.0",
+            "published_at": "2026-12-26T08:48:43Z",
+            "first": false,
+            "summary": "Removed lines, rejected edges and the change count read the kit's --fancy-* tokens"
+        },
+        {
+            "slug": "fancy-git-ui",
+            "registry": "npm",
+            "version": "0.7.0",
+            "published_at": "2026-12-26T08:47:56Z",
+            "first": false,
+            "summary": "Added lines and accepted hunks read --fancy-p-success-500"
+        },
+        {
+            "slug": "classroom",
+            "registry": "npm",
+            "version": "0.11.0",
+            "published_at": "2026-12-26T08:47:18Z",
+            "first": false,
+            "summary": "The grey badges and the certificate's ink and frame read the kit's --fancy-* tokens"
+        },
+        {
+            "slug": "fancy-flow",
+            "registry": "npm",
+            "version": "0.86.0",
+            "published_at": "2026-12-26T07:43:01Z",
+            "first": false,
+            "summary": "Tests: the fancy-conformance pin moved from 0.64.0 to 0.69.0 (dev-only)"
+        },
+        {
+            "slug": "fancy-cms",
+            "registry": "composer",
+            "version": "0.11.0",
+            "published_at": "2026-12-26T07:36:03Z",
+            "first": false,
+            "summary": "The base stylesheet's last fixed colours can be overridden"
+        },
+        {
+            "slug": "fancy-flow-py",
+            "registry": "pypi",
+            "version": "0.30.4",
+            "published_at": "2026-12-26T06:58:22Z",
+            "first": false,
+            "summary": "Tests: the fancy-conformance pin moved from 0.64.0 to 0.69.0 (dev-only)"
+        },
+        {
+            "slug": "fancy-flow-mcp",
+            "registry": "composer",
+            "version": "0.7.0",
+            "published_at": "2026-12-26T06:45:29Z",
+            "first": false,
+            "summary": "BREAKING: Laravel 13 is the minimum; an app on Laravel 12 or older can no longer install this; upgrade Laravel"
+        },
+        {
+            "slug": "fancy-audit-log",
+            "registry": "composer",
+            "version": "0.1.0",
+            "published_at": "2026-12-26T06:41:38Z",
+            "first": true,
+            "summary": "AuditLog::audit(), approve() and correct(): entries with a server-resolved actor, tenant, address and time, in one hash…"
+        },
         {
             "slug": "fancy-pwa",
             "registry": "npm",
@@ -6165,126 +6374,6 @@
             "published_at": "2026-10-27T12:15:00Z",
             "first": false,
             "summary": "PromptInput: text paste pills take an optional label"
-        },
-        {
-            "slug": "fancy-expr",
-            "registry": "npm",
-            "version": "0.2.0",
-            "published_at": "2026-10-27T07:33:29Z",
-            "first": false,
-            "summary": "Every parse failure carries a stable code"
-        },
-        {
-            "slug": "holy-sheet-py",
-            "registry": "pypi",
-            "version": "0.10.0",
-            "published_at": "2026-10-27T07:30:26Z",
-            "first": false,
-            "summary": "Excel .xltx templates read, and .ots templates marked"
-        },
-        {
-            "slug": "dark-slide-py",
-            "registry": "pypi",
-            "version": "0.15.0",
-            "published_at": "2026-10-27T07:28:44Z",
-            "first": false,
-            "summary": "PowerPoint .potx templates"
-        },
-        {
-            "slug": "holy-sheet-js",
-            "registry": "npm",
-            "version": "2.11.0",
-            "published_at": "2026-10-27T07:28:20Z",
-            "first": false,
-            "summary": "Excel .xltx templates read, and .ots templates marked"
-        },
-        {
-            "slug": "dark-slide-js",
-            "registry": "npm",
-            "version": "0.20.0",
-            "published_at": "2026-10-27T07:25:50Z",
-            "first": false,
-            "summary": "PowerPoint .potx templates"
-        },
-        {
-            "slug": "fancy-conformance",
-            "registry": "npm",
-            "version": "0.35.0",
-            "published_at": "2026-10-27T07:23:31Z",
-            "first": false,
-            "summary": "template/*: seven new suites, 180 rows, the specification of document templates"
-        },
-        {
-            "slug": "last-word-py",
-            "registry": "pypi",
-            "version": "0.7.0",
-            "published_at": "2026-10-27T07:23:24Z",
-            "first": false,
-            "summary": "Word .dotx and LibreOffice .ott templates"
-        },
-        {
-            "slug": "last-word-js",
-            "registry": "npm",
-            "version": "0.11.0",
-            "published_at": "2026-10-27T07:19:17Z",
-            "first": false,
-            "summary": "Word .dotx and LibreOffice .ott templates"
-        },
-        {
-            "slug": "holy-sheet",
-            "registry": "composer",
-            "version": "2.10.0",
-            "published_at": "2026-10-27T07:12:21Z",
-            "first": false,
-            "summary": "Excel .xltx templates read, and .ots templates marked"
-        },
-        {
-            "slug": "dark-slide",
-            "registry": "composer",
-            "version": "0.22.0",
-            "published_at": "2026-10-27T07:12:19Z",
-            "first": false,
-            "summary": "PowerPoint .potx templates"
-        },
-        {
-            "slug": "last-word",
-            "registry": "composer",
-            "version": "0.11.0",
-            "published_at": "2026-10-27T07:12:16Z",
-            "first": false,
-            "summary": "Word .dotx and LibreOffice .ott templates"
-        },
-        {
-            "slug": "fine-print",
-            "registry": "composer",
-            "version": "0.3.0",
-            "published_at": "2026-10-27T06:23:14Z",
-            "first": false,
-            "summary": "Page decoration"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.65.0",
-            "published_at": "2026-10-27T05:58:47Z",
-            "first": false,
-            "summary": "PromptInput: controlled state and draft save/restore"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.138.0",
-            "published_at": "2026-10-27T05:55:03Z",
-            "first": false,
-            "summary": "Laravel MCP tools respect shouldRegister()"
-        },
-        {
-            "slug": "charlotte",
-            "registry": "composer",
-            "version": "0.1.0",
-            "published_at": "2026-10-27T03:54:35Z",
-            "first": true,
-            "summary": "Sessions on prism-harness in a charlotte_builder mode, with the provider and model taken from configuration (any Prism…"
         }
     ]
 }

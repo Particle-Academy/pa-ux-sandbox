@@ -135,8 +135,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.10.0",
-            "releasedAt": "2026-12-23T10:43:00Z",
+            "version": "0.11.0",
+            "releasedAt": "2026-12-26T08:47:18Z",
             "features": [],
             "href": "/packages/classroom"
         },
@@ -196,8 +196,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.8.0",
-            "releasedAt": "2026-12-25T21:44:53Z",
+            "version": "0.9.0",
+            "releasedAt": "2026-12-26T09:41:16Z",
             "features": [
                 "3d"
             ],
@@ -246,10 +246,23 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.5.2",
-            "releasedAt": "2026-12-24T08:23:53Z",
+            "version": "0.6.0",
+            "releasedAt": "2026-12-26T08:49:30Z",
             "features": [],
             "href": "/packages/fancy-artboard"
+        },
+        {
+            "id": "fancy-audit-log",
+            "label": "particle-academy/fancy-audit-log",
+            "group": "platform",
+            "ecosystem": "php",
+            "registry": "composer",
+            "version": "0.1.0",
+            "releasedAt": "2026-12-26T06:41:38Z",
+            "features": [
+                "security"
+            ],
+            "href": "/packages/fancy-audit-log"
         },
         {
             "id": "fancy-auto-common",
@@ -307,8 +320,8 @@
             "group": "commerce",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.6.1",
-            "releasedAt": null,
+            "version": "0.7.0",
+            "releasedAt": "2026-12-26T10:14:37Z",
             "features": [
                 "ecommerce"
             ],
@@ -320,8 +333,8 @@
             "group": "commerce",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.2.0",
-            "releasedAt": null,
+            "version": "0.2.1",
+            "releasedAt": "2026-12-26T10:12:47Z",
             "features": [],
             "href": "/packages/fancy-catalog-py"
         },
@@ -390,8 +403,8 @@
             "group": "surfaces",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.10.1",
-            "releasedAt": "2026-12-24T04:40:53Z",
+            "version": "0.11.0",
+            "releasedAt": "2026-12-26T07:36:03Z",
             "features": [
                 "human-plus",
                 "cms"
@@ -404,8 +417,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.15.1",
-            "releasedAt": "2026-12-24T06:07:10Z",
+            "version": "0.16.0",
+            "releasedAt": "2026-12-26T09:36:56Z",
             "features": [
                 "human-plus",
                 "cms"
@@ -457,8 +470,8 @@
             "group": "tooling",
             "ecosystem": "polyglot",
             "registry": "npm",
-            "version": "0.69.0",
-            "releasedAt": "2026-12-25T11:39:35Z",
+            "version": "0.70.0",
+            "releasedAt": "2026-12-26T08:49:57Z",
             "features": [],
             "href": "/packages/fancy-conformance"
         },
@@ -527,8 +540,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.7.0",
-            "releasedAt": "2026-12-21T20:16:38Z",
+            "version": "0.8.0",
+            "releasedAt": "2026-12-26T08:48:43Z",
             "features": [
                 "human-plus",
                 "ai"
@@ -577,7 +590,7 @@
             "ecosystem": "polyglot",
             "registry": "npm",
             "version": "0.2.0",
-            "releasedAt": "2026-10-27T07:33:29Z",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-expr"
         },
@@ -600,8 +613,8 @@
             "group": "platform",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.2.0",
-            "releasedAt": null,
+            "version": "0.2.1",
+            "releasedAt": "2026-12-26T10:12:43Z",
             "features": [],
             "href": "/packages/fancy-features-py"
         },
@@ -624,8 +637,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.85.1",
-            "releasedAt": "2026-11-26T18:11:42Z",
+            "version": "0.86.0",
+            "releasedAt": "2026-12-26T07:43:01Z",
             "features": [
                 "flow",
                 "connectors"
@@ -638,8 +651,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.6.0",
-            "releasedAt": "2026-11-04T22:06:13Z",
+            "version": "0.7.0",
+            "releasedAt": "2026-12-26T06:45:29Z",
             "features": [
                 "flow"
             ],
@@ -651,8 +664,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.2.0",
-            "releasedAt": null,
+            "version": "0.2.1",
+            "releasedAt": "2026-12-26T10:15:58Z",
             "features": [],
             "href": "/packages/fancy-flow-mcp-js"
         },
@@ -675,8 +688,8 @@
             "group": "surfaces",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.30.3",
-            "releasedAt": "2026-11-26T18:08:35Z",
+            "version": "0.30.4",
+            "releasedAt": "2026-12-26T06:58:22Z",
             "features": [
                 "flow"
             ],
@@ -723,8 +736,8 @@
             "group": "commerce",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.2.0",
-            "releasedAt": "2026-11-14T02:32:57Z",
+            "version": "0.3.0",
+            "releasedAt": "2026-12-26T08:48:55Z",
             "features": [
                 "gamification"
             ],
@@ -853,8 +866,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.6.0",
-            "releasedAt": "2026-12-23T21:44:59Z",
+            "version": "0.7.0",
+            "releasedAt": "2026-12-26T08:47:56Z",
             "features": [
                 "git"
             ],
@@ -967,8 +980,8 @@
             "group": "platform",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.3.0",
-            "releasedAt": "2026-12-24T13:34:43Z",
+            "version": "0.4.0",
+            "releasedAt": "2026-12-26T09:34:20Z",
             "features": [
                 "security"
             ],
@@ -1187,7 +1200,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-26T02:54:50Z",
             "features": [],
             "href": "/packages/fancy-pwa"
         },
@@ -1344,8 +1357,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.26.0",
-            "releasedAt": "2026-12-21T20:51:05Z",
+            "version": "0.27.0",
+            "releasedAt": "2026-12-26T08:50:29Z",
             "features": [],
             "href": "/packages/fancy-slides"
         },
@@ -1379,8 +1392,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.2.0",
-            "releasedAt": "2026-12-21T20:17:28Z",
+            "version": "0.3.0",
+            "releasedAt": "2026-12-26T08:50:26Z",
             "features": [
                 "documents"
             ],
@@ -1392,8 +1405,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.9.1",
-            "releasedAt": "2026-12-25T22:17:59Z",
+            "version": "0.10.0",
+            "releasedAt": "2026-12-26T08:49:12Z",
             "features": [],
             "href": "/packages/fancy-term"
         },
@@ -1425,8 +1438,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.2.1",
-            "releasedAt": "2026-12-25T22:17:59Z",
+            "version": "0.3.0",
+            "releasedAt": "2026-12-26T08:50:09Z",
             "features": [],
             "href": "/packages/fancy-trading-ui"
         },
@@ -1436,7 +1449,7 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.11.0",
+            "version": "0.12.0",
             "releasedAt": null,
             "features": [
                 "tui"
@@ -1449,8 +1462,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.5.0",
-            "releasedAt": "2026-12-26T00:58:26Z",
+            "version": "0.6.0",
+            "releasedAt": "2026-12-26T08:50:23Z",
             "features": [],
             "href": "/packages/fancy-walkthrough"
         },
@@ -1621,8 +1634,8 @@
             "group": "commerce",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.13.0",
-            "releasedAt": null,
+            "version": "0.14.0",
+            "releasedAt": "2026-12-26T10:07:24Z",
             "features": [
                 "ecommerce"
             ],
@@ -2121,8 +2134,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "6.33.3",
-            "releasedAt": "2026-12-24T18:41:08Z",
+            "version": "6.34.0",
+            "releasedAt": "2026-12-26T09:16:33Z",
             "features": [
                 "media",
                 "accessibility"
@@ -2416,6 +2429,16 @@
             "kind": "peer"
         },
         {
+            "source": "fancy-audit-log",
+            "target": "fancy-conformance",
+            "kind": "dev"
+        },
+        {
+            "source": "fancy-audit-log",
+            "target": "fancy-hash-chain",
+            "kind": "runtime"
+        },
+        {
             "source": "fancy-brand-icons",
             "target": "react-fancy",
             "kind": "dev"
@@ -2434,6 +2457,11 @@
             "source": "fancy-captcha-ui",
             "target": "react-fancy",
             "kind": "peer"
+        },
+        {
+            "source": "fancy-catalog-js",
+            "target": "fancy-conformance",
+            "kind": "dev"
         },
         {
             "source": "fancy-catalog-js",
@@ -3374,6 +3402,11 @@
             "source": "job-board",
             "target": "react-fancy",
             "kind": "peer"
+        },
+        {
+            "source": "laravel-catalog",
+            "target": "fancy-conformance",
+            "kind": "dev"
         },
         {
             "source": "laravel-catalog",

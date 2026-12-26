@@ -517,6 +517,20 @@ final class PackageFamily
             ]],
         ],
         [
+            'slug' => 'fancy-audit-log',
+            'name' => 'Fancy Audit Log',
+            'tagline' => 'Who did what, to what, for which tenant: append-only, verifiable, and personal values can still be erased.',
+            'group' => 'platform',
+            'kind' => 'headless',
+            'sections' => [[
+                'label' => 'Audit log',
+                'capability' => 'Append-only audit log with a hash chain per tenant',
+                'members' => [
+                    ['language' => 'PHP', 'slug' => 'fancy-audit-log'],
+                ],
+            ]],
+        ],
+        [
             'slug' => 'fancy-qr',
             'name' => 'Fancy QR',
             'tagline' => 'QR codes on the server as SVG and PNG, zero dependencies, drawing the same symbol as react-fancy\'s QrCode for the same input.',

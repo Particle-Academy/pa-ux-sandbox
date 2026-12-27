@@ -190,16 +190,14 @@ export function usePlaygroundServer() {
 
   const stopShare = useCallback(async () => {
     if (!session) return;
-    const desc = session;
+    const relay = sseRef.current;
     setSession(null);
-    if (sseRef.current && serverRef.current) serverRef.current.detach(sseRef.current);
+    if (relay && serverRef.current) serverRef.current.detach(relay);
     sseRef.current = null;
     setRelayState("closed");
     const csrf = (document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement | null)?.content ?? "";
-    await fetch(`/agent-relay/${desc.id}/unregister?token=${encodeURIComponent(desc.token)}`, {
-      method: "POST",
-      headers: { "x-csrf-token": csrf, accept: "application/json" },
-    }).catch(() => {});
+    // The transport sends the session token in the Authorization header.
+    await relay?.unregister({ "x-csrf-token": csrf, accept: "application/json" });
   }, [session]);
 
   const statusText =

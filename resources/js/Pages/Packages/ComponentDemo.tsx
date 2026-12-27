@@ -4741,7 +4741,7 @@ function ShareControlsDemo() {
             </div>
             {sharing && (
                 <pre className="overflow-x-auto rounded-md bg-zinc-950 p-3 text-[11px] text-zinc-100">
-                    https://relay.particle.academy/sess-7f3a/events?token=…
+                    {"GET https://relay.particle.academy/sess-7f3a/events\nAuthorization: Bearer …"}
                 </pre>
             )}
             <Text size="xs" className="!text-zinc-500">

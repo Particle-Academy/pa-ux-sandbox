@@ -85,8 +85,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.72.0",
-            "releasedAt": "2026-12-26T22:56:00Z",
+            "version": "0.73.0",
+            "releasedAt": null,
             "features": [
                 "human-plus",
                 "ai"
@@ -355,8 +355,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.0",
-            "releasedAt": "2026-12-26T23:47:08Z",
+            "version": "0.5.0",
+            "releasedAt": null,
             "features": [
                 "human-plus"
             ],
@@ -1808,8 +1808,8 @@
             "group": "tooling",
             "ecosystem": "polyglot",
             "registry": "npm",
-            "version": "0.5.1",
-            "releasedAt": "2026-12-26T19:52:38Z",
+            "version": "0.6.0",
+            "releasedAt": null,
             "features": [
                 "human-plus"
             ],
@@ -2272,12 +2272,7 @@
         {
             "source": "agent-integrations",
             "target": "fancy-cf-relay",
-            "kind": "dev"
-        },
-        {
-            "source": "agent-integrations",
-            "target": "fancy-cf-relay",
-            "kind": "peer"
+            "kind": "runtime"
         },
         {
             "source": "agent-integrations",

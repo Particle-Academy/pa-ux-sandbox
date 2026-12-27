@@ -2,7 +2,7 @@
     "window_days": 60,
     "latest": {
         "agent-flo": "0.2.0",
-        "agent-integrations": "0.72.0",
+        "agent-integrations": "0.73.0",
         "change-council": "0.9.3",
         "charlotte": "0.4.0",
         "classroom": "0.12.0",
@@ -23,7 +23,7 @@
         "fancy-captcha-ui": "0.2.1",
         "fancy-catalog-js": "0.7.0",
         "fancy-catalog-py": "0.2.1",
-        "fancy-cf-relay": "0.4.0",
+        "fancy-cf-relay": "0.5.0",
         "fancy-chat-js": "0.3.1",
         "fancy-chat-php": "0.6.0",
         "fancy-chat-py": "0.1.0",
@@ -140,7 +140,7 @@
         "last-word-js": "0.19.0",
         "last-word-py": "0.14.0",
         "last-word-ui": "0.9.0",
-        "mcp-relay-client": "0.5.1",
+        "mcp-relay-client": "0.6.0",
         "prism": "0.156.2",
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
@@ -180,6 +180,30 @@
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "agent-integrations",
+            "registry": "npm",
+            "version": "0.73.0",
+            "published_at": "2026-12-27T01:20:17Z",
+            "first": false,
+            "summary": "BREAKING: relay clients use Bearer headers and fetch-based browser streams"
+        },
+        {
+            "slug": "mcp-relay-client",
+            "registry": "npm",
+            "version": "0.6.0",
+            "published_at": "2026-12-27T00:51:02Z",
+            "first": false,
+            "summary": "BREAKING: all five clients parse existing fragment and query links but send the credential in Authorization: Bearer…"
+        },
+        {
+            "slug": "fancy-cf-relay",
+            "registry": "npm",
+            "version": "0.5.0",
+            "published_at": "2026-12-27T00:45:19Z",
+            "first": false,
+            "summary": "handle.unregister(headers?) ends a session once using the channel's existing authentication decision, including after…"
+        },
         {
             "slug": "fancy-cf-relay",
             "registry": "npm",

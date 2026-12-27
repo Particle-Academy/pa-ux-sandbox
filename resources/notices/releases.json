@@ -15,7 +15,7 @@
         "fancy-3d-three": "0.6.0",
         "fancy-app-update": "0.8.0",
         "fancy-artboard": "0.6.0",
-        "fancy-audio": "0.1.0",
+        "fancy-audio": "0.2.0",
         "fancy-audit-log": "0.1.0",
         "fancy-auto-common": "0.2.1",
         "fancy-brand-icons": "0.4.0",
@@ -25,8 +25,8 @@
         "fancy-catalog-py": "0.2.1",
         "fancy-cf-relay": "0.5.0",
         "fancy-chat-js": "0.3.1",
-        "fancy-chat-php": "0.6.0",
-        "fancy-chat-py": "0.1.0",
+        "fancy-chat-php": "0.6.1",
+        "fancy-chat-py": "0.1.1",
         "fancy-chat-ui": "0.6.0",
         "fancy-cli": "0.9.1",
         "fancy-cms": "0.11.0",
@@ -180,6 +180,30 @@
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "fancy-chat-py",
+            "registry": "pypi",
+            "version": "0.1.1",
+            "published_at": "2026-12-27T08:31:26Z",
+            "first": false,
+            "summary": "Preserve non-empty string labels on backend agent actors in events, inherited message authors, snapshots, checkpoint…"
+        },
+        {
+            "slug": "fancy-chat-php",
+            "registry": "composer",
+            "version": "0.6.1",
+            "published_at": "2026-12-27T08:13:47Z",
+            "first": false,
+            "summary": "Keep a backend agent's non-empty string actor label in events and message snapshots, including replay and checkpoints"
+        },
+        {
+            "slug": "fancy-audio",
+            "registry": "npm",
+            "version": "0.2.0",
+            "published_at": "2026-12-27T02:30:12Z",
+            "first": false,
+            "summary": "Modulation gate nodes use input and control node IDs and a finite threshold (-1e6 to 1e6, including negative controls)"
+        },
         {
             "slug": "agent-integrations",
             "registry": "npm",
@@ -6299,94 +6323,6 @@
             "published_at": "2026-10-28T21:38:25Z",
             "first": false,
             "summary": "decodeFormFieldJson / FormFieldJson::decode: the form-field-json payload transform"
-        },
-        {
-            "slug": "holy-sheet-py",
-            "registry": "pypi",
-            "version": "0.10.3",
-            "published_at": "2026-10-28T06:21:34Z",
-            "first": false,
-            "summary": "Data loss in Google Sheets for sheets wider than 26 columns"
-        },
-        {
-            "slug": "holy-sheet-js",
-            "registry": "npm",
-            "version": "2.11.3",
-            "published_at": "2026-10-28T06:21:06Z",
-            "first": false,
-            "summary": "Data loss in Google Sheets for sheets wider than 26 columns"
-        },
-        {
-            "slug": "holy-sheet",
-            "registry": "composer",
-            "version": "2.11.3",
-            "published_at": "2026-10-28T06:17:30Z",
-            "first": false,
-            "summary": "Data loss in Google Sheets for sheets wider than 26 columns"
-        },
-        {
-            "slug": "holy-sheet-js",
-            "registry": "npm",
-            "version": "2.11.2",
-            "published_at": "2026-10-28T05:54:46Z",
-            "first": false,
-            "summary": "IF evaluates only the branch it takes"
-        },
-        {
-            "slug": "holy-sheet-py",
-            "registry": "pypi",
-            "version": "0.10.2",
-            "published_at": "2026-10-28T05:51:45Z",
-            "first": false,
-            "summary": "IF evaluates only the branch it takes"
-        },
-        {
-            "slug": "holy-sheet",
-            "registry": "composer",
-            "version": "2.11.2",
-            "published_at": "2026-10-28T05:47:59Z",
-            "first": false,
-            "summary": "IF evaluates only the branch it takes, as Excel does"
-        },
-        {
-            "slug": "holy-sheet",
-            "registry": "composer",
-            "version": "2.11.1",
-            "published_at": "2026-10-28T05:21:34Z",
-            "first": false,
-            "summary": "% is postfix percent"
-        },
-        {
-            "slug": "fancy-walkthrough",
-            "registry": "npm",
-            "version": "0.4.0",
-            "published_at": "2026-10-28T02:36:27Z",
-            "first": false,
-            "summary": "Action-required steps"
-        },
-        {
-            "slug": "last-word",
-            "registry": "composer",
-            "version": "0.12.0",
-            "published_at": "2026-10-28T02:12:38Z",
-            "first": false,
-            "summary": "Portable content out: Agent::catalog($input) and Agent::extract($input, $selector, $options)"
-        },
-        {
-            "slug": "fancy-conformance",
-            "registry": "npm",
-            "version": "0.38.0",
-            "published_at": "2026-10-28T02:01:48Z",
-            "first": false,
-            "summary": "File references"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.71.0",
-            "published_at": "2026-10-28T01:57:18Z",
-            "first": false,
-            "summary": "ChatThread and ChatMessage"
         }
     ]
 }

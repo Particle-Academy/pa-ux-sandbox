@@ -3743,16 +3743,16 @@
         },
         {
             "name": "particle-academy/fancy-chat-php",
-            "version": "v0.6.0",
+            "version": "v0.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-chat-php.git",
-                "reference": "e96d4dcaee6b9908c506d59933f7face43e198e6"
+                "reference": "16f54caa2e6e25809bb42fd55fef411cf0c70933"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-chat-php/zipball/e96d4dcaee6b9908c506d59933f7face43e198e6",
-                "reference": "e96d4dcaee6b9908c506d59933f7face43e198e6",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-chat-php/zipball/16f54caa2e6e25809bb42fd55fef411cf0c70933",
+                "reference": "16f54caa2e6e25809bb42fd55fef411cf0c70933",
                 "shasum": ""
             },
             "require": {
@@ -3830,8 +3830,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-chat-php/issues",
                 "source": "https://github.com/Particle-Academy/fancy-chat-php"
             },
-            "time": "2026-12-23T09:25:46+00:00",
-            "published-time": "2026-12-23T22:42:50+00:00"
+            "time": "2026-12-27T08:13:47+00:00",
+            "published-time": "2026-12-27T08:31:34+00:00"
         },
         {
             "name": "particle-academy/fancy-cms",

@@ -86,7 +86,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.73.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-27T01:20:17Z",
             "features": [
                 "human-plus",
                 "ai"
@@ -257,8 +257,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.1.0",
-            "releasedAt": "2026-12-26T22:10:10Z",
+            "version": "0.2.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-audio"
         },
@@ -356,7 +356,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-27T00:45:19Z",
             "features": [
                 "human-plus"
             ],
@@ -379,8 +379,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.6.0",
-            "releasedAt": "2026-12-23T09:25:46Z",
+            "version": "0.6.1",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-chat-php"
         },
@@ -390,8 +390,8 @@
             "group": "platform",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.1.0",
-            "releasedAt": "2026-12-26T19:19:19Z",
+            "version": "0.1.1",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-chat-py"
         },
@@ -1809,7 +1809,7 @@
             "ecosystem": "polyglot",
             "registry": "npm",
             "version": "0.6.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-27T00:51:02Z",
             "features": [
                 "human-plus"
             ],

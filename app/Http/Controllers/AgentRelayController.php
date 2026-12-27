@@ -74,8 +74,8 @@ class AgentRelayController extends Controller
     /** Inbound frames from external MCP clients → forwarded to all browser subscribers. */
     public function inbox(Request $request, string $session): JsonResponse
     {
-        if (! $this->validateToken($session, (string) $request->query('token'))) {
-            return response()->json(['error' => 'invalid_token'], 401);
+        if (! $this->authenticates($request, $session)) {
+            return response()->json(['error' => 'invalid_token'], 401, ['WWW-Authenticate' => 'Bearer']);
         }
 
         $payload = $request->getContent();
@@ -154,8 +154,8 @@ class AgentRelayController extends Controller
     /** Outbound frames from the browser-side server → forwarded to all external clients. */
     public function outbox(Request $request, string $session): JsonResponse
     {
-        if (! $this->validateToken($session, (string) $request->query('token'))) {
-            return response()->json(['error' => 'invalid_token'], 401);
+        if (! $this->authenticates($request, $session)) {
+            return response()->json(['error' => 'invalid_token'], 401, ['WWW-Authenticate' => 'Bearer']);
         }
 
         $payload = $request->getContent();
@@ -178,12 +178,11 @@ class AgentRelayController extends Controller
      */
     public function events(Request $request, string $session): StreamedResponse
     {
-        $token = (string) $request->query('token');
-        if (! $this->validateToken($session, $token)) {
+        if (! $this->authenticates($request, $session)) {
             return response()->stream(
                 fn () => print "event: error\ndata: invalid_token\n\n",
                 401,
-                ['content-type' => 'text/event-stream', 'cache-control' => 'no-cache, no-transform', 'x-accel-buffering' => 'no'],
+                ['content-type' => 'text/event-stream', 'WWW-Authenticate' => 'Bearer', 'cache-control' => 'no-cache, no-transform', 'x-accel-buffering' => 'no'],
             );
         }
 
@@ -281,8 +280,8 @@ class AgentRelayController extends Controller
      */
     public function poll(Request $request, string $session): JsonResponse
     {
-        if (! $this->validateToken($session, (string) $request->query('token'))) {
-            return response()->json(['error' => 'invalid_token'], 401);
+        if (! $this->authenticates($request, $session)) {
+            return response()->json(['error' => 'invalid_token'], 401, ['WWW-Authenticate' => 'Bearer']);
         }
 
         $direction = $request->query('direction', 'inbound') === 'outbound' ? 'outbound' : 'inbound';
@@ -350,8 +349,8 @@ class AgentRelayController extends Controller
     /** Unregister a session (host stops sharing). */
     public function unregister(Request $request, string $session): JsonResponse
     {
-        if (! $this->validateToken($session, (string) $request->query('token'))) {
-            return response()->json(['error' => 'invalid_token'], 401);
+        if (! $this->authenticates($request, $session)) {
+            return response()->json(['error' => 'invalid_token'], 401, ['WWW-Authenticate' => 'Bearer']);
         }
         $this->queues->store()->forget($this->tokenKey($session));
 
@@ -411,6 +410,37 @@ class AgentRelayController extends Controller
     private function readerWaitMs(): int
     {
         return min(self::POLL_INTERVAL_MS, $this->queues->lockWaitMs());
+    }
+
+    private function authenticates(Request $request, string $session): bool
+    {
+        $token = $this->sessionToken($request);
+
+        return $token !== null && $this->validateToken($session, $token);
+    }
+
+    /**
+     * The session token from `Authorization: Bearer`, or from `?token=` for older clients.
+     *
+     * A header that is present but malformed is refused; it never falls back to the
+     * address. So are a repeated token, and a header and an address that differ.
+     */
+    private function sessionToken(Request $request): ?string
+    {
+        $query = $request->query('token');
+        $sent = preg_match_all('/(?:^|&)token(?:%5B|[\[=&]|$)/i', (string) $request->server('QUERY_STRING'));
+        if (($query !== null && ! is_string($query)) || $sent > 1) {
+            return null;
+        }
+        if (! $request->headers->has('Authorization')) {
+            return $query;
+        }
+        $headers = $request->headers->all('authorization');
+        if (count($headers) !== 1 || preg_match('/^Bearer ([^\s,]+)$/iD', (string) $headers[0], $match) !== 1) {
+            return null;
+        }
+
+        return $query === null || hash_equals($match[1], $query) ? $match[1] : null;
     }
 
     private function validateToken(string $session, string $token): bool

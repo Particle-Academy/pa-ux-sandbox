@@ -11,6 +11,8 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- The agent relay accepts its session token in an `Authorization: Bearer` header, so it
+  stays out of request addresses. `?token=` still works for older clients.
 - The Human+ page names `registerAudioBridge`, from agent-integrations 0.72.0.
 - `fancy-audio` is listed. The Python Git adapters `fancy-git-github`, `fancy-git-gitlab`
   and `fancy-git-bitbucket` are listed in the Fancy Git family, and the MCP's

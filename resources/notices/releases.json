@@ -23,7 +23,7 @@
         "fancy-captcha-ui": "0.2.1",
         "fancy-catalog-js": "0.7.0",
         "fancy-catalog-py": "0.2.1",
-        "fancy-cf-relay": "0.3.1",
+        "fancy-cf-relay": "0.4.0",
         "fancy-chat-js": "0.3.1",
         "fancy-chat-php": "0.6.0",
         "fancy-chat-py": "0.1.0",
@@ -180,6 +180,14 @@
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "fancy-cf-relay",
+            "registry": "npm",
+            "version": "0.4.0",
+            "published_at": "2026-12-26T23:47:08Z",
+            "first": false,
+            "summary": "Opt-in tokenTransport: \"header\" sends Bearer credentials on posts, polls and fetch-based SSE without putting them in…"
+        },
         {
             "slug": "fancy-conformance",
             "registry": "npm",

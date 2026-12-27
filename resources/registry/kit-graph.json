@@ -258,7 +258,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.2.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-27T02:30:12Z",
             "features": [],
             "href": "/packages/fancy-audio"
         },
@@ -380,7 +380,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.6.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-27T08:13:47Z",
             "features": [],
             "href": "/packages/fancy-chat-php"
         },
@@ -391,7 +391,7 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.1.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-27T08:31:26Z",
             "features": [],
             "href": "/packages/fancy-chat-py"
         },
@@ -1288,6 +1288,17 @@
             "releasedAt": "2026-11-14T21:00:26Z",
             "features": [],
             "href": "/packages/fancy-query"
+        },
+        {
+            "id": "fancy-schema",
+            "label": "@particle-academy/fancy-schema",
+            "group": "platform",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.3.0",
+            "releasedAt": null,
+            "features": [],
+            "href": "/packages/fancy-schema"
         },
         {
             "id": "fancy-schema-php",

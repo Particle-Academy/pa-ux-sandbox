@@ -24,22 +24,6 @@ class PackageRegistry
      * someone to `composer require` something that 404s.
      */
     public const HIDDEN = [
-        // `fancy-schema` -- BUILT and TAGGED (v0.2.0), not installable.
-        //
-        // The npm name `@particle-academy/fancy-schema` does not exist yet, and
-        // OIDC cannot claim a new one: the first publish has to be a throwaway
-        // `0.0.0` from the owner's own machine before a Trusted Publisher can be
-        // attached. Until that happens the package is real, tested and
-        // consumable FROM THE TAG -- which is how Prism consumes it today -- and
-        // offering `npm install` for a name that 404s is the precise mistake
-        // `fancy-trading-ui` made from this list.
-        //
-        // REMOVE THIS SLUG when `npm view @particle-academy/fancy-schema
-        // version` returns a version -- and read the trading-ui note below
-        // first, because that condition is a fact about a registry and the last
-        // person to rely on it left a shipped package invisible for weeks.
-        'fancy-schema',
-
         // `prism-agent-docs` -- live on Packagist, hidden at Prism's request
         // (2026-12-21). The reason is in HIDDEN_REASONS. Prism says when to
         // list it again, by setting its manifest entry to public.

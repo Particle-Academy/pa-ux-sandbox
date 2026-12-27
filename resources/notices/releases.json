@@ -99,6 +99,7 @@
         "fancy-pwa": "0.2.1",
         "fancy-qr": "0.1.0",
         "fancy-query": "0.10.0",
+        "fancy-schema": "0.3.0",
         "fancy-schema-php": "0.3.0",
         "fancy-screens": "0.7.3",
         "fancy-seo": "0.8.0",
@@ -251,6 +252,14 @@
             "published_at": "2026-12-26T22:56:00Z",
             "first": false,
             "summary": "registerAudioBridge (/bridges/audio) for @particle-academy/fancy-audio: list, read and summarise signals, read the…"
+        },
+        {
+            "slug": "fancy-schema",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-26T22:14:36Z",
+            "first": true,
+            "summary": "BREAKING: a schema with a malformed keyword value is refused"
         },
         {
             "slug": "fancy-audio",

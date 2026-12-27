@@ -537,7 +537,7 @@ it('passes a HIDDEN published package whose reason is recorded', function () {
 });
 
 it('passes a HIDDEN package that is not published -- the ordinary use of HIDDEN', function () {
-    // fancy-schema and fancy-inertia-server are hidden and 404 in the fake.
+    // Some hidden packages 404 in the fake.
     expect(PackageRegistry::HIDDEN)->not->toBe([]);
     fakeDrift();
 

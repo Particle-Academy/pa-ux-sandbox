@@ -1,5 +1,5 @@
 {
-    "count": 435,
+    "count": 436,
     "items": [
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
@@ -6434,6 +6434,17 @@
             "title": "@particle-academy/fancy-query",
             "description": "Server-state for Inertia + Echo \u2014 a thin TanStack Query wrapper with Inertia hydration and Echo-driven cache invalidation. Hooks only, no UI.",
             "package": "fancy-query",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-schema",
+            "type": "registry:ui",
+            "title": "@particle-academy/fancy-schema",
+            "description": "Zero-dependency JSON Schema Draft 2020-12 validator for TypeScript: $ref / $defs, oneOf / anyOf / allOf, if / then / else, propertyNames, patternProperties, additionalProperties: false \u2014 with errors that name the document AND the failing path. Built because the kit authors Draft 2020-12 schemas (fancy-conformance ships three) and could not check its own.",
+            "package": "fancy-schema",
             "dependencies": [],
             "registryDependencies": [],
             "files": []

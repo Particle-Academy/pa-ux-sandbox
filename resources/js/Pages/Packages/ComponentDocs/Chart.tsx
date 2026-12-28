@@ -89,6 +89,49 @@ export const chartDoc: ComponentDoc = {
 />`,
         },
         {
+            name: "Missing values",
+            description:
+                "`null` is a value you do not have: the bar is left out and the line breaks. It is never drawn as 0. `valueLabels` changes or translates the words shown and read aloud for it.",
+            render: () => (
+                <div className="flex flex-col gap-4">
+                    <Chart.Bar
+                        data={[
+                            { label: "T1", value: 24 },
+                            { label: "T2", value: 38 },
+                            { label: "T3", value: null },
+                            { label: "T4", value: 47 },
+                        ]}
+                        height={180}
+                        showValues
+                        valueLabels={{ missing: "s. o.", noValue: "sin valor", incomplete: "incompleto" }}
+                    />
+                    <Chart.Line
+                        labels={["Jan", "Feb", "Mar", "Apr", "May", "Jun"]}
+                        series={[{ label: "Signups", data: [12, 18, null, 28, 35, 42], color: "#8b5cf6" }]}
+                        height={180}
+                        showDots
+                    />
+                </div>
+            ),
+            code: `// Since react-fancy 6.36.0
+<Chart.Bar
+    data={[
+        { label: "T1", value: 24 },
+        { label: "T2", value: 38 },
+        { label: "T3", value: null },
+        { label: "T4", value: 47 },
+    ]}
+    showValues
+    valueLabels={{ missing: "s. o.", noValue: "sin valor", incomplete: "incompleto" }}
+/>
+
+<Chart.Line
+    labels={["Jan", "Feb", "Mar", "Apr", "May", "Jun"]}
+    series={[{ label: "Signups", data: [12, 18, null, 28, 35, 42] }]}
+    showDots
+/>`,
+        },
+        {
             name: "Donut",
             description: "Categorical share. `data` is the same shape as `Chart.Bar`.",
             render: () => (
@@ -162,6 +205,7 @@ export const chartDoc: ComponentDoc = {
             <strong>Common props:</strong> <code>height</code>, <code>xAxis</code>, <code>yAxis</code>,
             <code>grid</code>, <code>tooltip</code>, <code>animate</code>, <code>responsive</code>, and on
             every chart with a category x-axis <code>xLabelInterval</code> and <code>xTickFormat</code>.
+            Every chart takes <code>valueLabels</code>, the words for a missing value.
             For richer charts (3D, geo, large datasets), use <code>@particle-academy/fancy-echarts</code>.
         </p>
     ),

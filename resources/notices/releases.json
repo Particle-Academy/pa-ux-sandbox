@@ -21,20 +21,20 @@
         "fancy-brand-icons": "0.4.0",
         "fancy-captcha": "0.1.0",
         "fancy-captcha-ui": "0.2.1",
-        "fancy-catalog-js": "0.7.0",
-        "fancy-catalog-py": "0.2.1",
+        "fancy-catalog-js": "0.9.2",
+        "fancy-catalog-py": "0.4.2",
         "fancy-cf-relay": "0.5.0",
         "fancy-chat-js": "0.3.1",
         "fancy-chat-php": "0.6.1",
         "fancy-chat-py": "0.1.1",
         "fancy-chat-ui": "0.6.1",
         "fancy-cli": "0.9.1",
-        "fancy-cms": "0.11.0",
-        "fancy-cms-ui": "0.16.0",
+        "fancy-cms": "0.12.2",
+        "fancy-cms-ui": "0.20.0",
         "fancy-code": "0.18.0",
         "fancy-compliance": "0.2.0",
         "fancy-compliance-ui": "0.5.0",
-        "fancy-conformance": "0.72.0",
+        "fancy-conformance": "0.74.0",
         "fancy-connector-core": "0.17.0",
         "fancy-cowork": "0.6.2",
         "fancy-cowork-js": "0.4.0",
@@ -80,7 +80,7 @@
         "fancy-http-guard": "0.3.0",
         "fancy-http-guard-py": "0.4.0",
         "fancy-i18n": "0.1.0",
-        "fancy-inertia": "0.16.0",
+        "fancy-inertia": "0.16.1",
         "fancy-inertia-server": "0.3.0",
         "fancy-inertia-server-js": "0.1.0",
         "fancy-live": "0.2.0",
@@ -111,7 +111,7 @@
         "fancy-sign": "0.7.4",
         "fancy-sign-ui": "0.9.0",
         "fancy-slides": "0.27.0",
-        "fancy-template": "0.5.0",
+        "fancy-template": "0.6.0",
         "fancy-template-ui": "0.4.0",
         "fancy-term": "0.10.0",
         "fancy-term-host": "0.13.1",
@@ -132,7 +132,7 @@
         "holy-sheet-js": "2.15.0",
         "holy-sheet-py": "0.14.1",
         "job-board": "0.8.0",
-        "laravel-catalog": "0.14.0",
+        "laravel-catalog": "0.16.2",
         "laravel-courses": "0.5.0",
         "laravel-fms": "0.12.0",
         "laravel-fun-lab": "0.9.0",
@@ -176,11 +176,211 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.35.1",
+        "react-fancy": "6.36.0",
         "teachers-aid": "0.3.0",
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "fancy-template",
+            "registry": "npm",
+            "version": "0.6.0",
+            "published_at": "2026-12-28T11:32:58Z",
+            "first": false,
+            "summary": "Patch the Vite development dependency tree for GHSA-p4f5-76q4-ffq7; dev-server only; the published package is unchanged"
+        },
+        {
+            "slug": "fancy-catalog-js",
+            "registry": "npm",
+            "version": "0.9.2",
+            "published_at": "2026-12-28T10:10:25Z",
+            "first": false,
+            "summary": "A lost answer from Stripe no longer makes a second product or price"
+        },
+        {
+            "slug": "fancy-catalog-py",
+            "registry": "pypi",
+            "version": "0.4.2",
+            "published_at": "2026-12-28T10:09:47Z",
+            "first": false,
+            "summary": "A lost answer from Stripe no longer makes a second product or price"
+        },
+        {
+            "slug": "laravel-catalog",
+            "registry": "composer",
+            "version": "0.16.2",
+            "published_at": "2026-12-28T10:04:48Z",
+            "first": false,
+            "summary": "A lost answer from Stripe no longer makes a second product or price"
+        },
+        {
+            "slug": "fancy-catalog-js",
+            "registry": "npm",
+            "version": "0.9.1",
+            "published_at": "2026-12-28T09:50:28Z",
+            "first": false,
+            "summary": "A Stripe error no longer makes a second price"
+        },
+        {
+            "slug": "fancy-catalog-py",
+            "registry": "pypi",
+            "version": "0.4.1",
+            "published_at": "2026-12-28T09:49:37Z",
+            "first": false,
+            "summary": "A Stripe error no longer makes a second price"
+        },
+        {
+            "slug": "laravel-catalog",
+            "registry": "composer",
+            "version": "0.16.1",
+            "published_at": "2026-12-28T09:38:09Z",
+            "first": false,
+            "summary": "A Stripe error no longer makes a second price"
+        },
+        {
+            "slug": "fancy-cms-ui",
+            "registry": "npm",
+            "version": "0.20.0",
+            "published_at": "2026-12-28T09:16:01Z",
+            "first": false,
+            "summary": "May need a look in your app: an echart now takes its text and line colours from the page"
+        },
+        {
+            "slug": "fancy-catalog-js",
+            "registry": "npm",
+            "version": "0.9.0",
+            "published_at": "2026-12-28T09:14:23Z",
+            "first": false,
+            "summary": "BREAKING for UGX: currencyExponent(\"UGX\") is now 2, not 0, and UGX is no longer in ZERO_DECIMAL_CURRENCIES"
+        },
+        {
+            "slug": "fancy-catalog-py",
+            "registry": "pypi",
+            "version": "0.4.0",
+            "published_at": "2026-12-28T09:12:19Z",
+            "first": false,
+            "summary": "BREAKING for UGX: currency_exponent(\"UGX\") is now 2, not 0, and UGX is no longer in ZERO_DECIMAL_CURRENCIES"
+        },
+        {
+            "slug": "laravel-catalog",
+            "registry": "composer",
+            "version": "0.16.0",
+            "published_at": "2026-12-28T08:45:44Z",
+            "first": false,
+            "summary": "BREAKING for UGX: Money::currencyExponent('UGX') is now 2, not 0, and UGX is no longer in Money::ZERO_DECIMAL_CURRENCIES"
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.74.0",
+            "published_at": "2026-12-28T08:45:03Z",
+            "first": false,
+            "summary": "Eight shared/money-minor-units rows for UGX, ISK, HUF and TWD, from the special cases on Stripe's currency page: 5 UGX…"
+        },
+        {
+            "slug": "fancy-cms",
+            "registry": "composer",
+            "version": "0.12.2",
+            "published_at": "2026-12-28T08:19:15Z",
+            "first": false,
+            "summary": "A column may have any name in an echart"
+        },
+        {
+            "slug": "fancy-catalog-py",
+            "registry": "pypi",
+            "version": "0.3.0",
+            "published_at": "2026-12-28T08:09:05Z",
+            "first": false,
+            "summary": "A product or price edited while sync_product_and_prices was running was marked as synced (last_synced_at) although…"
+        },
+        {
+            "slug": "fancy-cms-ui",
+            "registry": "npm",
+            "version": "0.19.0",
+            "published_at": "2026-12-28T08:08:52Z",
+            "first": false,
+            "summary": "May need a change in your app: people can now edit an element's own content in the inspector"
+        },
+        {
+            "slug": "fancy-catalog-js",
+            "registry": "npm",
+            "version": "0.8.0",
+            "published_at": "2026-12-28T08:08:17Z",
+            "first": false,
+            "summary": "A product or price edited while syncProductAndPrices was running was marked as synced (lastSyncedAt) although Stripe…"
+        },
+        {
+            "slug": "laravel-catalog",
+            "registry": "composer",
+            "version": "0.15.0",
+            "published_at": "2026-12-28T08:00:07Z",
+            "first": false,
+            "summary": "$product->productFeatures()->attach() and ->sync() (and $feature->products()) failed with NOT NULL constraint failed…"
+        },
+        {
+            "slug": "fancy-cms-ui",
+            "registry": "npm",
+            "version": "0.18.1",
+            "published_at": "2026-12-28T07:33:21Z",
+            "first": false,
+            "summary": "Bindings inside an echart option are listed"
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.73.0",
+            "published_at": "2026-12-28T07:05:00Z",
+            "first": false,
+            "summary": "249 authored template/screens rows for app-owned field lists, node scoping, typed chart values, unsafe paths and…"
+        },
+        {
+            "slug": "fancy-cms",
+            "registry": "composer",
+            "version": "0.12.1",
+            "published_at": "2026-12-28T06:43:19Z",
+            "first": false,
+            "summary": "Bindings inside an echart option are listed"
+        },
+        {
+            "slug": "fancy-cms-ui",
+            "registry": "npm",
+            "version": "0.18.0",
+            "published_at": "2026-12-28T06:31:12Z",
+            "first": false,
+            "summary": "May need a change in your app: the react-fancy:Chart island no longer hides points without a number"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.36.0",
+            "published_at": "2026-12-28T06:23:24Z",
+            "first": false,
+            "summary": "Every Chart accepts null for a missing value"
+        },
+        {
+            "slug": "fancy-cms-ui",
+            "registry": "npm",
+            "version": "0.17.0",
+            "published_at": "2026-12-28T05:12:28Z",
+            "first": false,
+            "summary": "ownsElement(): a custom renderer can draw a node's own element"
+        },
+        {
+            "slug": "fancy-cms",
+            "registry": "composer",
+            "version": "0.12.0",
+            "published_at": "2026-12-28T05:09:34Z",
+            "first": false,
+            "summary": "Table columns can show dates"
+        },
+        {
+            "slug": "fancy-inertia",
+            "registry": "npm",
+            "version": "0.16.1",
+            "published_at": "2026-12-28T05:09:02Z",
+            "first": false,
+            "summary": "With reduced motion turned on, FancyPageTransition no longer leaves the old page on top of the new one"
+        },
         {
             "slug": "last-word-py",
             "registry": "pypi",
@@ -6340,46 +6540,6 @@
             "published_at": "2026-10-29T12:38:44Z",
             "first": false,
             "summary": "Office files as templates"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.20.1",
-            "published_at": "2026-10-29T08:30:20Z",
-            "first": false,
-            "summary": "doMath uses the real fancy-formula engine automatically"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.20.0",
-            "published_at": "2026-10-29T08:04:01Z",
-            "first": false,
-            "summary": "doMath preview: an optional spreadsheet-formula tool backed by fancy-formula"
-        },
-        {
-            "slug": "fancy-conformance",
-            "registry": "npm",
-            "version": "0.39.0",
-            "published_at": "2026-10-29T04:02:05Z",
-            "first": false,
-            "summary": "The first Google Sheets goldens: 687 rows in 13 formula/* suites"
-        },
-        {
-            "slug": "change-council",
-            "registry": "composer",
-            "version": "0.2.0",
-            "published_at": "2026-10-29T03:30:47Z",
-            "first": false,
-            "summary": "council.owners: (env COUNCIL_OWNERS, comma-separated login emails) and an opt-in owner-only authorizer…"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.19.0",
-            "published_at": "2026-10-29T03:28:46Z",
-            "first": false,
-            "summary": "Agent-scoped harness: named namespaces, owned registries and effective tool inspection"
         }
     ]
 }

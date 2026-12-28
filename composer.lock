@@ -4456,16 +4456,16 @@
         },
         {
             "name": "particle-academy/fancy-template",
-            "version": "v0.5.0",
+            "version": "v0.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-template.git",
-                "reference": "fd92852d90636bd4a2999c1322fee2e3910a22ec"
+                "reference": "e8480690333bb193f0f4be3ce57c8810d1418946"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-template/zipball/fd92852d90636bd4a2999c1322fee2e3910a22ec",
-                "reference": "fd92852d90636bd4a2999c1322fee2e3910a22ec",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-template/zipball/e8480690333bb193f0f4be3ce57c8810d1418946",
+                "reference": "e8480690333bb193f0f4be3ce57c8810d1418946",
                 "shasum": ""
             },
             "require": {
@@ -4474,7 +4474,7 @@
                 "php": "^8.4"
             },
             "require-dev": {
-                "particle-academy/fancy-conformance": "0.55.0",
+                "particle-academy/fancy-conformance": "0.73.0",
                 "particle-academy/fine-print": "0.6.0",
                 "pestphp/pest": "^3.0|^4.0"
             },
@@ -4508,10 +4508,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Particle-Academy/fancy-template/issues",
-                "source": "https://github.com/Particle-Academy/fancy-template/tree/v0.5.0"
+                "source": "https://github.com/Particle-Academy/fancy-template/tree/v0.6.0"
             },
-            "time": "2026-11-18T02:53:49+00:00",
-            "published-time": "2026-11-18T04:10:07+00:00"
+            "time": "2026-12-28T08:17:54+00:00",
+            "published-time": "2026-12-28T11:30:19+00:00"
         },
         {
             "name": "particle-academy/fancy-x-files",

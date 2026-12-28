@@ -941,7 +941,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.8.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-28T02:11:21Z",
             "features": [
                 "ai",
                 "3d"
@@ -1780,8 +1780,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.19.0",
-            "releasedAt": "2026-12-23T16:59:22Z",
+            "version": "0.19.1",
+            "releasedAt": null,
             "features": [
                 "documents"
             ],
@@ -1793,8 +1793,8 @@
             "group": "documents",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.14.0",
-            "releasedAt": "2026-12-23T16:59:36Z",
+            "version": "0.14.1",
+            "releasedAt": null,
             "features": [
                 "documents"
             ],

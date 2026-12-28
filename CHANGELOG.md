@@ -11,6 +11,8 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- The Autocomplete page shows a labelled field in a form, the Modal page shows
+  `returnFocusTo`, and both list the new props of react-fancy 6.35.
 - The agent relay accepts its session token in an `Authorization: Bearer` header, so it
   stays out of request addresses. `?token=` still works for older clients.
   The Agent Playground sends it that way too, including when sharing stops.
@@ -54,6 +56,8 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Fixed
 
+- The site header no longer runs past the window between 1280 and 1536 px wide, and
+  package and component pages no longer scroll sideways on a phone.
 - An answer queued for an agent relay stream that had already closed now reaches
   the reader that connected after it. It was dropped as soon as anyone else was
   listening. A frame somebody already received is still never sent again. The

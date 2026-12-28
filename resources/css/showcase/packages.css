@@ -560,7 +560,7 @@ section.pkg-section-head + section.pkg-section-head {
    the right. */
 .detail-hero {
   display: grid;
-  grid-template-columns: 1fr 360px;
+  grid-template-columns: minmax(0, 1fr) 360px;
   gap: var(--space-8);
   align-items: start;
   margin-top: var(--space-4);
@@ -897,7 +897,7 @@ section.pkg-section-head + section.pkg-section-head {
 /* ══════════════════════════════════════════════════════════════════════════
    FAMILY page
    ══════════════════════════════════════════════════════════════════════════ */
-.fam-hero { display: grid; grid-template-columns: 1fr 460px; gap: var(--space-8); align-items: start; margin-top: var(--space-4); }
+.fam-hero { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: var(--space-8); align-items: start; margin-top: var(--space-4); }
 .fam-hero__side { display: flex; flex-direction: column; gap: var(--space-3); }
 .fam-eyebrow { color: var(--acc); margin-bottom: var(--space-3); }
 .fam-contract {
@@ -1049,9 +1049,9 @@ section.pkg-section-head + section.pkg-section-head {
    Responsive
    ══════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 1100px) {
-  .fam-hero { grid-template-columns: 1fr; }
+  .fam-hero { grid-template-columns: minmax(0, 1fr); }
   .fam-hero__side { max-width: 40rem; }
-  .detail-hero { grid-template-columns: 1fr; }
+  .detail-hero { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 1000px) {
   .basket-band { grid-template-columns: 1fr; }

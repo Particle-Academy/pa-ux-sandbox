@@ -1453,7 +1453,7 @@ function ActionDemo() {
             </div>
             <div>
                 <div className="mb-2 text-xs font-medium text-zinc-500">Constrained width · multi-word labels stack left-aligned, icon stays put</div>
-                <div className="flex items-start gap-3">
+                <div className="flex flex-wrap items-start gap-3">
                     <div style={{ width: 104 }}>
                         <Button color="violet" icon="plus" className="w-full">New customer</Button>
                     </div>
@@ -2918,7 +2918,7 @@ function MagicWandDemo() {
 function MoodMeterDemo() {
     const [v, setV] = useState({ value: 6, confidence: 0.7 });
     return (
-        <div className="grid grid-cols-[1fr_140px] gap-6 items-center">
+        <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-[minmax(0,1fr)_140px]">
             <MoodMeter
                 min={0}
                 max={10}

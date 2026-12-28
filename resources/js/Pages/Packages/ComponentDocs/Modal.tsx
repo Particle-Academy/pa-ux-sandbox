@@ -1,5 +1,5 @@
 import type { ComponentDoc } from "./types";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Heading, Input, Modal, Text } from "@particle-academy/react-fancy";
 
 function ModalDemo({ size, label }: { size?: "sm" | "md" | "lg" | "xl" | "full"; label: string }) {
@@ -62,6 +62,36 @@ function KeepMountedDemo() {
                 </Modal.Body>
             </Modal>
         </>
+    );
+}
+
+/** The save removes the button that opened the dialog, so the focus goes to the heading. */
+function ReturnFocusDemo() {
+    const [open, setOpen] = useState(false);
+    const [saved, setSaved] = useState(false);
+    const headingRef = useRef<HTMLHeadingElement>(null);
+    return (
+        <div className="flex flex-col items-start gap-3">
+            <Heading ref={headingRef} as="h3" size="sm" tabIndex={-1}>
+                {saved ? "Address saved" : "No address yet"}
+            </Heading>
+            {saved ? (
+                <Button key="again" size="sm" variant="ghost" onClick={() => setSaved(false)}>Start again</Button>
+            ) : (
+                <Button key="add" onClick={() => setOpen(true)}>Add an address</Button>
+            )}
+            <Modal open={open} onClose={() => setOpen(false)} returnFocusTo={() => headingRef.current}>
+                <Modal.Header>
+                    <Heading size="md">Add an address</Heading>
+                </Modal.Header>
+                <Modal.Body>
+                    <Input aria-label="Address" placeholder="Street and number" />
+                </Modal.Body>
+                <Modal.Footer>
+                    <Button color="violet" onClick={() => { setSaved(true); setOpen(false); }}>Save</Button>
+                </Modal.Footer>
+            </Modal>
+        </div>
     );
 }
 
@@ -140,12 +170,26 @@ export const modalDoc: ComponentDoc = {
     </Modal.Body>
 </Modal>`,
         },
+        {
+            name: "returnFocusTo",
+            description:
+                "Closing gives the focus back to the button that opened the dialog. When the save removes that button, returnFocusTo names the element to focus instead. A heading is a safe choice (give it tabIndex={-1}); avoid a button that approves, pays or deletes.",
+            render: () => <ReturnFocusDemo />,
+            code: `const headingRef = useRef<HTMLHeadingElement>(null);
+
+<Heading ref={headingRef} tabIndex={-1}>Address saved</Heading>
+
+<Modal open={open} onClose={close} returnFocusTo={() => headingRef.current}>
+    …
+</Modal>`,
+        },
     ],
     props: [
         { name: "open", type: `boolean`, default: "—", description: "Controlled open state. Required." },
         { name: "onClose", type: `() => void`, default: "—", description: "Called when Escape, the backdrop, or the close button is pressed. Required." },
         { name: "size", type: `"sm" | "md" | "lg" | "xl" | "full"`, default: `"md"`, description: "Modal width preset. `full` fills the viewport (good for app-like flows)." },
         { name: "keepMounted", type: `boolean`, default: `false`, description: "Keep the children mounted while closed (hidden, inert, aria-hidden), so their state and DOM identity survive close and reopen." },
+        { name: "returnFocusTo", type: `() => HTMLElement | null`, default: "—", description: "Where the focus goes on close when the element that opened the dialog cannot take it back." },
         { name: "children", type: `ReactNode`, default: "—", description: "Compound parts: `Modal.Header`, `Modal.Body`, `Modal.Footer`." },
         { name: "className", type: `string`, default: "—", description: "Extra classes on the modal panel." },
         { name: "Modal.Header — closeLabel", type: `string`, default: `"Close"`, description: "Accessible name of the close button. Pass your locale's word." },

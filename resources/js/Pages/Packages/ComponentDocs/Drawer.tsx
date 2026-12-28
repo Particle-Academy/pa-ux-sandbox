@@ -273,6 +273,7 @@ export const drawerDoc: ComponentDoc = {
         { name: "dismissOnBackdrop", type: `boolean`, default: `true`, description: "Clicking the scrim calls `onClose`." },
         { name: "dismissOnEscape", type: `boolean`, default: `true`, description: "Escape calls `onClose`." },
         { name: "keepMounted", type: `boolean`, default: `false`, description: "Keep the children mounted while closed (hidden, inert, aria-hidden), so their state and DOM identity survive close and reopen." },
+        { name: "returnFocusTo", type: `() => HTMLElement | null`, default: "—", description: "Viewport form: where the focus goes on close when the element that opened the drawer cannot take it back. See the Modal example." },
         { name: "children", type: `ReactNode`, default: "—", description: "Compound parts: `Drawer.Header`, `Drawer.Body`, `Drawer.Footer`." },
         { name: "className", type: `string`, default: "—", description: "Extra classes on the drawer panel." },
         { name: "Drawer.Header — closable", type: `boolean`, default: `true`, description: "Show the close button. Turn it off only when something else in the drawer closes it." },

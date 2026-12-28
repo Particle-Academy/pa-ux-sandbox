@@ -27,7 +27,7 @@
         "fancy-chat-js": "0.3.1",
         "fancy-chat-php": "0.6.1",
         "fancy-chat-py": "0.1.1",
-        "fancy-chat-ui": "0.6.0",
+        "fancy-chat-ui": "0.6.1",
         "fancy-cli": "0.9.1",
         "fancy-cms": "0.11.0",
         "fancy-cms-ui": "0.16.0",
@@ -70,7 +70,7 @@
         "fancy-git-js": "0.4.1",
         "fancy-git-py": "0.1.0",
         "fancy-git-ui": "0.7.0",
-        "fancy-graph": "0.7.1",
+        "fancy-graph": "0.7.2",
         "fancy-grid": "0.5.0",
         "fancy-hash-chain": "0.1.0",
         "fancy-heuristics": "0.9.1",
@@ -176,11 +176,43 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.34.1",
+        "react-fancy": "6.35.1",
         "teachers-aid": "0.3.0",
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.35.1",
+            "published_at": "2026-12-28T00:40:32Z",
+            "first": false,
+            "summary": "A Tooltip arrow points at its element when the bubble was moved to stay in the window"
+        },
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.7.2",
+            "published_at": "2026-12-28T00:35:54Z",
+            "first": false,
+            "summary": "Tests: a new test lists every hex colour left in the source and why it stays fixed (the node-type palettes, a colour…"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.35.0",
+            "published_at": "2026-12-27T23:01:48Z",
+            "first": false,
+            "summary": "Autocomplete takes the field and form props the other inputs have"
+        },
+        {
+            "slug": "fancy-chat-ui",
+            "registry": "npm",
+            "version": "0.6.1",
+            "published_at": "2026-12-27T21:41:24Z",
+            "first": false,
+            "summary": "A message author with an empty or blank label shows its id"
+        },
         {
             "slug": "fancy-chat-py",
             "registry": "pypi",
@@ -6308,30 +6340,6 @@
             "published_at": "2026-10-29T02:53:34Z",
             "first": false,
             "summary": "Headers and footers that hold blocks, so a read letterhead keeps its logo"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.18.1",
-            "published_at": "2026-10-28T21:53:05Z",
-            "first": false,
-            "summary": "Refuse a call-only tool policy while tool authorization is disabled"
-        },
-        {
-            "slug": "last-word",
-            "registry": "composer",
-            "version": "0.13.0",
-            "published_at": "2026-10-28T21:47:35Z",
-            "first": false,
-            "summary": "Keep a customer's letterhead: templateParts"
-        },
-        {
-            "slug": "fancy-connector-core",
-            "registry": "npm",
-            "version": "0.11.0",
-            "published_at": "2026-10-28T21:38:25Z",
-            "first": false,
-            "summary": "decodeFormFieldJson / FormFieldJson::decode: the form-field-json payload transform"
         }
     ]
 }

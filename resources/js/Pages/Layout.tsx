@@ -314,7 +314,7 @@ export function Layout({
                                 <Dropdown>
                                     <Dropdown.Trigger>
                                         <button className="rounded-full transition hover:ring-2 hover:ring-violet-400/30">
-                                            <PlayerIdentityRow player={auth.identity} size="sm" />
+                                            <PlayerIdentityRow player={auth.identity} size="sm" className="max-w-40 min-[1440px]:max-w-[98px] 2xl:max-w-40" />
                                         </button>
                                     </Dropdown.Trigger>
                                     <Dropdown.Items>

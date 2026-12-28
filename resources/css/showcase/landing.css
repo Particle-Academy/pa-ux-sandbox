@@ -27,13 +27,15 @@
   border-bottom: 1px solid var(--border-1);
 }
 .nav-inner {
-  /* The header row (brand + links + actions + gaps + padding) needs ~1254px,
+  /* The header row (brand + links + actions + gaps + padding) needs ~1415px,
      wider than the 1200px page container, so the header gets its own width.
-     Below that the links collapse into the burger (see the 1279px rule). */
-  max-width: 1280px;
+     Below that the links collapse into the burger (see the 1439px rule).
+     Measure again when a link or a button is added: the row outgrew this once
+     already, and every signed-out page scrolled sideways up to 1536px. */
+  max-width: 1440px;
   margin: 0 auto;
   padding: 12px 22px;
-  display: flex; align-items: center; gap: 16px;
+  display: flex; align-items: center; gap: 12px;
 }
 .nav-brand {
   display: flex; align-items: center; gap: 10px;
@@ -68,7 +70,7 @@
 }
 .nav-link:hover { background: var(--bg-1); color: var(--fg-1); }
 .nav-spacer { flex: 1; }
-.nav-actions { display: flex; align-items: center; gap: 8px; }
+.nav-actions { display: flex; align-items: center; gap: 6px; }
 .nav-signin { height: 34px; padding: 0 14px; }
 
 /* Live active-users stream — each activity posts a pill (the user's avatar +
@@ -1033,7 +1035,7 @@ section.ticker { padding: 0; background: var(--bg-1); }
    window under 1180px rather than only on phones. */
 .nav-burger { display: none; }
 
-@media (max-width: 1279px) {
+@media (max-width: 1439px) {
   .nav-links { display: none; }
   .nav-burger { display: inline-flex; align-items: center; }
 }

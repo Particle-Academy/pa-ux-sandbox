@@ -133,7 +133,8 @@ export default function PackagesComponent({ package: pkg, component, usage, cont
 
             <div className="mt-6">
                 <Tabs defaultTab="preview">
-                    <Tabs.List>
+                    {/* Six tabs do not fit on a phone: the row scrolls, not the page. */}
+                    <Tabs.List className="overflow-x-auto overflow-y-hidden">
                         <Tabs.Tab value="preview">Preview</Tabs.Tab>
                         {hasDocs && <Tabs.Tab value="examples">Examples</Tabs.Tab>}
                         {hasDocs && <Tabs.Tab value="props">Props</Tabs.Tab>}

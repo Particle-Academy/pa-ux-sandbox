@@ -449,7 +449,7 @@ function ComponentGrid({ pkg, components }: { pkg: Pkg; components: Component[] 
                 {components.length} component{components.length === 1 ? "" : "s"} · click any tile for a full demo,
                 source, and install snippet.
             </p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {components.map((c) => {
                     const Preview = getComponentPreview(pkg.slug, c.slug);
                     return (

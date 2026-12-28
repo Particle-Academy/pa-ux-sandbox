@@ -6,6 +6,9 @@ const ZERO_DECIMAL = new Set([
   "rwf", "ugx", "vnd", "vuv", "xaf", "xof", "xpf",
 ]);
 
+/** Currencies whose minor unit is a thousandth (amounts are /1000). */
+const THREE_DECIMAL = new Set(["bhd", "iqd", "jod", "kwd", "lyd", "omr", "tnd"]);
+
 /**
  * The locale used when the host passes none. Fixed, because the runtime's own
  * locale differs between a server and a visitor's browser, and the two renders
@@ -37,12 +40,13 @@ export function formatMoney(
   locale: string = DEFAULT_LOCALE,
 ): string {
   const cur = currency.toLowerCase();
-  const value = ZERO_DECIMAL.has(cur) ? amount : amount / 100;
+  const decimals = ZERO_DECIMAL.has(cur) ? 0 : THREE_DECIMAL.has(cur) ? 3 : 2;
+  const value = amount / 10 ** decimals;
   try {
     return new Intl.NumberFormat(resolveLocale(locale), {
       style: "currency",
       currency: currency.toUpperCase(),
-      minimumFractionDigits: ZERO_DECIMAL.has(cur) ? 0 : undefined,
+      minimumFractionDigits: decimals === 2 ? undefined : decimals,
     }).format(value);
   } catch {
     // Unknown currency code — fall back to a plain number + code.

@@ -161,6 +161,17 @@ describe("catalog-fms number formatting", () => {
         expect(renderToString(<FeatureMatrix plans={PLANS} features={FEATURES} locale="de-DE" />)).toContain("12.500");
     });
 
+    it.each(["BHD", "JOD", "KWD", "OMR", "TND", "IQD", "LYD"])("reads a %s amount as thousandths", (currency) => {
+        const thousandths = new Intl.NumberFormat("en-US", { style: "currency", currency, minimumFractionDigits: 3 });
+        expect(formatMoney(1500, currency.toLowerCase())).toBe(thousandths.format(1.5));
+        expect(formatMoney(12345670, currency)).toBe(thousandths.format(12345.67));
+    });
+
+    it("keeps whole and hundredth amounts as they were", () => {
+        expect(formatMoney(1500, "jpy")).toBe("¥1,500");
+        expect(formatMoney(1500, "usd")).toBe("$15.00");
+    });
+
     it("accepts an underscore locale, and falls back when a locale or currency is not valid", () => {
         expect(formatMoney(123456, "brl", "pt_BR")).toBe(formatMoney(123456, "brl", "pt-BR"));
         expect(formatMoney(2900, "not-a-code")).toBe("29 NOT-A-CODE");

@@ -66,6 +66,9 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
   and a browser with different languages render the same text and hydration no longer fails.
   `PricingTable` and `FeatureMatrix` take `locale`, and `formatMoney` takes it as a third
   argument. If you relied on the visitor's own locale, pass it.
+- The same block showed prices in BHD, IQD, JOD, KWD, LYD, OMR and TND ten times too high:
+  their smallest unit is a thousandth, so `1500` KWD is now 1.500, not 15.000. If you use
+  one of these currencies, add the block again.
 - The site header no longer runs past the window between 1280 and 1536 px wide, and
   package and component pages no longer scroll sideways on a phone.
 - An answer queued for an agent relay stream that had already closed now reaches

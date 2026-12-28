@@ -193,6 +193,25 @@ describe("catalog-fms number formatting", () => {
     });
 });
 
+// ── Layout and icons ────────────────────────────────────────────────────────
+
+it("gives the matrix icons an image role, so their label is read aloud", () => {
+    const html = renderToString(SCREENS.FeatureMatrix);
+    const icons = [...html.matchAll(/<svg[^>]*aria-label="([^"]+)"[^>]*>/g)];
+    expect(new Set(icons.map((icon) => icon[1]))).toEqual(new Set(["Included", "Not included"]));
+    for (const [tag] of icons) expect(tag).toContain('role="img"');
+});
+
+it("lets plan cards wrap on a narrow screen, with at most four in a row", () => {
+    const columns = (count: number) =>
+        renderToString(<PricingTable plans={Array.from({ length: count }, (_, i) => ({ id: `p${i}`, name: `P${i}`, prices: [] }))} />)
+            .match(/grid-template-columns:([^"]+)"/)![1];
+    expect(columns(2)).toBe("repeat(auto-fit, minmax(min(100%, max(14rem, (100% - 1.5rem) / 2)), 1fr))");
+    expect(columns(4)).toBe("repeat(auto-fit, minmax(min(100%, max(14rem, (100% - 4.5rem) / 4)), 1fr))");
+    expect(columns(6)).toBe(columns(4));
+    expect(columns(0)).toContain("/ 1)");
+});
+
 // ── What consumers vendor ───────────────────────────────────────────────────
 
 it("the compiled registry serves the block's current source", () => {

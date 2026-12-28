@@ -145,7 +145,7 @@ function Cell({ value, unit, locale }: { value?: PlanFeatureValue; unit?: string
 
 function CheckIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 20 20" fill="currentColor" className={className} aria-label="Included">
+    <svg viewBox="0 0 20 20" fill="currentColor" className={className} role="img" aria-label="Included">
       <path
         fillRule="evenodd"
         d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 10.7a1 1 0 1 1 1.4-1.4l3.3 3.29 6.8-6.8a1 1 0 0 1 1.4 0Z"
@@ -157,7 +157,7 @@ function CheckIcon({ className }: { className?: string }) {
 
 function DashIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 20 20" fill="currentColor" className={className} aria-label="Not included">
+    <svg viewBox="0 0 20 20" fill="currentColor" className={className} role="img" aria-label="Not included">
       <path d="M5 9.25h10a.75.75 0 0 1 0 1.5H5a.75.75 0 0 1 0-1.5Z" />
     </svg>
   );

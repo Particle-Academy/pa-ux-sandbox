@@ -40,6 +40,16 @@ const DEFAULT_INTERVAL_LABEL: Record<BillingInterval, string> = {
 };
 
 /**
+ * Up to four cards in a row, and fewer when a card would get narrower than 14rem.
+ * `1.5rem` is the grid's gap.
+ */
+function planColumns(count: number): string {
+  const most = Math.max(1, Math.min(count, 4));
+  const share = `(100% - ${(most - 1) * 1.5}rem) / ${most}`;
+  return `repeat(auto-fit, minmax(min(100%, max(14rem, ${share})), 1fr))`;
+}
+
+/**
  * A storefront pricing table: a card per plan with a controlled billing-interval
  * toggle. Framework-agnostic — feed it normalized `Plan[]` (see ./types) and
  * handle `onSelectPlan` (start checkout, redirect, etc.).
@@ -99,7 +109,7 @@ export function PricingTable({
 
       <div
         className="grid gap-6"
-        style={{ gridTemplateColumns: `repeat(${Math.min(plans.length, 4)}, minmax(0, 1fr))` }}
+        style={{ gridTemplateColumns: planColumns(plans.length) }}
       >
         {plans.map((plan) => {
           const price = priceForInterval(plan.prices, active);

@@ -18,6 +18,7 @@ Open the URL Laravel prints and you land on a Fancy-branded welcome page with ju
 - **Laravel 13** (`type: project`) + **Inertia** + **React 19 + TypeScript + Tailwind v4 + Vite**
 - **Fancy Core** — [`react-fancy`](/packages/react-fancy), [`fancy-inertia`](/packages/fancy-inertia) (the `setupFancyApp` client entry), [`fancy-query`](/packages/fancy-query)
 - **Fortify auth, every page built on Fancy Dev Kit** — login, register, forgot / reset password, a protected dashboard, and profile / password settings, each rendered as an Inertia page from Fancy primitives
+- **A "new version, refresh" notice** — people with the app open are told when you deploy a new build. It is `appUpdate` in `app.tsx`, from [`fancy-app-update`](/packages/fancy-app-update)
 - **A branded welcome page** whose cards link out to the docs, the [component browser](/packages), the [design gallery](/gallery), and "add a page" — your starting points
 
 ## Project structure
@@ -46,6 +47,16 @@ npx fancy-cli@latest add catalog-fms      # a full block (pricing, feature gatin
 ```
 
 Browse the full catalog under [Packages](/packages), or drive it from an agent with the [fancy-ui MCP](/docs/mcp). Full reference: [CLI](/docs/cli).
+
+## Tell people what is new
+
+The kit already asks people to refresh after a deploy. To also show them what changed, add the optional [`fancy-whats-new`](/packages/fancy-whats-new) package. It works with the refresh notice: after the refresh it shows your new features once, as cards.
+
+```bash
+npm install @particle-academy/fancy-whats-new
+```
+
+Mount `<WhatsNew>` from `@particle-academy/fancy-inertia/whats-new`. It can remember what each signed-in person has seen on their account.
 
 ## Auth (Fortify)
 

@@ -75,7 +75,7 @@ class StartProject extends Tool
     private function starterKits(): array
     {
         return [
-            'how' => 'Each kit is a runnable Vite + React + Fancy project, downloaded as a zip. Run its `command`, then `npm install && npm run dev`. There is no CLI or npm route to a kit.',
+            'how' => 'Each kit is a runnable Vite + React + Fancy project, downloaded as a zip. Run its `command`, then `npm install && npm run dev`. There is no CLI or npm route to a kit. Every kit asks people to refresh after a deploy (fancy-app-update). Optional: add @particle-academy/fancy-whats-new to show the new features once after that refresh.',
             'kits' => array_map(fn (array $kit): array => [
                 'name' => $kit['name'],
                 'slug' => $kit['slug'],
@@ -122,7 +122,8 @@ class StartProject extends Tool
                 'docx writer/reader (+ markdown bridges)' => 'particle-academy/last-word',
             ],
             'scaffold' => [
-                'laravel new my-app --using=particle-academy/fancy-starter-kit   # START HERE for a new app. Already includes react-fancy, fancy-inertia, fancy-query, fancy-echarts, fancy-pwa and fancy-screens, wired with SSR, Fortify auth (register / login / profile / password) and a Pest suite.',
+                'laravel new my-app --using=particle-academy/fancy-starter-kit   # START HERE for a new app. Already includes react-fancy, fancy-inertia, fancy-query, fancy-echarts, fancy-pwa and fancy-screens, wired with SSR, Fortify auth (register / login / profile / password), a refresh notice after each deploy (fancy-app-update) and a Pest suite.',
+                '# Optional: npm install @particle-academy/fancy-whats-new to show new features once after that refresh. Mount WhatsNew from @particle-academy/fancy-inertia/whats-new.',
                 '# Prism (the AI layer) is NOT included in the starter kit: composer require particle-academy/prism when you need it.',
                 '# Adding Fancy to an EXISTING app instead? Do it by hand:',
                 'composer require inertiajs/inertia-laravel',

@@ -44,7 +44,7 @@
         "fancy-doc-commons": "0.4.0",
         "fancy-docs": "0.6.0",
         "fancy-echarts": "6.4.0",
-        "fancy-expr": "0.2.0",
+        "fancy-expr": "0.2.1",
         "fancy-features-js": "0.5.0",
         "fancy-features-py": "0.2.1",
         "fancy-file-commons": "0.5.0",
@@ -80,7 +80,7 @@
         "fancy-http-guard": "0.3.0",
         "fancy-http-guard-py": "0.4.0",
         "fancy-i18n": "0.1.0",
-        "fancy-inertia": "0.16.1",
+        "fancy-inertia": "0.16.2",
         "fancy-inertia-server": "0.3.0",
         "fancy-inertia-server-js": "0.1.0",
         "fancy-live": "0.2.0",
@@ -111,11 +111,12 @@
         "fancy-sign": "0.7.4",
         "fancy-sign-ui": "0.9.0",
         "fancy-slides": "0.27.0",
+        "fancy-sockets": "0.1.0",
         "fancy-template": "0.6.0",
         "fancy-template-ui": "0.4.0",
         "fancy-term": "0.10.0",
         "fancy-term-host": "0.13.1",
-        "fancy-trading-js": "0.2.1",
+        "fancy-trading-js": "0.3.0",
         "fancy-trading-ui": "0.4.0",
         "fancy-tui": "0.12.1",
         "fancy-walkthrough": "0.6.0",
@@ -142,7 +143,7 @@
         "last-word-py": "0.14.1",
         "last-word-ui": "0.9.0",
         "mcp-relay-client": "0.6.0",
-        "prism": "0.156.2",
+        "prism": "0.156.3",
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
         "prism-acp-ts": "0.51.0",
@@ -151,9 +152,9 @@
         "prism-browser-ts": "0.3.0",
         "prism-graph": "0.4.0",
         "prism-graph-ts": "0.3.0",
-        "prism-harness": "0.26.11",
-        "prism-harness-py": "0.5.4",
-        "prism-harness-ts": "0.11.3",
+        "prism-harness": "0.26.12",
+        "prism-harness-py": "0.5.5",
+        "prism-harness-ts": "0.11.4",
         "prism-human-plus": "0.6.1",
         "prism-human-plus-py": "0.3.1",
         "prism-human-plus-ts": "0.5.1",
@@ -171,8 +172,8 @@
         "prism-perplexity": "0.4.3",
         "prism-perplexity-py": "0.2.1",
         "prism-perplexity-ts": "0.3.1",
-        "prism-py": "0.12.1",
-        "prism-ts": "0.13.1",
+        "prism-py": "0.13.0",
+        "prism-ts": "0.13.2",
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
@@ -181,6 +182,86 @@
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "prism-harness-ts",
+            "registry": "npm",
+            "version": "0.11.4",
+            "published_at": "2026-12-28T20:55:06Z",
+            "first": false,
+            "summary": "The mode you choose with usingMode() now lasts until you switch it or call forget()"
+        },
+        {
+            "slug": "prism-harness-py",
+            "registry": "pypi",
+            "version": "0.5.5",
+            "published_at": "2026-12-28T20:52:06Z",
+            "first": false,
+            "summary": "A session keeps its mode until you switch it with using_mode() or call forget()"
+        },
+        {
+            "slug": "prism-ts",
+            "registry": "npm",
+            "version": "0.13.2",
+            "published_at": "2026-12-28T20:51:34Z",
+            "first": false,
+            "summary": "Pass toolCall.parsedArguments() to your tools, not toolCall.arguments, and check the finish reason before running them"
+        },
+        {
+            "slug": "prism-py",
+            "registry": "pypi",
+            "version": "0.13.0",
+            "published_at": "2026-12-28T20:30:42Z",
+            "first": false,
+            "summary": "On every provider (Anthropic, OpenAI Responses, OpenAI Chat Completions, Mistral): a tool call or tool result whose id…"
+        },
+        {
+            "slug": "fancy-trading-js",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-28T19:56:01Z",
+            "first": false,
+            "summary": "Profit under average cost was wrong when the average price did not divide evenly"
+        },
+        {
+            "slug": "fancy-inertia",
+            "registry": "npm",
+            "version": "0.16.2",
+            "published_at": "2026-12-28T19:44:46Z",
+            "first": false,
+            "summary": "setupFancyApp({ appUpdate: true }) no longer breaks hydration of a server-rendered page"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.156.3",
+            "published_at": "2026-12-28T19:41:51Z",
+            "first": false,
+            "summary": "Before you update"
+        },
+        {
+            "slug": "prism-harness",
+            "registry": "composer",
+            "version": "0.26.12",
+            "published_at": "2026-12-28T19:15:44Z",
+            "first": false,
+            "summary": "Before you update"
+        },
+        {
+            "slug": "fancy-sockets",
+            "registry": "npm",
+            "version": "0.1.0",
+            "published_at": "2026-12-28T18:41:49Z",
+            "first": true,
+            "summary": "Runtime dependency @particle-academy/fancy-ws"
+        },
+        {
+            "slug": "fancy-expr",
+            "registry": "npm",
+            "version": "0.2.1",
+            "published_at": "2026-12-28T18:24:01Z",
+            "first": false,
+            "summary": "Patch the Vite development dependency tree for GHSA-p4f5-76q4-ffq7; dev-server only; the published package is unchanged"
+        },
         {
             "slug": "fancy-template",
             "registry": "npm",
@@ -6476,38 +6557,6 @@
             "published_at": "2026-10-29T23:16:48Z",
             "first": false,
             "summary": "FileSessionStore writes survive a concurrent reader on Windows"
-        },
-        {
-            "slug": "change-council",
-            "registry": "composer",
-            "version": "0.2.1",
-            "published_at": "2026-10-29T18:01:47Z",
-            "first": false,
-            "summary": "The list page gave the owner nothing to press"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.140.0",
-            "published_at": "2026-10-29T17:54:55Z",
-            "first": false,
-            "summary": "Concurrent tool calls work at the minimum serializer version"
-        },
-        {
-            "slug": "prism-harness-py",
-            "registry": "pypi",
-            "version": "0.4.1",
-            "published_at": "2026-10-29T17:42:46Z",
-            "first": false,
-            "summary": "narrow_requested_tools now applies to legacy sessions"
-        },
-        {
-            "slug": "prism-harness-ts",
-            "registry": "npm",
-            "version": "0.9.1",
-            "published_at": "2026-10-29T17:41:16Z",
-            "first": false,
-            "summary": "narrowRequestedTools now applies to legacy sessions"
         }
     ]
 }

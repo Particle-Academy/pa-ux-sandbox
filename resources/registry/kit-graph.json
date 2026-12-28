@@ -611,8 +611,8 @@
             "group": "tooling",
             "ecosystem": "polyglot",
             "registry": "npm",
-            "version": "0.2.0",
-            "releasedAt": null,
+            "version": "0.2.1",
+            "releasedAt": "2026-12-28T18:24:01Z",
             "features": [],
             "href": "/packages/fancy-expr"
         },
@@ -1065,8 +1065,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.16.1",
-            "releasedAt": "2026-12-28T05:09:02Z",
+            "version": "0.16.2",
+            "releasedAt": "2026-12-28T19:44:46Z",
             "features": [],
             "href": "/packages/fancy-inertia"
         },
@@ -1435,6 +1435,17 @@
             "href": "/packages/fancy-slides"
         },
         {
+            "id": "fancy-sockets",
+            "label": "@particle-academy/fancy-sockets",
+            "group": "surfaces",
+            "ecosystem": "ts",
+            "registry": "npm",
+            "version": "0.1.0",
+            "releasedAt": "2026-12-28T18:41:49Z",
+            "features": [],
+            "href": "/packages/fancy-sockets"
+        },
+        {
             "id": "fancy-starter-kit",
             "label": "particle-academy/fancy-starter-kit",
             "group": "core",
@@ -1499,8 +1510,8 @@
             "group": "commerce",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.2.1",
-            "releasedAt": null,
+            "version": "0.3.0",
+            "releasedAt": "2026-12-28T19:56:01Z",
             "features": [],
             "href": "/packages/fancy-trading-js"
         },
@@ -1832,8 +1843,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.156.2",
-            "releasedAt": "2026-12-19T00:45:39Z",
+            "version": "0.156.3",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/prism"
         },
@@ -2151,8 +2162,8 @@
             "group": "platform",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.12.1",
-            "releasedAt": "2026-12-22T16:30:59Z",
+            "version": "0.13.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/prism-py"
         },
@@ -3329,6 +3340,11 @@
             "source": "fancy-slides",
             "target": "react-fancy",
             "kind": "peer"
+        },
+        {
+            "source": "fancy-sockets",
+            "target": "fancy-ws",
+            "kind": "runtime"
         },
         {
             "source": "fancy-template",

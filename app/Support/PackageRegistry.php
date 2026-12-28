@@ -29,15 +29,6 @@ class PackageRegistry
         // list it again, by setting its manifest entry to public.
         'prism-agent-docs',
 
-        // `fancy-sockets` -- CC-fancy-0041, BUILT 2026-11-14 (moved out of
-        // PLANNED the day the repo was built). The npm name does not exist
-        // until the owner's first publish, so listing it would offer
-        // `npm install @particle-academy/fancy-sockets` for a name that 404s.
-        //
-        // REMOVE THIS SLUG when registry.npmjs.org/@particle-academy%2Ffancy-sockets
-        // serves a version -- read from the registry, not `npm view`.
-        'fancy-sockets',
-
         // The two removals behind this list are the lesson worth keeping.
         //
         // `fancy-walkthrough` was removed 2026-09-29, the day it published.
@@ -1604,7 +1595,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
             [
                 'slug' => 'fancy-sockets',
                 'name' => '@particle-academy/fancy-sockets',
-                'tagline' => 'Pusher-protocol WebSockets SERVER for Node: one process hosts many apps, added, changed or removed at runtime without dropping anyone else. Works with pusher-js, Laravel Echo and Laravel\'s HTTP broadcaster. Client events are off by default, and on presence channels the server stamps the sender it authenticated. Every limit is a setting, refused with the protocol\'s codes. `npx fancy-sockets --app id:key:secret --port 0` or `startTestServer()` for CI, wss with a self-signed certificate built from node:crypto.',
+                'tagline' => 'Pusher-protocol WebSockets SERVER for Node: one process hosts many apps, added, changed or removed at runtime without dropping anyone else. Works with pusher-js, Laravel Echo and Laravel\'s HTTP broadcaster. Client events are off by default, and on presence channels the server stamps the sender it authenticated. Every limit is a setting, refused with the protocol\'s codes. `npx @particle-academy/fancy-sockets --app id:key:secret --port 0` or `startTestServer()` for CI, wss with a self-signed certificate built from node:crypto.',
                 'npm' => '@particle-academy/fancy-sockets',
                 'repo' => 'Particle-Academy/fancy-sockets',
                 'language' => 'TypeScript',

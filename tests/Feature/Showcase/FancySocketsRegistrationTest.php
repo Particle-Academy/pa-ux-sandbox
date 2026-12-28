@@ -7,9 +7,7 @@ uses(TestCase::class);
 
 /*
  * CC-fancy-0041, owner approved 2026-11-14: a Pusher-protocol WebSockets
- * server. Moved out of PLANNED the day the repo was built. The npm name 404s
- * until the owner's first publish, so the entry is built but HIDDEN: no public
- * surface may offer an install for a name that does not resolve.
+ * server. Hidden until its first npm publish, listed since 0.1.0 (2026-12-28).
  * Design: .ai/plans/fancy-sockets.md.
  */
 it('is built, no longer planned', function () {
@@ -27,10 +25,16 @@ it('is built, no longer planned', function () {
         ->and($row['repo'])->toBe('Particle-Academy/fancy-sockets');
 });
 
-it('stays off every public listing until its npm name resolves', function () {
-    expect(PackageRegistry::isHidden('fancy-sockets'))->toBeTrue();
+it('is listed now that its npm name resolves', function () {
+    expect(PackageRegistry::isHidden('fancy-sockets'))->toBeFalse();
     $public = collect(PackageRegistry::all())->merge(PackageRegistry::companions())->pluck('slug');
-    expect($public)->not->toContain('fancy-sockets');
-    expect(PackageRegistry::findAny('fancy-sockets'))->toBeNull();
-    $this->get('/packages/fancy-sockets')->assertNotFound();
+    expect($public)->toContain('fancy-sockets');
+    $this->get('/packages/fancy-sockets')->assertOk();
+});
+
+it('names the command that npm can run', function () {
+    $row = PackageRegistry::findAny('fancy-sockets');
+    // Without the scope, npx looks for another package of that name.
+    expect($row['tagline'])->toContain('npx @particle-academy/fancy-sockets')
+        ->not->toContain('npx fancy-sockets');
 });

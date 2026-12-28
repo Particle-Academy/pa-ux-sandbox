@@ -65,7 +65,7 @@ it('totals the kit for the month over every published package, ignoring retired 
     downloadRow('holy-sheet-py', 'pypi', ['monthly' => 30]);
     // A slug no longer in the registry, or hidden, is not part of the kit.
     downloadRow('long-gone-package', 'npm', ['monthly' => 999_999]);
-    downloadRow('fancy-sockets', 'npm', ['monthly' => 888_888]);
+    downloadRow('prism-agent-docs', 'packagist', ['monthly' => 888_888]);
 
     expect(DownloadStats::kitMonthly())->toBe(1_230);
 });

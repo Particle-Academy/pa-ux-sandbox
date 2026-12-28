@@ -53,6 +53,10 @@ class StarterKitDownloadController extends Controller
         // by a uniform name regardless of which kit was downloaded.
         $kitSrc = preg_replace('/export\s+function\s+'.preg_quote($sourceName, '/').'\s*\(/', 'export function Kit(', $sourceCode);
 
+        // The flow kit imports this app's own FlowEditor wrapper; in the zip it
+        // sits beside Kit.tsx.
+        $kitSrc = str_replace('"../../../components/FlowEditor"', '"./FlowEditor"', $kitSrc);
+
         // Kits that import the vendored catalog-fms components get those files
         // bundled into src/ plus an `@` -> ./src alias in vite/tsconfig.
         $bundlesComponents = in_array($slug, self::BUNDLES_CATALOG_FMS, true);
@@ -73,7 +77,12 @@ class StarterKitDownloadController extends Controller
         $zip->addFromString($root.'src/main.tsx', $this->mainTsx());
         $zip->addFromString($root.'src/App.tsx', $this->appTsx($kit));
         $zip->addFromString($root.'src/index.css', $this->indexCss());
+        $zip->addFromString($root.'src/vite-env.d.ts', "/// <reference types=\"vite/client\" />\n");
         $zip->addFromString($root.'src/Kit.tsx', $kitSrc);
+
+        if ($slug === 'fancy-flow') {
+            $zip->addFromString($root.'src/FlowEditor.tsx', $this->flowEditor());
+        }
 
         if ($bundlesComponents) {
             $this->bundleCatalogFms($zip, $root);
@@ -119,17 +128,35 @@ That's it. The starter is a stock Vite + React 19 + Tailwind v4 project.
 ## What's in this zip
 
 - `index.html`              Entry HTML
-- `src/main.tsx`            React root + Toast.Provider
+- `src/main.tsx`            React root + Toast.Provider + the update notice
 - `src/App.tsx`             Page shell
 - `src/Kit.tsx`             The {$kit['name']} surface (this is the file you'll edit)
 - `src/index.css`           Tailwind v4 + theme tokens
 - `vite.config.ts`          Vite + React + Tailwind plugins
 - `tsconfig.json`           TypeScript config
 
+## Telling people about a new version
+
+When you deploy a new build, anyone who still has the page open sees a small
+"refresh" notice. It is `<AppUpdateAlert>` in `src/main.tsx`, from
+`@particle-academy/fancy-app-update`. It checks whether your page changed on the
+server, so your host must send an `ETag` or `Last-Modified` header for
+`index.html` (most static hosts do). It is off while you run `npm run dev`.
+
+**Optional: also show what is new.** `@particle-academy/fancy-whats-new` works
+with it: after the refresh it shows your new features once, as cards.
+
+```bash
+npm install @particle-academy/fancy-whats-new
+```
+
+How to use it: https://ui.particle.academy/packages/fancy-whats-new
+
 ## Dependencies
 
 - `react`, `react-dom` (v19)
 - `@particle-academy/react-fancy` — the Tailwind v4 component library
+- `@particle-academy/fancy-app-update` — the "new version, refresh" notice
 {$depLine}
 
 All versions are pinned to the same releases the live showcase runs, so what you
@@ -162,7 +189,7 @@ MD);
                 'typecheck' => 'tsc -b',
             ],
             /*
-             * The base three come from THIS APP, like the per-kit extras.
+             * The base packages come from THIS APP, like the per-kit extras.
              *
              * They were hardcoded, and `@particle-academy/react-fancy` sat at
              * `^4.11.0` while the kit it shipped inside declared 5.x — so every
@@ -178,6 +205,7 @@ MD);
             'dependencies' => array_merge(
                 $this->requiredVersions([
                     '@particle-academy/react-fancy',
+                    '@particle-academy/fancy-app-update',
                     'react',
                     'react-dom',
                 ]),
@@ -352,6 +380,22 @@ MD);
         }
     }
 
+    /**
+     * This app's FlowEditor wrapper, for the flow kit. Its doc comment is about
+     * this app (its mount sites and its tests), so a download gets a short one.
+     */
+    private function flowEditor(): string
+    {
+        $source = File::get(base_path('resources/js/components/FlowEditor.tsx'));
+
+        return preg_replace(
+            '/\/\*\*.*?\*\//s',
+            "/** `<FlowEditor>` with react-fancy's inputs for its config fields. */",
+            $source,
+            1,
+        );
+    }
+
     private function tsConfigNode(): string
     {
         return <<<'JSON'
@@ -396,6 +440,7 @@ MD);
         return <<<'TSX'
         import { StrictMode } from "react";
         import { createRoot } from "react-dom/client";
+        import { AppUpdateAlert } from "@particle-academy/fancy-app-update";
         import { Toast } from "@particle-academy/react-fancy";
         import "@particle-academy/react-fancy/styles.css";
         import "./index.css";
@@ -405,6 +450,13 @@ MD);
           <StrictMode>
             <Toast.Provider position="bottom-right">
               <App />
+              {/*
+                Asks people to refresh when you have deployed a new build.
+                Optional: @particle-academy/fancy-whats-new works with it, and
+                shows your new features once after that refresh:
+                https://ui.particle.academy/packages/fancy-whats-new
+              */}
+              <AppUpdateAlert enabled={import.meta.env.PROD} />
             </Toast.Provider>
           </StrictMode>,
         );

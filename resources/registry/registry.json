@@ -1,5 +1,5 @@
 {
-    "count": 436,
+    "count": 437,
     "items": [
         {
             "$schema": "https://ui.particle.academy/schema/registry-item.json",
@@ -6713,6 +6713,17 @@
             "title": "@particle-academy/fancy-sign-ui",
             "description": "React surfaces for fancy-sign, built from react-fancy, for simple electronic signatures: the signer ceremony (email code, consent, document with per-page view reports, signature pad, a fresh code to sign, or decline), the organisation admin's per-page switch, envelope setup with staged send and void, the timeline with browser-reported events labelled, the certificate of completion and a verifier. Controlled, with stable data-fancy-sign-* handles; an agent can manage an envelope and can never sign one. A React-free client on ./client.",
             "package": "fancy-sign-ui",
+            "dependencies": [],
+            "registryDependencies": [],
+            "files": []
+        },
+        {
+            "$schema": "https://ui.particle.academy/schema/registry-item.json",
+            "name": "fancy-sockets",
+            "type": "registry:ui",
+            "title": "@particle-academy/fancy-sockets",
+            "description": "Pusher-protocol WebSockets SERVER for Node: one process hosts many apps, added, changed or removed at runtime without dropping anyone else. Works with pusher-js, Laravel Echo and Laravel's HTTP broadcaster. Client events are off by default, and on presence channels the server stamps the sender it authenticated. Every limit is a setting, refused with the protocol's codes. `npx @particle-academy/fancy-sockets --app id:key:secret --port 0` or `startTestServer()` for CI, wss with a self-signed certificate built from node:crypto.",
+            "package": "fancy-sockets",
             "dependencies": [],
             "registryDependencies": [],
             "files": []

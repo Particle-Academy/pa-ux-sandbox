@@ -1844,7 +1844,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.156.3",
-            "releasedAt": null,
+            "releasedAt": "2026-12-28T19:41:51Z",
             "features": [],
             "href": "/packages/prism"
         },
@@ -1942,8 +1942,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.26.11",
-            "releasedAt": "2026-12-15T21:16:40Z",
+            "version": "0.26.12",
+            "releasedAt": "2026-12-28T19:15:44Z",
             "features": [],
             "href": "/packages/prism-harness"
         },
@@ -1953,8 +1953,8 @@
             "group": "platform",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.5.4",
-            "releasedAt": "2026-11-27T20:11:26Z",
+            "version": "0.5.5",
+            "releasedAt": "2026-12-28T20:52:06Z",
             "features": [],
             "href": "/packages/prism-harness-py"
         },
@@ -1964,8 +1964,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.11.3",
-            "releasedAt": "2026-11-27T20:13:32Z",
+            "version": "0.11.4",
+            "releasedAt": "2026-12-28T20:55:06Z",
             "features": [],
             "href": "/packages/prism-harness-ts"
         },
@@ -2163,7 +2163,7 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.13.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-28T20:30:42Z",
             "features": [],
             "href": "/packages/prism-py"
         },
@@ -2173,8 +2173,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.13.1",
-            "releasedAt": "2026-12-22T16:50:30Z",
+            "version": "0.13.2",
+            "releasedAt": "2026-12-28T20:51:34Z",
             "features": [],
             "href": "/packages/prism-ts"
         },

@@ -402,7 +402,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.6.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-27T21:41:24Z",
             "features": [
                 "ai"
             ],
@@ -940,7 +940,7 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.7.2",
+            "version": "0.8.1",
             "releasedAt": null,
             "features": [
                 "ai",
@@ -1260,8 +1260,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.2.1",
-            "releasedAt": "2026-12-26T02:54:50Z",
+            "version": "0.3.1",
+            "releasedAt": "2026-12-28T01:57:34Z",
             "features": [],
             "href": "/packages/fancy-pwa"
         },
@@ -2207,7 +2207,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "6.35.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-28T00:40:32Z",
             "features": [
                 "media",
                 "accessibility"

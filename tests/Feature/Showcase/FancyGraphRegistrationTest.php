@@ -39,14 +39,13 @@ it('installs fancy-graph from npm, with the fancy-3d-three its 3D view needs', f
 
     // A sibling range, never a caret on a 0.x (RULES.md, inter-package ranges).
     // kit:dogfood checks that the installed version is the newest.
-    // 0.5.0 is the floor: GraphView3D's `overlay`, which carries the solar
-    // system's breadcrumbs, Fly to and fact card and the kit map's selection
-    // into full screen (0.4.0 brought the cosmos lenses both views use).
+    // 0.8.1 is the floor: movable nodes, which the GraphView page demonstrates,
+    // and graphs that follow the theme toggle after the first draw.
     // fancy-3d-three 0.5.1 releases its WebGL context on unmount.
-    expect($manifest['dependencies']['@particle-academy/fancy-graph'] ?? null)->toBe('>=0.5.0 <2.0')
+    expect($manifest['dependencies']['@particle-academy/fancy-graph'] ?? null)->toBe('>=0.8.1 <2.0')
         ->and($manifest['dependencies']['@particle-academy/fancy-3d-three'] ?? null)->toBe('>=0.5.1 <2.0')
         ->and($installed['resolved'] ?? '')->toStartWith('https://registry.npmjs.org/@particle-academy/fancy-graph/-/')
-        ->and(version_compare($installed['version'] ?? '0', '0.5.0', '>='))->toBeTrue();
+        ->and(version_compare($installed['version'] ?? '0', '0.8.1', '>='))->toBeTrue();
 });
 
 it('serves the package page and both component pages', function (string $path) {

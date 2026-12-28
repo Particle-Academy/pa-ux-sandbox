@@ -70,7 +70,7 @@
         "fancy-git-js": "0.4.1",
         "fancy-git-py": "0.1.0",
         "fancy-git-ui": "0.7.0",
-        "fancy-graph": "0.7.2",
+        "fancy-graph": "0.8.1",
         "fancy-grid": "0.5.0",
         "fancy-hash-chain": "0.1.0",
         "fancy-heuristics": "0.9.1",
@@ -96,7 +96,7 @@
         "fancy-passkeys-ui": "0.3.0",
         "fancy-pixel": "0.7.0",
         "fancy-pty": "0.5.1",
-        "fancy-pwa": "0.2.1",
+        "fancy-pwa": "0.3.1",
         "fancy-qr": "0.1.0",
         "fancy-query": "0.10.0",
         "fancy-schema": "0.3.0",
@@ -181,6 +181,38 @@
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.8.1",
+            "published_at": "2026-12-28T02:11:21Z",
+            "first": false,
+            "summary": "A graph follows the page's theme when it changes after the first draw"
+        },
+        {
+            "slug": "fancy-pwa",
+            "registry": "npm",
+            "version": "0.3.1",
+            "published_at": "2026-12-28T01:57:34Z",
+            "first": false,
+            "summary": "The default service-worker strategies now read this build's precache after their runtime cache, preserving…"
+        },
+        {
+            "slug": "fancy-graph",
+            "registry": "npm",
+            "version": "0.8.0",
+            "published_at": "2026-12-28T01:19:52Z",
+            "first": false,
+            "summary": "Optional 2D node movement with nodesMovable, an end-only onNodeMove callback and the permission-checked moveNode handle"
+        },
+        {
+            "slug": "fancy-pwa",
+            "registry": "npm",
+            "version": "0.3.0",
+            "published_at": "2026-12-28T01:18:04Z",
+            "first": false,
+            "summary": "BREAKING on Vite 7 and older, for a rare setup: a worker that imports through an alias found only in tsconfig paths no…"
+        },
         {
             "slug": "react-fancy",
             "registry": "npm",

@@ -11,6 +11,8 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- The GraphView page has a demo of movable nodes, from fancy-graph 0.8.1: drag, keyboard
+  and agent moves.
 - The Autocomplete page shows a labelled field in a form, the Modal page shows
   `returnFocusTo`, and both list the new props of react-fancy 6.35.
 - The agent relay accepts its session token in an `Authorization: Bearer` header, so it

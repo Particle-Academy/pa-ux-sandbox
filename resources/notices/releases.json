@@ -6508,14 +6508,6 @@
             "published_at": "2026-10-29T17:41:16Z",
             "first": false,
             "summary": "narrowRequestedTools now applies to legacy sessions"
-        },
-        {
-            "slug": "prism-harness-py",
-            "registry": "pypi",
-            "version": "0.4.0",
-            "published_at": "2026-10-29T14:59:02Z",
-            "first": false,
-            "summary": "Agent-scoped harness and an owner-proof file lock"
         }
     ]
 }

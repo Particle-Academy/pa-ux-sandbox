@@ -71,7 +71,7 @@ export function PlanFeaturesEditor({
                 </Badge>
               </div>
               {feature.description && (
-                <p className="truncate text-xs text-zinc-400">{feature.description}</p>
+                <p className="truncate text-xs text-zinc-500 dark:text-zinc-400">{feature.description}</p>
               )}
             </div>
 
@@ -99,7 +99,7 @@ export function PlanFeaturesEditor({
       })}
 
       {features.length === 0 && (
-        <div className="p-4 text-center text-sm text-zinc-400">
+        <div className="p-4 text-center text-sm text-zinc-500 dark:text-zinc-400">
           No features registered.
         </div>
       )}

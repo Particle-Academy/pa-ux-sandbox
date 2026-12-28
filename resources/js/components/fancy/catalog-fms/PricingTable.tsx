@@ -23,6 +23,11 @@ export interface PricingTableProps {
   onSelectPlan?: (planId: string, price: PlanPrice | undefined) => void;
   /** Map an interval to a toggle label (e.g. add a "save 20%" hint on year). */
   intervalLabel?: (interval: BillingInterval) => ReactNode;
+  /**
+   * Locale for prices, e.g. `"de-DE"`. Defaults to `en-US`. Pass the same value on
+   * the server and in the browser.
+   */
+  locale?: string;
   className?: string;
 }
 
@@ -48,6 +53,7 @@ export function PricingTable({
   hideIntervalToggle,
   onSelectPlan,
   intervalLabel,
+  locale,
   className,
 }: PricingTableProps) {
   const options = intervals ?? intervalsFromPlans(plans);
@@ -81,7 +87,7 @@ export function PricingTable({
                   "rounded-md px-4 py-1.5 text-sm font-medium transition-colors",
                   opt === active
                     ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-950 dark:text-zinc-100"
-                    : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200",
+                    : "text-zinc-600 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200",
                 )}
               >
                 {intervalLabel?.(opt) ?? DEFAULT_INTERVAL_LABEL[opt]}
@@ -123,21 +129,21 @@ export function PricingTable({
                 {plan.name}
               </h3>
               {plan.description && (
-                <p className="mt-1 text-sm text-zinc-500">{plan.description}</p>
+                <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{plan.description}</p>
               )}
 
               <div className="mt-4 flex items-baseline gap-1">
                 {price ? (
                   <>
                     <span className="text-3xl font-bold tabular-nums text-zinc-900 dark:text-zinc-100">
-                      {formatMoney(price.amount, price.currency)}
+                      {formatMoney(price.amount, price.currency, locale)}
                     </span>
-                    <span className="text-sm text-zinc-500">
+                    <span className="text-sm text-zinc-500 dark:text-zinc-400">
                       {intervalSuffix(price.interval, price.intervalCount)}
                     </span>
                   </>
                 ) : (
-                  <span className="text-sm text-zinc-400">Not available {DEFAULT_INTERVAL_LABEL[active].toLowerCase()}</span>
+                  <span className="text-sm text-zinc-500 dark:text-zinc-400">Not available {DEFAULT_INTERVAL_LABEL[active].toLowerCase()}</span>
                 )}
               </div>
 

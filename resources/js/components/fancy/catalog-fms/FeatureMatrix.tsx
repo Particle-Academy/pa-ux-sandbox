@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { cn } from "@particle-academy/react-fancy";
 import type { FeatureDef, Plan, PlanFeatureValue } from "./types";
+import { formatNumber } from "./format";
 
 export interface FeatureMatrixProps {
   plans: Plan[];
@@ -9,6 +10,11 @@ export interface FeatureMatrixProps {
   groupOrder?: string[];
   /** Sticky the first column + header (default true). */
   sticky?: boolean;
+  /**
+   * Locale for resource limits, e.g. `"de-DE"`. Defaults to `en-US`. Pass the same value on
+   * the server and in the browser.
+   */
+  locale?: string;
   className?: string;
 }
 
@@ -23,6 +29,7 @@ export function FeatureMatrix({
   features,
   groupOrder,
   sticky = true,
+  locale,
   className,
 }: FeatureMatrixProps) {
   // Bucket features by group, preserving order.
@@ -54,7 +61,7 @@ export function FeatureMatrix({
           <tr className="border-b border-zinc-200 dark:border-zinc-700">
             <th
               className={cn(
-                "p-3 text-left font-medium text-zinc-500",
+                "p-3 text-left font-medium text-zinc-500 dark:text-zinc-400",
                 sticky && "sticky left-0 bg-white dark:bg-zinc-900",
               )}
             >
@@ -80,7 +87,7 @@ export function FeatureMatrix({
                 <tr className="bg-zinc-50 dark:bg-zinc-800/50">
                   <td
                     colSpan={plans.length + 1}
-                    className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-400"
+                    className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-zinc-600 dark:text-zinc-400"
                   >
                     {group}
                   </td>
@@ -99,12 +106,12 @@ export function FeatureMatrix({
                   >
                     <span className="font-medium">{feature.name}</span>
                     {feature.description && (
-                      <span className="block text-xs text-zinc-400">{feature.description}</span>
+                      <span className="block text-xs text-zinc-500 dark:text-zinc-400">{feature.description}</span>
                     )}
                   </td>
                   {plans.map((plan) => (
                     <td key={plan.id} className="p-3 text-center align-middle">
-                      <Cell value={plan.features?.[feature.key]} unit={feature.unit} />
+                      <Cell value={plan.features?.[feature.key]} unit={feature.unit} locale={locale} />
                     </td>
                   ))}
                 </tr>
@@ -117,12 +124,12 @@ export function FeatureMatrix({
   );
 }
 
-function Cell({ value, unit }: { value?: PlanFeatureValue; unit?: string }) {
+function Cell({ value, unit, locale }: { value?: PlanFeatureValue; unit?: string; locale?: string }) {
   if (!value || value.enabled === false) {
-    return <DashIcon className="mx-auto h-4 w-4 text-zinc-300 dark:text-zinc-600" />;
+    return <DashIcon className="mx-auto h-4 w-4 text-zinc-500 dark:text-zinc-400" />;
   }
   if (value.type === "boolean") {
-    return <CheckIcon className="mx-auto h-5 w-5 text-green-500" />;
+    return <CheckIcon className="mx-auto h-5 w-5 text-green-600 dark:text-green-500" />;
   }
   // resource
   if (value.limit === null) {
@@ -130,7 +137,7 @@ function Cell({ value, unit }: { value?: PlanFeatureValue; unit?: string }) {
   }
   return (
     <span className="font-medium tabular-nums text-zinc-700 dark:text-zinc-200">
-      {value.limit.toLocaleString()}
+      {formatNumber(value.limit, locale)}
       {unit ? ` ${unit}` : ""}
     </span>
   );

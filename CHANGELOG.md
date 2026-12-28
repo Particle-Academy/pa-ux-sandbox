@@ -58,6 +58,14 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Fixed
 
+- Catalog + FMS block (`npx fancy-cli@latest add catalog-fms`): `PricingTable`,
+  `FeatureMatrix` and `PlanFeaturesEditor` text now meets WCAG AA contrast in light and
+  dark mode, and so do the included and not-included icons in the matrix. If you added the
+  block to your app, add it again to get the fix.
+- The same block formats prices and limits as `en-US` unless you pass a locale, so a server
+  and a browser with different languages render the same text and hydration no longer fails.
+  `PricingTable` and `FeatureMatrix` take `locale`, and `formatMoney` takes it as a third
+  argument. If you relied on the visitor's own locale, pass it.
 - The site header no longer runs past the window between 1280 and 1536 px wide, and
   package and component pages no longer scroll sideways on a phone.
 - An answer queued for an agent relay stream that had already closed now reaches

@@ -6,12 +6,40 @@ const ZERO_DECIMAL = new Set([
   "rwf", "ugx", "vnd", "vuv", "xaf", "xof", "xpf",
 ]);
 
-/** Format a minor-unit amount as a currency string, e.g. 2999 USD → "$29.99". */
-export function formatMoney(amount: number, currency: string): string {
+/**
+ * The locale used when the host passes none. Fixed, because the runtime's own
+ * locale differs between a server and a visitor's browser, and the two renders
+ * then disagree when React hydrates.
+ */
+export const DEFAULT_LOCALE = "en-US";
+
+/** A usable locale tag: accepts `pt_BR` for `pt-BR`, and falls back to the default. */
+function resolveLocale(locale: string): string {
+  try {
+    return Intl.getCanonicalLocales(locale.replace(/_/g, "-"))[0] ?? DEFAULT_LOCALE;
+  } catch {
+    return DEFAULT_LOCALE;
+  }
+}
+
+/** Format a plain number, e.g. 12500 → "12,500". */
+export function formatNumber(value: number, locale: string = DEFAULT_LOCALE): string {
+  return new Intl.NumberFormat(resolveLocale(locale)).format(value);
+}
+
+/**
+ * Format a minor-unit amount as a currency string, e.g. 2999 USD → "$29.99".
+ * Pass the page's `locale` (e.g. `"de-DE"`) for another language's format.
+ */
+export function formatMoney(
+  amount: number,
+  currency: string,
+  locale: string = DEFAULT_LOCALE,
+): string {
   const cur = currency.toLowerCase();
   const value = ZERO_DECIMAL.has(cur) ? amount : amount / 100;
   try {
-    return new Intl.NumberFormat(undefined, {
+    return new Intl.NumberFormat(resolveLocale(locale), {
       style: "currency",
       currency: currency.toUpperCase(),
       minimumFractionDigits: ZERO_DECIMAL.has(cur) ? 0 : undefined,

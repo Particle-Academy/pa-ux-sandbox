@@ -18,7 +18,9 @@ export { PlanFeaturesEditor } from "./PlanFeaturesEditor";
 export type { PlanFeaturesEditorProps } from "./PlanFeaturesEditor";
 
 export {
+  DEFAULT_LOCALE,
   formatMoney,
+  formatNumber,
   intervalSuffix,
   priceForInterval,
   intervalsFromPlans,

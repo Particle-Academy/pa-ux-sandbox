@@ -3,8 +3,11 @@ import type { BillingInterval, PlanPrice } from "./types";
 /** Currencies with no minor unit (amounts are whole, not /100). */
 const ZERO_DECIMAL = new Set([
   "bif", "clp", "djf", "gnf", "jpy", "kmf", "krw", "mga", "pyg",
-  "rwf", "ugx", "vnd", "vuv", "xaf", "xof", "xpf",
+  "rwf", "vnd", "vuv", "xaf", "xof", "xpf",
 ]);
+
+/** Currencies with no fractions whose amounts Stripe still takes as /100: 500 is 5 UGX. */
+const WHOLE_UNIT = new Set(["isk", "ugx"]);
 
 /** Currencies whose minor unit is a thousandth (amounts are /1000). */
 const THREE_DECIMAL = new Set(["bhd", "iqd", "jod", "kwd", "lyd", "omr", "tnd"]);
@@ -42,11 +45,14 @@ export function formatMoney(
   const cur = currency.toLowerCase();
   const decimals = ZERO_DECIMAL.has(cur) ? 0 : THREE_DECIMAL.has(cur) ? 3 : 2;
   const value = amount / 10 ** decimals;
+  // For every other currency, the locale data decides.
+  const shown = WHOLE_UNIT.has(cur) ? 0 : decimals === 2 ? undefined : decimals;
   try {
     return new Intl.NumberFormat(resolveLocale(locale), {
       style: "currency",
       currency: currency.toUpperCase(),
-      minimumFractionDigits: decimals === 2 ? undefined : decimals,
+      minimumFractionDigits: shown,
+      maximumFractionDigits: shown,
     }).format(value);
   } catch {
     // Unknown currency code — fall back to a plain number + code.

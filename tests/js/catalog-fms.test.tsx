@@ -167,7 +167,15 @@ describe("catalog-fms number formatting", () => {
         expect(formatMoney(12345670, currency)).toBe(thousandths.format(12345.67));
     });
 
+    it.each(["UGX", "ISK"])("reads a %s amount as hundredths and shows no decimals, as Stripe counts it", (currency) => {
+        const whole = new Intl.NumberFormat("en-US", { style: "currency", currency, minimumFractionDigits: 0, maximumFractionDigits: 0 });
+        expect(formatMoney(500, currency.toLowerCase())).toBe(whole.format(5));
+        expect(formatMoney(12345600, currency)).toBe(whole.format(123456));
+    });
+
     it("keeps whole and hundredth amounts as they were", () => {
+        expect(formatMoney(80045, "twd")).toBe("NT$800.45");
+        expect(formatMoney(100000, "huf")).toContain("1,000");
         expect(formatMoney(1500, "jpy")).toBe("¥1,500");
         expect(formatMoney(1500, "usd")).toBe("$15.00");
     });

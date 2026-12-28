@@ -6516,30 +6516,6 @@
             "published_at": "2026-10-29T14:59:02Z",
             "first": false,
             "summary": "Agent-scoped harness and an owner-proof file lock"
-        },
-        {
-            "slug": "prism-harness-ts",
-            "registry": "npm",
-            "version": "0.9.0",
-            "published_at": "2026-10-29T14:57:14Z",
-            "first": false,
-            "summary": "Agent-scoped harness, an owner-proof file lock, and a Session.lock that runs your callback once"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.139.0",
-            "published_at": "2026-10-29T13:41:06Z",
-            "first": false,
-            "summary": "Tool failures are visible in telemetry without content capture"
-        },
-        {
-            "slug": "fancy-template",
-            "registry": "npm",
-            "version": "0.3.0",
-            "published_at": "2026-10-29T12:38:44Z",
-            "first": false,
-            "summary": "Office files as templates"
         }
     ]
 }

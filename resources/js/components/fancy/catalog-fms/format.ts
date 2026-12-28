@@ -45,8 +45,10 @@ export function formatMoney(
   const cur = currency.toLowerCase();
   const decimals = ZERO_DECIMAL.has(cur) ? 0 : THREE_DECIMAL.has(cur) ? 3 : 2;
   const value = amount / 10 ** decimals;
-  // For every other currency, the locale data decides.
-  const shown = WHOLE_UNIT.has(cur) ? 0 : decimals === 2 ? undefined : decimals;
+  // An amount with a fraction shows it: the locale data has no decimals for HUF
+  // and others, but Stripe charges them. Otherwise the locale data decides.
+  const fraction = amount % 10 ** decimals !== 0;
+  const shown = decimals !== 2 || fraction ? decimals : WHOLE_UNIT.has(cur) ? 0 : undefined;
   try {
     return new Intl.NumberFormat(resolveLocale(locale), {
       style: "currency",

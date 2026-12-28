@@ -73,6 +73,9 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
   UGX as `500`, which now shows as 5 UGX. If you sell in UGX, check your prices before
   you add the block again: an amount stored as `5000` to mean 5,000 UGX has been
   charging 50 UGX, and now shows as 50 UGX. ISK shows as before.
+- The same block rounded away decimals that Stripe charges in HUF, IDR, COP, PKR and
+  others: `1045` HUF showed as HUF 10. It now shows as HUF 10.45, and a whole amount
+  still shows no decimals. To get this, add the block again.
 - The site header no longer runs past the window between 1280 and 1536 px wide, and
   package and component pages no longer scroll sideways on a phone.
 - An answer queued for an agent relay stream that had already closed now reaches

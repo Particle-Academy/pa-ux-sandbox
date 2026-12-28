@@ -173,6 +173,12 @@ describe("catalog-fms number formatting", () => {
         expect(formatMoney(12345600, currency)).toBe(whole.format(123456));
     });
 
+    it.each(["HUF", "IDR", "COP", "PKR", "UGX"])("shows the decimals of a %s amount that has them, because Stripe charges them", (currency) => {
+        const exact = new Intl.NumberFormat("en-US", { style: "currency", currency, minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        expect(formatMoney(1045, currency)).toBe(exact.format(10.45));
+        expect(formatMoney(1050, currency)).toBe(exact.format(10.5));
+    });
+
     it("keeps whole and hundredth amounts as they were", () => {
         expect(formatMoney(80045, "twd")).toBe("NT$800.45");
         expect(formatMoney(100000, "huf")).toContain("1,000");

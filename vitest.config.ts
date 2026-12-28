@@ -19,6 +19,8 @@ const brand = readBrand(fileURLToPath(new URL("./app/Support/Brand.php", import.
  * two to `<Terminal>`.
  */
 export default defineConfig({
+    // The app's `@/` imports; in the real build the Laravel plugin adds this.
+    resolve: { alias: { "@": fileURLToPath(new URL("./resources/js", import.meta.url)) } },
     define: {
         __KIT_VERSION__: JSON.stringify(kitVersion),
         __BRAND_NAME__: JSON.stringify(brand.name),

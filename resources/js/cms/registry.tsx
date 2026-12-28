@@ -19,7 +19,7 @@ import type { ReactElement } from "react";
 import { Link } from "@inertiajs/react";
 import { ArrowRight, Github, Layers, Package, Terminal, Zap } from "lucide-react";
 import { Button, Card, FauxClient } from "@particle-academy/react-fancy";
-import { defaultRegistry, type ElementRegistry } from "@particle-academy/fancy-cms-ui/react";
+import { defaultRegistry, ownsElement, type ElementRegistry } from "@particle-academy/fancy-cms-ui/react";
 import {
   HumanPlus,
   ComponentsShowcase,
@@ -75,21 +75,24 @@ export const sandboxRegistry: ElementRegistry = {
 
   // CMS `button` element → a real react-fancy Button, so authored buttons match
   // the rest of the site. Maps the CMS variant (primary/ghost/outline) onto
-  // react-fancy's Button API.
-  button: ({ node }) => {
-    const label = lit(node.props.label) || lit(node.props.content) || "Button";
+  // react-fancy's Button API. `ownsElement`: the page adds no link of its own
+  // around it, and `element.props.href` is the link the page has checked.
+  button: ownsElement(({ element, node, text }) => {
+    const { tag: Tag, props } = element;
+    const label = text(node.props.label) || text(node.props.content) || "Button";
+    // No link, or a refused one: text, not a button that does nothing.
+    if (!props.href) return <Tag {...props}>{label}</Tag>;
     const variant = lit(node.props.variant) || "primary";
-    const href = lit(node.props.href) || undefined;
     const buttonProps =
       variant === "ghost" || variant === "outline"
         ? ({ variant: "ghost" as const })
         : ({ color: "violet" as const });
     return (
-      <Button {...buttonProps} href={href}>
+      <Button {...buttonProps} {...props}>
         {label}
       </Button>
     );
-  },
+  }),
 
   // `card` Element → a real react-fancy Card so authored cards match the site.
   card: ({ children }) => <Card padding="md">{children}</Card>,

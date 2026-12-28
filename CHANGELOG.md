@@ -58,6 +58,8 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Fixed
 
+- A button on a CMS page is one link, not a link inside a link. One with no link, or an
+  unsafe one, is drawn as text.
 - Catalog + FMS block (`npx fancy-cli@latest add catalog-fms`): `PricingTable`,
   `FeatureMatrix` and `PlanFeaturesEditor` text now meets WCAG AA contrast in light and
   dark mode, and so do the included and not-included icons in the matrix. If you added the

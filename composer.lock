@@ -3835,16 +3835,16 @@
         },
         {
             "name": "particle-academy/fancy-cms",
-            "version": "v0.11.0",
+            "version": "v0.12.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-cms.git",
-                "reference": "b1fd9b231c1c44c3434155258b1bc9005e08e337"
+                "reference": "2a5435276ee367d2f481a2cc206ddc99163530b6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-cms/zipball/b1fd9b231c1c44c3434155258b1bc9005e08e337",
-                "reference": "b1fd9b231c1c44c3434155258b1bc9005e08e337",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-cms/zipball/2a5435276ee367d2f481a2cc206ddc99163530b6",
+                "reference": "2a5435276ee367d2f481a2cc206ddc99163530b6",
                 "shasum": ""
             },
             "require": {
@@ -3882,10 +3882,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Particle-Academy/fancy-cms/issues",
-                "source": "https://github.com/Particle-Academy/fancy-cms/tree/v0.11.0"
+                "source": "https://github.com/Particle-Academy/fancy-cms/tree/v0.12.2"
             },
-            "time": "2026-12-26T07:36:03+00:00",
-            "published-time": "2026-12-26T09:30:38+00:00"
+            "time": "2026-12-28T08:19:15+00:00",
+            "published-time": "2026-12-28T09:08:28+00:00"
         },
         {
             "name": "particle-academy/fancy-compliance",
@@ -4741,16 +4741,16 @@
         },
         {
             "name": "particle-academy/laravel-catalog",
-            "version": "v0.14.0",
+            "version": "v0.16.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/laravel-catalog.git",
-                "reference": "ade8965b1b112940ba05cbc314f51dd371527c99"
+                "reference": "ea840add8e1450578d217a00701b8ed9844f9690"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/laravel-catalog/zipball/ade8965b1b112940ba05cbc314f51dd371527c99",
-                "reference": "ade8965b1b112940ba05cbc314f51dd371527c99",
+                "url": "https://api.github.com/repos/Particle-Academy/laravel-catalog/zipball/ea840add8e1450578d217a00701b8ed9844f9690",
+                "reference": "ea840add8e1450578d217a00701b8ed9844f9690",
                 "shasum": ""
             },
             "require": {
@@ -4761,7 +4761,7 @@
                 "stripe/stripe-php": "^13.0|^16.0|^17.0"
             },
             "require-dev": {
-                "particle-academy/fancy-conformance": "^0.70.0",
+                "particle-academy/fancy-conformance": "^0.74.0",
                 "pestphp/pest": "^5.0"
             },
             "type": "library",
@@ -4784,10 +4784,10 @@
             "description": "Laravel package for managing Stripe catalog (Products, Prices) via a facade API",
             "support": {
                 "issues": "https://github.com/Particle-Academy/laravel-catalog/issues",
-                "source": "https://github.com/Particle-Academy/laravel-catalog/tree/v0.14.0"
+                "source": "https://github.com/Particle-Academy/laravel-catalog/tree/v0.16.0"
             },
-            "time": "2026-12-26T10:07:24+00:00",
-            "published-time": "2026-12-26T10:11:20+00:00"
+            "time": "2026-12-28T08:45:44+00:00",
+            "published-time": "2026-12-28T09:12:00+00:00"
         },
         {
             "name": "particle-academy/laravel-courses",

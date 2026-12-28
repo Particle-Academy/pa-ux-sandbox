@@ -4741,16 +4741,16 @@
         },
         {
             "name": "particle-academy/laravel-catalog",
-            "version": "v0.16.0",
+            "version": "v0.16.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/laravel-catalog.git",
-                "reference": "ea840add8e1450578d217a00701b8ed9844f9690"
+                "reference": "7e1d2688b085abc32b353b0a7648788ebcd9497e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/laravel-catalog/zipball/ea840add8e1450578d217a00701b8ed9844f9690",
-                "reference": "ea840add8e1450578d217a00701b8ed9844f9690",
+                "url": "https://api.github.com/repos/Particle-Academy/laravel-catalog/zipball/7e1d2688b085abc32b353b0a7648788ebcd9497e",
+                "reference": "7e1d2688b085abc32b353b0a7648788ebcd9497e",
                 "shasum": ""
             },
             "require": {
@@ -4784,10 +4784,10 @@
             "description": "Laravel package for managing Stripe catalog (Products, Prices) via a facade API",
             "support": {
                 "issues": "https://github.com/Particle-Academy/laravel-catalog/issues",
-                "source": "https://github.com/Particle-Academy/laravel-catalog/tree/v0.16.0"
+                "source": "https://github.com/Particle-Academy/laravel-catalog/tree/v0.16.1"
             },
-            "time": "2026-12-28T08:45:44+00:00",
-            "published-time": "2026-12-28T09:12:00+00:00"
+            "time": "2026-12-28T09:38:09+00:00",
+            "published-time": "2026-12-28T09:47:52+00:00"
         },
         {
             "name": "particle-academy/laravel-courses",

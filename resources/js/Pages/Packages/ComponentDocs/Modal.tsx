@@ -46,6 +46,33 @@ function LocalisedCloseDemo() {
     );
 }
 
+/** A form around the body and footer, longer than the window. */
+function LongFormDemo() {
+    const [open, setOpen] = useState(false);
+    const close = () => setOpen(false);
+    return (
+        <>
+            <Button onClick={() => setOpen(true)} data-modal-long-demo="">Open a long form</Button>
+            <Modal open={open} onClose={close}>
+                <Modal.Header>
+                    <Heading size="md">New client</Heading>
+                </Modal.Header>
+                <form onSubmit={(event) => { event.preventDefault(); close(); }}>
+                    <Modal.Body className="flex flex-col gap-4">
+                        {["Name", "Company", "Role", "Email", "Phone", "Street", "City", "Postcode", "Country", "Language", "Time zone", "Referred by", "Budget", "Start date", "Goal", "Notes"].map((label) => (
+                            <Input key={label} label={label} />
+                        ))}
+                    </Modal.Body>
+                    <Modal.Footer>
+                        <Button type="button" variant="ghost" onClick={close}>Cancel</Button>
+                        <Button type="submit">Save</Button>
+                    </Modal.Footer>
+                </form>
+            </Modal>
+        </>
+    );
+}
+
 /** keepMounted: a half-filled form survives closing the modal. */
 function KeepMountedDemo() {
     const [open, setOpen] = useState(false);
@@ -154,6 +181,19 @@ export const modalDoc: ComponentDoc = {
         <Heading size="md">Confirmer</Heading>
     </Modal.Header>
     <Modal.Body>…</Modal.Body>
+</Modal>`,
+        },
+        {
+            name: "Long content",
+            description:
+                "A modal is never taller than the window. The body scrolls and the header and footer stay in view, also when a form wraps the body and footer (6.37.0). You add no max-height or scroll wrapper.",
+            render: () => <LongFormDemo />,
+            code: `<Modal open={open} onClose={close}>
+    <Modal.Header>New client</Modal.Header>
+    <form onSubmit={save}>
+        <Modal.Body>{/* any number of fields */}</Modal.Body>
+        <Modal.Footer><Button type="submit">Save</Button></Modal.Footer>
+    </form>
 </Modal>`,
         },
         {

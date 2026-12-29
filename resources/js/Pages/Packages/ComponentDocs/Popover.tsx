@@ -1,12 +1,32 @@
 import type { ComponentDoc } from "./types";
+import { useState } from "react";
 import { Button, Heading, Popover, Text } from "@particle-academy/react-fancy";
+
+/** The button does its own work; the popover is only the message beside it. */
+function MessageDemo() {
+    const [message, setMessage] = useState("");
+    return (
+        <>
+            <Popover open={message !== ""} onOpenChange={(open) => !open && setMessage("")} placement="right">
+                <Popover.Anchor>
+                    <Button data-popover-anchor-demo="" onClick={() => setMessage("Link copied")}>Copy link</Button>
+                </Popover.Anchor>
+                <Popover.Content role="presentation" aria-hidden="true" className="px-3 py-2">
+                    <Text size="xs">{message}</Text>
+                </Popover.Content>
+            </Popover>
+            <span role="status" className="sr-only">{message}</span>
+        </>
+    );
+}
 
 export const popoverDoc: ComponentDoc = {
     intro: (
         <p>
             A floating panel anchored to a trigger — like a richer cousin of <code>Tooltip</code>
             that can hold any content (forms, lists, actions). Click-to-open by default;
-            opt-in <code>hover</code> mode is available. Floating UI handles flipping.
+            opt-in <code>hover</code> mode is available. It flips when there is no room, and content
+            taller than the window scrolls inside it.
         </p>
     ),
     examples: [
@@ -56,18 +76,18 @@ export const popoverDoc: ComponentDoc = {
         },
         {
             name: "Placement",
-            description: "Hint a preferred placement; Floating UI flips automatically if there isn't room.",
+            description: "Hint a preferred placement; it flips automatically if there isn't room.",
             render: () => (
                 <Popover placement="right" offset={8}>
                     <Popover.Trigger>
                         <Button variant="ghost">Open to the right</Button>
                     </Popover.Trigger>
                     <Popover.Content className="w-48 p-2">
-                        <Text size="xs">Placement: right-start.</Text>
+                        <Text size="xs">Placement: right.</Text>
                     </Popover.Content>
                 </Popover>
             ),
-            code: `<Popover placement="right-start" offset={8}>
+            code: `<Popover placement="right" offset={8}>
     <Popover.Trigger>…</Popover.Trigger>
     <Popover.Content>…</Popover.Content>
 </Popover>`,
@@ -94,6 +114,21 @@ export const popoverDoc: ComponentDoc = {
         <Button variant="ghost" role="menuitem">Oldest</Button>
     </Popover.Content>
 </Popover>`,
+        },
+        {
+            name: "A message beside a control",
+            description:
+                "Popover.Anchor (6.38.0) only says where the popover appears. It adds no button and no ARIA, so a control that does its own work stays exactly what it is. Your app opens and closes the popover. For text that only informs, keep one status element on the page for screen readers, as here.",
+            render: () => <MessageDemo />,
+            code: `const [message, setMessage] = useState("");
+
+<Popover open={message !== ""} onOpenChange={(open) => !open && setMessage("")}>
+    <Popover.Anchor>
+        <Button onClick={() => setMessage("Link copied")}>Copy link</Button>
+    </Popover.Anchor>
+    <Popover.Content role="presentation" aria-hidden="true">{message}</Popover.Content>
+</Popover>
+<span role="status" className="sr-only">{message}</span>`,
         },
         {
             name: "Controlled",
@@ -126,6 +161,6 @@ export const popoverDoc: ComponentDoc = {
         { name: "hoverDelay", type: `number`, default: `200`, description: "Milliseconds to wait before opening on hover-in." },
         { name: "hoverCloseDelay", type: `number`, default: `300`, description: "Milliseconds to wait before closing on hover-out — keeps the popover navigable." },
         { name: "haspopup", type: `"dialog" | "menu" | "listbox" | "tree" | "grid"`, default: `"dialog"`, description: "The trigger's `aria-haspopup`. Not set in `hover` mode, where activation opens nothing." },
-        { name: "children", type: `ReactNode`, default: "—", description: "Should contain a `Popover.Trigger` and a `Popover.Content`." },
+        { name: "children", type: `ReactNode`, default: "—", description: "Should contain a `Popover.Content` and a `Popover.Trigger`, a `Popover.Anchor`, or both." },
     ],
 };

@@ -453,8 +453,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.18.4",
-            "releasedAt": "2026-12-29T19:10:25Z",
+            "version": "0.18.6",
+            "releasedAt": null,
             "features": [
                 "media"
             ],
@@ -1843,8 +1843,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.156.4",
-            "releasedAt": "2026-12-29T10:00:47Z",
+            "version": "0.156.5",
+            "releasedAt": "2026-12-29T19:38:54Z",
             "features": [],
             "href": "/packages/prism"
         },

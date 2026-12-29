@@ -31,7 +31,7 @@
         "fancy-cli": "0.9.1",
         "fancy-cms": "0.13.0",
         "fancy-cms-ui": "0.20.0",
-        "fancy-code": "0.18.4",
+        "fancy-code": "0.18.6",
         "fancy-compliance": "0.2.0",
         "fancy-compliance-ui": "0.5.0",
         "fancy-conformance": "0.74.0",
@@ -143,7 +143,7 @@
         "last-word-py": "0.14.1",
         "last-word-ui": "0.9.0",
         "mcp-relay-client": "0.6.0",
-        "prism": "0.156.4",
+        "prism": "0.156.5",
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
         "prism-acp-ts": "0.52.0",
@@ -182,6 +182,30 @@
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "fancy-code",
+            "registry": "npm",
+            "version": "0.18.6",
+            "published_at": "2026-12-29T21:05:38Z",
+            "first": false,
+            "summary": "Many Enters or Tabs in a large file no longer fill the memory"
+        },
+        {
+            "slug": "fancy-code",
+            "registry": "npm",
+            "version": "0.18.5",
+            "published_at": "2026-12-29T20:26:57Z",
+            "first": false,
+            "summary": "Undo and redo put your selection back after Enter, Tab and Shift+Tab"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.156.5",
+            "published_at": "2026-12-29T19:38:54Z",
+            "first": false,
+            "summary": "BREAKING CHANGE: asDataStreamResponse() sends the client a fixed text when an exception ends the stream, not the…"
+        },
         {
             "slug": "fancy-code",
             "registry": "npm",
@@ -6613,46 +6637,6 @@
             "published_at": "2026-10-30T22:26:38Z",
             "first": false,
             "summary": "Form bridge waits for the host to accept a write"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.71.1",
-            "published_at": "2026-10-30T20:34:10Z",
-            "first": false,
-            "summary": "VirtualList performance: a row is measured once, not on every render"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.141.0",
-            "published_at": "2026-10-30T20:30:39Z",
-            "first": false,
-            "summary": "Perplexity Agent API: current request schema and complete failure details"
-        },
-        {
-            "slug": "change-council",
-            "registry": "composer",
-            "version": "0.2.2",
-            "published_at": "2026-10-30T20:18:31Z",
-            "first": false,
-            "summary": "A delivered petition was recorded as undelivered"
-        },
-        {
-            "slug": "charlotte",
-            "registry": "composer",
-            "version": "0.3.0",
-            "published_at": "2026-10-30T20:07:32Z",
-            "first": false,
-            "summary": "A response cut off at the output limit no longer ends the turn with nothing built"
-        },
-        {
-            "slug": "charlotte",
-            "registry": "composer",
-            "version": "0.2.0",
-            "published_at": "2026-10-30T19:30:27Z",
-            "first": false,
-            "summary": "An optional per-turn run context for hosts that meter spend: Charlotte::contextUsing(fn (Turn $turn): ?RunContext =>…"
         }
     ]
 }

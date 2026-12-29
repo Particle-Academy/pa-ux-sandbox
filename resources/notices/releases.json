@@ -31,7 +31,7 @@
         "fancy-cli": "0.9.1",
         "fancy-cms": "0.13.0",
         "fancy-cms-ui": "0.20.0",
-        "fancy-code": "0.18.6",
+        "fancy-code": "0.18.7",
         "fancy-compliance": "0.2.0",
         "fancy-compliance-ui": "0.5.0",
         "fancy-conformance": "0.74.0",
@@ -182,6 +182,14 @@
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "fancy-code",
+            "registry": "npm",
+            "version": "0.18.7",
+            "published_at": "2026-12-29T22:48:03Z",
+            "first": false,
+            "summary": "Line numbers were missing far down in a long file, from about line 100,000 on (the exact line depends on the height of…"
+        },
         {
             "slug": "fancy-code",
             "registry": "npm",
@@ -6621,22 +6629,6 @@
             "published_at": "2026-10-30T23:17:33Z",
             "first": false,
             "summary": "VirtualList performance: following the tail no longer reads scrollTop in every commit"
-        },
-        {
-            "slug": "agent-integrations",
-            "registry": "npm",
-            "version": "0.53.0",
-            "published_at": "2026-10-30T22:48:57Z",
-            "first": false,
-            "summary": "Several forms on one host"
-        },
-        {
-            "slug": "agent-integrations",
-            "registry": "npm",
-            "version": "0.52.0",
-            "published_at": "2026-10-30T22:26:38Z",
-            "first": false,
-            "summary": "Form bridge waits for the host to accept a write"
         }
     ]
 }

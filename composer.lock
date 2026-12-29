@@ -5041,16 +5041,16 @@
         },
         {
             "name": "particle-academy/prism",
-            "version": "v0.156.3",
+            "version": "v0.156.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/prism.git",
-                "reference": "77bf9dc0ed18c9fe4e221921a6902c0daaa45ef2"
+                "reference": "d33e53b58cbdf94e880445ea29dbc7cf3c08f94b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/prism/zipball/77bf9dc0ed18c9fe4e221921a6902c0daaa45ef2",
-                "reference": "77bf9dc0ed18c9fe4e221921a6902c0daaa45ef2",
+                "url": "https://api.github.com/repos/Particle-Academy/prism/zipball/d33e53b58cbdf94e880445ea29dbc7cf3c08f94b",
+                "reference": "d33e53b58cbdf94e880445ea29dbc7cf3c08f94b",
                 "shasum": ""
             },
             "require": {
@@ -5121,7 +5121,7 @@
             "description": "A powerful Laravel package for integrating Large Language Models (LLMs) into your applications. Actively maintained fork of prism-php/prism.",
             "support": {
                 "issues": "https://github.com/Particle-Academy/prism/issues",
-                "source": "https://github.com/Particle-Academy/prism/tree/v0.156.3"
+                "source": "https://github.com/Particle-Academy/prism/tree/v0.156.4"
             },
             "funding": [
                 {
@@ -5129,8 +5129,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-28T19:41:51+00:00",
-            "published-time": "2026-12-28T20:29:43+00:00"
+            "time": "2026-12-29T10:00:47+00:00",
+            "published-time": "2026-12-29T18:29:08+00:00"
         },
         {
             "name": "particle-academy/prism-harness",

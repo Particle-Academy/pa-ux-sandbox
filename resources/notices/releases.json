@@ -31,7 +31,7 @@
         "fancy-cli": "0.9.1",
         "fancy-cms": "0.13.0",
         "fancy-cms-ui": "0.20.0",
-        "fancy-code": "0.18.2",
+        "fancy-code": "0.18.4",
         "fancy-compliance": "0.2.0",
         "fancy-compliance-ui": "0.5.0",
         "fancy-conformance": "0.74.0",
@@ -143,10 +143,10 @@
         "last-word-py": "0.14.1",
         "last-word-ui": "0.9.0",
         "mcp-relay-client": "0.6.0",
-        "prism": "0.156.3",
+        "prism": "0.156.4",
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
-        "prism-acp-ts": "0.51.0",
+        "prism-acp-ts": "0.52.0",
         "prism-browser": "0.4.3",
         "prism-browser-py": "0.2.0",
         "prism-browser-ts": "0.3.0",
@@ -182,6 +182,38 @@
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "fancy-code",
+            "registry": "npm",
+            "version": "0.18.4",
+            "published_at": "2026-12-29T19:10:25Z",
+            "first": false,
+            "summary": "The view follows the cursor after Enter and Tab"
+        },
+        {
+            "slug": "prism-acp-ts",
+            "registry": "npm",
+            "version": "0.52.0",
+            "published_at": "2026-12-29T18:56:23Z",
+            "first": false,
+            "summary": "A host can set the lines that Claude Code adds to commit messages and pull request descriptions, and the account status…"
+        },
+        {
+            "slug": "fancy-code",
+            "registry": "npm",
+            "version": "0.18.3",
+            "published_at": "2026-12-29T18:09:08Z",
+            "first": false,
+            "summary": "Undo works after Enter, Tab and Shift+Tab"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.156.4",
+            "published_at": "2026-12-29T10:00:47Z",
+            "first": false,
+            "summary": "Update with composer update particle-academy/prism -W"
+        },
         {
             "slug": "fancy-trading-ui",
             "registry": "npm",
@@ -6621,14 +6653,6 @@
             "published_at": "2026-10-30T19:30:27Z",
             "first": false,
             "summary": "An optional per-turn run context for hosts that meter spend: Charlotte::contextUsing(fn (Turn $turn): ?RunContext =>…"
-        },
-        {
-            "slug": "fancy-term",
-            "registry": "npm",
-            "version": "0.8.1",
-            "published_at": "2026-10-30T14:43:12Z",
-            "first": false,
-            "summary": "SSR crash ReferenceError: self is not defined when the package is imported on the server"
         }
     ]
 }

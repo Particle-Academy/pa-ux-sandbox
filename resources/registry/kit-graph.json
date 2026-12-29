@@ -426,7 +426,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.13.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-29T07:16:21Z",
             "features": [
                 "human-plus",
                 "cms"
@@ -453,8 +453,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.18.2",
-            "releasedAt": "2026-12-29T05:28:18Z",
+            "version": "0.18.4",
+            "releasedAt": "2026-12-29T19:10:25Z",
             "features": [
                 "media"
             ],
@@ -1522,7 +1522,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-29T07:56:25Z",
             "features": [],
             "href": "/packages/fancy-trading-ui"
         },
@@ -1642,7 +1642,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.10.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-29T07:10:48Z",
             "features": [
                 "documents"
             ],
@@ -1843,8 +1843,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.156.3",
-            "releasedAt": "2026-12-28T19:41:51Z",
+            "version": "0.156.4",
+            "releasedAt": "2026-12-29T10:00:47Z",
             "features": [],
             "href": "/packages/prism"
         },
@@ -1876,8 +1876,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.51.0",
-            "releasedAt": "2026-12-24T09:16:07Z",
+            "version": "0.52.0",
+            "releasedAt": "2026-12-29T18:56:23Z",
             "features": [],
             "href": "/packages/prism-acp-ts"
         },

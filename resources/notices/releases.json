@@ -4,7 +4,7 @@
         "agent-flo": "0.2.0",
         "agent-integrations": "0.73.0",
         "change-council": "0.9.3",
-        "charlotte": "0.4.0",
+        "charlotte": "0.5.0",
         "classroom": "0.12.0",
         "dark-slide": "0.23.0",
         "dark-slide-js": "0.20.3",
@@ -31,7 +31,7 @@
         "fancy-cli": "0.9.1",
         "fancy-cms": "0.12.2",
         "fancy-cms-ui": "0.20.0",
-        "fancy-code": "0.18.0",
+        "fancy-code": "0.18.2",
         "fancy-compliance": "0.2.0",
         "fancy-compliance-ui": "0.5.0",
         "fancy-conformance": "0.74.0",
@@ -47,7 +47,7 @@
         "fancy-expr": "0.2.1",
         "fancy-features-js": "0.5.0",
         "fancy-features-py": "0.2.1",
-        "fancy-file-commons": "0.5.0",
+        "fancy-file-commons": "0.5.1",
         "fancy-flow": "0.86.0",
         "fancy-flow-mcp": "0.7.0",
         "fancy-flow-mcp-js": "0.2.1",
@@ -114,12 +114,12 @@
         "fancy-sockets": "0.1.0",
         "fancy-template": "0.6.0",
         "fancy-template-ui": "0.4.0",
-        "fancy-term": "0.10.0",
+        "fancy-term": "0.10.1",
         "fancy-term-host": "0.13.1",
         "fancy-trading-js": "0.3.0",
-        "fancy-trading-ui": "0.4.0",
+        "fancy-trading-ui": "0.4.1",
         "fancy-tui": "0.12.1",
-        "fancy-walkthrough": "0.6.0",
+        "fancy-walkthrough": "0.6.1",
         "fancy-whats-new": "0.2.0",
         "fancy-whiteboard": "0.6.0",
         "fancy-ws": "0.2.0",
@@ -177,11 +177,67 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.38.0",
+        "react-fancy": "6.38.1",
         "teachers-aid": "0.3.0",
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "fancy-file-commons",
+            "registry": "npm",
+            "version": "0.5.1",
+            "published_at": "2026-12-29T05:53:40Z",
+            "first": false,
+            "summary": "Comparing large texts no longer runs out of memory"
+        },
+        {
+            "slug": "fancy-code",
+            "registry": "npm",
+            "version": "0.18.2",
+            "published_at": "2026-12-29T05:28:18Z",
+            "first": false,
+            "summary": "The view no longer jumps when a script puts a long text in the editor"
+        },
+        {
+            "slug": "fancy-code",
+            "registry": "npm",
+            "version": "0.18.1",
+            "published_at": "2026-12-29T04:33:50Z",
+            "first": false,
+            "summary": "Typing in a large file is fast"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.38.1",
+            "published_at": "2026-12-29T03:51:07Z",
+            "first": false,
+            "summary": "A ContextMenu with submenus scrolls when it is taller than the window"
+        },
+        {
+            "slug": "fancy-trading-ui",
+            "registry": "npm",
+            "version": "0.4.1",
+            "published_at": "2026-12-29T03:44:59Z",
+            "first": false,
+            "summary": "The approval dialog for an agent's order scrolls in a short window"
+        },
+        {
+            "slug": "fancy-walkthrough",
+            "registry": "npm",
+            "version": "0.6.1",
+            "published_at": "2026-12-29T03:44:32Z",
+            "first": false,
+            "summary": "A long step scrolls inside its card, and Back and Next stay in view"
+        },
+        {
+            "slug": "fancy-term",
+            "registry": "npm",
+            "version": "0.10.1",
+            "published_at": "2026-12-29T03:44:09Z",
+            "first": false,
+            "summary": "The right-click menu and the shell list scroll when they are long"
+        },
         {
             "slug": "react-fancy",
             "registry": "npm",
@@ -197,6 +253,14 @@
             "published_at": "2026-12-28T23:35:28Z",
             "first": false,
             "summary": "Dialogs and popups taller than the window scroll by themselves"
+        },
+        {
+            "slug": "charlotte",
+            "registry": "composer",
+            "version": "0.5.0",
+            "published_at": "2026-12-28T21:24:41Z",
+            "first": false,
+            "summary": "Choose which finish checks can stop the agent from finishing"
         },
         {
             "slug": "prism-harness-ts",
@@ -6541,22 +6605,6 @@
             "published_at": "2026-10-30T14:43:12Z",
             "first": false,
             "summary": "SSR crash ReferenceError: self is not defined when the package is imported on the server"
-        },
-        {
-            "slug": "prism-py",
-            "registry": "pypi",
-            "version": "0.5.1",
-            "published_at": "2026-10-30T03:56:46Z",
-            "first": false,
-            "summary": "OpenAI and Mistral embeddings decode base64 strictly"
-        },
-        {
-            "slug": "prism-ts",
-            "registry": "npm",
-            "version": "0.5.1",
-            "published_at": "2026-10-30T03:55:13Z",
-            "first": false,
-            "summary": "OpenAI and Mistral embeddings decode base64 strictly"
         }
     ]
 }

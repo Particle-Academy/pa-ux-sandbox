@@ -3826,16 +3826,16 @@
         },
         {
             "name": "particle-academy/fancy-cms",
-            "version": "v0.12.2",
+            "version": "v0.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-cms.git",
-                "reference": "2a5435276ee367d2f481a2cc206ddc99163530b6"
+                "reference": "067249fa19a802f5cb13c5c1477b0bc3a1303306"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-cms/zipball/2a5435276ee367d2f481a2cc206ddc99163530b6",
-                "reference": "2a5435276ee367d2f481a2cc206ddc99163530b6",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-cms/zipball/067249fa19a802f5cb13c5c1477b0bc3a1303306",
+                "reference": "067249fa19a802f5cb13c5c1477b0bc3a1303306",
                 "shasum": ""
             },
             "require": {
@@ -3843,7 +3843,11 @@
                 "php": "^8.4"
             },
             "require-dev": {
+                "particle-academy/fine-print": "^0.10",
                 "pestphp/pest": "^5.0"
+            },
+            "suggest": {
+                "particle-academy/fine-print": "Draws a page's charts as PNG images, for emails (>=0.10 <2.0)"
             },
             "type": "library",
             "extra": {
@@ -3873,10 +3877,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Particle-Academy/fancy-cms/issues",
-                "source": "https://github.com/Particle-Academy/fancy-cms/tree/v0.12.2"
+                "source": "https://github.com/Particle-Academy/fancy-cms/tree/v0.13.0"
             },
-            "time": "2026-12-28T08:19:15+00:00",
-            "published-time": "2026-12-28T09:08:28+00:00"
+            "time": "2026-12-29T07:16:21+00:00",
+            "published-time": "2026-12-29T08:00:33+00:00"
         },
         {
             "name": "particle-academy/fancy-compliance",
@@ -4578,16 +4582,16 @@
         },
         {
             "name": "particle-academy/fine-print",
-            "version": "v0.9.0",
+            "version": "v0.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fine-print.git",
-                "reference": "daad31cfe56c01c796fea417162edd1fd88e94df"
+                "reference": "8accdc5110cbf2ffa02f5ea8f5854925674797bc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fine-print/zipball/daad31cfe56c01c796fea417162edd1fd88e94df",
-                "reference": "daad31cfe56c01c796fea417162edd1fd88e94df",
+                "url": "https://api.github.com/repos/Particle-Academy/fine-print/zipball/8accdc5110cbf2ffa02f5ea8f5854925674797bc",
+                "reference": "8accdc5110cbf2ffa02f5ea8f5854925674797bc",
                 "shasum": ""
             },
             "require": {
@@ -4606,7 +4610,7 @@
                 "illuminate/events": "^13.0",
                 "illuminate/http": "^13.0",
                 "illuminate/routing": "^13.0",
-                "particle-academy/fancy-conformance": "0.47.0",
+                "particle-academy/fancy-conformance": "^0.72.0",
                 "particle-academy/last-word": "^0.21",
                 "pestphp/pest": "^3.0|^4.0"
             },
@@ -4648,8 +4652,8 @@
                 "issues": "https://github.com/Particle-Academy/fine-print/issues",
                 "source": "https://github.com/Particle-Academy/fine-print"
             },
-            "time": "2026-11-22T02:24:40+00:00",
-            "published-time": "2026-12-26T00:53:13+00:00"
+            "time": "2026-12-29T07:10:48+00:00",
+            "published-time": "2026-12-29T07:25:02+00:00"
         },
         {
             "name": "particle-academy/holy-sheet",

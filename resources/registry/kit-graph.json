@@ -425,8 +425,8 @@
             "group": "surfaces",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.12.2",
-            "releasedAt": "2026-12-28T08:19:15Z",
+            "version": "0.13.0",
+            "releasedAt": null,
             "features": [
                 "human-plus",
                 "cms"
@@ -454,7 +454,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.18.2",
-            "releasedAt": null,
+            "releasedAt": "2026-12-29T05:28:18Z",
             "features": [
                 "media"
             ],
@@ -647,7 +647,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.5.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-29T05:53:40Z",
             "features": [
                 "documents"
             ],
@@ -1521,8 +1521,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.1",
-            "releasedAt": "2026-12-29T03:44:59Z",
+            "version": "0.5.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-trading-ui"
         },
@@ -1641,8 +1641,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.9.0",
-            "releasedAt": "2026-11-22T02:24:40Z",
+            "version": "0.10.0",
+            "releasedAt": null,
             "features": [
                 "documents"
             ],
@@ -2610,6 +2610,11 @@
             "source": "fancy-chat-ui",
             "target": "react-fancy",
             "kind": "peer"
+        },
+        {
+            "source": "fancy-cms",
+            "target": "fine-print",
+            "kind": "dev"
         },
         {
             "source": "fancy-cms-ui",

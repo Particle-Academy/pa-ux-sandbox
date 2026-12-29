@@ -29,7 +29,7 @@
         "fancy-chat-py": "0.1.1",
         "fancy-chat-ui": "0.6.1",
         "fancy-cli": "0.9.1",
-        "fancy-cms": "0.12.2",
+        "fancy-cms": "0.13.0",
         "fancy-cms-ui": "0.20.0",
         "fancy-code": "0.18.2",
         "fancy-compliance": "0.2.0",
@@ -117,7 +117,7 @@
         "fancy-term": "0.10.1",
         "fancy-term-host": "0.13.1",
         "fancy-trading-js": "0.3.0",
-        "fancy-trading-ui": "0.4.1",
+        "fancy-trading-ui": "0.5.0",
         "fancy-tui": "0.12.1",
         "fancy-walkthrough": "0.6.1",
         "fancy-whats-new": "0.2.0",
@@ -127,7 +127,7 @@
         "fancy-x-files-js": "0.3.0",
         "fancy-x-files-py": "0.1.0",
         "fancy-x-files-ui": "0.3.0",
-        "fine-print": "0.9.0",
+        "fine-print": "0.10.0",
         "fine-print-py": "0.1.0",
         "holy-sheet": "2.15.1",
         "holy-sheet-js": "2.15.0",
@@ -182,6 +182,30 @@
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "fancy-trading-ui",
+            "registry": "npm",
+            "version": "0.5.0",
+            "published_at": "2026-12-29T07:56:25Z",
+            "first": false,
+            "summary": "BREAKING: requires react-fancy 6.38.1 or newer"
+        },
+        {
+            "slug": "fancy-cms",
+            "registry": "composer",
+            "version": "0.13.0",
+            "published_at": "2026-12-29T07:16:21Z",
+            "first": false,
+            "summary": "Charts\\ChartImage: a page's chart as a PNG image, for emails"
+        },
+        {
+            "slug": "fine-print",
+            "registry": "composer",
+            "version": "0.10.0",
+            "published_at": "2026-12-29T07:10:48Z",
+            "first": false,
+            "summary": "Render\\Drawing: draw shapes and text straight to a PNG, with no PDF"
+        },
         {
             "slug": "fancy-file-commons",
             "registry": "npm",

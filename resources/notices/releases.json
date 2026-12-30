@@ -6,9 +6,9 @@
         "change-council": "0.9.3",
         "charlotte": "0.5.0",
         "classroom": "0.12.0",
-        "dark-slide": "0.23.0",
-        "dark-slide-js": "0.20.3",
-        "dark-slide-py": "0.15.3",
+        "dark-slide": "0.24.0",
+        "dark-slide-js": "0.21.0",
+        "dark-slide-py": "0.16.0",
         "docs-mcp": "0.3.0",
         "fancy-3d": "0.9.0",
         "fancy-3d-babylon": "0.5.1",
@@ -34,7 +34,7 @@
         "fancy-code": "0.18.8",
         "fancy-compliance": "0.2.0",
         "fancy-compliance-ui": "0.5.0",
-        "fancy-conformance": "0.74.0",
+        "fancy-conformance": "0.75.0",
         "fancy-connector-core": "0.17.0",
         "fancy-cowork": "0.6.2",
         "fancy-cowork-js": "0.4.0",
@@ -53,7 +53,7 @@
         "fancy-flow-mcp-js": "0.2.1",
         "fancy-flow-php": "0.67.1",
         "fancy-flow-py": "0.30.4",
-        "fancy-formula": "0.3.0",
+        "fancy-formula": "0.3.1",
         "fancy-fun-lab-js": "0.1.1",
         "fancy-fun-lab-py": "0.1.1",
         "fancy-fun-lab-ui": "0.3.0",
@@ -107,18 +107,18 @@
         "fancy-service-token": "0.1.0",
         "fancy-service-token-js": "0.2.0",
         "fancy-service-token-py": "0.2.0",
-        "fancy-sheets": "0.17.0",
+        "fancy-sheets": "0.18.0",
         "fancy-sign": "0.7.4",
         "fancy-sign-ui": "0.9.0",
-        "fancy-slides": "0.28.0",
+        "fancy-slides": "0.28.1",
         "fancy-sockets": "0.1.0",
         "fancy-template": "0.6.0",
         "fancy-template-ui": "0.4.0",
-        "fancy-term": "0.10.1",
+        "fancy-term": "0.10.2",
         "fancy-term-host": "0.13.1",
         "fancy-trading-js": "0.3.0",
         "fancy-trading-ui": "0.5.0",
-        "fancy-tui": "0.12.1",
+        "fancy-tui": "0.12.2",
         "fancy-walkthrough": "0.6.1",
         "fancy-whats-new": "0.2.0",
         "fancy-whiteboard": "0.6.0",
@@ -129,9 +129,9 @@
         "fancy-x-files-ui": "0.3.0",
         "fine-print": "0.10.0",
         "fine-print-py": "0.1.0",
-        "holy-sheet": "2.15.1",
-        "holy-sheet-js": "2.15.0",
-        "holy-sheet-py": "0.14.1",
+        "holy-sheet": "2.17.0",
+        "holy-sheet-js": "2.17.0",
+        "holy-sheet-py": "0.16.0",
         "job-board": "0.8.0",
         "laravel-catalog": "0.16.2",
         "laravel-courses": "0.5.0",
@@ -139,14 +139,14 @@
         "laravel-fun-lab": "0.9.0",
         "laravel-jobs": "0.6.0",
         "last-word": "0.23.1",
-        "last-word-js": "0.19.1",
-        "last-word-py": "0.14.1",
+        "last-word-js": "0.19.2",
+        "last-word-py": "0.14.2",
         "last-word-ui": "0.9.0",
         "mcp-relay-client": "0.6.0",
-        "prism": "0.157.0",
+        "prism": "0.157.1",
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
-        "prism-acp-ts": "0.53.0",
+        "prism-acp-ts": "0.54.0",
         "prism-browser": "0.5.0",
         "prism-browser-py": "0.2.0",
         "prism-browser-ts": "0.3.0",
@@ -177,11 +177,172 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.39.0",
+        "react-fancy": "6.39.1",
+        "react-native-fancy": "0.1.0",
         "teachers-aid": "0.3.1",
         "teachers-aid-ui": "0.6.0"
     },
     "releases": [
+        {
+            "slug": "holy-sheet-js",
+            "registry": "npm",
+            "version": "2.17.0",
+            "published_at": "2026-12-30T23:45:54Z",
+            "first": false,
+            "summary": "BREAKING (in a minor): a small crafted .xlsx or .ods can no longer make a read take unbounded time or memory"
+        },
+        {
+            "slug": "holy-sheet-py",
+            "registry": "pypi",
+            "version": "0.16.0",
+            "published_at": "2026-12-30T23:44:48Z",
+            "first": false,
+            "summary": "BREAKING (in a minor): a small crafted .xlsx or .ods can no longer make a read take unbounded time or memory"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.39.1",
+            "published_at": "2026-12-30T23:18:49Z",
+            "first": false,
+            "summary": "Editor: a long run of blank lines or spaces in the middle of a text no longer freezes the page"
+        },
+        {
+            "slug": "fancy-tui",
+            "registry": "npm",
+            "version": "0.12.2",
+            "published_at": "2026-12-30T23:12:12Z",
+            "first": false,
+            "summary": "Markdown and document text with a long run of blank lines in the middle renders in linear time"
+        },
+        {
+            "slug": "fancy-slides",
+            "registry": "npm",
+            "version": "0.28.1",
+            "published_at": "2026-12-30T23:11:26Z",
+            "first": false,
+            "summary": "Borders that say dotted are drawn dotted, and table borders that say dashed or dotted are no longer solid"
+        },
+        {
+            "slug": "fancy-term",
+            "registry": "npm",
+            "version": "0.10.2",
+            "published_at": "2026-12-30T23:10:39Z",
+            "first": false,
+            "summary": "Reading the terminal's text is quick when a long empty stretch stands above the last line"
+        },
+        {
+            "slug": "holy-sheet",
+            "registry": "composer",
+            "version": "2.17.0",
+            "published_at": "2026-12-30T22:31:19Z",
+            "first": false,
+            "summary": "BREAKING (in a minor): a small crafted .xlsx or .ods can no longer make a read take unbounded time or memory"
+        },
+        {
+            "slug": "last-word-py",
+            "registry": "pypi",
+            "version": "0.14.2",
+            "published_at": "2026-12-30T22:25:53Z",
+            "first": false,
+            "summary": "What a table cell holds can no longer end its cell or its row in markdown"
+        },
+        {
+            "slug": "last-word-js",
+            "registry": "npm",
+            "version": "0.19.2",
+            "published_at": "2026-12-30T22:12:32Z",
+            "first": false,
+            "summary": "What a table cell holds can no longer end its cell or its row in markdown"
+        },
+        {
+            "slug": "dark-slide-js",
+            "registry": "npm",
+            "version": "0.21.0",
+            "published_at": "2026-12-30T21:31:14Z",
+            "first": false,
+            "summary": "read() returns a slide's transition and its elements' entrance animations"
+        },
+        {
+            "slug": "dark-slide-py",
+            "registry": "pypi",
+            "version": "0.16.0",
+            "published_at": "2026-12-30T21:29:30Z",
+            "first": false,
+            "summary": "read() returns a slide's transition and its elements' entrance animations"
+        },
+        {
+            "slug": "prism-acp-ts",
+            "registry": "npm",
+            "version": "0.54.0",
+            "published_at": "2026-12-30T21:06:13Z",
+            "first": false,
+            "summary": "Codex's /compact and /review work on every Codex version again, and a client can now show what Codex says while it…"
+        },
+        {
+            "slug": "dark-slide",
+            "registry": "composer",
+            "version": "0.24.0",
+            "published_at": "2026-12-30T20:20:18Z",
+            "first": false,
+            "summary": "read() returns a slide's transition and its elements' entrance animations"
+        },
+        {
+            "slug": "fancy-formula",
+            "registry": "npm",
+            "version": "0.3.1",
+            "published_at": "2026-12-30T19:48:10Z",
+            "first": false,
+            "summary": "TypeScript: TRIM, DATEVALUE and TEXT take linear time on long text"
+        },
+        {
+            "slug": "holy-sheet-js",
+            "registry": "npm",
+            "version": "2.16.0",
+            "published_at": "2026-12-30T19:46:06Z",
+            "first": false,
+            "summary": "read() returns format.formatCode"
+        },
+        {
+            "slug": "holy-sheet-py",
+            "registry": "pypi",
+            "version": "0.15.0",
+            "published_at": "2026-12-30T19:45:27Z",
+            "first": false,
+            "summary": "read() returns format.formatCode"
+        },
+        {
+            "slug": "react-native-fancy",
+            "registry": "npm",
+            "version": "0.1.0",
+            "published_at": "2026-12-30T19:07:01Z",
+            "first": true,
+            "summary": "Text, Button, Input, Textarea, List, Card, Sheet and Icon for React Native, with react-fancy's names and props where…"
+        },
+        {
+            "slug": "holy-sheet",
+            "registry": "composer",
+            "version": "2.16.0",
+            "published_at": "2026-12-30T18:12:21Z",
+            "first": false,
+            "summary": "The JSON Schema for a cell's format lists currency and formatCode"
+        },
+        {
+            "slug": "fancy-sheets",
+            "registry": "npm",
+            "version": "0.18.0",
+            "published_at": "2026-12-30T18:09:01Z",
+            "first": false,
+            "summary": "Formulas follow a sheet that is renamed"
+        },
+        {
+            "slug": "fancy-conformance",
+            "registry": "npm",
+            "version": "0.75.0",
+            "published_at": "2026-12-30T17:43:30Z",
+            "first": false,
+            "summary": "Seven spreadsheet/* suites, 230 rows: number-format, date-value, formula-result, round-trip, from-csv, open-csv and…"
+        },
         {
             "slug": "fancy-slides",
             "registry": "npm",
@@ -213,6 +374,14 @@
             "published_at": "2026-12-30T14:43:10Z",
             "first": false,
             "summary": "A cell can be shown by a number-format code: format.formatCode"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.157.1",
+            "published_at": "2026-12-30T09:06:36Z",
+            "first": false,
+            "summary": "Update with composer update particle-academy/prism -W"
         },
         {
             "slug": "teachers-aid-ui",
@@ -6669,14 +6838,6 @@
             "published_at": "2026-11-01T05:03:49Z",
             "first": false,
             "summary": "Mistral structured output on reasoning models, and Groq parallel tool-call streaming"
-        },
-        {
-            "slug": "agent-integrations",
-            "registry": "npm",
-            "version": "0.54.0",
-            "published_at": "2026-10-31T20:11:07Z",
-            "first": false,
-            "summary": "Flow bridge: awaited, atomic graph commits"
         }
     ]
 }

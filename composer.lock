@@ -3574,16 +3574,16 @@
         },
         {
             "name": "particle-academy/dark-slide",
-            "version": "v0.23.0",
+            "version": "v0.24.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/dark-slide.git",
-                "reference": "e9781df9dc3407d80f34f24245fda51d73d100ed"
+                "reference": "a8652c2325caa7e537a7b0ccf98534b12dab3f07"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/dark-slide/zipball/e9781df9dc3407d80f34f24245fda51d73d100ed",
-                "reference": "e9781df9dc3407d80f34f24245fda51d73d100ed",
+                "url": "https://api.github.com/repos/Particle-Academy/dark-slide/zipball/a8652c2325caa7e537a7b0ccf98534b12dab3f07",
+                "reference": "a8652c2325caa7e537a7b0ccf98534b12dab3f07",
                 "shasum": ""
             },
             "require": {
@@ -3597,7 +3597,7 @@
                 "laravel/framework": "<13.0"
             },
             "require-dev": {
-                "particle-academy/fancy-conformance": "0.34",
+                "particle-academy/fancy-conformance": "^0.72.0",
                 "pestphp/pest": "^5.0"
             },
             "suggest": {
@@ -3649,8 +3649,8 @@
                 "issues": "https://github.com/Particle-Academy/dark-slide/issues",
                 "source": "https://github.com/Particle-Academy/dark-slide"
             },
-            "time": "2026-11-20T03:34:05+00:00",
-            "published-time": "2026-11-20T05:09:32+00:00"
+            "time": "2026-12-30T20:20:18+00:00",
+            "published-time": "2026-12-30T21:24:25+00:00"
         },
         {
             "name": "particle-academy/fancy-captcha",
@@ -3730,7 +3730,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-captcha/issues",
                 "source": "https://github.com/Particle-Academy/fancy-captcha"
             },
-            "time": "2026-11-05T19:25:04+00:00"
+            "time": "2026-11-05T19:25:04+00:00",
+            "published-time": "2026-11-06T01:04:06+00:00"
         },
         {
             "name": "particle-academy/fancy-chat-php",
@@ -4107,16 +4108,16 @@
         },
         {
             "name": "particle-academy/fancy-formula",
-            "version": "v0.3.0",
+            "version": "v0.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/fancy-formula.git",
-                "reference": "f6ecbaa1c2184246a411712737532d005a633f29"
+                "reference": "69fbf24489815ccba60212b0130bdcf5f9e322d1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/fancy-formula/zipball/f6ecbaa1c2184246a411712737532d005a633f29",
-                "reference": "f6ecbaa1c2184246a411712737532d005a633f29",
+                "url": "https://api.github.com/repos/Particle-Academy/fancy-formula/zipball/69fbf24489815ccba60212b0130bdcf5f9e322d1",
+                "reference": "69fbf24489815ccba60212b0130bdcf5f9e322d1",
                 "shasum": ""
             },
             "require": {
@@ -4124,7 +4125,7 @@
             },
             "require-dev": {
                 "laravel/pint": "^1.26",
-                "particle-academy/fancy-conformance": "^0.71.0",
+                "particle-academy/fancy-conformance": "^0.72.0",
                 "particle-academy/holy-sheet": "^2.11.3",
                 "pestphp/pest": "^3.0|^4.0"
             },
@@ -4161,8 +4162,8 @@
                 "issues": "https://github.com/Particle-Academy/fancy-formula/issues",
                 "source": "https://github.com/Particle-Academy/fancy-formula"
             },
-            "time": "2026-12-26T13:34:54+00:00",
-            "published-time": "2026-12-26T13:42:29+00:00"
+            "time": "2026-12-30T19:20:22+00:00",
+            "published-time": "2026-12-30T19:45:25+00:00"
         },
         {
             "name": "particle-academy/fancy-heuristics",
@@ -4657,16 +4658,16 @@
         },
         {
             "name": "particle-academy/holy-sheet",
-            "version": "v2.15.1",
+            "version": "v2.17.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/holy-sheet.git",
-                "reference": "24a1ddba297d96429c9f70c5e72ea0e65017c406"
+                "reference": "3ab703d4f86d8e99ab80a1529b2d5d2d8f35feb7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/holy-sheet/zipball/24a1ddba297d96429c9f70c5e72ea0e65017c406",
-                "reference": "24a1ddba297d96429c9f70c5e72ea0e65017c406",
+                "url": "https://api.github.com/repos/Particle-Academy/holy-sheet/zipball/3ab703d4f86d8e99ab80a1529b2d5d2d8f35feb7",
+                "reference": "3ab703d4f86d8e99ab80a1529b2d5d2d8f35feb7",
                 "shasum": ""
             },
             "require": {
@@ -4679,7 +4680,7 @@
             },
             "require-dev": {
                 "laravel/framework": "^13.0",
-                "particle-academy/fancy-conformance": "0.37.0",
+                "particle-academy/fancy-conformance": "^0.75.0",
                 "pestphp/pest": "^5.0"
             },
             "suggest": {
@@ -4732,8 +4733,8 @@
                 "issues": "https://github.com/Particle-Academy/holy-sheet/issues",
                 "source": "https://github.com/Particle-Academy/holy-sheet"
             },
-            "time": "2026-11-20T13:36:18+00:00",
-            "published-time": "2026-11-20T14:18:41+00:00"
+            "time": "2026-12-30T22:31:19+00:00",
+            "published-time": "2026-12-30T23:41:16+00:00"
         },
         {
             "name": "particle-academy/laravel-catalog",
@@ -4896,7 +4897,8 @@
                 "issues": "https://github.com/Particle-Academy/laravel-feature-management-system/issues",
                 "source": "https://github.com/Particle-Academy/laravel-feature-management-system/tree/v0.12.0"
             },
-            "time": "2026-08-20T20:52:37+00:00"
+            "time": "2026-08-20T20:52:37+00:00",
+            "published-time": "2026-08-20T20:52:42+00:00"
         },
         {
             "name": "particle-academy/laravel-fun-lab",
@@ -5041,16 +5043,16 @@
         },
         {
             "name": "particle-academy/prism",
-            "version": "v0.157.0",
+            "version": "v0.157.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/prism.git",
-                "reference": "32e8f545d464e4c99883f8c3aaf003fffe38bb69"
+                "reference": "ca7ec8e215fabe7185e04fcabc3f84197253ae3f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/prism/zipball/32e8f545d464e4c99883f8c3aaf003fffe38bb69",
-                "reference": "32e8f545d464e4c99883f8c3aaf003fffe38bb69",
+                "url": "https://api.github.com/repos/Particle-Academy/prism/zipball/ca7ec8e215fabe7185e04fcabc3f84197253ae3f",
+                "reference": "ca7ec8e215fabe7185e04fcabc3f84197253ae3f",
                 "shasum": ""
             },
             "require": {
@@ -5133,8 +5135,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-30T01:40:49+00:00",
-            "published-time": "2026-12-30T02:23:53+00:00"
+            "time": "2026-12-30T09:06:36+00:00",
+            "published-time": "2026-12-30T17:24:23+00:00"
         },
         {
             "name": "particle-academy/prism-harness",

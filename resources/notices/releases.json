@@ -143,22 +143,22 @@
         "last-word-py": "0.14.1",
         "last-word-ui": "0.9.0",
         "mcp-relay-client": "0.6.0",
-        "prism": "0.156.5",
+        "prism": "0.157.0",
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
-        "prism-acp-ts": "0.52.0",
-        "prism-browser": "0.4.3",
+        "prism-acp-ts": "0.53.0",
+        "prism-browser": "0.5.0",
         "prism-browser-py": "0.2.0",
         "prism-browser-ts": "0.3.0",
         "prism-graph": "0.4.0",
         "prism-graph-ts": "0.3.0",
-        "prism-harness": "0.26.12",
+        "prism-harness": "0.26.13",
         "prism-harness-py": "0.5.5",
         "prism-harness-ts": "0.11.4",
-        "prism-human-plus": "0.6.1",
+        "prism-human-plus": "0.7.0",
         "prism-human-plus-py": "0.3.1",
         "prism-human-plus-ts": "0.5.1",
-        "prism-mcp": "0.3.1",
+        "prism-mcp": "0.4.0",
         "prism-mcp-py": "0.3.1",
         "prism-mcp-server-py": "0.2.1",
         "prism-mcp-server-ts": "0.7.0",
@@ -182,6 +182,54 @@
         "teachers-aid-ui": "0.5.0"
     },
     "releases": [
+        {
+            "slug": "prism-acp-ts",
+            "registry": "npm",
+            "version": "0.53.0",
+            "published_at": "2026-12-30T02:39:49Z",
+            "first": false,
+            "summary": "A client can see when Claude starts to compact its context, not only that it has"
+        },
+        {
+            "slug": "prism-human-plus",
+            "registry": "composer",
+            "version": "0.7.0",
+            "published_at": "2026-12-30T02:26:15Z",
+            "first": false,
+            "summary": "Behaviour change: Prism 0.157 or a later 0.x is required"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.157.0",
+            "published_at": "2026-12-30T01:40:49Z",
+            "first": false,
+            "summary": "BREAKING CHANGE: when a tool throws, the model reads one fixed text instead of the exception's message, and the…"
+        },
+        {
+            "slug": "prism-harness",
+            "registry": "composer",
+            "version": "0.26.13",
+            "published_at": "2026-12-30T00:10:06Z",
+            "first": false,
+            "summary": "BREAKING CHANGE: Prism 0.157 is required, and the texts that a model or a workflow gets when a tool fails are different"
+        },
+        {
+            "slug": "prism-mcp",
+            "registry": "composer",
+            "version": "0.4.0",
+            "published_at": "2026-12-29T23:43:43Z",
+            "first": false,
+            "summary": "Prism 0.157 or a later 0.x is required"
+        },
+        {
+            "slug": "prism-browser",
+            "registry": "composer",
+            "version": "0.5.0",
+            "published_at": "2026-12-29T23:17:10Z",
+            "first": false,
+            "summary": "BREAKING CHANGE: Prism 0.157 or a later 0.x is required, and the model no longer reads every failure of a browser tool"
+        },
         {
             "slug": "fancy-code",
             "registry": "npm",
@@ -6605,30 +6653,6 @@
             "published_at": "2026-10-31T03:29:54Z",
             "first": false,
             "summary": "Long-running tool calls stream over HTTP, with heartbeats and cancellation"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.143.0",
-            "published_at": "2026-10-31T01:02:09Z",
-            "first": false,
-            "summary": "Providers can project the exact request payload without sending it"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.142.0",
-            "published_at": "2026-10-31T00:10:18Z",
-            "first": false,
-            "summary": "An app-wide handler decides what the model is told when a tool fails"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.71.2",
-            "published_at": "2026-10-30T23:17:33Z",
-            "first": false,
-            "summary": "VirtualList performance: following the tail no longer reads scrollTop in every commit"
         }
     ]
 }

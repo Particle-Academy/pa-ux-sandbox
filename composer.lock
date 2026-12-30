@@ -5041,16 +5041,16 @@
         },
         {
             "name": "particle-academy/prism",
-            "version": "v0.156.5",
+            "version": "v0.157.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/prism.git",
-                "reference": "75eeaa92b1526b4d6c0dfe05aac537acbaec5388"
+                "reference": "32e8f545d464e4c99883f8c3aaf003fffe38bb69"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/prism/zipball/75eeaa92b1526b4d6c0dfe05aac537acbaec5388",
-                "reference": "75eeaa92b1526b4d6c0dfe05aac537acbaec5388",
+                "url": "https://api.github.com/repos/Particle-Academy/prism/zipball/32e8f545d464e4c99883f8c3aaf003fffe38bb69",
+                "reference": "32e8f545d464e4c99883f8c3aaf003fffe38bb69",
                 "shasum": ""
             },
             "require": {
@@ -5068,7 +5068,10 @@
             },
             "conflict": {
                 "guzzlehttp/guzzle": "<7.19.1 || >=8.0 <8.8.1",
-                "particle-academy/prism-harness": "<0.26.12"
+                "particle-academy/prism-browser": "<0.5.0",
+                "particle-academy/prism-harness": "<0.26.12",
+                "particle-academy/prism-human-plus": "<0.7.0",
+                "particle-academy/prism-mcp": "<0.4.0"
             },
             "replace": {
                 "prism-php/prism": "self.version"
@@ -5086,7 +5089,7 @@
                 "rector/rector": "2.3.3"
             },
             "suggest": {
-                "ext-curl": "Required by Media::fetchPublicUrlContent(), which refuses to fetch without it (libcurl 7.34.0 or later with SSL on Guzzle 8, 7.21.2 or later on Guzzle 7).",
+                "ext-curl": "Required by Media::fetchPublicUrlContent(), which refuses to fetch without it (libcurl 7.59.0 or later, with SSL on Guzzle 8).",
                 "laravel/mcp": "Required to expose Prism tools through a Laravel MCP server (LaravelMcpTool)."
             },
             "type": "library",
@@ -5114,14 +5117,15 @@
             ],
             "authors": [
                 {
-                    "name": "TJ Miller",
-                    "email": "hello@echolabs.dev"
+                    "name": "TJ Miller"
                 }
             ],
             "description": "A powerful Laravel package for integrating Large Language Models (LLMs) into your applications. Actively maintained fork of prism-php/prism.",
             "support": {
+                "docs": "https://ai.particle.academy/docs",
                 "issues": "https://github.com/Particle-Academy/prism/issues",
-                "source": "https://github.com/Particle-Academy/prism/tree/v0.156.5"
+                "security": "https://github.com/Particle-Academy/prism/security/advisories/new",
+                "source": "https://github.com/Particle-Academy/prism"
             },
             "funding": [
                 {
@@ -5129,26 +5133,26 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-29T19:38:54+00:00",
-            "published-time": "2026-12-29T20:18:32+00:00"
+            "time": "2026-12-30T01:40:49+00:00",
+            "published-time": "2026-12-30T02:23:53+00:00"
         },
         {
             "name": "particle-academy/prism-harness",
-            "version": "v0.26.12",
+            "version": "v0.26.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/prism-harness.git",
-                "reference": "a3df06a7ef444f6b40e46e1e2c8624292572e138"
+                "reference": "486118f9b239d6b9d4190f8e80904c601d7850c8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/prism-harness/zipball/a3df06a7ef444f6b40e46e1e2c8624292572e138",
-                "reference": "a3df06a7ef444f6b40e46e1e2c8624292572e138",
+                "url": "https://api.github.com/repos/Particle-Academy/prism-harness/zipball/486118f9b239d6b9d4190f8e80904c601d7850c8",
+                "reference": "486118f9b239d6b9d4190f8e80904c601d7850c8",
                 "shasum": ""
             },
             "require": {
                 "laravel/framework": "^12.69.0|^13.30.0",
-                "particle-academy/prism": "^0.156.3",
+                "particle-academy/prism": "^0.157",
                 "php": "^8.2"
             },
             "require-dev": {
@@ -5195,10 +5199,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Particle-Academy/prism-harness/issues",
-                "source": "https://github.com/Particle-Academy/prism-harness/tree/v0.26.12"
+                "source": "https://github.com/Particle-Academy/prism-harness/tree/v0.26.13"
             },
-            "time": "2026-12-28T19:15:44+00:00",
-            "published-time": "2026-12-28T20:39:05+00:00"
+            "time": "2026-12-30T00:10:06+00:00",
+            "published-time": "2026-12-30T02:48:11+00:00"
         },
         {
             "name": "phpoption/phpoption",

@@ -401,8 +401,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.6.1",
-            "releasedAt": "2026-12-27T21:41:24Z",
+            "version": "0.7.0",
+            "releasedAt": null,
             "features": [
                 "ai"
             ],
@@ -453,8 +453,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.18.7",
-            "releasedAt": "2026-12-29T22:48:03Z",
+            "version": "0.18.8",
+            "releasedAt": null,
             "features": [
                 "media"
             ],
@@ -927,8 +927,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.7.0",
-            "releasedAt": "2026-12-26T08:47:56Z",
+            "version": "0.7.1",
+            "releasedAt": null,
             "features": [
                 "git"
             ],
@@ -2173,8 +2173,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.13.2",
-            "releasedAt": "2026-12-28T20:51:34Z",
+            "version": "0.13.3",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/prism-ts"
         },
@@ -2217,8 +2217,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "6.38.1",
-            "releasedAt": "2026-12-29T03:51:07Z",
+            "version": "6.39.0",
+            "releasedAt": null,
             "features": [
                 "media",
                 "accessibility"
@@ -2242,8 +2242,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.5.0",
-            "releasedAt": "2026-12-26T13:14:29Z",
+            "version": "0.6.0",
+            "releasedAt": null,
             "features": [
                 "ai"
             ],

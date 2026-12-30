@@ -27,11 +27,11 @@
         "fancy-chat-js": "0.3.1",
         "fancy-chat-php": "0.6.1",
         "fancy-chat-py": "0.1.1",
-        "fancy-chat-ui": "0.6.1",
+        "fancy-chat-ui": "0.7.0",
         "fancy-cli": "0.9.1",
         "fancy-cms": "0.13.0",
         "fancy-cms-ui": "0.20.0",
-        "fancy-code": "0.18.7",
+        "fancy-code": "0.18.8",
         "fancy-compliance": "0.2.0",
         "fancy-compliance-ui": "0.5.0",
         "fancy-conformance": "0.74.0",
@@ -69,7 +69,7 @@
         "fancy-git-gitlab-py": "0.1.0",
         "fancy-git-js": "0.4.1",
         "fancy-git-py": "0.1.0",
-        "fancy-git-ui": "0.7.0",
+        "fancy-git-ui": "0.7.1",
         "fancy-graph": "0.8.1",
         "fancy-grid": "0.5.0",
         "fancy-hash-chain": "0.1.0",
@@ -173,15 +173,71 @@
         "prism-perplexity-py": "0.2.1",
         "prism-perplexity-ts": "0.3.1",
         "prism-py": "0.13.0",
-        "prism-ts": "0.13.2",
+        "prism-ts": "0.13.3",
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.38.1",
+        "react-fancy": "6.39.0",
         "teachers-aid": "0.3.0",
-        "teachers-aid-ui": "0.5.0"
+        "teachers-aid-ui": "0.6.0"
     },
     "releases": [
+        {
+            "slug": "teachers-aid-ui",
+            "registry": "npm",
+            "version": "0.6.0",
+            "published_at": "2026-12-30T08:12:04Z",
+            "first": false,
+            "summary": "Assistant replies are shown with react-fancy's chat content policy"
+        },
+        {
+            "slug": "fancy-chat-ui",
+            "registry": "npm",
+            "version": "0.7.0",
+            "published_at": "2026-12-30T07:56:05Z",
+            "first": false,
+            "summary": "@particle-academy/fancy-chat-ui/core: the chat logic with no HTML component"
+        },
+        {
+            "slug": "fancy-chat-ui",
+            "registry": "npm",
+            "version": "0.6.2",
+            "published_at": "2026-12-30T07:46:57Z",
+            "first": false,
+            "summary": "Text parts and thinking text use react-fancy's chat prose policy by default, including streaming and activity timelines"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.39.0",
+            "published_at": "2026-12-30T07:28:17Z",
+            "first": false,
+            "summary": "Docs: AGENTS.md lists which components check a link themselves and which render what they are given, and says that…"
+        },
+        {
+            "slug": "prism-ts",
+            "registry": "npm",
+            "version": "0.13.3",
+            "published_at": "2026-12-30T05:53:55Z",
+            "first": false,
+            "summary": "This version contains a security fix"
+        },
+        {
+            "slug": "fancy-code",
+            "registry": "npm",
+            "version": "0.18.8",
+            "published_at": "2026-12-30T05:28:22Z",
+            "first": false,
+            "summary": "Docs: how to make a long text file scroll inside FileViewer"
+        },
+        {
+            "slug": "fancy-git-ui",
+            "registry": "npm",
+            "version": "0.7.1",
+            "published_at": "2026-12-30T05:26:47Z",
+            "first": false,
+            "summary": "Diff line numbers have padding on both sides in unified and split layouts, with room for five digits"
+        },
         {
             "slug": "prism-acp-ts",
             "registry": "npm",
@@ -6613,46 +6669,6 @@
             "published_at": "2026-10-31T11:34:49Z",
             "first": false,
             "summary": "Providers can declare the wire format of their projected payload"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.21.1",
-            "published_at": "2026-10-31T07:55:50Z",
-            "first": false,
-            "summary": "Call budgets count an inline image once"
-        },
-        {
-            "slug": "prism-mcp-server-ts",
-            "registry": "npm",
-            "version": "0.5.0",
-            "published_at": "2026-10-31T06:56:19Z",
-            "first": false,
-            "summary": "Progress keepalives keep long tool calls alive past client idle limits"
-        },
-        {
-            "slug": "fancy-query",
-            "registry": "npm",
-            "version": "0.9.1",
-            "published_at": "2026-10-31T06:49:47Z",
-            "first": false,
-            "summary": "useFancyStream now refetches when its channel's subscription is acknowledged — on the first subscribe and on every…"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.21.0",
-            "published_at": "2026-10-31T06:05:44Z",
-            "first": false,
-            "summary": "Call budgets reserve against the request actually sent"
-        },
-        {
-            "slug": "prism-mcp-server-ts",
-            "registry": "npm",
-            "version": "0.4.0",
-            "published_at": "2026-10-31T03:29:54Z",
-            "first": false,
-            "summary": "Long-running tool calls stream over HTTP, with heartbeats and cancellation"
         }
     ]
 }

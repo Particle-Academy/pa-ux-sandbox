@@ -141,6 +141,12 @@ class PackageRegistry
             'registries' => ['npm' => '@particle-academy/react-native-fancy'],
             'why' => 'Native iOS and Android components on React Native, with the names and theme tokens of react-fancy: first the basics (text, button, input, list, card, sheet), then the chat parts. Owner approved steps 1 to 3 on 2026-12-29 (q_bb06b46d), council fancy-dev-kit-0029 approved. npm name verified free 2026-12-30. NOT YET STARTED; it waits for the HTML-free entry point in fancy-chat-ui.',
         ],
+        'fancy-mobile-starter-kit' => [
+            'name' => 'fancy-mobile-starter-kit',
+            'repo' => 'Particle-Academy/fancy-mobile-starter-kit',
+            'registries' => [],
+            'why' => 'An Expo app template for iOS and Android built on react-native-fancy, for any backend: navigation, theme, a form, a list and an agent chat screen. Owner asked for it on 2026-12-30, council fancy-dev-kit-0030 approved. NOT YET STARTED; first version after the react-native-fancy basics, chat screen after its chat parts.',
+        ],
         // Language-parity ports, tiers 1 and 2: owner decided 2026-12-17
         // (q_71352981). Scoped the same day; every name answered 404 on its
         // registry, which says the exact name is free, not that it will be accepted.

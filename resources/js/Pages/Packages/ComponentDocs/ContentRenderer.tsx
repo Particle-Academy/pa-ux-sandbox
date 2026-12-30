@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ComponentDoc } from "./types";
-import { Button, ContentRenderer, Switch, Text } from "@particle-academy/react-fancy";
+import { Button, CHAT_CONTENT_POLICY, ContentRenderer, Switch, Text } from "@particle-academy/react-fancy";
 import type { ContentClipboardPayload, ContentCopyEvent } from "@particle-academy/react-fancy";
 import { MermaidFence } from "@particle-academy/fancy-flow";
 
@@ -229,14 +229,18 @@ const html = `<h1>Welcome</h1>
 <p>This is <strong>HTML</strong> with a <a href="#">link</a>.</p>
 <ul><li>Bullet one</li><li>Bullet two</li></ul>`;
 
+const UNTRUSTED = "**A reply** with a picture: ![A chart](https://example.com/chart.png)";
+
 export const contentRendererDoc: ComponentDoc = {
     intro: (
         <p>
             Render markdown or HTML to the page with the Fancy aesthetic. By default it
             sanitizes the input (strips <code>&lt;script&gt;</code>,
-            <code>&lt;iframe&gt;</code>, <code>javascript:</code> hrefs, event handlers), so it's
-            safe for untrusted user content. Extensions plug in custom renderers for
-            shortcodes and embeds.
+            <code>&lt;iframe&gt;</code>, <code>javascript:</code> hrefs, event handlers). For
+            text from users or a model, also pass{" "}
+            <code>sanitize={"{CHAT_CONTENT_POLICY}"}</code>: images become links instead of
+            loading by themselves. Extensions plug in custom renderers for shortcodes and
+            embeds.
         </p>
     ),
     examples: [
@@ -273,7 +277,24 @@ This is **markdown** with a [link](/) and \\\`inline code\\\`.\`;
                     <ContentRenderer value="**Auto-detected** as markdown." format="auto" />
                 </div>
             ),
-            code: `<ContentRenderer value={userInput} format="auto" />`,
+            code: `<ContentRenderer value={content} format="auto" />`,
+        },
+        {
+            name: "sanitize: text you did not write",
+            description:
+                "Pass the exported CHAT_CONTENT_POLICY for text from users or a model. It keeps prose, lists, tables and code, turns images into links, and drops inline styles, media, ids and other classes. ChatMessage and ChatThread use it by default.",
+            render: () => (
+                <div className="prose prose-sm dark:prose-invert">
+                    <ContentRenderer
+                        value={UNTRUSTED}
+                        format="markdown"
+                        sanitize={CHAT_CONTENT_POLICY}
+                    />
+                </div>
+            ),
+            code: `import { CHAT_CONTENT_POLICY, ContentRenderer } from "@particle-academy/react-fancy";
+
+<ContentRenderer value={userInput} format="markdown" sanitize={CHAT_CONTENT_POLICY} />`,
         },
         {
             name: "Custom line spacing",
@@ -355,6 +376,7 @@ This is **markdown** with a [link](/) and \\\`inline code\\\`.\`;
         { name: "lineSpacing", type: `number`, default: `1.5`, description: "Multiplier on paragraph line height." },
         { name: "extensions", type: `RenderExtension[]`, default: "—", description: "Per-instance render extensions. Merged with globally-registered extensions via `registerExtension`." },
         { name: "unsafe", type: `boolean`, default: `false`, description: "Skip sanitization. Only set this for content you fully trust (your own server-rendered markdown)." },
+        { name: "sanitize", type: `SanitizeHtmlOptions | false`, default: "—", description: "The content policy. Pass `CHAT_CONTENT_POLICY` for untrusted text, or your own allowlist. `false` keeps the default blocklist, for trusted content." },
         { name: "copyButtons", type: `boolean | { code?: boolean; table?: boolean }`, default: `true`, description: "Copy buttons on code blocks and tables. `false` restores the old markup." },
         { name: "onCopy", type: `(event: ContentCopyEvent) => void`, default: "—", description: "After every copy attempt: `{ kind, index, text, html, ok }`." },
         { name: "clipboardWriter", type: `(payload) => void | boolean | Promise<void | boolean>`, default: "ClipboardItem, then writeText", description: "Your own clipboard write. Throw, reject, return `false` or take over 5 s and the copy reports a failure." },

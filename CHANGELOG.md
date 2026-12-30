@@ -40,6 +40,10 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Changed
 
+- Use Lucide's complete prebuilt entry in production client builds to reduce
+  the compiler's module graph while keeping all icons, pages and components
+  available. No user action is needed.
+
 - Dogfood classroom 0.10.0, whose certificates show the same issue date in every
   time zone, and fancy-3d-three 0.6.0, fancy-3d-babylon 0.5.0, fancy-graph 0.7.0
   and fancy-docs 0.6.0, whose default colours follow the kit theme.

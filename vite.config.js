@@ -14,6 +14,20 @@ const withSelectorShim = fileURLToPath(
 
 const emptyShim = fileURLToPath(new URL('./resources/js/shims/empty.js', import.meta.url));
 
+// Lucide publishes the complete icon namespace as one prebuilt CommonJS file.
+// Using it in the client build keeps every by-name icon available while the
+// compiler holds one package input instead of the full ESM module graph.
+const lucidePrebuilt = createRequire(import.meta.url).resolve('lucide-react');
+const prebuiltLucideBuildInput = {
+    name: 'prebuilt-lucide-build-input',
+    apply: 'build',
+    enforce: 'pre',
+    resolveId(id, _importer, options) {
+        if (id !== 'lucide-react' || options?.ssr) return null;
+        return lucidePrebuilt;
+    },
+};
+
 /**
  * Resolve Node built-ins to an empty module in the BROWSER build only. Isomorphic
  * deps (e.g. @particle-academy/dark-slide) dynamically `import('fs')` in a
@@ -152,6 +166,7 @@ export default defineConfig({
                   })(),
               ]
             : []),
+        prebuiltLucideBuildInput,
         useSyncExternalStoreShim,
         nodeBuiltinBrowserShim,
         laravel({

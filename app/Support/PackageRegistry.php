@@ -135,12 +135,6 @@ class PackageRegistry
      * @var array<string, array{name: string, repo: string, registries: array<string,string>, why: string}>
      */
     public const PLANNED = [
-        'react-native-fancy' => [
-            'name' => '@particle-academy/react-native-fancy',
-            'repo' => 'Particle-Academy/react-native-fancy',
-            'registries' => ['npm' => '@particle-academy/react-native-fancy'],
-            'why' => 'Native iOS and Android components on React Native, with the names and theme tokens of react-fancy: first the basics (text, button, input, list, card, sheet), then the chat parts. Owner approved steps 1 to 3 on 2026-12-29 (q_bb06b46d), council fancy-dev-kit-0029 approved. npm name verified free 2026-12-30. Built, not released: the first eight components run on an Android emulator and an iPhone simulator in CI (2026-12-30). The first npm release waits for a lab test for native packages.',
-        ],
         'fancy-mobile-starter-kit' => [
             'name' => 'fancy-mobile-starter-kit',
             'repo' => 'Particle-Academy/fancy-mobile-starter-kit',
@@ -557,6 +551,9 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         'fancy-trading-ui' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#22c55e'],
         'fancy-pty' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#0ea5e9'],
         'fancy-ws' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#0284c7'],
+        // Phone apps. Its components cannot render in a browser, so it lists as a
+        // companion with install steps, not with live previews.
+        'react-native-fancy' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#8b5cf6'],
         'fancy-sockets' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#0284c7'],
         // Onboarding.
         'fancy-walkthrough' => ['group' => 'surfaces', 'ecosystem' => 'ts', 'kind' => 'ui', 'accent' => '#6366f1'],
@@ -1603,6 +1600,15 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'npm' => '@particle-academy/fancy-ws',
                 'repo' => 'Particle-Academy/fancy-ws',
                 'language' => 'TypeScript',
+            ],
+            [
+                'slug' => 'react-native-fancy',
+                'name' => '@particle-academy/react-native-fancy',
+                'tagline' => 'Mobile components for iOS and Android apps on React Native and Expo: Text, Button, Input, Textarea, List, Card, Sheet and Icon, light and dark built in. Names, props and theme tokens follow react-fancy, the web package. Plain React Native styles, no native code of its own. For phone apps; on the web, use react-fancy.',
+                'npm' => '@particle-academy/react-native-fancy',
+                'repo' => 'Particle-Academy/react-native-fancy',
+                'language' => 'TypeScript',
+                'pairs' => ['react-fancy'],
             ],
             [
                 'slug' => 'fancy-sockets',

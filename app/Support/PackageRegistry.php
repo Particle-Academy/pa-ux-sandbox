@@ -139,7 +139,7 @@ class PackageRegistry
             'name' => '@particle-academy/react-native-fancy',
             'repo' => 'Particle-Academy/react-native-fancy',
             'registries' => ['npm' => '@particle-academy/react-native-fancy'],
-            'why' => 'Native iOS and Android components on React Native, with the names and theme tokens of react-fancy: first the basics (text, button, input, list, card, sheet), then the chat parts. Owner approved steps 1 to 3 on 2026-12-29 (q_bb06b46d), council fancy-dev-kit-0029 approved. npm name verified free 2026-12-30. NOT YET STARTED; it waits for the HTML-free entry point in fancy-chat-ui.',
+            'why' => 'Native iOS and Android components on React Native, with the names and theme tokens of react-fancy: first the basics (text, button, input, list, card, sheet), then the chat parts. Owner approved steps 1 to 3 on 2026-12-29 (q_bb06b46d), council fancy-dev-kit-0029 approved. npm name verified free 2026-12-30. Built, not released: the first eight components run on an Android emulator and an iPhone simulator in CI (2026-12-30). The first npm release waits for a lab test for native packages.',
         ],
         'fancy-mobile-starter-kit' => [
             'name' => 'fancy-mobile-starter-kit',

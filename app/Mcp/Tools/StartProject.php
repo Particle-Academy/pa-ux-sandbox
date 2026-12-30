@@ -5,13 +5,14 @@ namespace App\Mcp\Tools;
 use App\Http\Controllers\Showcase\StarterKitController;
 use App\Support\Brand;
 use App\Support\PackageFamily;
+use App\Support\PackageRegistry;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
 
-#[Description('Start a NEW '.Brand::NAME.' project — call this FIRST, before picking components. The first decision is your BACKEND: PHP (Laravel + Inertia), Node / TypeScript, Python (FastAPI / Django / Flask), or another language (Go, Rails, .NET, …). The React UI is identical on every backend; only the server layer differs. Returns the recommended stack, the right server-side packages for your backend (each capability is mirrored per language), scaffold steps, and what to do next. Pass `backend` to focus the guide, or omit it for the full decision tree.')]
+#[Description('Start a NEW '.Brand::NAME.' project — call this FIRST, before picking components. The first decision is your BACKEND: PHP (Laravel + Inertia), Node / TypeScript, Python (FastAPI / Django / Flask), or another language (Go, Rails, .NET, …). The React UI is identical on every backend; only the server layer differs. Returns the recommended stack, the right server-side packages for your backend (each capability is mirrored per language), scaffold steps, and what to do next. For an iOS or Android app, use `mobile_app` in the answer. Pass `backend` to focus the guide, or omit it for the full decision tree.')]
 class StartProject extends Tool
 {
     public function handle(Request $request): Response
@@ -45,6 +46,12 @@ class StartProject extends Tool
                 '2. Find UI: `list_components` / `search_components`.',
                 '3. Install a component: `install_instructions` (npm path + the `npx fancy-cli@latest add` vendor-source path).',
                 '4. Full-app templates: the Starter Kits — see `starter_kits` below for the list and the exact command. They are DOWNLOADS, not registry entries; `npx fancy-cli@latest add` does not fetch one.',
+            ],
+            'mobile_app' => [
+                'pick_when' => 'You are making an app for iOS and Android, not a web page on a phone. It works with every backend above.',
+                'command' => PackageRegistry::findAny('fancy-mobile-starter-kit')['download'],
+                'components' => '@particle-academy/react-native-fancy — Text, Button, Input, Textarea, List, Card, Sheet and Icon for React Native and Expo. The web packages do not run in a React Native app.',
+                'docs' => 'https://ui.particle.academy/docs/mobile-starter-kit',
             ],
             'starter_kits' => $this->starterKits(),
             'docs' => 'https://ui.particle.academy/docs/installation',

@@ -26,6 +26,7 @@ class DocsRegistry
                 ['slug' => 'introduction', 'title' => 'Introduction', 'description' => 'What '.Brand::NAME.' is and the problem it solves.'],
                 ['slug' => 'installation', 'title' => 'Installation', 'description' => 'Add '.Brand::NAME.' to a React or Laravel app.'],
                 ['slug' => 'starter-kit', 'title' => 'Laravel starter kit', 'description' => 'Scaffold a fresh Laravel + Inertia + React app with '.Brand::NAME.' and Fortify auth preinstalled — one `laravel new --using=` command.'],
+                ['slug' => 'mobile-starter-kit', 'title' => 'Mobile starter kit', 'description' => 'Make an iOS and Android app with Expo and '.Brand::NAME.' — one `create-expo-app` command, for any backend.'],
                 ['slug' => 'theming', 'title' => 'Theming', 'description' => 'Tailwind v4 design tokens, dark mode, custom palettes.'],
                 ['slug' => 'typography', 'title' => 'Typography', 'description' => 'Fonts in a Fancy app: self-hosted and same-origin, custom and Google Fonts on Laravel + Vite + Tailwind v4, licensing, and fonts for deterministic layout.'],
             ],

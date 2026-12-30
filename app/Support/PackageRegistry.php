@@ -135,12 +135,6 @@ class PackageRegistry
      * @var array<string, array{name: string, repo: string, registries: array<string,string>, why: string}>
      */
     public const PLANNED = [
-        'fancy-mobile-starter-kit' => [
-            'name' => 'fancy-mobile-starter-kit',
-            'repo' => 'Particle-Academy/fancy-mobile-starter-kit',
-            'registries' => [],
-            'why' => 'An Expo app template for iOS and Android built on react-native-fancy, for any backend: navigation, theme, a form, a list and an agent chat screen. Owner asked for it on 2026-12-30, council fancy-dev-kit-0030 approved. NOT YET STARTED; first version after the react-native-fancy basics, chat screen after its chat parts.',
-        ],
         // Language-parity ports, tiers 1 and 2: owner decided 2026-12-17
         // (q_71352981). Scoped the same day; every name answered 404 on its
         // registry, which says the exact name is free, not that it will be accepted.
@@ -335,6 +329,7 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
         // Laravel app. "Start here" is literally what it is for, so it lists
         // under core. `headless` because it has no component previews to tile;
         // `php` because Packagist distributes it, via `laravel new --using=`.
+        'fancy-mobile-starter-kit' => ['group' => 'core', 'ecosystem' => 'ts', 'kind' => 'headless', 'accent' => '#f43f5e'],
         'fancy-starter-kit' => ['group' => 'core', 'ecosystem' => 'php', 'kind' => 'headless', 'accent' => '#f43f5e'],
 
         // ── The Human+ surfaces ──────────────────────────────────────────────
@@ -2049,6 +2044,18 @@ PHP first, depending only on fine-print`s guard. TS/Python twins follow the guar
                 'docs' => '/docs/starter-kit',
                 'repo' => 'Particle-Academy/fancy-starter-kit',
                 'language' => 'PHP',
+            ],
+            // Also an app template, taken straight from GitHub and on no registry,
+            // so it carries no `npm` name.
+            [
+                'slug' => 'fancy-mobile-starter-kit',
+                'name' => 'fancy-mobile-starter-kit',
+                'tagline' => 'The mobile starter kit: a new Expo app for iOS and Android on react-native-fancy, for any backend. Tabs, a list with a detail screen, a form, light and dark, an API client, an example backend for development, and tests. One `create-expo-app` command; the result is your app, not a dependency.',
+                'download' => 'npx create-expo-app@latest my-app --template https://github.com/Particle-Academy/fancy-mobile-starter-kit',
+                'docs' => '/docs/mobile-starter-kit',
+                'repo' => 'Particle-Academy/fancy-mobile-starter-kit',
+                'language' => 'TypeScript',
+                'pairs' => ['react-native-fancy'],
             ],
         ]);
     }

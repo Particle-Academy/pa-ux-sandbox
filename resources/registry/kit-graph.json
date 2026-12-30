@@ -402,7 +402,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.7.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-30T07:56:05Z",
             "features": [
                 "ai"
             ],
@@ -454,7 +454,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.18.8",
-            "releasedAt": null,
+            "releasedAt": "2026-12-30T05:28:22Z",
             "features": [
                 "media"
             ],
@@ -928,7 +928,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.7.1",
-            "releasedAt": null,
+            "releasedAt": "2026-12-30T05:26:47Z",
             "features": [
                 "git"
             ],
@@ -1392,8 +1392,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.15.0",
-            "releasedAt": "2026-12-25T21:39:20Z",
+            "version": "0.17.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-sheets"
         },
@@ -1429,8 +1429,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.27.0",
-            "releasedAt": "2026-12-26T08:50:29Z",
+            "version": "0.28.0",
+            "releasedAt": null,
             "features": [],
             "href": "/packages/fancy-slides"
         },
@@ -2174,7 +2174,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.13.3",
-            "releasedAt": null,
+            "releasedAt": "2026-12-30T05:53:55Z",
             "features": [],
             "href": "/packages/prism-ts"
         },
@@ -2218,7 +2218,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "6.39.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-30T07:28:17Z",
             "features": [
                 "media",
                 "accessibility"
@@ -2231,7 +2231,7 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.3.0",
+            "version": "0.3.1",
             "releasedAt": null,
             "features": [],
             "href": "/packages/teachers-aid"
@@ -2243,7 +2243,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.6.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-30T08:12:04Z",
             "features": [
                 "ai"
             ],

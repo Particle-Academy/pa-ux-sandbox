@@ -107,10 +107,10 @@
         "fancy-service-token": "0.1.0",
         "fancy-service-token-js": "0.2.0",
         "fancy-service-token-py": "0.2.0",
-        "fancy-sheets": "0.15.0",
+        "fancy-sheets": "0.17.0",
         "fancy-sign": "0.7.4",
         "fancy-sign-ui": "0.9.0",
-        "fancy-slides": "0.27.0",
+        "fancy-slides": "0.28.0",
         "fancy-sockets": "0.1.0",
         "fancy-template": "0.6.0",
         "fancy-template-ui": "0.4.0",
@@ -178,10 +178,42 @@
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
         "react-fancy": "6.39.0",
-        "teachers-aid": "0.3.0",
+        "teachers-aid": "0.3.1",
         "teachers-aid-ui": "0.6.0"
     },
     "releases": [
+        {
+            "slug": "fancy-slides",
+            "registry": "npm",
+            "version": "0.28.0",
+            "published_at": "2026-12-30T16:43:33Z",
+            "first": false,
+            "summary": "An element's href is checked before it becomes a link"
+        },
+        {
+            "slug": "teachers-aid",
+            "registry": "composer",
+            "version": "0.3.1",
+            "published_at": "2026-12-30T16:05:21Z",
+            "first": false,
+            "summary": "Provider refusals, blocked or token-limited replies and other incomplete endings no longer appear as finished answers"
+        },
+        {
+            "slug": "fancy-sheets",
+            "registry": "npm",
+            "version": "0.17.0",
+            "published_at": "2026-12-30T16:01:02Z",
+            "first": false,
+            "summary": "A date with a time of day shows as the cell's format says, and formulas read it"
+        },
+        {
+            "slug": "fancy-sheets",
+            "registry": "npm",
+            "version": "0.16.0",
+            "published_at": "2026-12-30T14:43:10Z",
+            "first": false,
+            "summary": "A cell can be shown by a number-format code: format.formatCode"
+        },
         {
             "slug": "teachers-aid-ui",
             "registry": "npm",
@@ -6645,30 +6677,6 @@
             "published_at": "2026-10-31T20:11:07Z",
             "first": false,
             "summary": "Flow bridge: awaited, atomic graph commits"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.22.0",
-            "published_at": "2026-10-31T16:21:07Z",
-            "first": false,
-            "summary": "Call budgets keep the image discount behind provider wrappers"
-        },
-        {
-            "slug": "change-council",
-            "registry": "composer",
-            "version": "0.3.0",
-            "published_at": "2026-10-31T16:14:19Z",
-            "first": false,
-            "summary": "Owner-event notifier"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.144.0",
-            "published_at": "2026-10-31T11:34:49Z",
-            "first": false,
-            "summary": "Providers can declare the wire format of their projected payload"
         }
     ]
 }

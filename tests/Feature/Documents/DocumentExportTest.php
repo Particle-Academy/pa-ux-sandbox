@@ -334,3 +334,40 @@ describe('the guard against an assertion that cannot fail', function () {
         expect($styles)->not->toContain('$');
     });
 });
+
+/**
+ * The export address is public, so a picture's `src` comes from anyone. Only
+ * bytes sent inside the deck may reach the file.
+ */
+it('puts only inline pictures in an exported deck', function (string $prefix, string $where) {
+    $path = str_replace(DIRECTORY_SEPARATOR, '/', (string) tempnam(sys_get_temp_dir(), 'picture-'));
+    file_put_contents($path, 'NOT-FOR-VISITORS');
+    $src = $prefix.$path;
+    $slide = $where === 'background'
+        ? ['id' => 's1', 'background' => ['image' => $src], 'elements' => []]
+        : ['id' => 's1', 'elements' => [
+            ['id' => 'e1', 'type' => 'image', 'x' => 0.1, 'y' => 0.1, 'w' => 0.5, 'h' => 0.5, 'alt' => 'A picture', 'src' => $src],
+        ]];
+
+    try {
+        $response = $this->postJson('/dark-slide/export', [
+            'deck' => ['id' => 'd1', 'title' => 'T', 'theme' => ['name' => 'default'], 'slides' => [$slide]],
+        ]);
+        expect($response->status())->toBe(200, (string) $response->getContent());
+
+        $parts = zipPartsOf($response);
+        expect($parts)->toHaveKey('ppt/slides/slide1.xml')
+            ->and(str_contains(implode('', $parts), 'NOT-FOR-VISITORS'))->toBeFalse('the file on the server is in the deck');
+    } finally {
+        @unlink($path);
+    }
+})->with(['', 'file://'])->with(['element', 'background']);
+
+it('keeps a picture that is sent inside the deck', function () {
+    $png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    $response = $this->postJson('/dark-slide/export', ['deck' => ['id' => 'd1', 'title' => 'T', 'theme' => ['name' => 'default'], 'slides' => [['id' => 's1', 'elements' => [
+        ['id' => 'e1', 'type' => 'image', 'x' => 0.1, 'y' => 0.1, 'w' => 0.5, 'h' => 0.5, 'alt' => 'A picture', 'src' => 'data:image/png;base64,'.$png],
+    ]]]]])->assertOk();
+
+    expect(zipPartsOf($response)['ppt/media/image1.png'] ?? null)->toBe(base64_decode($png));
+});

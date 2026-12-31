@@ -13,12 +13,12 @@ export const sidebarDoc: ComponentDoc = {
     examples: [
         {
             name: "Default",
-            description: "Flat list of items — pass `icon`, `active`, `badge` as needed.",
+            description: "Flat list of items — pass `icon`, `active`, `badge` as needed. `title` adds a few more words on hover; a collapsed item shows its label first, then the title.",
             render: () => (
                 <div className="rounded-md border border-zinc-200 p-2 dark:border-zinc-800">
                     <Sidebar className="w-56">
                         <Sidebar.Item icon={<Icon name="home" />} href="#" active>Dashboard</Sidebar.Item>
-                        <Sidebar.Item icon={<Icon name="rocket" />} href="#">Launches</Sidebar.Item>
+                        <Sidebar.Item icon={<Icon name="rocket" />} href="#" title="Planned and past launches">Launches</Sidebar.Item>
                         <Sidebar.Item icon={<Icon name="users" />} href="#" badge={<Badge size="sm" color="violet">3</Badge>}>Team</Sidebar.Item>
                         <Sidebar.Item icon={<Icon name="cog" />} href="#">Settings</Sidebar.Item>
                     </Sidebar>
@@ -26,7 +26,9 @@ export const sidebarDoc: ComponentDoc = {
             ),
             code: `<Sidebar>
     <Sidebar.Item icon={<Icon name="home" />} href="/" active>Dashboard</Sidebar.Item>
-    <Sidebar.Item icon={<Icon name="rocket" />} href="/launches">Launches</Sidebar.Item>
+    <Sidebar.Item icon={<Icon name="rocket" />} href="/launches" title="Planned and past launches">
+        Launches
+    </Sidebar.Item>
     <Sidebar.Item
         icon={<Icon name="users" />}
         href="/team"
@@ -171,6 +173,7 @@ export const sidebarDoc: ComponentDoc = {
         <p className="text-xs text-zinc-600 dark:text-zinc-300">
             <strong>Item props:</strong> <code>icon</code>, <code>active</code>,
             <code>disabled</code>, <code>badge</code>, <code>href</code>, <code>onClick</code>,
+            <code>title</code> (more words on hover),
             <code>dot</code> (<code>true</code> or a Badge colour), <code>dotLabel</code> (screen-reader
             text for the dot), <code>dotTooltip</code> (show <code>dotLabel</code> in a tooltip),
             <code>badgeLabel</code> (screen-reader words for a bare count badge), and

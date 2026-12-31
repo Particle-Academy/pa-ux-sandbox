@@ -147,7 +147,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.25.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T02:27:36Z",
             "features": [
                 "documents"
             ],
@@ -160,7 +160,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.22.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T04:59:30Z",
             "features": [
                 "documents"
             ],
@@ -173,7 +173,7 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.17.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T04:58:50Z",
             "features": [
                 "documents"
             ],
@@ -493,7 +493,7 @@
             "ecosystem": "polyglot",
             "registry": "npm",
             "version": "0.76.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T04:26:17Z",
             "features": [],
             "href": "/packages/fancy-conformance"
         },
@@ -1028,8 +1028,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.3.0",
-            "releasedAt": "2026-12-24T13:21:05Z",
+            "version": "0.3.1",
+            "releasedAt": "2026-12-31T05:01:29Z",
             "features": [
                 "security"
             ],
@@ -1679,7 +1679,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "2.18.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T02:27:54Z",
             "features": [
                 "documents"
             ],
@@ -1692,7 +1692,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "2.18.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T04:13:59Z",
             "features": [
                 "documents"
             ],
@@ -1705,7 +1705,7 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.17.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T04:12:20Z",
             "features": [
                 "documents"
             ],
@@ -1790,7 +1790,7 @@
             "ecosystem": "php",
             "registry": "composer",
             "version": "0.24.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T02:27:34Z",
             "features": [
                 "documents"
             ],
@@ -1803,7 +1803,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.20.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T03:34:29Z",
             "features": [
                 "documents"
             ],
@@ -1816,7 +1816,7 @@
             "ecosystem": "py",
             "registry": "pypi",
             "version": "0.15.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T03:37:47Z",
             "features": [
                 "documents"
             ],
@@ -1829,7 +1829,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.10.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T02:51:53Z",
             "features": [
                 "documents"
             ],
@@ -1888,7 +1888,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "0.55.0",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T04:53:22Z",
             "features": [],
             "href": "/packages/prism-acp-ts"
         },
@@ -2229,7 +2229,7 @@
             "ecosystem": "ts",
             "registry": "npm",
             "version": "6.39.2",
-            "releasedAt": null,
+            "releasedAt": "2026-12-31T03:01:41Z",
             "features": [
                 "media",
                 "accessibility"

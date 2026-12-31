@@ -62,6 +62,8 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Fixed
 
+- A release notice keeps text such as `<!-->` that a changelog shows as code. It was removed as an
+  HTML comment, which left a sentence with a hole in it.
 - A button on a CMS page is one link, not a link inside a link. One with no link, or an
   unsafe one, is drawn as text.
 - Catalog + FMS block (`npx fancy-cli@latest add catalog-fms`): `PricingTable`,

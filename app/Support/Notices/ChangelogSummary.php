@@ -351,8 +351,8 @@ final class ChangelogSummary
             return "\u{E000}".(count($held) - 1)."\u{E001}";
         };
 
-        $text = (string) preg_replace('/<!--.*?-->/su', '', $text);
-        $text = (string) preg_replace_callback('/(`+)(.+?)\1/su', fn (array $m): string => $hold(trim($m[2])), $text);
+        // One pass for both, so whichever opens first wins: `<!-->` in code is text, a backtick in a comment is not code.
+        $text = (string) preg_replace_callback('/<!--.*?-->|(`+)(.+?)\1/su', fn (array $m): string => isset($m[2]) ? $hold(trim($m[2])) : '', $text);
         $text = (string) preg_replace_callback('/\\\\([\\\\`*_\[\]#-])/u', fn (array $m): string => $hold($m[1]), $text);
         $text = (string) preg_replace('/!\[[^\]]*\]\([^)]*\)/u', '', $text);
         $text = (string) preg_replace('/\[([^\]]*)\]\([^)]*\)/u', '$1', $text);

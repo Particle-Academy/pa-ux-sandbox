@@ -270,3 +270,12 @@ it('keeps a script tag as inert text', function () {
     // Text, not markup: React escapes it, and the artifact holds it as a string.
     expect($summary)->toBe('<script>alert(1)</script> handled');
 });
+
+it('keeps an HTML comment shown as code, and drops a real one', function (string $entry, string $summary) {
+    expect(ChangelogSummary::forVersion(summaryChangelog('## [1.2.3]', "### Fixed\n\n- {$entry}\n"), '1.2.3'))->toBe($summary);
+})->with([
+    'a comment opener and closer in code' => ['A comment that begins `<!-->` ends at the next `-->`, as XML says. More.', 'A comment that begins <!--> ends at the next -->, as XML says'],
+    'a real comment' => ['Links <!-- see the plan --> open again. More.', 'Links open again'],
+    'a real comment with code in it' => ['Links <!-- was `old` --> open `new` pages. More.', 'Links open new pages'],
+    'a real comment with one backtick in it' => ['Links <!-- a ` mark --> open `new` pages. More.', 'Links open new pages'],
+]);

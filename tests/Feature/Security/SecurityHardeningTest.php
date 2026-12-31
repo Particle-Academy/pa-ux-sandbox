@@ -3,7 +3,6 @@
 use App\Models\User;
 use App\Services\Heuristics\PageScreenshotService;
 use App\Services\Showcase\SafeUrlFetcher;
-use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -17,18 +16,6 @@ it('never mass-assigns privilege columns on User', function () {
     expect($user->fresh()->is_admin)->toBeFalse()
         ->and($user->fresh()->pro_override)->toBeFalse()
         ->and($user->fresh()->suspended_at)->toBeNull();
-});
-
-it('coerces a disallowed model to the default in the public whiteboard proxy', function () {
-    config()->set('services.anthropic.key', 'test-key');
-    Http::fake(['api.anthropic.com/*' => Http::response(['content' => []], 200)]);
-
-    $this->postJson('/whiteboard-agent/turn', [
-        'model' => 'claude-opus-4-8', // not on the demo allow-list
-        'messages' => [['role' => 'user', 'content' => 'hi']],
-    ])->assertOk();
-
-    Http::assertSent(fn ($request) => data_get($request->data(), 'model') === 'claude-sonnet-4-5');
 });
 
 it('refuses to render an untrusted external URL on the local browsershot driver', function () {

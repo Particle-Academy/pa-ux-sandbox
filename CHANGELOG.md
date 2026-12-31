@@ -6,6 +6,12 @@ All notable changes recorded here follow [Keep a Changelog](https://keepachangel
 
 ### Security
 
+- An exported slide deck takes only the pictures sent inside it. A picture named by an
+  address or a path is replaced by an empty one, so nothing on the server is read.
+- Removed `POST /whiteboard-agent/turn`, which no page used any more. It passed anybody's
+  messages to an AI provider once a key was set.
+- A test now lists every address that takes data without a login, and fails when a new one
+  appears that nobody has reviewed.
 - The site no longer stores secrets from page addresses that Fancy Pixel sends, such as
   `/reset-password/{token}`: fancy-heuristics 0.9.0 replaces them before anything is written.
 

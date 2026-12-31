@@ -59,7 +59,6 @@ use App\Http\Controllers\Showcase\WhatsNewController;
 use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UseCaseController;
 use App\Http\Controllers\Webhooks\GitHubWebhookController;
-use App\Http\Controllers\WhiteboardAgentController;
 use App\Http\Middleware\GuardAdvisorChat;
 use App\Http\Middleware\RecordMcpUsage;
 use App\Http\Middleware\StreamSafeHeaders;
@@ -608,14 +607,6 @@ Route::prefix('admin')->name('admin.')->middleware(['web', 'auth', 'can:admin'])
     Route::post('well-known-files', [AdminWellKnownFilesController::class, 'update'])->name('well-known-files.update');
     Route::post('well-known-files/reset', [AdminWellKnownFilesController::class, 'reset'])->name('well-known-files.reset');
 });
-
-// React demos (SPA catch-all)
-
-// Shared whiteboard agent — proxies Anthropic messages so the browser
-// can drive an MCP-style tool-use loop against the local board state.
-Route::post('/whiteboard-agent/turn', WhiteboardAgentController::class)
-    ->middleware('throttle:20,1')
-    ->name('whiteboard-agent.turn');
 
 // Agent relay — token-gated SSE + POST broker that lets external MCP clients
 // reach a browser-side MicroMcpServer. Generic (co-browse / whiteboard / flow /

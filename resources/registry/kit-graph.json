@@ -146,8 +146,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.25.0",
-            "releasedAt": "2026-12-31T02:27:36Z",
+            "version": "0.26.0",
+            "releasedAt": "2026-12-31T06:55:02Z",
             "features": [
                 "documents"
             ],
@@ -172,8 +172,8 @@
             "group": "documents",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.17.0",
-            "releasedAt": "2026-12-31T04:58:50Z",
+            "version": "0.18.0",
+            "releasedAt": "2026-12-31T07:26:34Z",
             "features": [
                 "documents"
             ],
@@ -1403,8 +1403,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.18.0",
-            "releasedAt": "2026-12-30T18:09:01Z",
+            "version": "0.18.1",
+            "releasedAt": "2026-12-31T09:11:22Z",
             "features": [],
             "href": "/packages/fancy-sheets"
         },
@@ -1440,8 +1440,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.28.1",
-            "releasedAt": "2026-12-30T23:11:26Z",
+            "version": "0.28.2",
+            "releasedAt": "2026-12-31T09:12:31Z",
             "features": [],
             "href": "/packages/fancy-slides"
         },
@@ -1652,8 +1652,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.10.0",
-            "releasedAt": "2026-12-29T07:10:48Z",
+            "version": "0.11.0",
+            "releasedAt": "2026-12-31T07:05:24Z",
             "features": [
                 "documents"
             ],
@@ -1678,8 +1678,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "2.18.0",
-            "releasedAt": "2026-12-31T02:27:54Z",
+            "version": "2.19.0",
+            "releasedAt": "2026-12-31T08:43:39Z",
             "features": [
                 "documents"
             ],
@@ -1691,8 +1691,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "2.18.0",
-            "releasedAt": "2026-12-31T04:13:59Z",
+            "version": "2.19.0",
+            "releasedAt": "2026-12-31T09:51:29Z",
             "features": [
                 "documents"
             ],
@@ -1704,8 +1704,8 @@
             "group": "documents",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.17.0",
-            "releasedAt": "2026-12-31T04:12:20Z",
+            "version": "0.18.0",
+            "releasedAt": "2026-12-31T09:48:54Z",
             "features": [
                 "documents"
             ],
@@ -1789,8 +1789,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.24.0",
-            "releasedAt": "2026-12-31T02:27:34Z",
+            "version": "0.25.0",
+            "releasedAt": "2026-12-31T07:00:08Z",
             "features": [
                 "documents"
             ],
@@ -1854,8 +1854,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.157.1",
-            "releasedAt": "2026-12-30T09:06:36Z",
+            "version": "0.157.2",
+            "releasedAt": "2026-12-31T07:41:33Z",
             "features": [],
             "href": "/packages/prism"
         },
@@ -2228,8 +2228,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "6.39.2",
-            "releasedAt": "2026-12-31T03:01:41Z",
+            "version": "6.39.4",
+            "releasedAt": "2026-12-31T09:19:34Z",
             "features": [
                 "media",
                 "accessibility"
@@ -3282,6 +3282,11 @@
             "source": "fancy-screens",
             "target": "react-fancy",
             "kind": "peer"
+        },
+        {
+            "source": "fancy-sheets",
+            "target": "fancy-conformance",
+            "kind": "dev"
         },
         {
             "source": "fancy-sheets",

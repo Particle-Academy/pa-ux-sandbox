@@ -6,9 +6,9 @@
         "change-council": "0.9.3",
         "charlotte": "0.5.0",
         "classroom": "0.12.0",
-        "dark-slide": "0.25.0",
+        "dark-slide": "0.26.0",
         "dark-slide-js": "0.22.0",
-        "dark-slide-py": "0.17.0",
+        "dark-slide-py": "0.18.0",
         "docs-mcp": "0.3.0",
         "fancy-3d": "0.9.0",
         "fancy-3d-babylon": "0.5.1",
@@ -107,10 +107,10 @@
         "fancy-service-token": "0.1.0",
         "fancy-service-token-js": "0.2.0",
         "fancy-service-token-py": "0.2.0",
-        "fancy-sheets": "0.18.0",
+        "fancy-sheets": "0.18.1",
         "fancy-sign": "0.7.4",
         "fancy-sign-ui": "0.9.0",
-        "fancy-slides": "0.28.1",
+        "fancy-slides": "0.28.2",
         "fancy-sockets": "0.1.0",
         "fancy-template": "0.6.0",
         "fancy-template-ui": "0.4.0",
@@ -127,23 +127,23 @@
         "fancy-x-files-js": "0.3.0",
         "fancy-x-files-py": "0.1.0",
         "fancy-x-files-ui": "0.3.0",
-        "fine-print": "0.10.0",
+        "fine-print": "0.11.0",
         "fine-print-py": "0.1.0",
-        "holy-sheet": "2.18.0",
-        "holy-sheet-js": "2.18.0",
-        "holy-sheet-py": "0.17.0",
+        "holy-sheet": "2.19.0",
+        "holy-sheet-js": "2.19.0",
+        "holy-sheet-py": "0.18.0",
         "job-board": "0.8.0",
         "laravel-catalog": "0.16.2",
         "laravel-courses": "0.5.0",
         "laravel-fms": "0.12.0",
         "laravel-fun-lab": "0.9.0",
         "laravel-jobs": "0.6.0",
-        "last-word": "0.24.0",
+        "last-word": "0.25.0",
         "last-word-js": "0.20.0",
         "last-word-py": "0.15.0",
         "last-word-ui": "0.10.0",
         "mcp-relay-client": "0.6.0",
-        "prism": "0.157.1",
+        "prism": "0.157.2",
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
         "prism-acp-ts": "0.55.0",
@@ -177,12 +177,108 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.39.2",
+        "react-fancy": "6.39.4",
         "react-native-fancy": "0.1.0",
         "teachers-aid": "0.3.1",
         "teachers-aid-ui": "0.6.0"
     },
     "releases": [
+        {
+            "slug": "holy-sheet-js",
+            "registry": "npm",
+            "version": "2.19.0",
+            "published_at": "2026-12-31T09:51:29Z",
+            "first": false,
+            "summary": "BREAKING (in a minor): a workbook may define at most 50,000 styles"
+        },
+        {
+            "slug": "holy-sheet-py",
+            "registry": "pypi",
+            "version": "0.18.0",
+            "published_at": "2026-12-31T09:48:54Z",
+            "first": false,
+            "summary": "BREAKING (in a minor): a workbook may define at most 50,000 styles"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.39.4",
+            "published_at": "2026-12-31T09:19:34Z",
+            "first": false,
+            "summary": "The dropdown of a Menu.Submenu in a horizontal menu opens without a mouse"
+        },
+        {
+            "slug": "fancy-slides",
+            "registry": "npm",
+            "version": "0.28.2",
+            "published_at": "2026-12-31T09:12:31Z",
+            "first": false,
+            "summary": "Presentation edits could be lost when a slower, older save finished after a newer one"
+        },
+        {
+            "slug": "fancy-sheets",
+            "registry": "npm",
+            "version": "0.18.1",
+            "published_at": "2026-12-31T09:11:22Z",
+            "first": false,
+            "summary": "Workbook edits could be lost when a slower, older save finished after a newer one"
+        },
+        {
+            "slug": "holy-sheet",
+            "registry": "composer",
+            "version": "2.19.0",
+            "published_at": "2026-12-31T08:43:39Z",
+            "first": false,
+            "summary": "BREAKING (in a minor): a workbook may define at most 50,000 styles"
+        },
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.157.2",
+            "published_at": "2026-12-31T07:41:33Z",
+            "first": false,
+            "summary": "One change for your own provider classes is described below"
+        },
+        {
+            "slug": "dark-slide-py",
+            "registry": "pypi",
+            "version": "0.18.0",
+            "published_at": "2026-12-31T07:26:34Z",
+            "first": false,
+            "summary": "BREAKING: a picture in a deck no longer opens a local file unless your app allows it"
+        },
+        {
+            "slug": "fine-print",
+            "registry": "composer",
+            "version": "0.11.0",
+            "published_at": "2026-12-31T07:05:24Z",
+            "first": false,
+            "summary": "An app can now say whether an input is contents or a file name"
+        },
+        {
+            "slug": "last-word",
+            "registry": "composer",
+            "version": "0.25.0",
+            "published_at": "2026-12-31T07:00:08Z",
+            "first": false,
+            "summary": "An app can now say whether an input is contents or a file name"
+        },
+        {
+            "slug": "dark-slide",
+            "registry": "composer",
+            "version": "0.26.0",
+            "published_at": "2026-12-31T06:55:02Z",
+            "first": false,
+            "summary": "BREAKING: a picture in a deck no longer opens a local file unless your app allows it"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.39.3",
+            "published_at": "2026-12-31T06:51:37Z",
+            "first": false,
+            "summary": "A closed Accordion.Content is out of the tab order and hidden from screen readers"
+        },
         {
             "slug": "fancy-http-guard",
             "registry": "composer",
@@ -6758,174 +6854,6 @@
             "published_at": "2026-11-01T10:14:22Z",
             "first": false,
             "summary": "Button shows a pointer cursor when enabled"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.144.2",
-            "published_at": "2026-11-01T09:42:34Z",
-            "first": false,
-            "summary": "Mistral no longer reports an exhausted quota it was never told about"
-        },
-        {
-            "slug": "fancy-conformance",
-            "registry": "npm",
-            "version": "0.43.0",
-            "published_at": "2026-11-01T09:41:26Z",
-            "first": false,
-            "summary": "flow/config-admission 0010-0012: a whitespace-only key"
-        },
-        {
-            "slug": "fancy-flow-py",
-            "registry": "pypi",
-            "version": "0.30.1",
-            "published_at": "2026-11-01T09:40:51Z",
-            "first": false,
-            "summary": "A whitespace-only key with a value was admitted and its value silently dropped at run time; it is now refused like an…"
-        },
-        {
-            "slug": "fancy-flow",
-            "registry": "npm",
-            "version": "0.82.1",
-            "published_at": "2026-11-01T09:39:25Z",
-            "first": false,
-            "summary": "A whitespace-only key with a value was admitted and its value silently dropped at run time; it is now refused like an…"
-        },
-        {
-            "slug": "fancy-flow-php",
-            "registry": "composer",
-            "version": "0.65.1",
-            "published_at": "2026-11-01T09:32:26Z",
-            "first": false,
-            "summary": "A whitespace-only key with a value was admitted and its value silently dropped at run time; it is now refused like an…"
-        },
-        {
-            "slug": "last-word-js",
-            "registry": "npm",
-            "version": "0.13.0",
-            "published_at": "2026-11-01T09:11:12Z",
-            "first": false,
-            "summary": "First-page and even-page bands: page.firstHeader, page.firstFooter, page.evenHeader, page.evenFooter"
-        },
-        {
-            "slug": "last-word-py",
-            "registry": "pypi",
-            "version": "0.9.0",
-            "published_at": "2026-11-01T09:08:09Z",
-            "first": false,
-            "summary": "First-page and even-page bands: page.firstHeader, page.firstFooter, page.evenHeader, page.evenFooter"
-        },
-        {
-            "slug": "last-word-ui",
-            "registry": "npm",
-            "version": "0.2.0",
-            "published_at": "2026-11-01T08:55:44Z",
-            "first": false,
-            "summary": "First-page and even-page bands: page.firstHeader, page.firstFooter, page.evenHeader and page.evenFooter, in the same…"
-        },
-        {
-            "slug": "fancy-flow-py",
-            "registry": "pypi",
-            "version": "0.30.0",
-            "published_at": "2026-11-01T08:39:57Z",
-            "first": false,
-            "summary": "transform fields mode"
-        },
-        {
-            "slug": "fancy-flow",
-            "registry": "npm",
-            "version": "0.82.0",
-            "published_at": "2026-11-01T08:39:29Z",
-            "first": false,
-            "summary": "A new transform node now passes this engine's own validator"
-        },
-        {
-            "slug": "fancy-conformance",
-            "registry": "npm",
-            "version": "0.42.0",
-            "published_at": "2026-11-01T08:30:25Z",
-            "first": false,
-            "summary": "flow/config-admission: which config keys a runtime's validator reports"
-        },
-        {
-            "slug": "fancy-conformance",
-            "registry": "npm",
-            "version": "0.41.0",
-            "published_at": "2026-11-01T08:29:19Z",
-            "first": false,
-            "summary": "last-word/docx-constructs rows 0054-0079"
-        },
-        {
-            "slug": "last-word",
-            "registry": "composer",
-            "version": "0.16.0",
-            "published_at": "2026-11-01T08:22:35Z",
-            "first": false,
-            "summary": "The letterhead on the first page only: templateFirstPageOnly"
-        },
-        {
-            "slug": "fancy-flow-php",
-            "registry": "composer",
-            "version": "0.65.0",
-            "published_at": "2026-11-01T08:20:17Z",
-            "first": false,
-            "summary": "transform fields mode"
-        },
-        {
-            "slug": "last-word-ui",
-            "registry": "npm",
-            "version": "0.1.1",
-            "published_at": "2026-11-01T07:41:13Z",
-            "first": false,
-            "summary": "Test environment: jsdom moved from 26 to 30 (devDependency only)"
-        },
-        {
-            "slug": "last-word-ui",
-            "registry": "npm",
-            "version": "0.1.0",
-            "published_at": "2026-11-01T07:23:54Z",
-            "first": true,
-            "summary": "<DocViewer doc />"
-        },
-        {
-            "slug": "last-word-py",
-            "registry": "pypi",
-            "version": "0.8.0",
-            "published_at": "2026-11-01T06:57:56Z",
-            "first": false,
-            "summary": "Footnotes: (MOIC, 2026-11-01)"
-        },
-        {
-            "slug": "last-word-js",
-            "registry": "npm",
-            "version": "0.12.0",
-            "published_at": "2026-11-01T06:55:44Z",
-            "first": false,
-            "summary": "Footnotes: (MOIC, 2026-11-01)"
-        },
-        {
-            "slug": "fancy-conformance",
-            "registry": "npm",
-            "version": "0.40.0",
-            "published_at": "2026-11-01T06:30:22Z",
-            "first": false,
-            "summary": "last-word/docx-constructs rows 0045-0053: footnotes and page geometry"
-        },
-        {
-            "slug": "last-word",
-            "registry": "composer",
-            "version": "0.15.0",
-            "published_at": "2026-11-01T06:20:42Z",
-            "first": false,
-            "summary": "Footnotes: (MOIC, 2026-11-01)"
-        },
-        {
-            "slug": "agent-integrations",
-            "registry": "npm",
-            "version": "0.55.1",
-            "published_at": "2026-11-01T05:49:50Z",
-            "first": false,
-            "summary": "Flow bridge: a declined confirm no longer emits an AgentActivity event"
         }
     ]
 }

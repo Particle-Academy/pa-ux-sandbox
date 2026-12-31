@@ -6,9 +6,9 @@
         "change-council": "0.9.3",
         "charlotte": "0.5.0",
         "classroom": "0.12.0",
-        "dark-slide": "0.26.0",
-        "dark-slide-js": "0.22.0",
-        "dark-slide-py": "0.18.0",
+        "dark-slide": "0.26.1",
+        "dark-slide-js": "0.22.1",
+        "dark-slide-py": "0.18.1",
         "docs-mcp": "0.3.0",
         "fancy-3d": "0.9.0",
         "fancy-3d-babylon": "0.5.1",
@@ -129,18 +129,18 @@
         "fancy-x-files-ui": "0.3.0",
         "fine-print": "0.11.0",
         "fine-print-py": "0.2.0",
-        "holy-sheet": "2.19.0",
-        "holy-sheet-js": "2.19.0",
-        "holy-sheet-py": "0.18.0",
+        "holy-sheet": "2.20.0",
+        "holy-sheet-js": "2.20.0",
+        "holy-sheet-py": "0.19.0",
         "job-board": "0.8.0",
         "laravel-catalog": "0.16.2",
         "laravel-courses": "0.5.0",
         "laravel-fms": "0.12.0",
         "laravel-fun-lab": "0.9.0",
         "laravel-jobs": "0.6.0",
-        "last-word": "0.25.0",
-        "last-word-js": "0.20.0",
-        "last-word-py": "0.15.0",
+        "last-word": "0.26.0",
+        "last-word-js": "0.21.0",
+        "last-word-py": "0.16.0",
         "last-word-ui": "0.10.0",
         "mcp-relay-client": "0.6.0",
         "prism": "0.157.2",
@@ -183,6 +183,78 @@
         "teachers-aid-ui": "0.6.0"
     },
     "releases": [
+        {
+            "slug": "holy-sheet-js",
+            "registry": "npm",
+            "version": "2.20.0",
+            "published_at": "2026-12-31T20:27:08Z",
+            "first": false,
+            "summary": "BREAKING (in a minor): an OpenDocument spreadsheet (.ods) may hold at most 2,500,000 elements and 4,000,000 attributes"
+        },
+        {
+            "slug": "holy-sheet-py",
+            "registry": "pypi",
+            "version": "0.19.0",
+            "published_at": "2026-12-31T20:22:14Z",
+            "first": false,
+            "summary": "BREAKING (in a minor): an OpenDocument spreadsheet (.ods) may hold at most 2,500,000 elements and 4,000,000 attributes"
+        },
+        {
+            "slug": "last-word-py",
+            "registry": "pypi",
+            "version": "0.16.0",
+            "published_at": "2026-12-31T19:41:49Z",
+            "first": false,
+            "summary": "A small document from somebody else could use up the server's memory"
+        },
+        {
+            "slug": "last-word-js",
+            "registry": "npm",
+            "version": "0.21.0",
+            "published_at": "2026-12-31T19:39:17Z",
+            "first": false,
+            "summary": "A small document from somebody else could use up the server's memory"
+        },
+        {
+            "slug": "holy-sheet",
+            "registry": "composer",
+            "version": "2.20.0",
+            "published_at": "2026-12-31T19:36:06Z",
+            "first": false,
+            "summary": "BREAKING (in a minor): an OpenDocument spreadsheet (.ods) may hold at most 2,500,000 elements and 4,000,000 attributes"
+        },
+        {
+            "slug": "last-word",
+            "registry": "composer",
+            "version": "0.26.0",
+            "published_at": "2026-12-31T18:49:07Z",
+            "first": false,
+            "summary": "A small document from somebody else could use up the server's memory"
+        },
+        {
+            "slug": "dark-slide-js",
+            "registry": "npm",
+            "version": "0.22.1",
+            "published_at": "2026-12-31T17:36:45Z",
+            "first": false,
+            "summary": "Shared notes and chart parts are parsed once per read"
+        },
+        {
+            "slug": "dark-slide-py",
+            "registry": "pypi",
+            "version": "0.18.1",
+            "published_at": "2026-12-31T17:36:27Z",
+            "first": false,
+            "summary": "Shared notes and chart parts are parsed once per read"
+        },
+        {
+            "slug": "dark-slide",
+            "registry": "composer",
+            "version": "0.26.1",
+            "published_at": "2026-12-31T16:31:57Z",
+            "first": false,
+            "summary": "Reading slides that share notes or a chart parses each of those parts once per read"
+        },
         {
             "slug": "fancy-git-ui",
             "registry": "npm",
@@ -6750,134 +6822,6 @@
             "published_at": "2026-11-01T20:32:31Z",
             "first": false,
             "summary": "Caller-supplied identity, configurable embedding routing, and pgvector in a separate schema"
-        },
-        {
-            "slug": "prism-ts",
-            "registry": "npm",
-            "version": "0.6.0",
-            "published_at": "2026-11-01T19:42:53Z",
-            "first": false,
-            "summary": "BREAKING CHANGE: Anthropic structured requests now use native JSON schema output by default"
-        },
-        {
-            "slug": "prism-py",
-            "registry": "pypi",
-            "version": "0.6.0",
-            "published_at": "2026-11-01T19:38:40Z",
-            "first": false,
-            "summary": "BREAKING CHANGE: Anthropic structured requests now use native JSON schema output by default"
-        },
-        {
-            "slug": "fancy-walkthrough",
-            "registry": "npm",
-            "version": "0.4.1",
-            "published_at": "2026-11-01T19:12:47Z",
-            "first": false,
-            "summary": "The @particle-academy/react-fancy peer range now also accepts 6.x"
-        },
-        {
-            "slug": "fancy-sheets",
-            "registry": "npm",
-            "version": "0.13.1",
-            "published_at": "2026-11-01T19:08:35Z",
-            "first": false,
-            "summary": "The @particle-academy/react-fancy peer range now also accepts 6.x"
-        },
-        {
-            "slug": "fancy-docs",
-            "registry": "npm",
-            "version": "0.2.1",
-            "published_at": "2026-11-01T19:05:12Z",
-            "first": false,
-            "summary": "The @particle-academy/react-fancy peer range now also accepts 6.x"
-        },
-        {
-            "slug": "fancy-devtools",
-            "registry": "npm",
-            "version": "0.1.1",
-            "published_at": "2026-11-01T19:01:04Z",
-            "first": false,
-            "summary": "The @particle-academy/react-fancy peer range now also accepts 6.x"
-        },
-        {
-            "slug": "fancy-slides",
-            "registry": "npm",
-            "version": "0.25.1",
-            "published_at": "2026-11-01T18:57:50Z",
-            "first": false,
-            "summary": "The @particle-academy/react-fancy peer range now also accepts 6.x"
-        },
-        {
-            "slug": "fancy-code",
-            "registry": "npm",
-            "version": "0.15.1",
-            "published_at": "2026-11-01T18:53:51Z",
-            "first": false,
-            "summary": "The @particle-academy/react-fancy peer range now also accepts 6.x"
-        },
-        {
-            "slug": "fancy-inertia",
-            "registry": "npm",
-            "version": "0.14.1",
-            "published_at": "2026-11-01T18:50:21Z",
-            "first": false,
-            "summary": "The @particle-academy/react-fancy peer range now also accepts 6.x"
-        },
-        {
-            "slug": "fancy-whats-new",
-            "registry": "npm",
-            "version": "0.1.1",
-            "published_at": "2026-11-01T18:46:53Z",
-            "first": false,
-            "summary": "The @particle-academy/react-fancy peer range now also accepts 6.x"
-        },
-        {
-            "slug": "fancy-app-update",
-            "registry": "npm",
-            "version": "0.7.1",
-            "published_at": "2026-11-01T18:43:32Z",
-            "first": false,
-            "summary": "The @particle-academy/react-fancy peer range now also accepts 6.x"
-        },
-        {
-            "slug": "laravel-courses",
-            "registry": "composer",
-            "version": "0.4.0",
-            "published_at": "2026-11-01T18:38:24Z",
-            "first": false,
-            "summary": "certificate_templates.document (JSON): a fancy-template envelope for the fine-print writer"
-        },
-        {
-            "slug": "change-council",
-            "registry": "composer",
-            "version": "0.4.0",
-            "published_at": "2026-11-01T18:33:20Z",
-            "first": false,
-            "summary": "awaiting_owner owner event"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "6.0.0",
-            "published_at": "2026-11-01T18:24:33Z",
-            "first": false,
-            "summary": "BREAKING: Button defaults to type=\"button\""
-        },
-        {
-            "slug": "last-word-ui",
-            "registry": "npm",
-            "version": "0.3.0",
-            "published_at": "2026-11-01T18:02:42Z",
-            "first": false,
-            "summary": "A bundled Carlito"
-        },
-        {
-            "slug": "last-word",
-            "registry": "composer",
-            "version": "0.17.0",
-            "published_at": "2026-11-01T17:58:45Z",
-            "first": false,
-            "summary": "Agent::layout($doc, $options = []): the page count, computed without a browser"
         }
     ]
 }

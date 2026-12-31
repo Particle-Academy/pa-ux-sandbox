@@ -146,8 +146,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.26.0",
-            "releasedAt": "2026-12-31T06:55:02Z",
+            "version": "0.26.1",
+            "releasedAt": "2026-12-31T16:31:57Z",
             "features": [
                 "documents"
             ],
@@ -159,8 +159,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.22.0",
-            "releasedAt": "2026-12-31T04:59:30Z",
+            "version": "0.22.1",
+            "releasedAt": "2026-12-31T17:36:45Z",
             "features": [
                 "documents"
             ],
@@ -172,8 +172,8 @@
             "group": "documents",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.18.0",
-            "releasedAt": "2026-12-31T07:26:34Z",
+            "version": "0.18.1",
+            "releasedAt": "2026-12-31T17:36:27Z",
             "features": [
                 "documents"
             ],
@@ -1678,8 +1678,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "2.19.0",
-            "releasedAt": "2026-12-31T08:43:39Z",
+            "version": "2.20.0",
+            "releasedAt": "2026-12-31T19:36:06Z",
             "features": [
                 "documents"
             ],
@@ -1691,8 +1691,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "2.19.0",
-            "releasedAt": "2026-12-31T09:51:29Z",
+            "version": "2.20.0",
+            "releasedAt": "2026-12-31T20:27:08Z",
             "features": [
                 "documents"
             ],
@@ -1704,8 +1704,8 @@
             "group": "documents",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.18.0",
-            "releasedAt": "2026-12-31T09:48:54Z",
+            "version": "0.19.0",
+            "releasedAt": "2026-12-31T20:22:14Z",
             "features": [
                 "documents"
             ],
@@ -1789,8 +1789,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.25.0",
-            "releasedAt": "2026-12-31T07:00:08Z",
+            "version": "0.26.0",
+            "releasedAt": "2026-12-31T18:49:07Z",
             "features": [
                 "documents"
             ],
@@ -1802,8 +1802,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.20.0",
-            "releasedAt": "2026-12-31T03:34:29Z",
+            "version": "0.21.0",
+            "releasedAt": "2026-12-31T19:39:17Z",
             "features": [
                 "documents"
             ],
@@ -1815,8 +1815,8 @@
             "group": "documents",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.15.0",
-            "releasedAt": "2026-12-31T03:37:47Z",
+            "version": "0.16.0",
+            "releasedAt": "2026-12-31T19:41:49Z",
             "features": [
                 "documents"
             ],

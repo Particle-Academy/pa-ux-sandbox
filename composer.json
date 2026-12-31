@@ -18,7 +18,7 @@
         "laravel/reverb": "^1.10",
         "laravel/socialite": "^5.27",
         "laravel/tinker": "^3.0",
-        "particle-academy/dark-slide": ">=0.8.0 <2.0",
+        "particle-academy/dark-slide": ">=0.26.0 <2.0",
         "particle-academy/fancy-captcha": ">=0.1.0 <2.0",
         "particle-academy/fancy-chat-php": ">=0.5.0 <2.0",
         "particle-academy/fancy-cms": ">=0.11.0 <2.0",

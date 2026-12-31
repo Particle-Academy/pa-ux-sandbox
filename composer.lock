@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "929db60a7c8f0d2ddaa8885a3c9af12a",
+    "content-hash": "23b7376bfac7f16c680d49f68cab55b7",
     "packages": [
         {
             "name": "brick/math",
@@ -3574,16 +3574,16 @@
         },
         {
             "name": "particle-academy/dark-slide",
-            "version": "v0.25.0",
+            "version": "v0.26.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/dark-slide.git",
-                "reference": "5ffeeda03e74b5982aac9bbbabe1c3099fb6d0ca"
+                "reference": "66cfcccc28bf53d0de62e3e69b6054d543a09114"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/dark-slide/zipball/5ffeeda03e74b5982aac9bbbabe1c3099fb6d0ca",
-                "reference": "5ffeeda03e74b5982aac9bbbabe1c3099fb6d0ca",
+                "url": "https://api.github.com/repos/Particle-Academy/dark-slide/zipball/66cfcccc28bf53d0de62e3e69b6054d543a09114",
+                "reference": "66cfcccc28bf53d0de62e3e69b6054d543a09114",
                 "shasum": ""
             },
             "require": {
@@ -3649,8 +3649,8 @@
                 "issues": "https://github.com/Particle-Academy/dark-slide/issues",
                 "source": "https://github.com/Particle-Academy/dark-slide"
             },
-            "time": "2026-12-31T02:27:36+00:00",
-            "published-time": "2026-12-31T05:15:48+00:00"
+            "time": "2026-12-31T06:55:02+00:00",
+            "published-time": "2026-12-31T08:03:43+00:00"
         },
         {
             "name": "particle-academy/fancy-captcha",

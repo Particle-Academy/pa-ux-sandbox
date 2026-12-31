@@ -927,8 +927,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.7.1",
-            "releasedAt": "2026-12-30T05:26:47Z",
+            "version": "0.7.2",
+            "releasedAt": "2026-12-31T14:31:06Z",
             "features": [
                 "git"
             ],

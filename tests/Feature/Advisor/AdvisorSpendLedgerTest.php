@@ -47,6 +47,8 @@ it('refuses a call that would carry the month past the budget, before it is made
 });
 
 it('keeps counting a call that never settled at its reservation', function () {
+    // Mid-month: six hours after the last evening of a month is the next month's budget.
+    Carbon::setTestNow('2026-06-15 12:00:00');
     ledger()->reserving(reservation('c1', 0.45), RunContext::metadata());
 
     Carbon::setTestNow(now()->addHours(6));

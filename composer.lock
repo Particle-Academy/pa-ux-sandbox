@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "23b7376bfac7f16c680d49f68cab55b7",
+    "content-hash": "c855422fabfe11029056c23be728a071",
     "packages": [
         {
             "name": "brick/math",
@@ -4658,16 +4658,16 @@
         },
         {
             "name": "particle-academy/holy-sheet",
-            "version": "v2.18.0",
+            "version": "v2.19.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/holy-sheet.git",
-                "reference": "f338ea81a0cf41777a4740407e1f4ef80f1bec8c"
+                "reference": "531c807ac8a6ee9d23905f44d0e13d92c82780aa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/holy-sheet/zipball/f338ea81a0cf41777a4740407e1f4ef80f1bec8c",
-                "reference": "f338ea81a0cf41777a4740407e1f4ef80f1bec8c",
+                "url": "https://api.github.com/repos/Particle-Academy/holy-sheet/zipball/531c807ac8a6ee9d23905f44d0e13d92c82780aa",
+                "reference": "531c807ac8a6ee9d23905f44d0e13d92c82780aa",
                 "shasum": ""
             },
             "require": {
@@ -4733,8 +4733,8 @@
                 "issues": "https://github.com/Particle-Academy/holy-sheet/issues",
                 "source": "https://github.com/Particle-Academy/holy-sheet"
             },
-            "time": "2026-12-31T02:27:54+00:00",
-            "published-time": "2026-12-31T04:08:53+00:00"
+            "time": "2026-12-31T08:43:39+00:00",
+            "published-time": "2026-12-31T09:45:29+00:00"
         },
         {
             "name": "particle-academy/laravel-catalog",

@@ -107,7 +107,7 @@
         "fancy-service-token": "0.1.0",
         "fancy-service-token-js": "0.2.0",
         "fancy-service-token-py": "0.2.0",
-        "fancy-sheets": "0.18.1",
+        "fancy-sheets": "0.18.3",
         "fancy-sign": "0.7.4",
         "fancy-sign-ui": "0.9.0",
         "fancy-slides": "0.28.2",
@@ -128,7 +128,7 @@
         "fancy-x-files-py": "0.1.0",
         "fancy-x-files-ui": "0.3.0",
         "fine-print": "0.11.0",
-        "fine-print-py": "0.1.0",
+        "fine-print-py": "0.2.0",
         "holy-sheet": "2.19.0",
         "holy-sheet-js": "2.19.0",
         "holy-sheet-py": "0.18.0",
@@ -177,12 +177,44 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.39.4",
+        "react-fancy": "6.39.5",
         "react-native-fancy": "0.1.0",
         "teachers-aid": "0.3.1",
         "teachers-aid-ui": "0.6.0"
     },
     "releases": [
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.39.5",
+            "published_at": "2026-12-31T12:39:16Z",
+            "first": false,
+            "summary": "PromptInput with inline pastes: the cursor stands behind the new words after setDraft(draft, { focus: true })"
+        },
+        {
+            "slug": "fancy-sheets",
+            "registry": "npm",
+            "version": "0.18.3",
+            "published_at": "2026-12-31T12:32:33Z",
+            "first": false,
+            "summary": "Large imported workbooks convert without building an entry pair for every cell"
+        },
+        {
+            "slug": "fine-print-py",
+            "registry": "pypi",
+            "version": "0.2.0",
+            "published_at": "2026-12-31T11:53:17Z",
+            "first": false,
+            "summary": "An app can now say whether an input is contents or a file name"
+        },
+        {
+            "slug": "fancy-sheets",
+            "registry": "npm",
+            "version": "0.18.2",
+            "published_at": "2026-12-31T11:40:03Z",
+            "first": false,
+            "summary": "Opening a large workbook without formulas no longer repeats the formula scan or replaces the workbook object during…"
+        },
         {
             "slug": "holy-sheet-js",
             "registry": "npm",
@@ -6846,14 +6878,6 @@
             "published_at": "2026-11-01T14:08:33Z",
             "first": false,
             "summary": "blob: hrefs are accepted"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "5.71.3",
-            "published_at": "2026-11-01T10:14:22Z",
-            "first": false,
-            "summary": "Button shows a pointer cursor when enabled"
         }
     ]
 }

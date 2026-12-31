@@ -1403,8 +1403,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.18.1",
-            "releasedAt": "2026-12-31T09:11:22Z",
+            "version": "0.18.3",
+            "releasedAt": "2026-12-31T12:32:33Z",
             "features": [],
             "href": "/packages/fancy-sheets"
         },
@@ -1665,8 +1665,8 @@
             "group": "documents",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.1.0",
-            "releasedAt": "2026-11-07T18:32:00Z",
+            "version": "0.2.0",
+            "releasedAt": "2026-12-31T11:53:17Z",
             "features": [
                 "documents"
             ],
@@ -2228,8 +2228,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "6.39.4",
-            "releasedAt": "2026-12-31T09:19:34Z",
+            "version": "6.39.5",
+            "releasedAt": "2026-12-31T12:39:16Z",
             "features": [
                 "media",
                 "accessibility"

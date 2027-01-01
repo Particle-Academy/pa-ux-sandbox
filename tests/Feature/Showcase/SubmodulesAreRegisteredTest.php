@@ -46,9 +46,9 @@ uses(TestCase::class);
  * Its inputs live ABOVE this repo: the envelope's `.gitmodules`, and every
  * sibling submodule's manifest on disk. A single-repo checkout cannot see
  * either, so this test is excluded from this app's own CI
- * (`--exclude-group=envelope` in `.github/workflows/ci.yml`) and runs instead
- * from the envelope, where its inputs actually exist:
- * `Particle-Academy/fancy.agi` → `.github/workflows/submodule-registry.yml`.
+ * (`--exclude-group=envelope` in `.github/workflows/ci.yml`) and runs on a
+ * developer's machine, inside the envelope, where its inputs exist. The envelope
+ * is private, and private repos run nothing on GitHub (owner, 2027-01-01).
  *
  * It still runs by default for anyone working inside the envelope — which is
  * everyone, since that is the only place this app is developed.

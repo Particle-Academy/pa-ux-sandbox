@@ -309,10 +309,9 @@ jobs:
       # holds no secrets, so the default GITHUB_TOKEN cannot read it; and even
       # with the file, the checks stat sibling working trees that are not here.
       #
-      # This is a relocation, not a suppression. Those checks run from the
-      # envelope, where their inputs exist — Particle-Academy/fancy.agi,
-      # `.github/workflows/submodule-registry.yml` — and they still run by
-      # default for anyone working inside the envelope locally.
+      # This is a relocation, not a suppression. Those checks run on a
+      # developer's machine, inside the envelope, where their inputs exist. The
+      # envelope is private, and private repos run nothing on GitHub.
       #
       # Do not remove this flag to "fix" a red build. It was added because the
       # group failed on every push for six days (~33 runs) and was read as

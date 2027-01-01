@@ -26,6 +26,25 @@ npm install @particle-academy/react-fancy
 | agent-integrations | 0.51.0 |
 `;
 
+const NESTED_QUOTES = "> A reply\n> > to a reply\n> > > to a reply\n> > > > to the first message";
+
+function MarkdownLimitsDemo() {
+    const [low, setLow] = useState(false);
+
+    return (
+        <div className="w-full space-y-2">
+            <Switch label="Allow only 3 levels" checked={low} onCheckedChange={setLow} />
+            <div className="prose prose-sm dark:prose-invert">
+                <ContentRenderer
+                    value={NESTED_QUOTES}
+                    format="markdown"
+                    markdownLimits={low ? { maxDepth: 3 } : undefined}
+                />
+            </div>
+        </div>
+    );
+}
+
 function CopyButtonsDemo() {
     const [tables, setTables] = useState(true);
     const [events, setEvents] = useState<ContentCopyEvent[]>([]);
@@ -369,10 +388,22 @@ This is **markdown** with a [link](/) and \\\`inline code\\\`.\`;
 
 <ContentRenderer value={markdown} format="markdown" fences={{ mermaid: MermaidFence }} />`,
         },
+        {
+            name: "markdownLimits: how deep Markdown may nest",
+            description:
+                "Quotes inside quotes and lists inside lists cost work at every level. maxDepth is how many levels are read, 64 unless you set it. The document and the text inside count too, so these four quotes need 6. Text that nests deeper is shown as plain text, so nothing is lost.",
+            render: () => <MarkdownLimitsDemo />,
+            code: `<ContentRenderer
+    value={message}
+    format="markdown"
+    markdownLimits={{ maxDepth: 32 }}
+/>`,
+        },
     ],
     props: [
         { name: "value", type: `string`, default: "—", description: "Raw markdown / HTML to render. Required." },
         { name: "format", type: `"html" | "markdown" | "auto"`, default: `"auto"`, description: "How to parse `value`. `auto` sniffs for markdown markers." },
+        { name: "markdownLimits", type: `{ maxDepth?: number }`, default: `{ maxDepth: 64 }`, description: "How many levels of nesting are read. Markdown that nests deeper is shown as plain text." },
         { name: "lineSpacing", type: `number`, default: `1.5`, description: "Multiplier on paragraph line height." },
         { name: "extensions", type: `RenderExtension[]`, default: "—", description: "Per-instance render extensions. Merged with globally-registered extensions via `registerExtension`." },
         { name: "unsafe", type: `boolean`, default: `false`, description: "Skip sanitization. Only set this for content you fully trust (your own server-rendered markdown)." },

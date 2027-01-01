@@ -5,10 +5,10 @@
         "agent-integrations": "0.73.0",
         "change-council": "0.9.3",
         "charlotte": "0.5.0",
-        "classroom": "0.12.0",
-        "dark-slide": "0.26.1",
-        "dark-slide-js": "0.22.1",
-        "dark-slide-py": "0.18.1",
+        "classroom": "0.12.1",
+        "dark-slide": "0.26.2",
+        "dark-slide-js": "0.22.2",
+        "dark-slide-py": "0.18.2",
         "docs-mcp": "0.3.0",
         "fancy-3d": "0.9.0",
         "fancy-3d-babylon": "0.5.1",
@@ -28,7 +28,7 @@
         "fancy-chat-php": "0.6.1",
         "fancy-chat-py": "0.1.1",
         "fancy-chat-ui": "0.7.0",
-        "fancy-cli": "0.9.1",
+        "fancy-cli": "0.9.2",
         "fancy-cms": "0.13.0",
         "fancy-cms-ui": "0.20.0",
         "fancy-code": "0.18.8",
@@ -40,15 +40,15 @@
         "fancy-cowork-js": "0.4.0",
         "fancy-cowork-py": "0.1.0",
         "fancy-devtools": "0.2.0",
-        "fancy-diff": "0.9.0",
+        "fancy-diff": "0.9.1",
         "fancy-doc-commons": "0.4.0",
         "fancy-docs": "0.6.0",
         "fancy-echarts": "6.4.0",
         "fancy-expr": "0.2.1",
         "fancy-features-js": "0.5.0",
         "fancy-features-py": "0.2.1",
-        "fancy-file-commons": "0.5.1",
-        "fancy-flow": "0.86.0",
+        "fancy-file-commons": "0.5.2",
+        "fancy-flow": "0.87.0",
         "fancy-flow-mcp": "0.7.0",
         "fancy-flow-mcp-js": "0.2.1",
         "fancy-flow-php": "0.67.1",
@@ -57,7 +57,7 @@
         "fancy-fun-lab-js": "0.1.1",
         "fancy-fun-lab-py": "0.1.1",
         "fancy-fun-lab-ui": "0.3.0",
-        "fancy-git": "0.5.1",
+        "fancy-git": "0.5.2",
         "fancy-git-bitbucket-js": "0.4.0",
         "fancy-git-bitbucket-php": "0.4.0",
         "fancy-git-bitbucket-py": "0.1.0",
@@ -67,8 +67,8 @@
         "fancy-git-gitlab-js": "0.3.5",
         "fancy-git-gitlab-php": "0.4.0",
         "fancy-git-gitlab-py": "0.1.0",
-        "fancy-git-js": "0.4.1",
-        "fancy-git-py": "0.1.0",
+        "fancy-git-js": "0.4.2",
+        "fancy-git-py": "0.1.1",
         "fancy-git-ui": "0.7.2",
         "fancy-graph": "0.8.1",
         "fancy-grid": "0.5.0",
@@ -112,35 +112,35 @@
         "fancy-sign-ui": "0.9.0",
         "fancy-slides": "0.28.2",
         "fancy-sockets": "0.1.0",
-        "fancy-template": "0.6.0",
+        "fancy-template": "0.6.1",
         "fancy-template-ui": "0.4.0",
         "fancy-term": "0.10.2",
         "fancy-term-host": "0.13.1",
         "fancy-trading-js": "0.3.0",
         "fancy-trading-ui": "0.5.0",
-        "fancy-tui": "0.12.2",
+        "fancy-tui": "0.12.3",
         "fancy-walkthrough": "0.6.1",
         "fancy-whats-new": "0.2.0",
         "fancy-whiteboard": "0.6.0",
         "fancy-ws": "0.2.0",
-        "fancy-x-files": "0.4.0",
-        "fancy-x-files-js": "0.3.0",
-        "fancy-x-files-py": "0.1.0",
+        "fancy-x-files": "0.4.1",
+        "fancy-x-files-js": "0.3.1",
+        "fancy-x-files-py": "0.1.1",
         "fancy-x-files-ui": "0.3.0",
         "fine-print": "0.11.0",
         "fine-print-py": "0.2.0",
-        "holy-sheet": "2.20.1",
-        "holy-sheet-js": "2.20.1",
-        "holy-sheet-py": "0.19.1",
+        "holy-sheet": "2.20.2",
+        "holy-sheet-js": "2.20.2",
+        "holy-sheet-py": "0.19.2",
         "job-board": "0.8.0",
         "laravel-catalog": "0.16.2",
         "laravel-courses": "0.5.0",
         "laravel-fms": "0.12.0",
         "laravel-fun-lab": "0.9.0",
         "laravel-jobs": "0.6.0",
-        "last-word": "0.26.0",
-        "last-word-js": "0.21.0",
-        "last-word-py": "0.16.0",
+        "last-word": "0.26.1",
+        "last-word-js": "0.21.1",
+        "last-word-py": "0.16.1",
         "last-word-ui": "0.10.0",
         "mcp-relay-client": "0.6.0",
         "prism": "0.157.2",
@@ -177,12 +177,212 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.39.5",
+        "react-fancy": "6.40.1",
         "react-native-fancy": "0.1.0",
         "teachers-aid": "0.3.1",
         "teachers-aid-ui": "0.6.0"
     },
     "releases": [
+        {
+            "slug": "classroom",
+            "registry": "npm",
+            "version": "0.12.1",
+            "published_at": "2027-01-01T16:57:12Z",
+            "first": false,
+            "summary": "Refused lesson videos and certificate downloads no longer offer links for non-HTTP addresses"
+        },
+        {
+            "slug": "fancy-tui",
+            "registry": "npm",
+            "version": "0.12.3",
+            "published_at": "2027-01-01T16:56:21Z",
+            "first": false,
+            "summary": "Deeply nested Markdown now shows as plain text instead of exhausting the stack, and inline scanning stays linear for…"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.40.1",
+            "published_at": "2027-01-01T16:42:22Z",
+            "first": false,
+            "summary": "Editor: Enter in a code block no longer joins two lines when it saves as Markdown"
+        },
+        {
+            "slug": "fancy-flow",
+            "registry": "npm",
+            "version": "0.87.0",
+            "published_at": "2027-01-01T16:42:15Z",
+            "first": false,
+            "summary": "A light app on a computer set to dark gets a light editor, in all three columns"
+        },
+        {
+            "slug": "fancy-git-js",
+            "registry": "npm",
+            "version": "0.4.2",
+            "published_at": "2027-01-01T16:31:27Z",
+            "first": false,
+            "summary": "Hooks set in git config are now off too"
+        },
+        {
+            "slug": "dark-slide-js",
+            "registry": "npm",
+            "version": "0.22.2",
+            "published_at": "2027-01-01T16:29:36Z",
+            "first": false,
+            "summary": "A small crafted presentation could consume far more memory or time than its size suggests"
+        },
+        {
+            "slug": "dark-slide-py",
+            "registry": "pypi",
+            "version": "0.18.2",
+            "published_at": "2027-01-01T16:27:16Z",
+            "first": false,
+            "summary": "A small crafted presentation could consume far more memory or time than its size suggests"
+        },
+        {
+            "slug": "fancy-git-py",
+            "registry": "pypi",
+            "version": "0.1.1",
+            "published_at": "2027-01-01T16:09:00Z",
+            "first": false,
+            "summary": "Hooks set in git config are now off too"
+        },
+        {
+            "slug": "fancy-git",
+            "registry": "composer",
+            "version": "0.5.2",
+            "published_at": "2027-01-01T15:18:06Z",
+            "first": false,
+            "summary": "Hooks set in git config are now off too"
+        },
+        {
+            "slug": "last-word-py",
+            "registry": "pypi",
+            "version": "0.16.1",
+            "published_at": "2027-01-01T15:16:04Z",
+            "first": false,
+            "summary": "A small crafted document could consume far more memory or time than its size suggests"
+        },
+        {
+            "slug": "last-word-js",
+            "registry": "npm",
+            "version": "0.21.1",
+            "published_at": "2027-01-01T15:13:33Z",
+            "first": false,
+            "summary": "A small crafted document could consume far more memory or time than its size suggests"
+        },
+        {
+            "slug": "holy-sheet-js",
+            "registry": "npm",
+            "version": "2.20.2",
+            "published_at": "2027-01-01T14:45:06Z",
+            "first": false,
+            "summary": "A small crafted spreadsheet could use far more memory than its size"
+        },
+        {
+            "slug": "fancy-cli",
+            "registry": "npm",
+            "version": "0.9.2",
+            "published_at": "2027-01-01T14:34:44Z",
+            "first": false,
+            "summary": "diff no longer runs out of memory comparing large equal files or a small edit surrounded by unchanged text"
+        },
+        {
+            "slug": "holy-sheet-py",
+            "registry": "pypi",
+            "version": "0.19.2",
+            "published_at": "2027-01-01T14:31:24Z",
+            "first": false,
+            "summary": "A small crafted spreadsheet could use far more memory than its size"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.40.0",
+            "published_at": "2027-01-01T14:20:02Z",
+            "first": false,
+            "summary": "Markdown rendering now limits parser nesting (default 64) and avoids repeated unsuccessful inline scans"
+        },
+        {
+            "slug": "fancy-diff",
+            "registry": "npm",
+            "version": "0.9.1",
+            "published_at": "2027-01-01T14:06:39Z",
+            "first": false,
+            "summary": "Large comparisons now use the shared core's bounded alignment, including every word region and file in a patch"
+        },
+        {
+            "slug": "fancy-x-files-js",
+            "registry": "npm",
+            "version": "0.3.1",
+            "published_at": "2027-01-01T13:29:33Z",
+            "first": false,
+            "summary": "Parsing an untrusted robots file could consume far more memory and time than its size suggested"
+        },
+        {
+            "slug": "fancy-x-files-py",
+            "registry": "pypi",
+            "version": "0.1.1",
+            "published_at": "2027-01-01T13:28:24Z",
+            "first": false,
+            "summary": "Parsing an untrusted robots file could consume far more memory and time than its size suggested"
+        },
+        {
+            "slug": "fancy-file-commons",
+            "registry": "npm",
+            "version": "0.5.2",
+            "published_at": "2027-01-01T13:23:30Z",
+            "first": false,
+            "summary": "Large comparisons now have a configurable alignment budget, shared across every line and word region in one call…"
+        },
+        {
+            "slug": "fancy-x-files",
+            "registry": "composer",
+            "version": "0.4.1",
+            "published_at": "2027-01-01T12:28:48Z",
+            "first": false,
+            "summary": "Parsing an untrusted robots file could consume far more memory and time than its size suggested"
+        },
+        {
+            "slug": "fancy-template",
+            "registry": "npm",
+            "version": "0.6.1",
+            "published_at": "2027-01-01T12:18:50Z",
+            "first": false,
+            "summary": "Rendering untrusted templates or data could use far more memory or time than the configured output size allowed"
+        },
+        {
+            "slug": "dark-slide",
+            "registry": "composer",
+            "version": "0.26.2",
+            "published_at": "2027-01-01T11:28:13Z",
+            "first": false,
+            "summary": "A small crafted presentation could consume far more memory or time than its size suggests"
+        },
+        {
+            "slug": "last-word",
+            "registry": "composer",
+            "version": "0.26.1",
+            "published_at": "2027-01-01T10:57:10Z",
+            "first": false,
+            "summary": "A small crafted document could consume far more memory or time than its size suggests"
+        },
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.39.6",
+            "published_at": "2027-01-01T10:03:55Z",
+            "first": false,
+            "summary": "Autocomplete: a suggestion that matches what was typed reads as one line again"
+        },
+        {
+            "slug": "holy-sheet",
+            "registry": "composer",
+            "version": "2.20.2",
+            "published_at": "2027-01-01T08:36:26Z",
+            "first": false,
+            "summary": "A small crafted spreadsheet could use far more memory than its size"
+        },
         {
             "slug": "holy-sheet-py",
             "registry": "pypi",
@@ -6678,54 +6878,6 @@
             "published_at": "2026-11-02T19:34:16Z",
             "first": false,
             "summary": "FlowRunControls outside FlowEditor rendered a white \"Run\" label on a transparent background"
-        },
-        {
-            "slug": "fancy-pty",
-            "registry": "npm",
-            "version": "0.2.1",
-            "published_at": "2026-11-02T10:06:25Z",
-            "first": false,
-            "summary": "Linux and macOS: the shell no longer inherits the helper's other file descriptors"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.146.0",
-            "published_at": "2026-11-02T07:44:01Z",
-            "first": false,
-            "summary": "A failed stream keeps the usage the provider had already reported"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.22.2",
-            "published_at": "2026-11-02T07:00:45Z",
-            "first": false,
-            "summary": "Supports Prism core 0.146"
-        },
-        {
-            "slug": "prism-opentelemetry",
-            "registry": "composer",
-            "version": "0.6.0",
-            "published_at": "2026-11-02T07:00:41Z",
-            "first": false,
-            "summary": "Spans close when a stream fails without an exception, and requires a patched Laravel"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "6.6.0",
-            "published_at": "2026-11-02T06:41:34Z",
-            "first": false,
-            "summary": "CodeBlock and CodeView no longer flash light on a dark site"
-        },
-        {
-            "slug": "fancy-file-commons",
-            "registry": "npm",
-            "version": "0.5.0",
-            "published_at": "2026-11-02T06:28:36Z",
-            "first": false,
-            "summary": "PHP snippet mode"
         }
     ]
 }

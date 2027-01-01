@@ -135,8 +135,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.12.0",
-            "releasedAt": "2026-12-26T13:15:53Z",
+            "version": "0.12.1",
+            "releasedAt": "2027-01-01T16:57:12Z",
             "features": [],
             "href": "/packages/classroom"
         },
@@ -146,8 +146,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.26.1",
-            "releasedAt": "2026-12-31T16:31:57Z",
+            "version": "0.26.2",
+            "releasedAt": "2027-01-01T11:28:13Z",
             "features": [
                 "documents"
             ],
@@ -159,8 +159,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.22.1",
-            "releasedAt": "2026-12-31T17:36:45Z",
+            "version": "0.22.2",
+            "releasedAt": "2027-01-01T16:29:36Z",
             "features": [
                 "documents"
             ],
@@ -172,8 +172,8 @@
             "group": "documents",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.18.1",
-            "releasedAt": "2026-12-31T17:36:27Z",
+            "version": "0.18.2",
+            "releasedAt": "2027-01-01T16:27:16Z",
             "features": [
                 "documents"
             ],
@@ -414,8 +414,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.9.1",
-            "releasedAt": "2026-11-16T05:34:20Z",
+            "version": "0.9.2",
+            "releasedAt": "2027-01-01T14:34:44Z",
             "features": [],
             "href": "/packages/fancy-cli"
         },
@@ -562,8 +562,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.9.0",
-            "releasedAt": "2026-12-26T13:15:12Z",
+            "version": "0.9.1",
+            "releasedAt": "2027-01-01T14:06:39Z",
             "features": [
                 "human-plus",
                 "ai"
@@ -646,8 +646,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.5.1",
-            "releasedAt": "2026-12-29T05:53:40Z",
+            "version": "0.5.2",
+            "releasedAt": "2027-01-01T13:23:30Z",
             "features": [
                 "documents"
             ],
@@ -659,8 +659,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.86.0",
-            "releasedAt": "2026-12-26T07:43:01Z",
+            "version": "0.87.0",
+            "releasedAt": "2027-01-01T16:42:15Z",
             "features": [
                 "flow",
                 "connectors"
@@ -771,8 +771,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.5.1",
-            "releasedAt": "2026-12-23T16:08:16Z",
+            "version": "0.5.2",
+            "releasedAt": "2027-01-01T15:18:06Z",
             "features": [
                 "git"
             ],
@@ -901,8 +901,8 @@
             "group": "tooling",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.4.1",
-            "releasedAt": "2026-12-23T20:39:10Z",
+            "version": "0.4.2",
+            "releasedAt": "2027-01-01T16:31:27Z",
             "features": [
                 "git"
             ],
@@ -914,8 +914,8 @@
             "group": "tooling",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.1.0",
-            "releasedAt": "2026-12-23T20:40:43Z",
+            "version": "0.1.1",
+            "releasedAt": "2027-01-01T16:09:00Z",
             "features": [
                 "git"
             ],
@@ -1473,8 +1473,8 @@
             "group": "documents",
             "ecosystem": "polyglot",
             "registry": "npm",
-            "version": "0.6.0",
-            "releasedAt": "2026-12-28T11:32:58Z",
+            "version": "0.6.1",
+            "releasedAt": "2027-01-01T12:18:50Z",
             "features": [
                 "documents"
             ],
@@ -1543,8 +1543,8 @@
             "group": "surfaces",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.12.2",
-            "releasedAt": "2026-12-30T23:12:12Z",
+            "version": "0.12.3",
+            "releasedAt": "2027-01-01T16:56:21Z",
             "features": [
                 "tui"
             ],
@@ -1600,8 +1600,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.4.0",
-            "releasedAt": "2026-12-21T21:33:38Z",
+            "version": "0.4.1",
+            "releasedAt": "2027-01-01T12:28:48Z",
             "features": [
                 "security"
             ],
@@ -1613,8 +1613,8 @@
             "group": "platform",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.3.0",
-            "releasedAt": "2026-12-23T16:12:24Z",
+            "version": "0.3.1",
+            "releasedAt": "2027-01-01T13:29:33Z",
             "features": [
                 "security"
             ],
@@ -1626,8 +1626,8 @@
             "group": "platform",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.1.0",
-            "releasedAt": "2026-12-23T16:16:26Z",
+            "version": "0.1.1",
+            "releasedAt": "2027-01-01T13:28:24Z",
             "features": [
                 "security"
             ],
@@ -1678,8 +1678,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "2.20.1",
-            "releasedAt": "2027-01-01T04:02:46Z",
+            "version": "2.20.2",
+            "releasedAt": "2027-01-01T08:36:26Z",
             "features": [
                 "documents"
             ],
@@ -1691,8 +1691,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "2.20.1",
-            "releasedAt": "2027-01-01T06:05:11Z",
+            "version": "2.20.2",
+            "releasedAt": "2027-01-01T14:45:06Z",
             "features": [
                 "documents"
             ],
@@ -1704,8 +1704,8 @@
             "group": "documents",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.19.1",
-            "releasedAt": "2027-01-01T06:07:26Z",
+            "version": "0.19.2",
+            "releasedAt": "2027-01-01T14:31:24Z",
             "features": [
                 "documents"
             ],
@@ -1789,8 +1789,8 @@
             "group": "documents",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.26.0",
-            "releasedAt": "2026-12-31T18:49:07Z",
+            "version": "0.26.1",
+            "releasedAt": "2027-01-01T10:57:10Z",
             "features": [
                 "documents"
             ],
@@ -1802,8 +1802,8 @@
             "group": "documents",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "0.21.0",
-            "releasedAt": "2026-12-31T19:39:17Z",
+            "version": "0.21.1",
+            "releasedAt": "2027-01-01T15:13:33Z",
             "features": [
                 "documents"
             ],
@@ -1815,8 +1815,8 @@
             "group": "documents",
             "ecosystem": "py",
             "registry": "pypi",
-            "version": "0.16.0",
-            "releasedAt": "2026-12-31T19:41:49Z",
+            "version": "0.16.1",
+            "releasedAt": "2027-01-01T15:16:04Z",
             "features": [
                 "documents"
             ],
@@ -2228,8 +2228,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "6.39.5",
-            "releasedAt": "2026-12-31T12:39:16Z",
+            "version": "6.40.1",
+            "releasedAt": "2027-01-01T16:42:22Z",
             "features": [
                 "media",
                 "accessibility"

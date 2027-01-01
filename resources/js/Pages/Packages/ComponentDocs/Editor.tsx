@@ -21,6 +21,24 @@ function EditorViewEditDemo() {
     );
 }
 
+function EditorMarkdownLimitsDemo() {
+    const [value, setValue] = useState("> A reply\n> > to a reply\n> > > to a reply\n> > > > to the first message");
+    return (
+        <div className="w-full max-w-md">
+            <Editor
+                value={value}
+                onChange={setValue}
+                valueFormat="markdown"
+                outputFormat="markdown"
+                mode="view"
+                markdownLimits={{ maxDepth: 3 }}
+            >
+                <Editor.Content />
+            </Editor>
+        </div>
+    );
+}
+
 function EditorFullScreenDemo() {
     const [fullScreen, setFullScreen] = useState(false);
     const [value, setValue] = useState(
@@ -356,6 +374,18 @@ const [value, setValue] = useState("## Field notes…");
     <Editor.Content />
 </Editor>`,
         },
+        {
+            name: "markdownLimits: how deep Markdown may nest",
+            description:
+                "The same setting as on ContentRenderer, for editing and viewing. Here only 3 levels are allowed and these four quotes need 6, so they are shown as plain text. The default is 64.",
+            render: () => <EditorMarkdownLimitsDemo />,
+            code: `<Editor
+    value={value}
+    onChange={setValue}
+    valueFormat="markdown"
+    markdownLimits={{ maxDepth: 32 }}
+/>`,
+        },
     ],
     props: [
         { name: "children", type: `ReactNode`, default: "—", description: "Compound parts — `Editor.Toolbar` + `Editor.Content`." },
@@ -367,6 +397,7 @@ const [value, setValue] = useState("## Field notes…");
         { name: "showSource", type: `boolean`, default: "—", description: "Controlled source-view flag. `true` shows the raw `value` (in `outputFormat`) in an editable textarea instead of the rich-text surface." },
         { name: "defaultShowSource", type: `boolean`, default: `false`, description: "Initial source-view state (uncontrolled)." },
         { name: "onShowSourceChange", type: `(showSource: boolean) => void`, default: "—", description: "Fired when the Source toggle flips source view on/off." },
+        { name: "markdownLimits", type: `{ maxDepth?: number }`, default: `{ maxDepth: 64 }`, description: "How many levels of Markdown nesting are read, in edit and view mode. Text that nests deeper is shown as plain text." },
         { name: "lineSpacing", type: `number`, default: `1.5`, description: "Multiplier on paragraph line height." },
         { name: "placeholder", type: `string`, default: "—", description: "Placeholder shown when the editor is empty." },
         { name: "extensions", type: `RenderExtension[]`, default: "—", description: "Per-instance render extensions. Merged with globally registered ones." },

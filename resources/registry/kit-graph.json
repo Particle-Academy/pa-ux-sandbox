@@ -2228,8 +2228,8 @@
             "group": "core",
             "ecosystem": "ts",
             "registry": "npm",
-            "version": "6.40.1",
-            "releasedAt": "2027-01-01T16:42:22Z",
+            "version": "6.40.2",
+            "releasedAt": null,
             "features": [
                 "media",
                 "accessibility"

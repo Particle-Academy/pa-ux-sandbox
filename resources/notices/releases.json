@@ -177,12 +177,20 @@
         "prism-workspace": "0.3.0",
         "prism-workspace-py": "0.1.0",
         "prism-workspace-ts": "0.2.0",
-        "react-fancy": "6.40.1",
+        "react-fancy": "6.40.2",
         "react-native-fancy": "0.1.0",
         "teachers-aid": "0.3.1",
         "teachers-aid-ui": "0.6.0"
     },
     "releases": [
+        {
+            "slug": "react-fancy",
+            "registry": "npm",
+            "version": "6.40.2",
+            "published_at": "2027-01-01T23:13:51Z",
+            "first": false,
+            "summary": "Autocomplete and the searchable Select no longer tell a screen reader that a list is open when there is none"
+        },
         {
             "slug": "prism",
             "registry": "composer",
@@ -6862,30 +6870,6 @@
             "published_at": "2026-11-03T15:06:43Z",
             "first": false,
             "summary": "windowsVerbatimArguments on open(), for running a shell line on Windows"
-        },
-        {
-            "slug": "fancy-flow",
-            "registry": "npm",
-            "version": "0.84.0",
-            "published_at": "2026-11-02T22:50:32Z",
-            "first": false,
-            "summary": "Override tokens for labels on a colour: --ff-cancel-fg, --ff-kind-fg and --ff-accent-fg"
-        },
-        {
-            "slug": "prism-acp",
-            "registry": "composer",
-            "version": "0.1.1",
-            "published_at": "2026-11-02T22:09:58Z",
-            "first": false,
-            "summary": "Fixed: the package version constant reported 0.1.0-alpha.5 in the 0.1.0 tag"
-        },
-        {
-            "slug": "prism-acp",
-            "registry": "composer",
-            "version": "0.1.0",
-            "published_at": "2026-11-02T21:51:02Z",
-            "first": true,
-            "summary": "Verify dedicated API-key homes and every descendant's ownership, permissions and file type at admission and before…"
         }
     ]
 }

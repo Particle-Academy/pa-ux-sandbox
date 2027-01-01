@@ -4658,16 +4658,16 @@
         },
         {
             "name": "particle-academy/holy-sheet",
-            "version": "v2.20.0",
+            "version": "v2.20.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Particle-Academy/holy-sheet.git",
-                "reference": "95f5e014bbe081b3f757460bdd6a0c73216cf773"
+                "reference": "0d5850556b919c8f1ea4a3398dea8faed8152a57"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Particle-Academy/holy-sheet/zipball/95f5e014bbe081b3f757460bdd6a0c73216cf773",
-                "reference": "95f5e014bbe081b3f757460bdd6a0c73216cf773",
+                "url": "https://api.github.com/repos/Particle-Academy/holy-sheet/zipball/0d5850556b919c8f1ea4a3398dea8faed8152a57",
+                "reference": "0d5850556b919c8f1ea4a3398dea8faed8152a57",
                 "shasum": ""
             },
             "require": {
@@ -4733,8 +4733,8 @@
                 "issues": "https://github.com/Particle-Academy/holy-sheet/issues",
                 "source": "https://github.com/Particle-Academy/holy-sheet"
             },
-            "time": "2026-12-31T19:36:06+00:00",
-            "published-time": "2026-12-31T20:25:28+00:00"
+            "time": "2027-01-01T04:02:46+00:00",
+            "published-time": "2027-01-01T05:59:52+00:00"
         },
         {
             "name": "particle-academy/laravel-catalog",

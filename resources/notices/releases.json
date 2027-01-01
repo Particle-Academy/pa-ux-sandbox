@@ -90,7 +90,7 @@
         "fancy-mlm-py": "0.1.0",
         "fancy-mlm-ui": "0.5.0",
         "fancy-motion": "0.4.0",
-        "fancy-passkeys": "0.5.0",
+        "fancy-passkeys": "0.5.1",
         "fancy-passkeys-js": "0.4.0",
         "fancy-passkeys-py": "0.1.0",
         "fancy-passkeys-ui": "0.3.0",
@@ -129,9 +129,9 @@
         "fancy-x-files-ui": "0.3.0",
         "fine-print": "0.11.0",
         "fine-print-py": "0.2.0",
-        "holy-sheet": "2.20.0",
-        "holy-sheet-js": "2.20.0",
-        "holy-sheet-py": "0.19.0",
+        "holy-sheet": "2.20.1",
+        "holy-sheet-js": "2.20.1",
+        "holy-sheet-py": "0.19.1",
         "job-board": "0.8.0",
         "laravel-catalog": "0.16.2",
         "laravel-courses": "0.5.0",
@@ -183,6 +183,38 @@
         "teachers-aid-ui": "0.6.0"
     },
     "releases": [
+        {
+            "slug": "holy-sheet-py",
+            "registry": "pypi",
+            "version": "0.19.1",
+            "published_at": "2027-01-01T06:07:26Z",
+            "first": false,
+            "summary": "reduce no longer leaves old numbers in formulas"
+        },
+        {
+            "slug": "holy-sheet-js",
+            "registry": "npm",
+            "version": "2.20.1",
+            "published_at": "2027-01-01T06:05:11Z",
+            "first": false,
+            "summary": "reduce no longer leaves old numbers in formulas"
+        },
+        {
+            "slug": "holy-sheet",
+            "registry": "composer",
+            "version": "2.20.1",
+            "published_at": "2027-01-01T04:02:46Z",
+            "first": false,
+            "summary": "reduce no longer leaves old numbers in formulas"
+        },
+        {
+            "slug": "fancy-passkeys",
+            "registry": "composer",
+            "version": "0.5.1",
+            "published_at": "2026-12-31T20:59:06Z",
+            "first": false,
+            "summary": "Update if you use this package"
+        },
         {
             "slug": "holy-sheet-js",
             "registry": "npm",
@@ -6694,134 +6726,6 @@
             "published_at": "2026-11-02T06:28:36Z",
             "first": false,
             "summary": "PHP snippet mode"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "6.5.0",
-            "published_at": "2026-11-02T05:33:48Z",
-            "first": false,
-            "summary": "CodeBlock and CodeView highlight ten languages, not just HTML"
-        },
-        {
-            "slug": "fancy-code",
-            "registry": "npm",
-            "version": "0.16.0",
-            "published_at": "2026-11-02T05:26:32Z",
-            "first": false,
-            "summary": "Shell and dotenv highlighting"
-        },
-        {
-            "slug": "fancy-file-commons",
-            "registry": "npm",
-            "version": "0.4.0",
-            "published_at": "2026-11-02T05:21:11Z",
-            "first": false,
-            "summary": "Every syntax grammar now lives here"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "6.4.0",
-            "published_at": "2026-11-02T04:28:53Z",
-            "first": false,
-            "summary": "CodeBlock: a display-only, copyable code block (requested by Prism)"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.145.1",
-            "published_at": "2026-11-02T04:20:28Z",
-            "first": false,
-            "summary": "Image generation docs now show real examples"
-        },
-        {
-            "slug": "prism-ts",
-            "registry": "npm",
-            "version": "0.7.0",
-            "published_at": "2026-11-02T03:01:29Z",
-            "first": false,
-            "summary": "Usage now reports cache writes by lifetime, so Anthropic cache costs can be priced correctly"
-        },
-        {
-            "slug": "prism-py",
-            "registry": "pypi",
-            "version": "0.7.0",
-            "published_at": "2026-11-02T03:00:33Z",
-            "first": false,
-            "summary": "Usage now reports cache writes by lifetime, so Anthropic cache costs can be priced correctly"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "6.3.0",
-            "published_at": "2026-11-02T02:05:13Z",
-            "first": false,
-            "summary": "Stepper: ordered steps with states (requested by Prism)"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "6.2.0",
-            "published_at": "2026-11-02T01:41:04Z",
-            "first": false,
-            "summary": "Sidebar.Item dotTooltip: the dot's words for sighted users"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "6.1.1",
-            "published_at": "2026-11-02T01:16:38Z",
-            "first": false,
-            "summary": "Breadcrumbs: the collapsed (below md) dropdown dropped onClick crumbs"
-        },
-        {
-            "slug": "react-fancy",
-            "registry": "npm",
-            "version": "6.1.0",
-            "published_at": "2026-11-02T00:57:05Z",
-            "first": false,
-            "summary": "Sidebar.Item dot / dotLabel: attention marks that survive collapsing"
-        },
-        {
-            "slug": "prism-harness",
-            "registry": "composer",
-            "version": "0.22.1",
-            "published_at": "2026-11-02T00:45:41Z",
-            "first": false,
-            "summary": "Supports Prism core 0.145"
-        },
-        {
-            "slug": "prism",
-            "registry": "composer",
-            "version": "0.145.0",
-            "published_at": "2026-11-02T00:31:36Z",
-            "first": false,
-            "summary": "Usage now reports cache writes by lifetime, so Anthropic cache costs can be priced correctly"
-        },
-        {
-            "slug": "fancy-connector-core",
-            "registry": "npm",
-            "version": "0.13.0",
-            "published_at": "2026-11-01T22:58:02Z",
-            "first": false,
-            "summary": "verifyJwt / Jwt::verify: RS256 JWT verification against keys the HOST supplies"
-        },
-        {
-            "slug": "fancy-connector-core",
-            "registry": "npm",
-            "version": "0.12.0",
-            "published_at": "2026-11-01T20:35:29Z",
-            "first": false,
-            "summary": "A signed REQUEST LINE and millisecond timestamps (HubSpot v3)"
-        },
-        {
-            "slug": "prism-memory",
-            "registry": "composer",
-            "version": "0.4.0",
-            "published_at": "2026-11-01T20:32:31Z",
-            "first": false,
-            "summary": "Caller-supplied identity, configurable embedding routing, and pgvector in a separate schema"
         }
     ]
 }

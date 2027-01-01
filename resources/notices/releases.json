@@ -59,10 +59,10 @@
         "fancy-fun-lab-ui": "0.3.0",
         "fancy-git": "0.5.2",
         "fancy-git-bitbucket-js": "0.4.0",
-        "fancy-git-bitbucket-php": "0.4.0",
+        "fancy-git-bitbucket-php": "0.4.1",
         "fancy-git-bitbucket-py": "0.1.0",
         "fancy-git-github-js": "0.5.0",
-        "fancy-git-github-php": "0.5.0",
+        "fancy-git-github-php": "0.5.1",
         "fancy-git-github-py": "0.1.0",
         "fancy-git-gitlab-js": "0.3.5",
         "fancy-git-gitlab-php": "0.4.0",
@@ -143,7 +143,7 @@
         "last-word-py": "0.16.1",
         "last-word-ui": "0.10.0",
         "mcp-relay-client": "0.6.0",
-        "prism": "0.157.2",
+        "prism": "0.157.3",
         "prism-acp": "0.3.1",
         "prism-acp-py": "0.1.0",
         "prism-acp-ts": "0.55.0",
@@ -183,6 +183,30 @@
         "teachers-aid-ui": "0.6.0"
     },
     "releases": [
+        {
+            "slug": "prism",
+            "registry": "composer",
+            "version": "0.157.3",
+            "published_at": "2027-01-01T20:51:29Z",
+            "first": false,
+            "summary": "Update with composer update particle-academy/prism -W"
+        },
+        {
+            "slug": "fancy-git-github-php",
+            "registry": "composer",
+            "version": "0.5.1",
+            "published_at": "2027-01-01T18:56:39Z",
+            "first": false,
+            "summary": "An app sharing its GitHub SDK client with the provider can download archives and releases again"
+        },
+        {
+            "slug": "fancy-git-bitbucket-php",
+            "registry": "composer",
+            "version": "0.4.1",
+            "published_at": "2027-01-01T17:41:18Z",
+            "first": false,
+            "summary": "API redirects stay on the configured scheme, host and effective port, with at most five hops"
+        },
         {
             "slug": "classroom",
             "registry": "npm",
@@ -6862,22 +6886,6 @@
             "published_at": "2026-11-02T21:51:02Z",
             "first": true,
             "summary": "Verify dedicated API-key homes and every descendant's ownership, permissions and file type at admission and before…"
-        },
-        {
-            "slug": "fancy-flow",
-            "registry": "npm",
-            "version": "0.83.0",
-            "published_at": "2026-11-02T21:13:52Z",
-            "first": false,
-            "summary": "--ff-run-fg sets the Run label's colour"
-        },
-        {
-            "slug": "fancy-flow",
-            "registry": "npm",
-            "version": "0.82.2",
-            "published_at": "2026-11-02T19:34:16Z",
-            "first": false,
-            "summary": "FlowRunControls outside FlowEditor rendered a white \"Run\" label on a transparent background"
         }
     ]
 }

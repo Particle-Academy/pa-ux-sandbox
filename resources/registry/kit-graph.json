@@ -797,8 +797,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.4.0",
-            "releasedAt": "2026-12-26T12:45:29Z",
+            "version": "0.4.1",
+            "releasedAt": "2027-01-01T17:41:18Z",
             "features": [
                 "git"
             ],
@@ -836,8 +836,8 @@
             "group": "tooling",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.5.0",
-            "releasedAt": "2026-12-26T12:45:27Z",
+            "version": "0.5.1",
+            "releasedAt": "2027-01-01T18:56:39Z",
             "features": [
                 "git"
             ],
@@ -1854,8 +1854,8 @@
             "group": "platform",
             "ecosystem": "php",
             "registry": "composer",
-            "version": "0.157.2",
-            "releasedAt": "2026-12-31T07:41:33Z",
+            "version": "0.157.3",
+            "releasedAt": "2027-01-01T20:51:29Z",
             "features": [],
             "href": "/packages/prism"
         },

@@ -1,5 +1,9 @@
 <?php
 
+use Tests\TestCase;
+
+uses(TestCase::class);
+
 /*
  * The workspace repo around this app is private, and private repos run nothing on
  * GitHub (owner, 2027-01-01). Its two workflows were removed that day. The tests in

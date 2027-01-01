@@ -20,7 +20,8 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # main is the live release. `gate/**` runs the same checks before that, without releasing.
+    branches: [main, "gate/**"]
   pull_request:
 
 permissions:
